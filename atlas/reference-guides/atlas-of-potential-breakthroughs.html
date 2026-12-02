@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas of Potential Breakthroughs | Yasir Bilgin</title>
+
+  <meta name="description" content="An exploratory atlas of 150 potential breakthroughs across 15 fields, from AI and medicine to theology, with live search, filters and a method for finding more.">
+  <meta name="keywords" content="breakthroughs, emerging technology, interdisciplinary research">
+  <link rel="canonical" href="https://yasirbilgin.com/atlas/Reference-Guides/atlas-of-potential-breakthroughs.html">
+
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="Atlas of Potential Breakthroughs">
+  <meta property="og:description" content="An exploratory atlas of 150 potential breakthroughs across 15 fields, from AI and medicine to theology, with live search, filters and a method for finding more.">
+  <meta property="og:url"         content="https://yasirbilgin.com/atlas/Reference-Guides/atlas-of-potential-breakthroughs.html">
+  <meta property="og:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg">
+  <meta property="og:image:alt"   content="Atlas of Potential Breakthroughs">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Atlas of Potential Breakthroughs">
+  <meta name="twitter:description" content="An exploratory atlas of 150 potential breakthroughs across 15 fields, from AI and medicine to theology, with live search, filters and a method for finding more.">
+  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg">
+
+  <script src="https://yasirbilgin.com/nav.js"></script>
+
+  <link rel="icon" type="image/x-icon"  href="/favicon/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Atlas of Potential Breakthroughs",
+    "author": { "@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com" },
+    "publisher": { "@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com" },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "description": "An exploratory atlas of 150 potential breakthroughs across 15 fields, from AI and medicine to theology, with live search, filters and a method for finding more.",
+    "url": "https://yasirbilgin.com/atlas/Reference-Guides/atlas-of-potential-breakthroughs.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home",  "item": "https://yasirbilgin.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Atlas", "item": "https://yasirbilgin.com/atlas/" },
+      { "@type": "ListItem", "position": 3, "name": "Atlas of Potential Breakthroughs", "item": "https://yasirbilgin.com/atlas/Reference-Guides/atlas-of-potential-breakthroughs.html" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/fonts.css">
+
+  <style>
+    :root {
+      --bg: #f7f3ec; --surface: #fffaf2; --surface-2: #f1ebe0;
+      --ink: #2a241c; --muted: #5c5145; --faint: #6e5f4e;
+      --line: rgba(107,93,79,0.22); --line-strong: rgba(107,93,79,0.42);
+      --accent: #a97b23; --accent-deco: #c9a84c;
+      --cL: #2f6b4f; --cE: #2b5c8a; --cF: #8a4b2b; --cP: #6a3f86;
+      --mark: #f3dfa6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131310; --surface: #1c1a16; --surface-2: #24211c;
+        --ink: #ece6da; --muted: #b9b0a2; --faint: #a39a8b;
+        --line: rgba(255,255,255,0.12); --line-strong: rgba(255,255,255,0.26);
+        --accent: #d7b25e; --accent-deco: #c9a84c;
+        --cL: #7fc7a2; --cE: #8db8e6; --cF: #e5a07e; --cP: #c6a2e4;
+        --mark: #6b5420;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px; line-height: var(--lh-body, 1.8);
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: var(--lh-tight, 1.2); }
+    h1 { font-size: clamp(2rem, 6vw, 4.4rem); margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); margin: 0 0 1rem; }
+    h3 { font-size: var(--fs-2xl, 1.424rem); margin: 2rem 0 0.6rem; }
+    h1 em, h2 em { color: var(--accent); font-style: italic; }
+
+    .progress-bar { position: fixed; top: 62px; left: 0; height: 3px; background: var(--accent-deco); width: 0%; z-index: 100; }
+
+    /* TOC overlay — backdrop-filter only when open */
+    .toc-overlay { display: none; position: fixed; inset: 0; z-index: 9000; background: rgba(24,20,14,0.55); }
+    .toc-overlay.open { display: flex; align-items: flex-start; justify-content: flex-end; backdrop-filter: blur(4px); }
+    .toc-panel {
+      background: var(--surface); color: var(--ink); width: min(380px, 92vw); height: 100%;
+      overflow-y: auto; padding: 5rem 1.6rem 2rem; border-left: 1px solid var(--line);
+    }
+    .toc-panel h3 { margin-top: 0; }
+    .toc-close {
+      position: absolute; top: 4.6rem; right: 1rem; min-width: 44px; min-height: 44px;
+      background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); cursor: pointer; font-size: 1rem;
+    }
+    .toc-list { list-style: none; padding: 0; margin: 0; }
+    .toc-list a {
+      display: flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink);
+      border-bottom: 1px solid var(--line); font-family: 'DM Sans', sans-serif; font-size: var(--fs-md, 0.889rem);
+    }
+    .toc-list a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { max-width: 980px; margin: 0 auto; padding: 4.5rem 2.5rem 2.5rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; margin-bottom: 1.5rem;
+      padding: 0.35rem 0.9rem; border: 1px solid rgba(107,93,79,0.22);
+      border-radius: 999px; color: var(--faint, #6e5f4e); font-size: 0.72rem;
+      font-family: 'Source Serif 4', Georgia, serif; letter-spacing: 0.13em;
+      text-transform: uppercase; background: rgba(255,250,242,0.6);
+    }
+    @media (prefers-color-scheme: dark) {
+      .eyebrow { border-color: rgba(255,255,255,0.14); background: rgba(30,27,23,0.7); color: #a39a8b; }
+    }
+    .hero-sub { font-size: var(--fs-xl, 1.266rem); color: var(--muted); max-width: 46rem; line-height: var(--lh-relaxed, 1.65); }
+    .byline-row { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.8rem; font-family: 'DM Sans', sans-serif; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent-deco); color: #1c1a16; font-weight: 600; font-size: 0.9rem;
+    }
+    .byline-text { display: flex; flex-direction: column; line-height: 1.3; }
+    .byline-name { font-weight: 600; }
+    .byline-meta { color: var(--faint); font-size: var(--fs-sm, 0.778rem); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+    .hero-stats span {
+      font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm, 0.778rem); padding: 0.3rem 0.8rem;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+    }
+    .hero-stats b { color: var(--ink); }
+    .hero-rule { border: 0; border-top: 1px solid var(--line); max-width: 980px; margin: 0 auto; }
+
+    .article-header {
+      display: flex; align-items: center; justify-content: flex-end; gap: 1rem;
+      padding: 0.75rem 2.5rem; max-width: 980px; margin: 0 auto;
+      font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm, 0.778rem); color: var(--faint);
+    }
+    .toc-btn {
+      min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink); font-family: 'DM Sans', sans-serif; cursor: pointer;
+    }
+    .toc-btn:hover { border-color: var(--accent); }
+
+    /* Body */
+    .article-body { max-width: 980px; margin: 0 auto; padding: 4rem 2.5rem 8rem; }
+    .major-section { margin-bottom: 5rem; scroll-margin-top: 80px; }
+    .section-label {
+      display: block; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem;
+    }
+    .prose { max-width: var(--content-w, 820px); }
+    .prose p { margin: 0 0 1.2rem; }
+    .lede { font-size: var(--fs-lg, 1.125rem); }
+    .pull-quote {
+      margin: 3rem 0 3rem -2rem; padding-left: 2rem; border-left: 3px solid var(--accent-deco);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.35; font-style: italic;
+    }
+    .note {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md, 8px);
+      padding: 1rem 1.2rem; font-size: var(--fs-md, 0.889rem); color: var(--muted); margin: 1.5rem 0;
+    }
+    .note strong { color: var(--ink); }
+
+    /* Generic card grid */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg, 12px); padding: 1.1rem 1.2rem;
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: var(--fs-xl, 1.266rem); }
+    .card p { margin: 0; font-size: var(--fs-md, 0.889rem); color: var(--muted); line-height: 1.6; }
+    .kind-tag {
+      display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.15rem 0.55rem; border-radius: 999px; margin-bottom: 0.6rem; border: 1px solid currentColor;
+    }
+    .k-L { color: var(--cL); } .k-E { color: var(--cE); } .k-F { color: var(--cF); } .k-P { color: var(--cP); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--line); border-radius: var(--radius-md, 8px); }
+    table { border-collapse: collapse; width: 100%; font-size: var(--fs-md, 0.889rem); min-width: 540px; }
+    th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-family: 'DM Sans', sans-serif; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); background: var(--surface-2); }
+    tr:last-child td { border-bottom: 0; }
+    td.ex { color: var(--muted); }
+
+    /* Signals */
+    .signal-list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.8rem; }
+    .signal-list li {
+      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-deco);
+      border-radius: var(--radius-md, 8px); padding: 0.9rem 1.1rem; font-size: var(--fs-md, 0.889rem); line-height: 1.6;
+    }
+    .signal-list b { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--accent); display: block; margin-bottom: 0.2rem; }
+
+    /* ── Atlas explorer ─────────────────────────────── */
+    .explorer { margin-top: 2rem; }
+    .search-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .search-box { position: relative; flex: 1 1 280px; }
+    .search-box input {
+      width: 100%; min-height: 48px; padding: 0.7rem 1rem 0.7rem 2.6rem; font-size: 1rem;
+      font-family: 'DM Sans', sans-serif; border: 1px solid var(--line-strong); border-radius: 999px;
+      background: var(--surface); color: var(--ink);
+    }
+    .search-box svg { position: absolute; left: 0.95rem; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--faint); }
+    .ctrl-btn, .sort-select {
+      min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: var(--fs-md, 0.889rem); cursor: pointer;
+    }
+    .ctrl-btn:hover, .sort-select:hover { border-color: var(--accent); }
+    .filter-toggle { display: none; }
+    .filters { margin-top: 1.1rem; display: grid; gap: 0.9rem; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .filter-group > .fg-label {
+      font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint); width: 100%; margin-bottom: 0.1rem;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0.35rem 0.85rem;
+      border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; cursor: pointer;
+      transition: background var(--duration-fast, 0.12s) var(--ease, ease), border-color var(--duration-fast, 0.12s);
+    }
+    .chip .ct { font-size: 0.72rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .chip[aria-pressed="true"] .ct { color: var(--bg); opacity: 0.8; }
+    .chip.zero { opacity: 0.42; }
+    .chip .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .status-row {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+      margin: 1.4rem 0 0.4rem; font-family: 'DM Sans', sans-serif; font-size: var(--fs-md, 0.889rem); color: var(--muted);
+    }
+    .status-row b { color: var(--ink); }
+    .group-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+      margin: 2.4rem 0 0.4rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line);
+    }
+    .group-head h3 { margin: 0; }
+    .group-head .gcount { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--faint); white-space: nowrap; }
+    .group-intro { font-size: var(--fs-md, 0.889rem); color: var(--muted); margin: 0.5rem 0 1rem; max-width: 52rem; line-height: 1.6; }
+    .atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.8rem; }
+    .item {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg, 12px);
+      padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: 'DM Sans', sans-serif; }
+    .item-num { font-size: 0.74rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+    .item-class { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; }
+    .item-title { font-size: 1rem; line-height: 1.45; margin: 0; }
+    .item-domain { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; color: var(--faint); }
+    .item-signal {
+      font-size: 0.8rem; line-height: 1.5; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 0.5rem; margin-top: auto;
+    }
+    .item-signal .sig-label { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-right: 0.3rem; }
+    mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+    .no-results {
+      display: none; text-align: center; padding: 3rem 1rem; border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-lg, 12px); color: var(--muted); margin-top: 1.5rem;
+    }
+    .no-results.show { display: block; }
+    .kbd { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 0.35rem; }
+
+    /* Low-hanging ranking */
+    .rank-list { list-style: none; padding: 0; margin: 1.5rem 0; counter-reset: rk; }
+    .rank-list li {
+      counter-increment: rk; display: grid; grid-template-columns: 2.2rem 1fr minmax(160px, 260px); gap: 0.9rem; align-items: center;
+      padding: 0.75rem 0; border-bottom: 1px solid var(--line);
+    }
+    .rank-list li::before { content: counter(rk); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--accent); text-align: center; }
+    .rk-title { font-size: 0.98rem; line-height: 1.4; }
+    .rk-title small { display: block; font-family: 'DM Sans', sans-serif; color: var(--faint); font-size: 0.72rem; }
+    .bars { display: grid; gap: 0.3rem; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; color: var(--faint); }
+    .bar { display: grid; grid-template-columns: 4.6rem 1fr 2rem; align-items: center; gap: 0.4rem; }
+    .bar-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill.f { background: var(--cL); } .bar-fill.i { background: var(--accent-deco); }
+    .bar b { color: var(--ink); font-weight: 600; text-align: right; }
+
+    /* Flagship projects */
+    .flagship { display: grid; gap: 1rem; margin: 1.5rem 0; }
+    .flag {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg, 12px); padding: 1.3rem 1.4rem;
+      display: grid; grid-template-columns: 3rem 1fr; gap: 0.2rem 1rem;
+    }
+    .flag-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--accent); line-height: 1; grid-row: span 4; }
+    .flag h3 { margin: 0; }
+    .mech { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.3rem 0 0.4rem; }
+    .mech span { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+    .flag p { margin: 0.2rem 0; font-size: var(--fs-md, 0.889rem); line-height: 1.6; }
+    .flag .exp { color: var(--muted); }
+    .flag .exp strong { color: var(--ink); }
+
+    /* Pipeline */
+    .pipeline { list-style: none; padding: 0; margin: 1.8rem 0; display: grid; gap: 0; counter-reset: st; }
+    .pipeline li { position: relative; padding: 0 0 1.4rem 3.2rem; counter-increment: st; }
+    .pipeline li::before {
+      content: counter(st); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+      display: grid; place-items: center; background: var(--surface); border: 1px solid var(--accent-deco);
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--accent); font-weight: 600;
+    }
+    .pipeline li::after { content: ""; position: absolute; left: 1.1rem; top: 2.3rem; bottom: 0.1rem; width: 1px; background: var(--line-strong); }
+    .pipeline li:last-child::after { display: none; }
+    .pipeline b { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; }
+    .pipeline .q { display: block; color: var(--accent); font-style: italic; font-size: 0.95rem; }
+    .pipeline .ex { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.55; margin-top: 0.15rem; }
+
+    /* Calculator */
+    .calc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl, 16px); padding: 1.6rem; margin: 1.8rem 0; }
+    .calc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .score-big { font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; line-height: 1; font-weight: 600; }
+    .score-big small { font-size: 1.2rem; color: var(--faint); }
+    .verdict { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid currentColor; }
+    .calc-row { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr 2.6rem; gap: 0.8rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+    .calc-row label { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; }
+    .calc-row label small { display: block; color: var(--faint); font-size: 0.72rem; line-height: 1.35; }
+    .calc-row input[type=range] { width: 100%; accent-color: var(--accent); min-height: 44px; }
+    .calc-row output { font-family: 'DM Sans', sans-serif; font-weight: 600; text-align: right; }
+
+    /* Density */
+    .density { display: grid; gap: 0.8rem; margin: 1.5rem 0; }
+    .dens-row { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md, 8px); padding: 0.9rem 1.1rem; }
+    .dens-row h3 { margin: 0; font-size: 1.15rem; }
+    .dens-row p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+
+    footer {
+      max-width: 980px; margin: 0 auto; padding: 2rem 2.5rem 3rem; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm, 0.778rem); color: var(--faint);
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--ink); }
+
+    /* Cascade hardening */
+    #main-content .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    #main-content mark { background: var(--mark); }
+
+    @media (max-width: 720px) {
+      body { font-size: 17px; }
+      .hero { padding: 3rem 1.4rem 2rem; }
+      .article-header { padding: 0.75rem 1.4rem; }
+      .article-body { padding: 3rem 1.4rem 5rem; }
+      .filter-toggle { display: inline-flex; align-items: center; }
+      .filters { display: none; }
+      .filters.open { display: grid; }
+      .rank-list li { grid-template-columns: 2rem 1fr; }
+      .rank-list .bars { grid-column: 2; }
+      footer { padding: 2rem 1.4rem 3rem; }
+    }
+    @media (max-width: 640px) { .pull-quote { margin-left: 0; } }
+    @media (max-width: 560px) {
+      .dens-row, .calc-row { grid-template-columns: 1fr; gap: 0.3rem; }
+      .calc-row output { text-align: left; }
+      .flag { grid-template-columns: 1fr; }
+      .flag-num { grid-row: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+<main id="main-content">
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="toc-overlay" id="tocOverlay" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="toc-panel" role="dialog" aria-label="Table of contents">
+      <button class="toc-close" aria-label="Close contents" onclick="document.getElementById('tocOverlay').classList.remove('open')">✕</button>
+      <h3>Table of Contents</h3>
+      <ul class="toc-list">
+        <li><a href="#s1" class="toc-main">I. Where the future has become possible</a></li>
+        <li><a href="#s2" class="toc-main">II. What has fundamentally changed</a></li>
+        <li><a href="#s3" class="toc-main">III. The atlas of 150 breakthroughs</a></li>
+        <li><a href="#s4" class="toc-main">IV. The most promising low-hanging fruit</a></li>
+        <li><a href="#s5" class="toc-main">V. Ten flagship projects</a></li>
+        <li><a href="#s6" class="toc-main">VI. The Breakthrough Radar method</a></li>
+        <li><a href="#s7" class="toc-main">VII. Where opportunities hide</a></li>
+        <li><a href="#s8" class="toc-main">VIII. Sources for continuous monitoring</a></li>
+        <li><a href="#s9" class="toc-main">IX. Notes on evidence</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Atlas · Reference Guides</div>
+    <h1>Atlas of Potential <em>Breakthroughs</em></h1>
+    <p class="hero-sub">Scientific, technological, intellectual and societal opportunities: a searchable map of what has recently become possible but has not yet been systematically exploited.</p>
+    <div class="byline-row">
+      <div class="avatar" aria-hidden="true">YB</div>
+      <div class="byline-text">
+        <span class="byline-name">Yasir Bilgin</span>
+        <span class="byline-meta">Fikir Defteri Editorial · December 2026</span>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Atlas at a glance">
+      <span><b>150</b> opportunities</span>
+      <span><b>15</b> fields</span>
+      <span><b>4</b> readiness classes</span>
+      <span><b>8</b> breakthrough mechanisms</span>
+    </div>
+  </section>
+  <hr class="hero-rule">
+
+  <header class="article-header">
+    <span class="read-time">22 min read · interactive</span>
+    <button class="toc-btn" onclick="document.getElementById('tocOverlay').classList.add('open')">Contents</button>
+  </header>
+
+  <article class="article-body">
+
+    <!-- I -->
+    <section id="s1" class="major-section">
+      <span class="section-label">Section I</span>
+      <h2>Where the future has <em>become possible</em></h2>
+      <div class="prose">
+        <p class="lede">Extrapolating current trends is a weak way to find the next breakthroughs. A better question is what has recently become possible but has not yet been systematically exploited.</p>
+        <p>Cheaper computation, artificial intelligence, new biotechnology, better measurement instruments, digitized libraries and interdisciplinary research are together widening what the theoretical biologist Stuart Kauffman called the <em>adjacent possible</em>: the set of next steps that become reachable once the previous ones exist. Each new capability opens doors that were walls a few years earlier. Most of those doors stay unopened for a while, because nobody has yet walked down that particular corridor.</p>
+        <p>This atlas is a map of those corridors. It sorts opportunities by how much stands between today's tools and a working result:</p>
+      </div>
+      <div class="card-grid">
+        <div class="card"><span class="kind-tag k-L">L · Low-hanging fruit</span><h3>Apply what exists</h3><p>Existing capabilities applied to neglected problems. A prototype is possible with largely existing resources. <em>Example:</em> using a language model to find contradictions across a set of published papers.</p></div>
+        <div class="card"><span class="kind-tag k-E">E · Emerging</span><h3>Integrate the parts</h3><p>Most components exist but have not been adequately integrated. Needs serious engineering or validation. <em>Example:</em> mass-market sodium-ion storage.</p></div>
+        <div class="card"><span class="kind-tag k-F">F · Frontier</span><h3>Break a bottleneck</h3><p>Requires overcoming a significant unresolved scientific or technical bottleneck. <em>Example:</em> economically competitive commercial fusion.</p></div>
+        <div class="card"><span class="kind-tag k-P">P · Paradigm</span><h3>Rethink reality</h3><p>Requires a fundamentally new explanatory framework. <em>Example:</em> an empirically grounded theory of consciousness.</p></div>
+      </div>
+      <p class="note"><strong>Read the classes as judgment, not measurement.</strong> They are my assessments, not established technology-readiness ratings. "Low-hanging" means technically within reach; it does not mean the market is empty. Some of these ideas could be pursued by one person with AI tools, others by startups, research institutions or whole societies.</p>
+    </section>
+
+    <!-- II -->
+    <section id="s2" class="major-section">
+      <span class="section-label">Section II</span>
+      <h2>What has fundamentally <em>changed?</em></h2>
+      <div class="prose">
+        <p>Several recent developments lay the groundwork for an unusually large number of breakthroughs at once. Each row below pairs a development with what it unlocks and a concrete illustration.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Recent development</th><th>New possibility unlocked</th><th>Illustration</th></tr></thead>
+          <tbody>
+            <tr><td>Agentic AI</td><td>Delegating entire intellectual workflows</td><td class="ex">An agent that runs a literature review end to end, from search to annotated synthesis</td></tr>
+            <tr><td>Multimodal AI</td><td>Integrating text, sound, images, video and sensor data</td><td class="ex">Reading a manuscript page, its marginalia and its catalogue record together</td></tr>
+            <tr><td>Biological foundation models</td><td>Computational design of biological molecules</td><td class="ex">Proposing enzyme variants on a computer before any wet-lab work</td></tr>
+            <tr><td>Autonomous laboratories</td><td>Continuous, automated experimentation</td><td class="ex">Robots running battery-chemistry tests around the clock (see signals below)</td></tr>
+            <tr><td>Affordable local AI</td><td>Private intelligence within homes and institutions</td><td class="ex">A school archive searchable by an on-site model that never sends data out</td></tr>
+            <tr><td>Digital twins</td><td>Experimenting on virtual copies of real systems</td><td class="ex">Testing a power-grid change on a simulation before touching the grid</td></tr>
+            <tr><td>Advanced gene editing</td><td>Correcting, rather than managing, certain diseases</td><td class="ex">One-time therapies for single-gene blood disorders</td></tr>
+            <tr><td>Alternative battery chemistries</td><td>Less dependence on scarce materials</td><td class="ex">Sodium-ion and iron-air storage</td></tr>
+            <tr><td>Advanced satellite observation</td><td>Continuous observation of planetary change</td><td class="ex">Field-level irrigation and crop-stress maps</td></tr>
+            <tr><td>Digitization of human knowledge</td><td>Large-scale interdisciplinary synthesis</td><td class="ex">Comparing arguments across centuries and languages in one corpus</td></tr>
+            <tr><td>General-purpose robotics</td><td>Automating increasingly varied physical tasks</td><td class="ex">Warehouse and lab robots retrained by demonstration</td></tr>
+            <tr><td>Precision fermentation</td><td>Making biological products without conventional agriculture</td><td class="ex">Microbes producing dairy proteins in fermentation tanks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Verified 2026 signals</h3>
+      <div class="prose"><p>These developments are already producing results. A few checked examples from this year:</p></div>
+      <ul class="signal-list">
+        <li><b>Autonomous experimentation · Argonne, January 2026</b>Argonne National Laboratory reported using AI and robotics to run more than 6,000 experiments on organic redox-flow-battery chemicals in five months, work it estimated would have taken five to eight years by conventional methods.</li>
+        <li><b>Networked self-driving labs · Materials Horizons, March 2026</b>A review titled "Toward self-driving laboratory 2.0" argued that the next stage is modular, globally networked laboratories with shared standards and broader access to research infrastructure.</li>
+        <li><b>Shared lab fleets · Nature, April 2026</b>A <em>Nature</em> feature described Canada's Acceleration Consortium supervising about 50 self-driving robots across several labs, backed by a Can$200 million grant.</li>
+        <li><b>Energy innovation · IEA, February 2026</b>The IEA's <em>State of Energy Innovation 2026</em> identified more than 150 significant innovation highlights from 2025, including solid-state air conditioning, perovskite solar, fusion, sodium-ion batteries and next-generation geothermal.</li>
+        <li><b>Emerging technologies · World Economic Forum, June 2026</b>The WEF and Frontiers Top 10 for 2026 included everything-to-grid energy, direct lithium extraction, passive radiative cooling, PFAS destruction, precision fermentation, exosome drug delivery and personalized mRNA cancer vaccines.</li>
+        <li><b>Policy overview · Stanford, January 2026</b>The <em>Stanford Emerging Technology Review 2026</em> surveys ten fields, including AI, synthetic biology, energy, materials, neuroscience, quantum technologies, robotics and space.</li>
+        <li><b>AI for biology · U.S. DOE Genesis Mission</b>The Argonne-led IDeA project is building an agentic "AI co-scientist" for enzyme discovery and design with Oak Ridge. Separately, a four-lab network (Oak Ridge, Argonne, Berkeley, PNNL) is applying AI-guided biodesign to critical-mineral recovery.</li>
+      </ul>
+      <p class="note">Atlas entries backed by one of these signals carry a <strong>2026 signal</strong> note, and you can filter for them below.</p>
+    </section>
+
+    <!-- III -->
+    <section id="s3" class="major-section">
+      <span class="section-label">Section III</span>
+      <h2>The atlas of <em>150 breakthroughs</em></h2>
+      <div class="prose">
+        <p>Search by keyword, or narrow by field, readiness class and evidence. Filters combine: choosing two fields shows either field; adding a class narrows within them. Counts update as you go. Press <span class="kbd">/</span> to jump to search and <span class="kbd">Esc</span> to clear it.</p>
+      </div>
+
+      <div class="explorer" id="explorer">
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="atlasSearch" class="visually-hidden" style="position:absolute;left:-9999px">Search the atlas</label>
+            <input id="atlasSearch" type="search" placeholder="Search 150 opportunities… e.g. memory, enzyme, theology" autocomplete="off">
+          </div>
+          <button class="ctrl-btn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">Filters</button>
+          <label for="groupBy" style="position:absolute;left:-9999px">Group results by</label>
+          <select class="sort-select" id="groupBy">
+            <option value="domain">Group by field</option>
+            <option value="class">Group by class</option>
+            <option value="none">Number order</option>
+          </select>
+          <button class="ctrl-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="filters" id="filters">
+          <div class="filter-group" id="classChips" role="group" aria-label="Readiness class"><span class="fg-label">Readiness class</span></div>
+          <div class="filter-group" id="evidenceChips" role="group" aria-label="Evidence"><span class="fg-label">Evidence</span></div>
+          <div class="filter-group" id="domainChips" role="group" aria-label="Field"><span class="fg-label">Field</span></div>
+        </div>
+
+        <div class="status-row">
+          <span id="statusText" aria-live="polite"></span>
+          <span id="classLegend"></span>
+        </div>
+
+        <div id="atlasResults"></div>
+        <div class="no-results" id="noResults">
+          <p><strong>No opportunities match.</strong></p>
+          <p>Try a broader word, or <button class="ctrl-btn" id="noResultsReset">reset all filters</button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IV -->
+    <section id="s4" class="major-section">
+      <span class="section-label">Section IV</span>
+      <h2>The most promising <em>low-hanging fruit</em></h2>
+      <div class="prose">
+        <p>The opportunities are not equally attractive. Some matter enormously but need billions of dollars. Others need little more than intellectual synthesis, software, access to information and disciplined experimentation. Below are fifteen of the latter, ranked by weighing feasibility against potential impact.</p>
+      </div>
+      <ol class="rank-list" id="rankList"></ol>
+      <p class="note"><strong>Editorial estimates.</strong> Scores are qualitative judgments on a ten-point scale, not measured probabilities. The bracketed number links each entry to its place in the atlas.</p>
+    </section>
+
+    <!-- V -->
+    <section id="s5" class="major-section">
+      <span class="section-label">Section V</span>
+      <h2>Ten flagship <em>projects</em></h2>
+      <div class="prose">
+        <p>An atlas is only useful if someone acts on it. These are the ten projects I find best suited to my own mix of systems engineering, psychology of religion, theology, institutional leadership and AI automation. All of them sit where technological and intellectual breakthroughs meet. Each comes with the mechanisms it relies on and the cheapest first experiment that would test its central assumption.</p>
+      </div>
+      <div class="flagship" id="flagship"></div>
+      <h3>One institute, five capabilities</h3>
+      <div class="prose">
+        <p>Taken together, these are not separate projects. My Big Questions framework, my AI advisory council (<span lang="tr">Tavsiye Heyeti</span>), the Signals dashboard and agentic AI workflows can be read as parts of one larger system, a <strong>Personal Institute for Knowledge and Innovation</strong>, with five capabilities under human intellectual leadership:</p>
+      </div>
+      <div class="card-grid">
+        <div class="card"><h3>Question</h3><p>Big Questions framework: what is worth knowing, organized across disciplines.</p></div>
+        <div class="card"><h3>Deliberate</h3><p>Advisory council: multidisciplinary AI critics who test ideas before they are trusted.</p></div>
+        <div class="card"><h3>Observe</h3><p>Signals dashboard: structural change tracked across domains.</p></div>
+        <div class="card"><h3>Execute</h3><p>Agentic research: delegated workflows that read, compare and draft.</p></div>
+        <div class="card"><h3>Discover</h3><p>Breakthrough Radar: a weekly scan for newly possible opportunities (Section VI).</p></div>
+      </div>
+    </section>
+
+    <!-- VI -->
+    <section id="s6" class="major-section">
+      <span class="section-label">Section VI</span>
+      <h2>The Breakthrough <em>Radar</em> method</h2>
+      <div class="prose">
+        <p>A static list goes stale. A better tool is a permanent <strong>Breakthrough Radar</strong> that puts every significant development through the same pipeline. To show how it works, each step below carries one running example: the January 2026 Argonne result of 6,000 automated battery experiments in five months.</p>
+      </div>
+      <ol class="pipeline">
+        <li><b>New development</b><span class="q">What has become possible?</span><span class="ex">AI plus robotics compresses years of experiments into months.</span></li>
+        <li><b>Constraint analysis</b><span class="q">Which earlier limitations have weakened?</span><span class="ex">The cost and time per experiment, so systematic coverage of a chemical space becomes affordable.</span></li>
+        <li><b>Transfer</b><span class="q">Where else is this useful?</span><span class="ex">Catalysts, food formulation, soil chemistry, pharmaceutical stability testing.</span></li>
+        <li><b>Unification</b><span class="q">What can now be connected?</span><span class="ex">Laboratory results with literature mining, so contradictions in papers can be tested physically.</span></li>
+        <li><b>Inversion</b><span class="q">Which assumptions can be reversed?</span><span class="ex">"Negative results are waste" becomes "negative results are the dataset." See atlas #16.</span></li>
+        <li><b>Recombination</b><span class="q">Which existing tools can be combined?</span><span class="ex">Self-driving labs, foundation models and shared cloud booking.</span></li>
+        <li><b>Opportunity generation</b><span class="q">Specific applications and testable hypotheses</span><span class="ex">A shared regional robotic lab that universities rent by the hour.</span></li>
+        <li><b>Prioritization</b><span class="q">Impact, feasibility, novelty, cost and timing</span><span class="ex">Score it with the calculator below.</span></li>
+        <li><b>Minimum viable experiment</b><span class="q">What is the cheapest way to test the central assumption?</span><span class="ex">Survey ten lab heads on willingness to pay before building anything.</span></li>
+      </ol>
+
+      <h3>The eight breakthrough mechanisms</h3>
+      <div class="card-grid">
+        <div class="card"><h3>Constraint removal</h3><p>A limiting cost or scarcity collapses. Personal tutoring was once scarce and expensive.</p></div>
+        <div class="card"><h3>Transfer</h3><p>A method moves to a new field, as reliability engineering might move to institutions.</p></div>
+        <div class="card"><h3>Unification</h3><p>Separate bodies of knowledge get connected under one map or model.</p></div>
+        <div class="card"><h3>Inversion</h3><p>A core assumption is reversed: failure as data, the reader shaping the text.</p></div>
+        <div class="card"><h3>Recombination</h3><p>Existing tools are integrated into a new whole.</p></div>
+        <div class="card"><h3>Abstraction</h3><p>A shared structure is recognized beneath different surfaces.</p></div>
+        <div class="card"><h3>Discovery</h3><p>Overlooked material, such as a forgotten insight, is brought to light.</p></div>
+        <div class="card"><h3>Emergence</h3><p>Coordinated parts produce capabilities none has alone.</p></div>
+      </div>
+
+      <h3>Opportunity evaluation calculator</h3>
+      <div class="prose"><p>A heuristic for scoring each generated idea. Move the sliders. The weights are a proposed method, not a validated predictor of innovation success.</p></div>
+      <div class="calc" id="calc">
+        <div class="calc-top">
+          <div><div class="score-big" id="calcScore" aria-live="polite">83.5<small>/100</small></div></div>
+          <span class="verdict" id="calcVerdict">High priority</span>
+          <button class="ctrl-btn" id="calcReset">Reset scores</button>
+        </div>
+        <div id="calcRows"></div>
+      </div>
+    </section>
+
+    <!-- VII -->
+    <section id="s7" class="major-section">
+      <span class="section-label">Section VII</span>
+      <h2>Where the greatest opportunities <em>may be hiding</em></h2>
+      <div class="prose"><p>Opportunity tends to cluster where a mismatch has built up: plenty of one ingredient, too little of another. This is an illustrative assessment of opportunity density, with an example from the atlas for each pattern.</p></div>
+      <div class="density">
+        <div class="dens-row"><h3>High knowledge, low integration</h3><p>Philosophy, theology, psychology, social sciences. <em>Example:</em> mapping theological concepts across religious traditions (#123).</p></div>
+        <div class="dens-row"><h3>High data, low understanding</h3><p>Medicine, infrastructure, economics. <em>Example:</em> overlooked patterns in medical records (#24).</p></div>
+        <div class="dens-row"><h3>High need, expensive expertise</h3><p>Education, healthcare, personal development. <em>Example:</em> a private tutor for every child (#51).</p></div>
+        <div class="dens-row"><h3>High complexity, weak coordination</h3><p>Institutions, communities, scientific research. <em>Example:</em> community-wide maps of skills and needs (#111).</p></div>
+        <div class="dens-row"><h3>New tools, old methodologies</h3><p>Academic research, publishing, administration. <em>Example:</em> automated reproduction of computational research (#15).</p></div>
+      </div>
+      <blockquote class="pull-quote">The next decade will not simply produce breakthroughs within disciplines. It will produce breakthroughs in the relationships between disciplines.</blockquote>
+      <div class="prose">
+        <p>That is my central hypothesis. Humanity has accumulated more intellectual resources than any individual or institution can adequately integrate, and AI may substantially reduce that limitation.</p>
+      </div>
+    </section>
+
+    <!-- VIII -->
+    <section id="s8" class="major-section">
+      <span class="section-label">Section VIII</span>
+      <h2>Sources for continuous <em>monitoring</em></h2>
+      <div class="prose"><p>A weekly Breakthrough Radar needs reliable inputs. These are the sources I would watch, with what each is best for.</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>Primary value</th><th>Cadence</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://setr.stanford.edu/" rel="noopener">Stanford Emerging Technology Review</a></td><td>Frontier technologies and policy implications</td><td class="ex">Annual</td></tr>
+            <tr><td><a href="https://www.iea.org/reports/the-state-of-energy-innovation-2026" rel="noopener">IEA State of Energy Innovation</a></td><td>Energy technology transitions</td><td class="ex">Annual</td></tr>
+            <tr><td><a href="https://www.weforum.org/publications/top-10-emerging-technologies-of-2026/" rel="noopener">WEF Top 10 Emerging Technologies</a></td><td>Technologies approaching deployment</td><td class="ex">Annual</td></tr>
+            <tr><td><a href="https://www.cas.org/resources/cas-insights" rel="noopener">CAS Insights</a></td><td>Scientific and chemical innovation trends</td><td class="ex">Periodic</td></tr>
+            <tr><td><a href="https://www.anl.gov/" rel="noopener">Argonne National Laboratory</a></td><td>Applied interdisciplinary research, autonomous labs</td><td class="ex">Continuous</td></tr>
+            <tr><td><a href="https://www.nature.com/natrevchem/" rel="noopener">Nature Reviews Chemistry</a></td><td>Scientific discovery infrastructure</td><td class="ex">Monthly</td></tr>
+            <tr><td><a href="https://arxiv.org/" rel="noopener">arXiv</a></td><td>Mathematics, computing and physics preprints</td><td class="ex">Daily</td></tr>
+            <tr><td><a href="https://openalex.org/" rel="noopener">OpenAlex</a></td><td>Cross-disciplinary scholarly metadata</td><td class="ex">Continuous</td></tr>
+            <tr><td><a href="https://patents.google.com/" rel="noopener">Google Patents</a></td><td>Emerging inventions and prior art</td><td class="ex">Continuous</td></tr>
+            <tr><td><a href="https://cordis.europa.eu/" rel="noopener">CORDIS</a></td><td>EU-funded research projects</td><td class="ex">Continuous</td></tr>
+            <tr><td><a href="https://www.darpa.mil/" rel="noopener">DARPA</a></td><td>High-risk technological research programs</td><td class="ex">Continuous</td></tr>
+            <tr><td><a href="https://clinicaltrials.gov/" rel="noopener">ClinicalTrials.gov</a></td><td>Emerging medical interventions</td><td class="ex">Continuous</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The radar would monitor these sources, classify new developments by the eight mechanisms, flag newly accessible opportunities and propose concrete experiments. The aim is not to predict the future passively but to find, systematically, where the future has become possible.</p>
+      </div>
+    </section>
+
+    <!-- IX -->
+    <section id="s9" class="major-section">
+      <span class="section-label">Section IX</span>
+      <h2>Notes on <em>evidence</em></h2>
+      <div class="prose">
+        <p>The 150 opportunities here form an exploratory atlas, not a verified inventory of unclaimed inventions. Many are already being pursued somewhere. Each would need a literature search, prior-art analysis and feasibility testing before anyone commits significant resources.</p>
+        <p>The dated claims in Section II were checked against primary sources in December 2026: Argonne's press release on autonomous battery experiments; the IEA's <em>State of Energy Innovation 2026</em> (published February 2026; its highlights describe 2025); the WEF and Frontiers <em>Top 10 Emerging Technologies of 2026</em> (23 June 2026); the <em>Stanford Emerging Technology Review 2026</em> (launched 28 January 2026); Lee et al., "Toward self-driving laboratory 2.0," <em>Materials Horizons</em> (March 2026); R. Brazil, "'Self-driving' labs power up," <em>Nature</em> 652 (2 April 2026); and DOE project pages for IDeA and the multi-laboratory critical-minerals network.</p>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <span class="footer-logo">Yasir Bilgin</span>
+  <span class="footer-copy">© 2026 Yasir Bilgin Editorial.</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Data ─────────────────────────────────────────── */
+  var DOMAINS = [
+    ['AI & collective intelligence', 'The core opportunity is moving from AI as an assistant to AI as an organized system of intellectual labor: specialists, critics and coordinators working under human direction.'],
+    ['Scientific discovery & epistemology', 'Closed-loop research systems that read the literature, form hypotheses, run experiments and revise could change the economics of inquiry itself. Argonne’s 6,000 automated battery experiments in five months show the pace already possible.'],
+    ['Medicine & healthcare', 'Personalized mRNA cancer vaccines and exosome-based drug delivery both appear in the WEF’s 2026 Top 10, alongside quieter gains in longitudinal data and drug repurposing.'],
+    ['Biology & longevity', 'AI-designed molecules and virtual cell models push biotechnology beyond medicine. U.S. national labs are now building agentic AI for enzyme discovery and biology-based recovery of critical minerals.'],
+    ['Psychology & human development', 'Psychology has an enormous research base but little integration across theories, measurements and practical interventions.'],
+    ['Education & intellectual development', 'Education is especially open to constraint removal: personalized instruction, once expensive and scarce, is becoming widely accessible.'],
+    ['Energy & electricity', 'The IEA’s 2026 review counted more than 150 innovation highlights from 2025, from sodium-ion batteries and perovskite solar to next-generation geothermal and fusion.'],
+    ['Computing & infrastructure', 'Large operational environments produce enormous telemetry but little understanding. AI can turn logs, configurations and history into something that explains itself.'],
+    ['Materials & manufacturing', 'AI-guided materials discovery and smarter recovery of critical minerals, including direct lithium extraction from brine (WEF 2026), could ease supply constraints.'],
+    ['Agriculture, water & food', 'Gene editing, cell-free manufacturing and precision fermentation could make food production less tied to land and water. Precision fermentation and PFAS destruction both made the WEF 2026 list.'],
+    ['Economics & organizational science', 'Cheaper information processing allows new ways to coordinate labor, institutions and resources.'],
+    ['Sociology & community development', 'Possibly the most overlooked area. Many social problems need better coordination more than new physical technology.'],
+    ['Philosophy, theology & humanities', 'Thousands of years of intellectual production have accumulated, but the capacity to synthesize them systematically has stayed limited.'],
+    ['Arts, literature & cultural transmission', 'New media can carry old traditions, and preserve tacit craft knowledge before it disappears.'],
+    ['Fundamental knowledge & civilization', 'The deepest open questions, and the instruments that could track how civilizations change.']
+  ];
+
+  var CLASSES = {
+    L: ['Low-hanging fruit', 'Prototype possible with largely existing resources'],
+    E: ['Emerging', 'Needs substantial engineering, integration or validation'],
+    F: ['Frontier', 'Needs major scientific or technological advances'],
+    P: ['Paradigm', 'Needs a fundamentally new explanatory framework']
+  };
+
+  var T = [
+    // 1 AI
+    'Personal AI chief of staff coordinating specialized agents|L','Multidisciplinary AI advisory councils evaluating ideas|L','Autonomous research organizations with small human teams|E','Permanent institutional memory that survives employee turnover|L','AI agents that audit one another’s reasoning|L','Personal AI systems that continuously acquire domain expertise|E','Reliable coordination between thousands of specialized agents|F','Intelligence systems that identify questions before humans formulate them|E','AI that reliably distinguishes knowledge from speculation|F','Collective intelligence architectures combining human and machine reasoning|P',
+    // 2 Science
+    'Global atlas of unresolved scientific questions|L','Automated discovery of contradictions across scientific papers|L','Mining forgotten discoveries from historical literature|L','Identifying transferable principles across disciplines|L','Automated reproduction of computational research|L','Searchable databases of failed scientific experiments|L','AI-generated hypotheses from disconnected datasets|E','Automated discovery of mathematical conjectures|E','Globally interconnected autonomous laboratories|F','A general computational theory of scientific discovery|P',
+    // 3 Medicine
+    'Longitudinal personal health intelligence systems|L','Personalized preventive-care planning|L','Identifying approved drugs suitable for repurposing|E','Automated detection of overlooked medical-record patterns|E','Personalized cancer vaccines|E','Blood-based screening for multiple diseases|E','Reliable patient-specific physiological digital twins|F','Reversal of certain autoimmune conditions|F','Selective repair of damaged organs|F','Medicine organized around causal mechanisms rather than symptom categories|P',
+    // 4 Biology
+    'AI-designed enzymes for industrial processes|E','Personalized microbiome interventions|E','Better biomarkers of biological aging|E','Predicting cellular responses to therapeutic interventions|F','Restoration of age-related immune function|F','Selective cellular rejuvenation|F','Regeneration of damaged cartilage|F','Lab-grown replacement organs|F','Generalizable virtual cell models|F','A unified systems-level explanation of biological aging|P',
+    // 5 Psychology
+    'Comprehensive longitudinal maps of individual development|L','Personalized emotional-regulation training|L','AI-assisted identification of recurring interpersonal patterns|L','Personalized exercises for cognitive and behavioral flexibility|L','Cross-cultural maps of psychological concepts|L','Early detection of social isolation using consent-based data|E','Integration of personality, attachment, temperament and life experience|E','Context-sensitive models of adult personality development|E','Reliable prediction of individual responses to psychological interventions|F','An integrative theory connecting personality, consciousness, motivation and meaning|P',
+    // 6 Education
+    'A private tutor for every child|L','University-level personalized curricula for adults|L','Knowledge-gap detection across entire disciplines|L','Interactive simulations of historical intellectual debates|L','Automatically generated textbooks adapted to individual learners|L','Personalized Socratic dialogue systems|L','Multilingual access to otherwise inaccessible scholarship|L','Continuous competency assessment replacing some conventional examinations|E','Individual learning models that evolve throughout life|E','Education organized around mastery and intellectual development rather than instructional hours|P',
+    // 7 Energy
+    'AI optimization of household energy consumption|L','Industrial waste-heat recovery networks|E','Coordinated neighborhood energy storage|E','Passive radiative cooling integrated into buildings|E','Affordable multiday iron-air energy storage|E','Mass-market sodium-ion energy storage|E','Next-generation geothermal electricity|E','Durable, mass-produced tandem solar cells|E','Economically competitive commercial fusion|F','A resilient electricity system based on distributed autonomous coordination|P',
+    // 8 Computing
+    'Self-documenting IT infrastructure|L','AI reconstruction of distributed-system incident timelines|L','Automated infrastructure dependency mapping|L','Continuous auditing of infrastructure configuration drift|L','Natural-language interfaces to complex operational environments|L','Predictive hardware failure detection across data centers|E','Policy-constrained, self-healing infrastructure|E','Automated migration between incompatible software architectures|E','Distributed personal AI networks with strong privacy guarantees|E','Computing systems capable of continuously redesigning themselves within verified constraints|F',
+    // 9 Materials
+    'AI databases matching waste materials with industrial needs|L','Automated design of replacement parts for obsolete equipment|L','Predictive maintenance of manufacturing equipment|L','Enzyme-assisted recovery of valuable materials from electronic waste|E','Economical recycling of mixed-material textiles|E','Scalable recovery and reuse of critical minerals|E','Application-specific materials discovered through AI|E','Affordable self-healing construction materials|F','Ambient-condition superconductivity|F','General-purpose molecularly precise manufacturing|F',
+    // 10 Agriculture
+    'Affordable AI crop-disease detection|L','Household and institutional food-waste prediction|L','Satellite-based irrigation optimization|L','Autonomous precision agriculture for small farms|E','Precision fermentation of essential food proteins|E','Commercially scalable PFAS destruction|E','More drought-tolerant staple crops|E','Affordable low-energy desalination|F','Agricultural systems that restore soil while maintaining yields|F','Food production substantially decoupled from agricultural land|F',
+    // 11 Economics
+    'Real-time monitoring of organizational health|L','Identification of hidden inefficiencies in institutions|L','Mapping underutilized human expertise within communities|L','Automated evaluation of organizational decisions|L','Continuous comparison of policy outcomes across countries|L','Small organizations performing work previously requiring large institutions|L','AI-assisted identification of untapped economic complementarities|E','Auditable participatory budgeting and resource allocation|E','Economic indicators that better capture human flourishing|E','Economic models adapted to widespread machine production of intellectual labor|P',
+    // 12 Sociology
+    'Community-wide maps of skills, needs and available resources|L','Intelligent matching of volunteers with meaningful opportunities|L','Systematic comparison of successful community models|L','Early-warning systems for institutional deterioration|E','Intergenerational knowledge-transfer platforms|L','AI-assisted deliberation of complex community questions|L','Organizational mechanisms that preserve mission beyond founders|E','Measurement and strengthening of social trust|E','Scalable mechanisms for constructive disagreement|E','Institutional architectures that balance individual freedom, coordination and solidarity|P',
+    // 13 Philosophy
+    'A universal map of humanity’s fundamental questions|L','Comparative databases of philosophical arguments|L','Mapping theological concepts across religious traditions|L','Recovery of neglected intellectual insights from historical texts|L','Identifying structurally equivalent ideas expressed in different cultures|L','Systematic identification of original contributions by individual thinkers|L','Computational intellectual genealogy tracing the evolution of ideas|E','Integration of spiritual anthropology with empirical psychology|E','A cross-cultural framework for evaluating human flourishing|E','A new philosophical synthesis connecting scientific knowledge, morality and existential meaning|P',
+    // 14 Arts
+    'Interactive novels that respond to readers’ intellectual interests|L','Personalized pathways through humanity’s artistic heritage|L','Cultural translation rather than merely linguistic translation|L','Reconstruction of endangered languages and oral traditions|E','Automated mapping of emotional themes across literature|L','Combining classical artistic traditions with modern forms of expression|L','Multimodal books integrating narrative, music and visual symbolism|L','Virtual historical environments reconstructed from primary sources|E','Preservation of tacit artistic and craft knowledge|E','New artistic media combining interactive storytelling and human participation|E',
+    // 15 Civilization
+    'Integrated dashboards of civilizational change|L','Systematic identification of neglected global problems|L','Automated monitoring of emerging technological possibilities|L','Mapping dependencies between global risks|E','More reliable models of long-term societal transformations|F','A general theory of emergence in complex systems|P','An empirically grounded theory of consciousness|P','Unification of quantum mechanics and gravity|P','A general theory of intelligence encompassing biological and artificial systems|P','A unified framework for understanding civilizational growth, decline and renewal|P'
+  ];
+
+  var SIGNALS = {
+    16: 'Argonne’s high-throughput battery study (2026) drew its central insight from systematic stability failures.',
+    19: 'Argonne ran 6,000+ automated experiments in five months (Jan 2026); the Acceleration Consortium supervises ~50 lab robots (Nature, Apr 2026).',
+    25: 'Personalized mRNA cancer vaccines are on the WEF Top 10 Emerging Technologies of 2026.',
+    31: 'The Argonne-led IDeA project (DOE Genesis Mission) is building an agentic AI co-scientist for enzyme discovery and design.',
+    63: 'Everything-to-grid energy, with buildings and vehicles storing and returning power, tops the WEF 2026 list.',
+    64: 'Passive radiative cooling materials are on the WEF 2026 Top 10.',
+    66: 'Sodium-ion batteries are among the IEA’s 150+ energy innovation highlights of 2025.',
+    67: 'Next-generation geothermal is among the IEA’s 2025 innovation highlights.',
+    68: 'Perovskite solar, the basis of tandem cells, is among the IEA’s 2025 highlights.',
+    69: 'The IEA’s 2026 report devotes an in-depth chapter to fusion energy.',
+    70: 'The WEF 2026 list leads with everything-to-grid energy; the IEA 2026 report has a chapter on grid resilience.',
+    86: 'Direct lithium extraction is on the WEF 2026 list; a four-lab DOE network is applying AI-guided biodesign to critical minerals.',
+    95: 'Precision fermentation is on the WEF Top 10 Emerging Technologies of 2026.',
+    96: 'PFAS destruction is on the WEF Top 10 Emerging Technologies of 2026.'
+  };
+
+  var ITEMS = T.map(function (s, i) {
+    var p = s.split('|'); var n = i + 1;
+    return { n: n, d: Math.floor(i / 10), t: p[0], c: p[1], s: SIGNALS[n] || '' };
+  });
+
+  /* ── Helpers ──────────────────────────────────────── */
+  // Per-character fold keeps string length, so match indexes map back to the original.
+  function foldChar(ch) {
+    if (ch === 'ı' || ch === 'İ') return 'i';
+    var b = ch.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return (b.charAt(0) || ch).toLowerCase();
+  }
+  function fold(s) { var o = ''; for (var i = 0; i < s.length; i++) o += foldChar(s[i]); return o; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function highlight(text, terms) {
+    if (!terms.length) return esc(text);
+    var f = fold(text), marks = new Array(text.length).fill(false);
+    terms.forEach(function (t) { var idx = f.indexOf(t); while (idx !== -1) { for (var k = idx; k < idx + t.length; k++) marks[k] = true; idx = f.indexOf(t, idx + t.length); } });
+    var out = '', open = false;
+    for (var i = 0; i < text.length; i++) {
+      if (marks[i] && !open) { out += '<mark>'; open = true; }
+      if (!marks[i] && open) { out += '</mark>'; open = false; }
+      out += esc(text[i]);
+    }
+    return out + (open ? '</mark>' : '');
+  }
+
+  /* ── State & elements ─────────────────────────────── */
+  var state = { q: [], domains: new Set(), classes: new Set(), evidence: false, group: 'domain' };
+  var $ = function (id) { return document.getElementById(id); };
+  var search = $('atlasSearch'), results = $('atlasResults'), noRes = $('noResults'), status = $('statusText');
+  var classColor = { L: 'var(--cL)', E: 'var(--cE)', F: 'var(--cF)', P: 'var(--cP)' };
+
+  function haystack(it) { return fold(it.t + ' ' + DOMAINS[it.d][0] + ' ' + CLASSES[it.c][0] + ' ' + it.s + ' #' + it.n); }
+  ITEMS.forEach(function (it) { it.h = haystack(it); });
+
+  function matches(it, skip) {
+    if (state.q.length && !state.q.every(function (t) { return it.h.indexOf(t) !== -1; })) return false;
+    if (skip !== 'd' && state.domains.size && !state.domains.has(it.d)) return false;
+    if (skip !== 'c' && state.classes.size && !state.classes.has(it.c)) return false;
+    if (skip !== 'e' && state.evidence && !it.s) return false;
+    return true;
+  }
+
+  /* ── Chips ────────────────────────────────────────── */
+  function mkChip(label, key, dot) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'false'); b.dataset.key = key;
+    b.innerHTML = (dot ? '<span class="dot" style="background:' + dot + '"></span>' : '') + '<span>' + esc(label) + '</span><span class="ct"></span>';
+    return b;
+  }
+  Object.keys(CLASSES).forEach(function (k) {
+    var b = mkChip(k + ' · ' + CLASSES[k][0], k, classColor[k]); b.title = CLASSES[k][1];
+    b.addEventListener('click', function () { toggle(state.classes, k, b); });
+    $('classChips').appendChild(b);
+  });
+  var evChip = mkChip('Has a 2026 signal', 'ev', 'var(--accent-deco)');
+  evChip.addEventListener('click', function () { state.evidence = !state.evidence; evChip.setAttribute('aria-pressed', String(state.evidence)); render(); });
+  $('evidenceChips').appendChild(evChip);
+  DOMAINS.forEach(function (d, i) {
+    var b = mkChip(d[0], i);
+    b.addEventListener('click', function () { toggle(state.domains, i, b); });
+    $('domainChips').appendChild(b);
+  });
+  function toggle(set, key, btn) {
+    if (set.has(key)) set.delete(key); else set.add(key);
+    btn.setAttribute('aria-pressed', String(set.has(key))); render();
+  }
+  function updateCounts() {
+    document.querySelectorAll('#classChips .chip').forEach(function (b) {
+      var n = ITEMS.filter(function (it) { return it.c === b.dataset.key && matches(it, 'c'); }).length;
+      b.querySelector('.ct').textContent = n; b.classList.toggle('zero', n === 0);
+    });
+    document.querySelectorAll('#domainChips .chip').forEach(function (b) {
+      var k = +b.dataset.key, n = ITEMS.filter(function (it) { return it.d === k && matches(it, 'd'); }).length;
+      b.querySelector('.ct').textContent = n; b.classList.toggle('zero', n === 0);
+    });
+    var ne = ITEMS.filter(function (it) { return it.s && matches(it, 'e'); }).length;
+    evChip.querySelector('.ct').textContent = ne; evChip.classList.toggle('zero', ne === 0);
+  }
+
+  /* ── Render ───────────────────────────────────────── */
+  function card(it) {
+    var cl = CLASSES[it.c][0];
+    return '<div class="item" id="atlas-' + it.n + '">' +
+      '<div class="item-top"><span class="item-num">#' + it.n + '</span>' +
+      '<span class="item-class" style="color:' + classColor[it.c] + '" title="' + esc(CLASSES[it.c][1]) + '">' + it.c + ' · ' + cl + '</span></div>' +
+      '<p class="item-title">' + highlight(it.t, state.q) + '</p>' +
+      '<span class="item-domain">' + highlight(DOMAINS[it.d][0], state.q) + '</span>' +
+      (it.s ? '<p class="item-signal"><span class="sig-label">2026 signal</span>' + highlight(it.s, state.q) + '</p>' : '') +
+      '</div>';
+  }
+  function render() {
+    var list = ITEMS.filter(function (it) { return matches(it); });
+    var html = '';
+    if (state.group === 'none') {
+      html = '<div class="atlas-grid">' + list.map(card).join('') + '</div>';
+    } else {
+      var keys = state.group === 'domain' ? DOMAINS.map(function (_, i) { return i; }) : Object.keys(CLASSES);
+      keys.forEach(function (k) {
+        var g = list.filter(function (it) { return state.group === 'domain' ? it.d === k : it.c === k; });
+        if (!g.length) return;
+        var title = state.group === 'domain' ? (k + 1) + '. ' + DOMAINS[k][0] : k + ' · ' + CLASSES[k][0];
+        var intro = state.group === 'domain' ? DOMAINS[k][1] : CLASSES[k][1] + '.';
+        var total = state.group === 'domain' ? 10 : ITEMS.filter(function (it) { return it.c === k; }).length;
+        html += '<div class="group-head"><h3>' + esc(title) + '</h3><span class="gcount">' + g.length + ' of ' + total + '</span></div>' +
+                '<p class="group-intro">' + esc(intro) + '</p><div class="atlas-grid">' + g.map(card).join('') + '</div>';
+      });
+    }
+    results.innerHTML = html;
+    noRes.classList.toggle('show', list.length === 0);
+    var active = state.q.length + state.domains.size + state.classes.size + (state.evidence ? 1 : 0);
+    status.innerHTML = 'Showing <b>' + list.length + '</b> of 150 opportunities' + (active ? ' · filters active' : '');
+    updateCounts();
+  }
+
+  var tmr;
+  search.addEventListener('input', function () {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () { state.q = fold(search.value.trim()).split(/\s+/).filter(Boolean); render(); }, 120);
+  });
+  search.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { search.value = ''; state.q = []; render(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); search.focus(); }
+    if (e.key === 'Escape') $('tocOverlay').classList.remove('open');
+  });
+  $('groupBy').addEventListener('change', function () { state.group = this.value; render(); });
+  function resetAll() {
+    search.value = ''; state.q = []; state.domains.clear(); state.classes.clear(); state.evidence = false;
+    document.querySelectorAll('#filters .chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    render(); search.focus();
+  }
+  $('resetBtn').addEventListener('click', resetAll);
+  $('noResultsReset').addEventListener('click', resetAll);
+  $('filterToggle').addEventListener('click', function () {
+    var f = $('filters'), open = f.classList.toggle('open'); this.setAttribute('aria-expanded', String(open));
+  });
+  render();
+
+  /* ── Low-hanging ranking ──────────────────────────── */
+  var RANK = [
+    [14, 'Interdisciplinary knowledge synthesis', 9.4, 9.5],
+    [12, 'Contradiction discovery across scientific papers', 8.6, 8.8],
+    [5, 'AI agents that audit one another’s reasoning', 8.5, 8.8],
+    [51, 'A private tutor for every child', 8.0, 9.5],
+    [16, 'Searchable databases of failed experiments', 8.2, 8.8],
+    [57, 'Multilingual access to inaccessible scholarship', 9.0, 8.0],
+    [4, 'Institutional memory that survives turnover', 8.6, 8.2],
+    [1, 'Personal AI chief of staff', 9.0, 7.6],
+    [15, 'Automated reproduction of computational research', 7.6, 8.6],
+    [13, 'Mining forgotten discoveries from historical literature', 8.0, 8.0],
+    [91, 'Affordable AI crop-disease detection', 7.8, 8.4],
+    [142, 'Systematic identification of neglected global problems', 8.2, 7.9],
+    [73, 'Automated infrastructure dependency mapping', 8.6, 7.4],
+    [111, 'Community maps of skills, needs and resources', 8.0, 7.6],
+    [81, 'Matching waste materials with industrial needs', 7.6, 7.8]
+  ];
+  $('rankList').innerHTML = RANK.map(function (r) {
+    return '<li><span class="rk-title">' + esc(r[1]) + '<small><a href="#s3" data-goto="' + r[0] + '">Atlas #' + r[0] + '</a> · ' + esc(DOMAINS[Math.floor((r[0] - 1) / 10)][0]) + '</small></span>' +
+      '<span class="bars"><span class="bar"><span>Feasibility</span><span class="bar-track"><span class="bar-fill f" style="width:' + r[2] * 10 + '%"></span></span><b>' + r[2].toFixed(1) + '</b></span>' +
+      '<span class="bar"><span>Impact</span><span class="bar-track"><span class="bar-fill i" style="width:' + r[3] * 10 + '%"></span></span><b>' + r[3].toFixed(1) + '</b></span></span></li>';
+  }).join('');
+  document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      resetAll();
+      var el = document.getElementById('atlas-' + a.dataset.goto);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.outline = '2px solid var(--accent)'; setTimeout(function () { el.style.outline = ''; }, 2200); }
+    });
+  });
+
+  /* ── Flagship projects ────────────────────────────── */
+  var FLAG = [
+    ['Human Knowledge Integration Engine', 'Unification · Abstraction · Transfer', 'A system that maps the major questions of every discipline, records existing answers, surfaces contradictions and connects structurally similar insights.', 'Select 100 fundamental questions and build a cross-disciplinary knowledge graph. Success means at least one non-obvious link per ten questions that a specialist judges genuine.'],
+    ['Personal AI Research Institute', 'Constraint removal · Emergence', 'An organization of specialized AI researchers, critics, historians, scientists and editors working under human intellectual leadership.', 'Assign five agents to investigate one question independently, then reconcile and verify their syntheses against primary sources.'],
+    ['Breakthrough Discovery Engine', 'Recombination · Inversion', 'Instead of reporting news, continuously ask what each new development makes possible in other fields.', 'Process 100 scientific developments and generate three testable applications for each; have domain experts rate a random sample.'],
+    ['Intellectual Originality Detector', 'Discovery · Abstraction', 'Determine which of a thinker’s ideas are inherited, reformulated, synthesized or genuinely novel relative to an explicitly defined corpus.', 'Compare selected claims from Said Nursî and Fethullah Gülen with classical and modern philosophical literature, with an independent reviewer arguing against each novelty claim.'],
+    ['Human Development Operating System', 'Unification · Recombination', 'Integrate cognitive development, personality, emotional maturity, relationships, ethical growth and spirituality without collapsing them into a single score.', 'Build a longitudinal self-reflection framework grounded in established developmental research, and pilot it for twelve weeks.'],
+    ['Infrastructure Intelligence Platform', 'Constraint removal · Recombination', 'Combine logs, metrics, configuration management, dependency maps and operational history into one infrastructure reasoning system.', 'Reconstruct a past incident from telemetry alone and compare the AI-generated findings with the actual postmortem.'],
+    ['Civilizational Observatory', 'Discovery · Emergence', 'Track structural change across demography, economics, technology, religion, education and social trust.', 'Extend an indicator dashboard to detect cross-domain relationships and candidate turning points, then back-test it on a past decade.'],
+    ['Institutional Self-Renewal System', 'Inversion · Transfer', 'Carry reliability-engineering practice (observability, feedback loops, blameless incident review, continuous improvement) into human institutions, with ethical safeguards.', 'Develop an institutional health framework assessing mission alignment, trust, accountability and learning; trial it with one volunteer organization.'],
+    ['Digital University for Public Intellectuals', 'Constraint removal · Unification', 'An individualized, interdisciplinary education organized around humanity’s major questions.', 'Build one semester combining primary sources, Socratic dialogue, comparative reading and original essays.'],
+    ['Forgotten Wisdom Recovery Engine', 'Discovery · Recombination', 'Search historical intellectual traditions for neglected insights that contemporary developments make newly relevant.', 'Compare classical discussions of attention, intention (<span lang="ar" dir="rtl">نية</span>) and habituation with contemporary cognitive science.']
+  ];
+  $('flagship').innerHTML = FLAG.map(function (f, i) {
+    return '<div class="flag"><span class="flag-num">' + (i + 1) + '</span><h3>' + esc(f[0]) + '</h3>' +
+      '<div class="mech">' + f[1].split(' · ').map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
+      '<p>' + esc(f[2]) + '</p><p class="exp"><strong>First experiment:</strong> ' + f[3] + '</p></div>';
+  }).join('');
+
+  /* ── Calculator ───────────────────────────────────── */
+  var CRIT = [
+    ['Potential impact', 'How significant would success be?', 25, 9],
+    ['Feasibility', 'Can existing technology accomplish it?', 20, 8],
+    ['Neglectedness', 'How underexplored is the opportunity?', 15, 7],
+    ['Timing', 'Have recent developments made it possible?', 15, 9],
+    ['Resource accessibility', 'Can you access the required resources?', 15, 8],
+    ['Personal advantage', 'Do your skills give you a distinctive edge?', 10, 9]
+  ];
+  var rows = $('calcRows');
+  rows.innerHTML = CRIT.map(function (c, i) {
+    return '<div class="calc-row"><label for="cr' + i + '">' + c[0] + ' (' + c[2] + '%)<small>' + c[1] + '</small></label>' +
+      '<input type="range" id="cr' + i + '" min="0" max="10" step="1" value="' + c[3] + '"><output for="cr' + i + '" id="co' + i + '">' + c[3] + '/10</output></div>';
+  }).join('');
+  function calc() {
+    var total = 0;
+    CRIT.forEach(function (c, i) { var v = +$('cr' + i).value; $('co' + i).textContent = v + '/10'; total += v * c[2] / 10; });
+    $('calcScore').innerHTML = (Math.round(total * 10) / 10).toFixed(1) + '<small>/100</small>';
+    var v = $('calcVerdict');
+    if (total >= 75) { v.textContent = 'High priority'; v.style.color = 'var(--cL)'; }
+    else if (total >= 55) { v.textContent = 'Worth exploring'; v.style.color = 'var(--accent)'; }
+    else { v.textContent = 'Park for now'; v.style.color = 'var(--cF)'; }
+  }
+  CRIT.forEach(function (_, i) { $('cr' + i).addEventListener('input', calc); });
+  $('calcReset').addEventListener('click', function () { CRIT.forEach(function (c, i) { $('cr' + i).value = c[3]; }); calc(); });
+  calc();
+
+  /* ── Progress bar ─────────────────────────────────── */
+  var bar = $('progressBar');
+  if (bar) {
+    window.addEventListener('scroll', function () {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (docH > 0 ? window.scrollY / docH * 100 : 0) + '%';
+    }, { passive: true });
+  }
+  document.querySelectorAll('.toc-list a').forEach(function (a) {
+    a.addEventListener('click', function () { $('tocOverlay').classList.remove('open'); });
+  });
+})();
+</script>
+</body>
+</html>
