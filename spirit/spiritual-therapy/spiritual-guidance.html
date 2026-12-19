@@ -623,6 +623,8 @@ body.show-all-mode .part-section { display: block; }
   #main-layout { flex-direction: column; }
   #sidebar { width: 100%; max-height: 200px; border-right: none; border-bottom: 1px solid #d8d0c4; }
 }
+#content-area { min-width:0; min-height:0; padding-bottom:96px; background:#f8f7f4; }
+#content-area > main { margin:0; padding:0; max-width:none; }
 </style>
   <meta name="description" content="This part establishes the foundation of Spiritual Therapy as a disciplined guide for spiritual development. It defines the field, distinguishes it from…" />
   <script type="application/ld+json">
@@ -675,7 +677,7 @@ body.show-all-mode .part-section { display: block; }
 </script>
 </head>
 <body>
-<main id="main-content">
+
 
 
 
@@ -1099,7 +1101,8 @@ body.show-all-mode .part-section { display: block; }
       <span class="scb-section" id="scb-section-label">Foundations of Spiritual Therapy</span>
       <button class="scb-top-btn" onclick="scrollToTop()">&#8593; Top</button>
     </div>
-    <article class="part-section" id="part-1" data-part="1">
+    <main id="main-content">
+<article class="part-section" id="part-1" data-part="1">
 <div class="section level-1" id="p1-part-i-foundations-of-spiritual-therapy" data-tags="" data-heading="part i — foundations of spiritual therapy" data-expanded="false">
   <h1 class="sec-heading" onclick="toggleSection(this.parentElement)" tabindex="0" role="button" aria-expanded="false">
     <span class="sec-toggle-icon">&#9658;</span>
@@ -20487,6 +20490,7 @@ What must be repaired?</p>
 <p>The final aim remains the same: to guide the human being from fragmentation to wholeness, from heedlessness to awareness, from ego-domination to surrendered freedom, from shame to return, from spiritual dryness to presence, from private striving to compassionate service, and from mere survival to abiding meaning before the Real.</p></div>
 </div>
 </article>
+    </main>
   </div>
 
 </div><!-- #main-layout -->
@@ -20503,24 +20507,8 @@ window.scrollTo(0, 0);
 
 // ── Detect external nav height ────────────────────────────────────────────
 function applyExternalNavOffset() {
-  let extH = 0;
-  const ours = new Set(['topbar','searchbar','search-results-panel',
-                        'filter-banner','main-layout','back-to-top']);
-  document.querySelectorAll('body > *').forEach(el => {
-    if (ours.has(el.id)) return;
-    const s = window.getComputedStyle(el);
-    if (s.position === 'fixed' || s.position === 'sticky') {
-      extH = Math.max(extH, el.getBoundingClientRect().bottom);
-    }
-  });
-  ['#site-header','#site-nav','#global-nav','.site-header',
-   'header[role="banner"]','[class*="site-nav"]'].forEach(sel => {
-    try {
-      const el = document.querySelector(sel);
-      if (el && el.offsetHeight) extH = Math.max(extH, el.offsetHeight);
-    } catch(e) {}
-  });
-  if (extH > 0) document.documentElement.style.setProperty('--ext-nav-h', extH + 'px');
+  const bar=document.querySelector('.ynb-nav');
+  if(bar) document.documentElement.style.setProperty('--ext-nav-h',bar.offsetHeight+'px');
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(applyExternalNavOffset, 150));
 window.addEventListener('load', () => setTimeout(applyExternalNavOffset, 300));
@@ -20822,6 +20810,6 @@ function copyAnchor(id) {
   navigator.clipboard?.writeText(url).catch(() => {});
 }
 </script>
-</main>
+
 </body>
 </html>

@@ -45,11 +45,13 @@ inspect = r"""() => {
  }
  const area=document.querySelector('#content-area');
  const select=document.querySelector('#part-select,#session-select');
- if(area && select && area.querySelector('.part-section')){
+ if(area && area.querySelector('.part-section')){
    const related=document.querySelector('.yb-reading');
    if(!related || !area.contains(related)) add('guide-layout','recommendations outside pane');
    for(const el of document.querySelectorAll('footer,#yb-metrics'))
      if(!area.contains(el)) add('guide-layout',label(el));
+   if (!visible(area) || area.clientHeight<80 || !area.querySelector('.part-section.visible')) add('guide-layout','pane unavailable');
+   if(select){
    for(const opt of select.options){
      select.value=opt.value;
      select.dispatchEvent(new Event('change',{bubbles:true}));
@@ -61,6 +63,14 @@ inspect = r"""() => {
    }
    select.selectedIndex=0;
    select.dispatchEvent(new Event('change',{bubbles:true}));
+   } else {
+     for(const link of document.querySelectorAll('.top-menu-item[data-part]')){
+       link.click();
+       const part=document.getElementById('part-'+link.dataset.part);
+       if(!visible(part) || (related && related.getBoundingClientRect().top<part.getBoundingClientRect().bottom-1)) add('guide-layout',link.dataset.part);
+     }
+     document.querySelector('.top-menu-item[data-part]')?.click();
+   }
  }
  const last=[...main.querySelectorAll('article,p,li')].reverse().find(e=>visible(e)&&!e.closest('.yb-reading,footer,nav,aside'));
  const rec=main.querySelector('.yb-reading');
@@ -92,8 +102,8 @@ with sync_playwright() as pw:
             try:
                 page.goto(site+quote(path),wait_until='load')
                 # Wait for layout and deferred header measurements.
-                page.wait_for_timeout(360 if 'family-' in path else 100)
-                if page.locator('#part-select,#session-select').count():
+                page.wait_for_timeout(360 if 'family-' in path or 'spiritual-guidance' in path else 100)
+                if page.locator('#content-area .part-section').count():
                     page.locator('.yb-reading').first.wait_for(state='attached',timeout=3000)
                 issues=page.evaluate(inspect)
                 for selector in ('details:not([open]) > summary','.section-toggle','.sec-heading'):
