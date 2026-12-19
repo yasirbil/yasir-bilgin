@@ -39,8 +39,16 @@ with sync_playwright() as pw:
     page.fill('#searchInput','a')
     page.locator('.search-result-item').nth(12).wait_for(state='attached')
     assert urlsplit(page.url).query == 'q=a'
+    page.close()
+    page=browser.new_page(service_workers="block")
+    page.route('**/*',local)
+    page.set_default_timeout(6000)
+    page.on('pageerror',lambda error: print('Page error:',error))
+    page.on("request",lambda req: print('Pack request',req.url) if '/assets/parts/' in req.url else None)
     for guide,last in [('life/family/family-therapy.html',13),('spirit/spiritual-therapy/spiritual-guidance.html',15)]:
         page.goto(base+guide)
+        page.locator('#part-1').wait_for()
+        print(guide,page.url,page.title(),page.locator('article.part-section').count(),page.locator('template[data-pack]').count())
         assert page.locator('article.part-section').count()==1
         assert page.locator('template[data-pack]').count()==last-1
         page.goto(base+guide+'#part-'+str(last))
@@ -52,6 +60,7 @@ with sync_playwright() as pw:
         page.fill('#search-input','')
         page.wait_for_function("document.getElementById('search-input').value===''")
         page.goto(base+guide)
+        page.reload()
         page.evaluate("document.querySelector('.nav-tag-cb').click()")
         page.wait_for_function("document.querySelector('.section.filter-match')!==null")
         assert page.locator('article.part-section').count()==last
