@@ -16,6 +16,150 @@
       "/spirit/ahlak-and-virtue/noble-character.html",
       "/spirit/moral-psychology/muhasebe.html"
     ]
+  },
+  {
+    "name": "Reading a civilization",
+    "links": [
+      "/atlas/global-history/historical-pattern-atlas.html",
+      "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+      "/civilization/geopolitics/how-global-power-shifts.html"
+    ]
+  },
+  {
+    "name": "A closer reading of the Qur’an",
+    "links": [
+      "/learning/languages/arabic-balaghah.html",
+      "/faith/islamic-studies/tafseer.html",
+      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"
+    ]
+  },
+  {
+    "name": "The home we inherit",
+    "links": [
+      "/life/family/family-of-origin-guide.html",
+      "/life/family/family-therapy.html",
+      "/spirit/spiritual-growth/heavenly-home.html"
+    ]
+  },
+  {
+    "name": "From curiosity to invention",
+    "links": [
+      "/atlas/mental-models/universal-problem-taxonomy.html",
+      "/atlas/mental-models/from-problem-to-value.html",
+      "/atlas/reference-guides/atlas-of-potential-breakthroughs.html"
+    ]
+  },
+  {
+    "name": "Learning to listen across faiths",
+    "links": [
+      "/faith/comparative-religion/shared-themes-of-religions.html",
+      "/faith/comparative-religion/holiness-across-traditions.html",
+      "/faith/comparative-religion/chaplaincy.html"
+    ]
+  },
+  {
+    "name": "Seeing through Japanese eyes",
+    "links": [
+      "/civilization/world-cultures/japan/japan-cultural-guide.html",
+      "/civilization/world-cultures/japan/japan-japanese-mind.html",
+      "/civilization/world-cultures/japan/japan-philosophy-of-making.html"
+    ]
+  },
+  {
+    "name": "When systems fail",
+    "links": [
+      "/tech/devops/responsibilities.html",
+      "/tech/observability/datadog.html",
+      "/life/wellbeing/devops-psychological-resilience.html"
+    ]
+  },
+  {
+    "name": "Training the heart",
+    "links": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/sufi-path-to-spirituality.html",
+      "/spirit/sufism/insan-kamil.html"
+    ]
+  },
+  {
+    "name": "Nature at different scales",
+    "links": [
+      "/atlas/reference-guides/reading-spring.html",
+      "/atlas/science-and-mathematics/math-as-a-language.html",
+      "/atlas/science-and-mathematics/physics-map-scales-questions.html"
+    ]
+  },
+  {
+    "name": "Beyond our own group",
+    "links": [
+      "/atlas/universal-principles/the-enduring-nature-of-tribalism.html",
+      "/civilization/geopolitics/cultural-and-religious-conflict-zones.html",
+      "/faith/comparative-religion/bridging-the-sects.html"
+    ]
+  },
+  {
+    "name": "How a legal judgment takes shape",
+    "links": [
+      "/faith/islamic-studies/usul-hadith.html",
+      "/faith/islamic-studies/usul-fiqh.html",
+      "/faith/islamic-intellectual-history/mujtahid's-path.html"
+    ]
+  },
+  {
+    "name": "A community takes stock",
+    "links": [
+      "/civilization/social-movements/lifecycle-of-movements.html",
+      "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html",
+      "/hizmet/community/social-issues-and-hizmet.html"
+    ]
+  },
+  {
+    "name": "Choosing a meaning",
+    "links": [
+      "/spirit/spiritual-growth/meaning-patterns.html",
+      "/spirit/spiritual-growth/meaning-we-choose.html",
+      "/spirit/moral-psychology/why-do-you-matter.html"
+    ]
+  },
+  {
+    "name": "Faith on the move",
+    "links": [
+      "/faith/comparative-religion/religions-timeline.html",
+      "/atlas/global-history/islamic-history-civilization.html",
+      "/faith/islamic-studies/islam-in-china.html"
+    ]
+  },
+  {
+    "name": "Attention during Ramadan",
+    "links": [
+      "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
+      "/spirit/ramadan-and-practice/fasting-the-mind.html",
+      "/spirit/moral-psychology/spiritual-digestion-divine-presence.html"
+    ]
+  },
+  {
+    "name": "Language under pressure",
+    "links": [
+      "/learning/languages/world-languages.html",
+      "/atlas/mental-models/global-communication-styles.html",
+      "/atlas/mental-models/language-under-surveillance.html"
+    ]
+  },
+  {
+    "name": "Building with AI",
+    "links": [
+      "/tech/ai-and-mlops/ai-field-guide.html",
+      "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
+      "/tech/devops/ocient.html"
+    ]
+  },
+  {
+    "name": "Examining a difficult decision",
+    "links": [
+      "/atlas/mental-models/why-humans-make-bad-decisions.html",
+      "/spirit/ahlak-and-virtue/moral-distortion-framework.html",
+      "/spirit/spiritual-growth/prophetic-cognitive-balance.html"
+    ]
   }
 ];
   const pref = 'yb.reading.enabled', bookmark = 'yb.reading.last';
