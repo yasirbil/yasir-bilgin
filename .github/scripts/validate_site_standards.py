@@ -17,8 +17,8 @@ SECTIONS = {'arts','atlas','civilization','faith','hizmet','learning','life','sp
 
 # Pages that are intentionally minimal (templates/partials) — skip all checks
 SKIP_ALL = {
-    'faith/Quran-and-Hadith/tafseer-template.html',
-    'faith/Quran-and-Hadith/surah-content.html',
+    'faith/quran-and-hadith/tafseer-template.html',
+    'faith/quran-and-hadith/surah-content.html',
 }
 
 CORRECT_OG_IMAGE = 'https://yasirbilgin.com/assets/images/social-preview.jpg'

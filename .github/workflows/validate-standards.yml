@@ -20,3 +20,6 @@ jobs:
 
       - name: Run site standards validator
         run: python3 .github/scripts/validate_site_standards.py
+
+      - name: Test search and atlas selection
+        run: node tests/site-regression.cjs
