@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     page = browser.new_page()
     def local(route):
         path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
-        if path in ('index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas):
+        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas):
             route.fulfill(path=Path(path))
         else:
             route.abort()
@@ -39,7 +39,24 @@ with sync_playwright() as pw:
     page.fill('#searchInput','a')
     page.locator('.search-result-item').nth(12).wait_for(state='attached')
     assert urlsplit(page.url).query == 'q=a'
+    for guide,last in [('life/family/family-therapy.html',13),('spirit/spiritual-therapy/spiritual-guidance.html',15)]:
+        page.goto(base+guide)
+        assert page.locator('article.part-section').count()==1
+        assert page.locator('template[data-pack]').count()==last-1
+        page.goto(base+guide+'#part-'+str(last))
+        page.locator('#part-'+str(last)).wait_for()
+        assert 1 < page.locator('article.part-section').count() < last
+        page.fill('#search-input','therapy')
+        page.wait_for_function("document.querySelectorAll('template[data-pack]').length===0")
+        assert page.locator('article.part-section').count()==last
+        page.fill('#search-input','')
+        page.wait_for_function("document.getElementById('search-input').value===''")
+        page.goto(base+guide)
+        page.evaluate("document.querySelector('.nav-tag-cb').click()")
+        page.wait_for_function("document.querySelector('.section.filter-match')!==null")
+        assert page.locator('article.part-section').count()==last
     page.goto(base+atlas)
+    assert page.locator('template[data-pack]').count()==48
     assert page.locator('.view').count()==1
     assert page.locator('.panel').count()==40
     page.locator('#atlas-search summary').click()

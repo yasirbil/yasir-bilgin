@@ -4,8 +4,8 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from functools import partial
 
-pages = ['index.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html']
-baseline='847a34dc0961dae345941cd1d4b37c4fcf1f7ac5'
+pages = ['index.html','faith/quran-and-hadith/kuran-ilimleri-atlasi.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html']
+baseline='f3581cd47e7815023b72732e2e7551026c4d43d3'
 out=Path('performance-results')
 out.mkdir(exist_ok=True)
 

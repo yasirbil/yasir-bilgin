@@ -106,6 +106,8 @@ with sync_playwright() as pw:
                 page.wait_for_timeout(360 if 'family-' in path or 'spiritual-guidance' in path else 100)
                 if page.locator('#content-area .part-section').count():
                     page.locator('.yb-reading').first.wait_for(state='attached',timeout=3000)
+                if page.locator('template[data-pack]').count():
+                    page.evaluate("() => guidePacks.all()")
                 issues=page.evaluate(inspect)
                 selectors=['details:not([open]) > summary','.section-toggle','.sec-heading[role=button]']
                 if path=='index.html':

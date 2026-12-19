@@ -2,7 +2,9 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const index = fs.readFileSync('index.html','utf8');
-const atlas = fs.readFileSync('faith/quran-and-hadith/kuran-ilimleri-atlasi.html','utf8');
+const atlas = fs.readFileSync('faith/quran-and-hadith/kuran-ilimleri-atlasi.html','utf8').replace(
+ /<template id="(store-[^"]+)" data-pack="\/([^"]+)"><\/template>/g,
+ (_,id,file)=>'<template id="'+id+'">'+JSON.parse(fs.readFileSync(file,'utf8'))[id]+'</template>');
 const ctx = {
   URL, location:{href:'https://yasirbilgin.com/'},
   history:{replaceState(_,__,url){ctx.location.href=url.href}},

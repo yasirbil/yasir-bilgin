@@ -14,6 +14,12 @@ class Body(HTMLParser):
 
 def extract(path):
  source=path.read_text(encoding='utf8')
+ packs={}
+ def include(match):
+  key,name=match.groups()
+  if name not in packs:packs[name]=json.loads(pathlib.Path(name).read_text(encoding='utf8'))
+  return packs[name][key]
+ source=re.sub(r'<template id="([^"]+)" data-pack="/(assets/parts/[\w.-]+)"></template>',include,source)
  if re.search(r'noindex|subtle\.decrypt|type\s*=\s*["\x27]?password',source,re.I):return ''
  if path.name=='noble-character.html':
   source+=' '.join(re.findall(r'^\s*(?:core|tradContext|nature|nuance|people|practice|reflection|example|meaning):\s*"(.+?)"[,]?\s*$',source,re.M))
