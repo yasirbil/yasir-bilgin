@@ -73,4 +73,23 @@ with sync_playwright() as pw:
     page.goto(base+'spirit/spiritual-growth/prophetic-cognitive-balance.html')
     for section in ('perceiving','distortions','conclusion'):
         page.locator('#'+section).wait_for()
+    shelf=page.locator('#yb-shelf')
+    shelf.locator('#launch').click()
+    shelf.locator('#save').click()
+    shelf.locator('[data-value="night"]').click()
+    shelf.locator('[data-value="21"]').click()
+    shelf.locator('#focus').click()
+    assert not page.locator('.ynb-nav').is_visible()
+    page.keyboard.press('Escape')
+    page.locator('.ynb-nav').wait_for()
+    page.goto(base)
+    shelf.locator('#launch').click()
+    assert shelf.locator('li a').count()==1
+    shelf.locator('li a').click()
+    shelf.locator('#launch').wait_for()
+    assert page.locator('html').get_attribute('data-yb-color')=='night'
+    assert page.locator('html').get_attribute('data-yb-size')=='21'
+    shelf.locator('#launch').click()
+    shelf.locator('#save').click()
+    assert shelf.locator('li a').count()==0
     browser.close()
