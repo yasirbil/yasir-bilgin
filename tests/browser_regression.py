@@ -92,4 +92,27 @@ with sync_playwright() as pw:
     shelf.locator('#launch').click()
     shelf.locator('#save').click()
     assert shelf.locator('li a').count()==0
+    shelf.locator('#close').click()
+    page.locator('#conclusion').evaluate("""el => {
+      const r=document.createRange();
+      r.selectNodeContents(el.querySelector('h2'));
+      const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    }""")
+    shelf.locator('#annotate').click()
+    shelf.locator('textarea').fill('A reader note')
+    shelf.locator('#commitNote').click()
+    page.reload()
+    page.wait_for_function("CSS.highlights.has('yb-passage')")
+    page.goto(base)
+    shelf.locator('#launch').click()
+    shelf.locator('#notebook').click()
+    shelf.locator('#noteQuery').fill('reader note')
+    assert shelf.locator('#entries section').count()==1
+    shelf.locator('#entries a').click()
+    page.wait_for_function('scrollY > 0')
+    shelf.locator('#launch').click()
+    shelf.locator('#notebook').click()
+    shelf.get_by_text('Delete',exact=True).click()
+    shelf.get_by_text('Confirm deletion',exact=True).click()
+    assert shelf.locator('#entries section').count()==0
     browser.close()

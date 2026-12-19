@@ -84,6 +84,17 @@
         li a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
         li button{min-width:40px}
         #status:empty{display:none}
+        #annotate{display:block;margin:0 0 8px auto;background:#ffe094;color:#302711;box-shadow:0 2px 12px #0002;font-weight:600}
+        #annotate[hidden],[hidden]{display:none!important}
+        #notebook{width:100%;margin-top:10px}
+        #editor textarea{display:block;width:100%;min-height:100px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid #94aa9d;border-radius:8px;padding:10px;margin:.6rem 0}
+        .excerpt{padding:.6rem .8rem;border-left:3px solid #c59432;margin:.55rem 0;background:#c5943214;overflow-wrap:anywhere;white-space:pre-wrap;max-height:10rem;overflow:auto}
+        #entries section{border-top:1px solid #879e9544;padding:12px 0}
+        #entries a{color:inherit;font-weight:600}
+        #entries p{white-space:pre-wrap;overflow-wrap:anywhere}
+        #entries button{font-size:13px}
+        #commitNote{background:#17483d;color:white}
+        #noteInfo{font-size:14px}
         @media print{:host{display:none!important}}
       </style>
       <button id="launch" aria-haspopup="dialog"></button>
@@ -97,11 +108,28 @@
           <div class="group" id="themes"></div>
           <button id="focus"></button>
         </div>
+        <button id="notebook"></button>
         <h3 id="total"></h3>
         <small>${t('Saved only in this browser.','Yalnızca bu tarayıcıya kaydedilir.')}</small>
         <input type="search" aria-label="${t('Search favorites','Favorilerde ara')}" placeholder="${t('Search favorites…','Favorilerde ara…')}">
         <p id="status" role="status"></p>
         <ul></ul>
+      </dialog>
+      <button id="annotate" hidden>${t('Highlight + note','İşaretle ve not al')}</button>
+      <dialog id="notes" aria-labelledby="notesHeading">
+        <div class="row"><h2 id="notesHeading">${t('My notes','Notlarım')}</h2><button id="done" aria-label="${t('Close notes','Notları kapat')}">✕</button></div>
+        <small>${t('Stored only in this browser. Select article text to save a passage.','Yalnızca bu tarayıcıya kaydedilir. Alıntı için yazıdan metin seçin.')}</small>
+        <div id="editor" hidden>
+          <div class="excerpt" dir="auto"></div>
+          <label>${t('Personal note','Kişisel not')}<textarea maxlength="5000" dir="auto"></textarea></label>
+          <div class="group"><button id="commitNote">${t('Save','Kaydet')}</button><button id="cancelNote">${t('Cancel','Vazgeç')}</button></div>
+        </div>
+        <p id="noteInfo" role="status"></p>
+        <div id="noteList">
+          <button id="newNote">${t('Add an article note','Yazıya not ekle')}</button>
+          <input id="noteQuery" type="search" placeholder="${t('Search notes and passages…','Not ve alıntılarda ara…')}" aria-label="${t('Search notes','Notlarda ara')}">
+          <div id="entries"></div>
+        </div>
       </dialog>`;
     document.body.append(host);
     const $=s=>ui.querySelector(s);
@@ -110,6 +138,7 @@
     const style=document.createElement('style');
     style.textContent=`
       @media screen {
+        ::highlight(yb-passage){background-color:#ffdf85;color:#2c2315}
         html.yb-focus .ynb-nav,html.yb-focus .ynb-breadcrumb,html.yb-focus .yb-reading{display:none!important}
         html.yb-focus body{padding-top:0!important}
         html[data-yb-size] #main-content :is(p,li,blockquote,.card-core,.section-inner,.collector-prompt,.nuance-box):not(nav *,button *,footer *,svg *){font-size:var(--yb-size)!important;line-height:1.7!important}
@@ -176,7 +205,7 @@
     }
     $('#focus').onclick=()=>{focusMode(!focused);modal.close()};
     document.addEventListener('keydown',e=>{
-      if(e.key==='Escape' && focused && !modal.open) focusMode(false);
+      if(e.key==='Escape' && focused && !modal.open && !$('#notes').open) focusMode(false);
     });
     const catalog=new Map(pages.map(p=>[p.path,p]));
     function saved(){
@@ -224,6 +253,186 @@
     }};
     window.addEventListener('storage',()=>{syncDisplay();render()});
     window.addEventListener('pageshow',()=>{syncDisplay();render()});
+    // Use CSS ranges so highlighting cannot change the article's DOM or break its controls.
+    function initNotes(){
+      const notes=$('#notes'), editor=$('#editor'), list=$('#noteList'), info=$('#noteInfo');
+      const annotate=$('#annotate'), input=$('#noteQuery'), field=$('textarea');
+      const main=document.getElementById('main-content'), storageKey='yb.notes.v1';
+      const atlas=current?.path.endsWith('/kuran-ilimleri-atlasi.html');
+      const items=()=>{const a=read(storageKey,[]);return Array.isArray(a)?a.filter(n=>n && catalog.has(n.path) && typeof n.text==='string' && typeof n.quote==='string'):[]};
+      const supports=!!(window.CSS?.highlights && window.Highlight);
+      const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'');
+      const excluded='script,style,nav,button,input,textarea,select,form,footer,.yb-reading,#saved-entries,#atlas-search,[contenteditable]';
+      let selected=null, draft=null;
+      function source(){
+        const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+        const nodes=[];
+        let text='', node;
+        while((node=walker.nextNode())){
+          if(!node.length || node.parentElement.closest(excluded)) continue;
+          nodes.push({node,start:text.length});
+          text+=node.data;
+        }
+        return {nodes,text};
+      }
+      function locate(n,src){
+        if(!n.quote) return;
+        let at=src.text.indexOf(n.quote);
+        if(at<0) return;
+        if(src.text.indexOf(n.quote,at+1)!==-1){
+          const key=n.before+n.quote+n.after;
+          const pos=src.text.indexOf(key);
+          if(pos<0 || src.text.indexOf(key,pos+1)!==-1) return;
+          at=pos+n.before.length;
+        }
+        const end=at+n.quote.length;
+        const a=src.nodes.find(x=>x.start+x.node.length>at);
+        const b=src.nodes.find(x=>x.start+x.node.length>=end);
+        if(!a || !b) return;
+        const r=new Range();
+        r.setStart(a.node,at-a.start);
+        r.setEnd(b.node,end-b.start);
+        return r;
+      }
+      function redraw(){
+        const all=items();
+        $('#notebook').textContent=t('My notes','Notlarım')+' ('+all.length+')';
+        if(!current || !supports) return;
+        const mine=all.filter(n=>n.path===current.path && n.quote);
+        CSS.highlights.delete('yb-passage');
+        if(!mine.length) return;
+        const src=source();
+        const ranges=mine.map(n=>locate(n,src)).filter(Boolean);
+        CSS.highlights.set('yb-passage',new Highlight(...ranges));
+      }
+      function save(rows){
+        try{localStorage.setItem(storageKey,JSON.stringify(rows));}
+        catch{info.textContent=t('Unable to save. Check browser storage.','Kaydedilemedi. Tarayıcı depolamasını kontrol edin.');return false}
+        redraw();
+        return true;
+      }
+      function jump(n){
+        if(!n.quote){notes.close();window.scrollTo(0,0);return}
+        const r=locate(n,source());
+        if(!r){info.textContent=t('Passage not found in this view. Your copy is still here.','Alıntı bu görünümde bulunamadı. Kopyanız korunuyor.');return}
+        const el=r.startContainer.parentElement;
+        for(let e=el;e && e!==main;e=e.parentElement){
+          if(e.tagName==='DETAILS') e.open=true;
+          if(e.matches('.section-content:not(.open)') && e.previousElementSibling?.matches('.section-toggle')) e.previousElementSibling.click();
+        }
+        if(!r.getClientRects().length){info.textContent=t('Clear article filters to see this passage.','Alıntıyı görmek için filtreleri temizleyin.');return}
+        notes.close();
+        window.scrollTo({top:scrollY+r.getBoundingClientRect().top-innerHeight*.32,behavior:'instant'});
+        if(!supports){const s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+      }
+      function edit(row){
+        draft=row;
+        list.hidden=true;
+        editor.hidden=false;
+        info.textContent='';
+        $('.excerpt').textContent=row.quote;
+        $('.excerpt').hidden=!row.quote;
+        field.value=row.text;
+        field.focus();
+      }
+      function renderNotes(){
+        const q=fold(input.value.trim()), box=$('#entries');
+        box.replaceChildren();
+        const filtered=items().filter(n=>fold([n.text,n.quote,catalog.get(n.path).title].join(' ')).includes(q));
+        if(!filtered.length) box.textContent=t('No notes to display.','Gösterilecek not yok.');
+        for(const n of filtered){
+          const article=catalog.get(n.path);
+          const row=document.createElement('section');
+          const title=link(article,'');
+          if(n.panel && /^#(?:s\d+-|[fi])\d+$/.test(n.panel)) title.hash=n.panel;
+          else if(n.quote) title.hash='yb-note-'+n.id;
+          if(current===article && !n.panel) title.onclick=e=>{e.preventDefault();jump(n)};
+          row.append(title);
+          for(const text of [n.quote,n.text]){
+            if(!text) continue;
+            const p=document.createElement('p');
+            if(text===n.quote)p.className='excerpt';
+            p.dir='auto';p.textContent=text;row.append(p);
+          }
+          const buttons=document.createElement('div');buttons.className='group';
+          const change=document.createElement('button'),del=document.createElement('button');
+          change.textContent=t('Edit','Düzenle');
+          change.onclick=()=>edit(n);
+          del.textContent=t('Delete','Sil');
+          del.onclick=()=>{
+            if(!del.dataset.confirm){del.dataset.confirm='yes';del.textContent=t('Confirm deletion','Silmeyi onayla');return}
+            if(save(items().filter(x=>x.id!==n.id)))renderNotes();
+          };
+          buttons.append(change,del);row.append(buttons);box.append(row);
+        }
+      }
+      function showNotes(){
+        modal.close();
+        notes.dataset.color=color;
+        input.value='';info.textContent='';
+        editor.hidden=true;list.hidden=false;
+        $('#newNote').hidden=!current;
+        renderNotes();notes.showModal();
+      }
+      function blank(){
+        return {id:crypto.randomUUID(),path:current.path,panel:atlas?location.hash:'',text:'',quote:'',before:'',after:''};
+      }
+      $('#notebook').onclick=showNotes;
+      $('#newNote').onclick=()=>edit(blank());
+      $('#done').onclick=()=>notes.close();
+      $('#cancelNote').onclick=()=>{editor.hidden=true;list.hidden=false;info.textContent='';renderNotes()};
+      input.oninput=renderNotes;
+      $('#commitNote').onclick=()=>{
+        const text=field.value.trim();
+        if(!text && !draft.quote){info.textContent=t('Write a note first.','Önce bir not yazın.');return}
+        if(!save([{...draft,text},...items().filter(n=>n.id!==draft.id)]))return;
+        input.value='';editor.hidden=true;list.hidden=false;
+        info.textContent=t('Saved in this browser.','Bu tarayıcıya kaydedildi.');
+        renderNotes();
+      };
+      if(current){
+        document.addEventListener('selectionchange',()=>{
+          if(notes.open || modal.open)return;
+          const selection=window.getSelection();
+          selected=null;annotate.hidden=true;
+          if(!selection?.rangeCount || selection.isCollapsed)return;
+          const range=selection.getRangeAt(0);
+          if(!main.contains(range.commonAncestorContainer))return;
+          if(range.startContainer.parentElement?.closest(excluded) || range.endContainer.parentElement?.closest(excluded))return;
+          if(!range.toString().trim())return;
+          selected=range.cloneRange();annotate.hidden=false;
+        });
+        annotate.onpointerdown=e=>e.preventDefault();
+        annotate.onclick=()=>{
+          const range=selected;
+          if(!range)return;
+          annotate.hidden=true;selected=null;
+          const quote=range.toString();
+          const src=source();
+          const first=src.nodes.find(x=>x.node===range.startContainer);
+          const pos=first ? first.start+range.startOffset : src.text.indexOf(quote);
+          window.getSelection().removeAllRanges();
+          showNotes();
+          if(quote.length>3000 || pos<0 || src.text.slice(pos,pos+quote.length)!==quote){
+            info.textContent=t('Select up to 3,000 characters of uninterrupted article text.','Yazıdan en fazla 3.000 karakterlik kesintisiz metin seçin.');return;
+          }
+          const n={...blank(),quote,before:src.text.slice(Math.max(0,pos-40),pos),after:src.text.slice(pos+quote.length,pos+quote.length+40)};
+          if(!locate(n,src)){info.textContent=t('Select a longer, distinct passage.','Daha uzun ve ayırt edici bir bölüm seçin.');return}
+          edit(n);
+        };
+        const openSaved=()=>{
+          const n=items().find(x=>x.path===current.path && location.hash==='#yb-note-'+x.id);
+          if(n) {showNotes();jump(n)}
+        };
+        window.addEventListener('hashchange',openSaved);
+        if(location.hash.startsWith('#yb-note-'))document.fonts.ready.then(openSaved);
+        if(atlas) new MutationObserver(redraw).observe(main,{childList:true});
+      }
+      window.addEventListener('storage',e=>{if(e.key===storageKey){redraw();renderNotes()}});
+      window.addEventListener('pageshow',redraw);
+      redraw();
+    }
+    initNotes();
     focusMode(false);
     syncDisplay();
     render();
