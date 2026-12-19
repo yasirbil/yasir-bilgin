@@ -1,0 +1,45 @@
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+
+base = 'https://yasirbilgin.com/'
+atlas = 'faith/quran-and-hadith/kuran-ilimleri-atlasi.html'
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel='chrome')
+    page = browser.new_page()
+    def local(route):
+        path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
+        if path in ('index.html', 'assets/search-index.json', 'nav.js', atlas):
+            route.fulfill(path=Path(path))
+        else:
+            route.abort()
+    page.route('**/*', local)
+    page.set_default_timeout(3500)
+    page.on('pageerror', lambda error: print('Page error:', error))
+    for query in ('gulen','Gülen','Kuran ilimleri atlası','islam'):
+        page.goto(base+'?q='+query)
+        page.wait_for_selector('.search-result-item')
+        print(query,page.locator('.search-status').first.inner_text())
+        if query in ('gulen','Gülen'):
+            assert page.locator('.search-result-item').count() >= 4
+    page.goto(base)
+    page.fill('#searchInput','a')
+    page.locator('.search-result-item').nth(12).wait_for(state='attached')
+    assert urlsplit(page.url).query == 'q=a'
+    page.goto(base+atlas)
+    page.select_option('#surepick','s67')
+    assert page.url.endswith('#sure-s67')
+    page.locator('#vs67 a[href="#s67-0"]').click()
+    page.locator('#s67-0').wait_for()
+    page.go_back()
+    page.locator('#s67-0').wait_for(state='hidden')
+    page.go_forward()
+    page.locator('#s67-0').wait_for()
+    for panel, surah in [('s67-0','s67'),('f0','f'),('i0','i')]:
+        page.goto(base+atlas+'#'+panel)
+        page.reload()
+        assert page.input_value('#surepick') == surah
+        assert page.locator('#'+panel).is_visible()
+        print(panel,'OK')
+    assert page.locator('.ynb-nav').get_attribute('lang') == 'en'
+    browser.close()

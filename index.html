@@ -770,7 +770,9 @@ function runSearch(q) {
   const url = new URL(location.href);
   if (q) url.searchParams.set('q', q);
   else url.searchParams.delete('q');
-  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  if (/^https?:$/.test(url.protocol) && url.href !== location.href) {
+    history.replaceState(history.state, '', url);
+  }
   if (!term) {
     searchResults.classList.remove('visible');
     searchResults.innerHTML = '';
@@ -785,7 +787,8 @@ function runSearch(q) {
   const results = sitemapPages.filter(p =>
     foldSearch(p.title).includes(term) || p.tags.some(t => foldSearch(t).includes(term))
   );
-  const matches = results.slice(0, 12);
+  const matches = results;
+  searchResults.scrollTop = 0;
 
   searchResults.classList.add('visible');
 
@@ -794,7 +797,7 @@ function runSearch(q) {
     return;
   }
 
-  const countMsg = results.length > 12 ? `Showing 12 of ${results.length} results.` : matches.length === 1 ? '1 result found.' : `${matches.length} results found.`;
+  const countMsg = matches.length === 1 ? '1 result found.' : `${matches.length} results found.`;
   searchResults.innerHTML =
     `<span class="search-status">${countMsg}</span>` +
     matches.map(p => {
@@ -821,7 +824,7 @@ searchInput.addEventListener('input', function() {
 searchBtn.addEventListener('click', () => runSearch(searchInput.value.trim()));
 searchInput.addEventListener('keydown', function(e) {
   if (e.key === 'Enter')  runSearch(this.value.trim());
-  if (e.key === 'Escape') { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
+  if (e.key === 'Escape') { clearTimeout(debounceTimer); searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
   if (e.key === 'ArrowDown') {
     e.preventDefault();
     const first = searchResults.querySelector('.search-result-item');
@@ -840,6 +843,7 @@ searchResults.addEventListener('keydown', function(e) {
 
 document.addEventListener('click', function(e) {
   if (!e.target.closest('.search-box-container')) {
+    clearTimeout(debounceTimer);
     searchResults.classList.remove('visible');
   }
 });

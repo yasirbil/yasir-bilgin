@@ -5,7 +5,7 @@ name: Validate Site Standards
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'review/search-atlas-navigation']
   pull_request:
     branches: [master]
 
@@ -23,3 +23,9 @@ jobs:
 
       - name: Test search and atlas selection
         run: node tests/site-regression.cjs
+
+      - name: Install Playwright for the runner's Chrome
+        run: python3 -m pip install playwright==1.51.0
+
+      - name: Exercise checkout in Chrome with external requests blocked
+        run: python3 tests/browser_regression.py

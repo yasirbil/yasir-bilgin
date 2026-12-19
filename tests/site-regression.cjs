@@ -19,7 +19,9 @@ function search(q){
 assert(search('gulen').includes('Gülen'));
 assert(search('Kuran ilimleri atlası').includes('Kur’an İlimleri Atlası'));
 assert.equal(ctx.foldSearch('Gülen'),ctx.foldSearch('gulen'));
-assert(search('a').includes('Showing 12 of'));
+const expected=ctx.sitemapPages.filter(p=>[p.title,...p.tags].some(s=>ctx.foldSearch(s).includes('a')));
+assert(expected.length>12);
+assert.equal(search('a').split('class="search-result-item"').length-1,expected.length);
 assert.equal(search(''),'');
 const picker={options:Array.from(atlas.matchAll(/<option[^>]*value="([^"]+)"/g),m=>({value:m[1]}))};
 for (const id of ['s67','f','i']){
@@ -31,7 +33,7 @@ for (const id of ['s67','f','i']){
   const elements={surepick:picker,[panelId]:panel,[id]:radio};
   const context={document:{getElementById:key=>elements[key]},window:{innerWidth:1200},Event,location:{protocol:'about:'}};
   vm.runInNewContext(atlas.slice(atlas.indexOf('function showPanel('),atlas.indexOf("document.addEventListener('click'",atlas.indexOf('function showPanel('))),context);
-  assert(context.showPanel(panelId));
+  assert(context.showPanel(panelId,true));
   assert.equal(picker.value,id);
   assert(radio.checked);
 }

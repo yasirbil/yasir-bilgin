@@ -165,7 +165,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 <footer><span class="footer-logo">Yasir Bilgin</span><span class="footer-copy">© 2026 Yasir Bilgin Editorial.</span></footer>
 <script>
 function safeRS(s,t,u){try{history.replaceState(s,t,u)}catch(e){}}
-function showPanel(id){
+function showPanel(id, restoring){
   var el=document.getElementById(id); if(!el||!el.classList.contains('panel')) return false;
   var view=el.closest('.view');
   if(view){
@@ -180,7 +180,7 @@ function showPanel(id){
     view.querySelectorAll('.fallback-tab[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
     var tab=view.querySelector('.fallback-tab[href="#'+id+'"]'); if(tab) tab.setAttribute('aria-current','true');}
   el.classList.add('on');
-  try{ if(location.protocol!=='about:' && location.href.indexOf('srcdoc')<0) safeRS(null,'','#'+id); }catch(e){}
+  if(!restoring) recordAtlasLocation(id);
   if(window.innerWidth<=950){ el.scrollIntoView({block:'start'}); window.scrollBy(0,-70); }
   return true;
 }
@@ -190,11 +190,35 @@ document.addEventListener('click',function(e){
   if(showPanel(id)){ e.preventDefault(); return; }
   var t=document.getElementById(id); if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
 });
-function restoreAtlasPanel(){var h=location.hash.slice(1);if(h) showPanel(h);}
+function recordAtlasLocation(id){
+  if(location.hash==='#'+id || location.protocol==='about:') return;
+  try { history.pushState(null,'','#'+id); }
+  catch(error){ safeRS(null,'','#'+id); }
+}
+function restoreAtlasPanel(){
+  var id=location.hash.slice(1);
+  if(id && showPanel(id,true)) return;
+  var key=id ? id.replace(/^sure-/, '') : 'f';
+  var picker=document.getElementById('surepick');
+  if(!picker || !key || !Array.from(picker.options).some(function(o){return o.value===key})) return;
+  picker.value=key;
+  pickSura(key,true);
+}
 window.addEventListener('hashchange',restoreAtlasPanel);
 restoreAtlasPanel();
 </script><script>
-function pickSura(v){var r=document.getElementById(v);if(r){r.checked=true;safeRS(null,"",location.pathname+location.search);window.scrollTo(0,0)}}
+function pickSura(v, restoring){
+  var r=document.getElementById(v);
+  if(!r || r.name!=='surah') return;
+  r.checked=true;
+  var view=document.getElementById('v'+v);
+  if(view){
+    view.querySelectorAll('.panel.on').forEach(function(p){p.classList.remove('on')});
+    view.querySelectorAll('.fallback-tab[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
+  }
+  r.dispatchEvent(new Event('change',{bubbles:true}));
+  if(!restoring){recordAtlasLocation('sure-'+v);window.scrollTo(0,0)}
+}
 
 function goIlim(k){var r=document.querySelector(".sr:checked,input[name=surah]:checked");if(!r||r.id==="k"){var f=document.getElementById("f");f.checked=true;document.getElementById("surepick").value="f";r=f}var v=document.getElementById("v"+r.id);var a=v&&v.querySelectorAll("aside a.fallback-tab")[k];document.getElementById("ilimmenu").open=false;if(a){showPanel(a.getAttribute("href").slice(1))}}
 (function(){var m=document.getElementById("ilimmenu");if(!m)return;m.addEventListener("toggle",function(){var p=m.querySelector(".im-panel");if(!m.open||window.innerWidth>600){p.style.top="";p.style.maxHeight="";return}var b=m.querySelector("summary").getBoundingClientRect().bottom+6;p.style.top=b+"px";p.style.maxHeight=(window.innerHeight-b-12)+"px"})})();
