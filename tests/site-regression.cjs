@@ -45,3 +45,20 @@ for (const id of ['s67','f','i']){
   assert(radio.checked);
 }
 console.log('Search and atlas state tests passed');
+
+const reader=fs.readFileSync('assets/reader.js','utf8');
+const tools={};
+vm.runInNewContext(reader.slice(reader.indexOf('const paths ='),reader.indexOf('function link('))+'this.routes=paths;',tools);
+const pages=ctx.sitemapPages.map(p=>({...p,path:new URL(p.url).pathname}));
+for(const route of tools.routes){
+  for(const [n,path] of route.links.entries()){
+    assert(index.includes('href="'+path+'"'));
+    const current=pages.find(p=>p.path===path);
+    assert(current);
+    const next=route.links[n+1];
+    const picks=tools.related(current,pages,next);
+    assert(picks.length<=3);
+    assert(picks.every(p=>p.path!==current.path && p.path!==next));
+  }
+}
+console.log('Reading paths and related articles passed');

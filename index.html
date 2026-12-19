@@ -518,6 +518,16 @@ body {
 .selected a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:760px){.shelf{grid-template-columns:1fr}.hero{padding-block:2rem 1.3rem}}
 @media(prefers-reduced-motion:reduce){.hero,.section-wrap,.search-wrap{animation:none}}
+
+.reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.reading-grid h3{font:600 1.35rem Georgia,serif}
+.reading-grid p{margin:.6rem 0;line-height:1.55;color:var(--text-muted)}
+.reading-grid ol{padding-left:1.5rem}
+.reading-grid a,#resume-reading a{display:inline-block;color:var(--accent);padding:.55rem 0;text-underline-offset:3px}
+#reader-settings{font-size:.88rem;padding-bottom:1rem}
+#reader-settings input{accent-color:var(--accent);vertical-align:middle;width:1rem;height:1rem}
+#reader-settings label{cursor:pointer}
+#resume-reading{font-size:1rem;font-weight:500;margin-bottom:.45rem}
 </style>
 </head>
 
@@ -531,6 +541,11 @@ body {
   <p class="hero-sub">What changes in how we live when we understand something more deeply? I follow that question from the study of faith and human nature to the design of complex systems.</p>
 </section>
 
+<div class="search-wrap" id="reader-settings" hidden>
+<div id="resume-reading" hidden></div>
+<label><input type="checkbox" id="remember-reading"> Remember my last reading position on this browser</label>
+<span id="reading-notice" role="status"></span>
+</div>
 <!-- SEARCH -->
 <div class="search-wrap">
   <div class="search-box-container">
@@ -589,6 +604,21 @@ body {
   </div>
 </div>
 
+<section class="section-wrap selected" id="reading-paths">
+<div class="section-header"><h2 class="section-label">Reading Paths</h2><div class="section-line"></div></div>
+<div class="reading-grid">
+<div><h3>From knowledge to wisdom</h3>
+<p>Start with a principle, test it in a decision, then reflect on what changed.</p>
+<ol><li><a href="/atlas/universal-principles/universal-principles.html">100 Universal Principles</a></li>
+<li><a href="/atlas/mental-models/reality-wisdom-loop.html">The Reality–Wisdom Loop</a></li>
+<li><a href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">Āfāq–Enfüs Wisdom Formation Model</a></li></ol></div>
+<div><h3>From intention to character</h3>
+<p>Examine your motives, notice virtue in others, then review your day.</p>
+<ol><li><a href="/spirit/moral-psychology/worship-ego-nearness.html">Worship, Ego, and Spiritual Nearness</a></li>
+<li><a href="/spirit/ahlak-and-virtue/noble-character.html">Noble Character — A Field Guide</a></li>
+<li><a href="/spirit/moral-psychology/muhasebe.html">Daily Muhasebe / Günlük Muhasebe</a></li></ol></div>
+</div>
+</section>
 <!-- BROWSE SECTIONS -->
 <div class="section-wrap" style="padding-top: 1.5rem;">
   <div class="section-header">

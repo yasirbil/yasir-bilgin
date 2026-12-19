@@ -9,13 +9,26 @@ with sync_playwright() as pw:
     page = browser.new_page()
     def local(route):
         path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
-        if path in ('index.html', 'assets/search-index.json', 'nav.js', atlas):
+        if path in ('index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/moral-psychology/worship-ego-nearness.html', atlas):
             route.fulfill(path=Path(path))
         else:
             route.abort()
     page.route('**/*', local)
     page.set_default_timeout(3500)
     page.on('pageerror', lambda error: print('Page error:', error))
+    page.goto(base)
+    page.check('#remember-reading')
+    page.goto(base+'spirit/moral-psychology/worship-ego-nearness.html')
+    page.locator('.yb-reading').wait_for()
+    assert 'Noble Character' in page.locator('.yb-reading a').first.inner_text()
+    page.evaluate('window.scrollTo(0,document.documentElement.scrollHeight/2)')
+    page.wait_for_function("localStorage.getItem('yb.reading.last') !== null")
+    page.goto(base)
+    page.locator('#resume-reading a').click()
+    page.wait_for_function('scrollY > 0')
+    page.goto(base)
+    page.uncheck('#remember-reading')
+    assert page.evaluate("localStorage.getItem('yb.reading.last')") is None
     for query in ('gulen','Gülen','Kuran ilimleri atlası','islam'):
         page.goto(base+'?q='+query)
         page.wait_for_selector('.search-result-item')
