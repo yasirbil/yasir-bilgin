@@ -28,7 +28,7 @@
     ['sufism','tasavvuf','spiritual','maneviyat'],
     ['kubernetes','devops','sre','observability']
   ];
-  function related(current, pages, skip) {
+  function connections(current, pages, skip) {
     function features(p) {
       const tokens = new Set([p.title,...(p.tags || [])].join(' ').toLowerCase()
         .replace(/[’']/g,'').split(/[^\p{L}]+/u));
@@ -36,18 +36,72 @@
     }
     const source = features(current);
     return pages.filter(p => p.path !== current.path && p.path !== skip).map(p => {
-      const shared = features(p).filter((active,k) => active && source[k]).length;
+      const groups=features(p).flatMap((active,k)=>active && source[k]?[['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'][k]]:[]);
+      const shared=groups.length;
       const tags = (p.tags || []).filter(t => current.tags?.includes(t)).length;
       const same = p.section === current.section;
       const score = tags*6 + shared*4 + (same && p.subsec && p.subsec===current.subsec ? 2 : 0);
-      return {p,score};
-    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.p);
+      const tag=(p.tags||[]).find(t=>current.tags?.includes(t));
+      const reason=tag?'Shared tag · '+tag:shared?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
+      return {p,score,reason};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  }
+  function related(current,pages,skip){
+    return connections(current,pages,skip).map(x=>x.p);
   }
   function link(p, label) {
     const a=document.createElement('a');
     a.href=p.path;
     a.textContent=label + p.title.replace(/&amp;/g,'&');
     return a;
+  }
+  function installMap(pages){
+    const byId=id=>document.getElementById(id);
+    const map=byId('knowledge-map');
+    if(!map || !pages.length)return;
+    const category=byId('km-section'),article=byId('km-article'),back=byId('km-back'),graph=byId('km-graph');
+    const trail=[];
+    const title=p=>p.title.replace(/&amp;/g,'&');
+    const group=p=>p.section || 'Other';
+    for(const section of [...new Set(pages.map(group))].sort())category.add(new Option(section,section));
+    let current;
+    function draw(p,remember=true,filter=category.value){
+      if(current && p!==current && remember)trail.push({p:current,filter:currentFilter});
+      if(filter && group(p)!==filter)filter=group(p);
+      currentFilter=category.value=filter;
+      current=p;
+      back.disabled=!trail.length;
+      article.replaceChildren();
+      for(const item of pages.filter(a=>!filter || group(a)===filter).sort((a,b)=>title(a).localeCompare(title(b)))){
+        article.add(new Option(title(item),item.path));
+      }
+      article.value=p.path;
+      const root=document.createElement('div'),branches=document.createElement('div');
+      root.className='km-root';branches.className='km-branches';
+      const section=document.createElement('small');
+      section.textContent=group(p)+' · Open article ↗';
+      root.append(section,link(p,''));
+      let hits=connections(p,pages);
+      if(!hits.length) hits=pages.filter(a=>a!==p && group(a)===group(p)).slice(0,3).map(a=>({p:a,reason:'Same section · '+group(a)}));
+      for(const hit of hits){
+        const leaf=document.createElement('div'),button=document.createElement('button'),reason=document.createElement('small');
+        leaf.className='km-leaf';
+        reason.textContent=hit.reason;
+        button.type='button';
+        button.append(reason,title(hit.p)+' →');
+        button.onclick=()=>{draw(hit.p);rootFocus()};
+        leaf.append(button);branches.append(leaf);
+      }
+      graph.replaceChildren(root,branches);
+    }
+    function rootFocus(){graph.querySelector('a').focus({preventScroll:true})}
+    let currentFilter='';
+    category.onchange=()=>draw(pages.find(p=>!category.value || group(p)===category.value));
+    article.onchange=()=>draw(pages.find(p=>p.path===article.value));
+    back.onclick=()=>{const last=trail.pop();if(last)draw(last.p,false,last.filter)};
+    draw(pages.find(p=>p.path===paths[1].links[0])||pages[0]);
+    map.hidden=false;
+    if(location.hash==='#knowledge-map')map.scrollIntoView({block:'start'});
   }
   function installShelf(pages,current,home) {
     const tr=document.documentElement.lang.startsWith('tr');
@@ -447,6 +501,7 @@
     const pages=data.filter(p=>p.url.startsWith('https://yasirbilgin.com/'))
       .map(p=>({...p,path:new URL(p.url).pathname})).filter(p=>!p.path.startsWith('//'));
     const find=path=>pages.find(p=>p.path===path);
+    if(home) installMap(pages);
     if(home || find(location.pathname)){
       try{installShelf(pages,find(location.pathname),home)}
       catch(error){console.warn('Library unavailable', error.message)}

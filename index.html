@@ -528,6 +528,28 @@ body {
 #reader-settings input{accent-color:var(--accent);vertical-align:middle;width:1rem;height:1rem}
 #reader-settings label{cursor:pointer}
 #resume-reading{font-size:1rem;font-weight:500;margin-bottom:.45rem}
+
+#knowledge-map{scroll-margin-top:75px}
+.km-controls{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin:1rem 0}
+.km-controls label{font-size:.85rem;flex:1 1 9rem;min-width:0}
+.km-controls label:nth-child(2){flex:3 1 18rem}
+.km-controls select,.km-controls button,.km-leaf button{font:inherit;color:var(--accent);background:var(--bg);border:1px solid var(--border);padding:.7rem;border-radius:8px;min-height:44px;cursor:pointer}
+.km-controls select{display:block;margin-top:.35rem;width:100%;text-overflow:ellipsis}
+.km-controls button:disabled{opacity:.5;cursor:default}
+#km-graph{display:grid;grid-template-columns:2fr 3fr;align-items:center;padding:1.25rem;border:1px solid var(--border);border-radius:14px;background:var(--accent-light)}
+.km-root{padding:1.35rem;border-radius:12px;background:#173e35;color:#fffaf0;overflow-wrap:anywhere}
+.km-root small{color:#f1cc8e}
+.km-root a{display:block;margin-top:.8rem;color:inherit;font:600 1.35rem/1.35 Georgia,serif;text-underline-offset:4px}
+.km-branches{padding-left:2rem;position:relative}
+.km-branches::before,.km-leaf::before{content:"";position:absolute;width:2rem;left:0;top:50%;border-top:2px solid #ac915e}
+.km-leaf{position:relative;padding:.45rem 0 .45rem 2rem;display:block}
+.km-leaf::after{content:"";position:absolute;inset:0 auto 0 0;border-left:2px solid #ac915e}
+.km-leaf:first-child::after{top:50%}
+.km-leaf:last-child::after{bottom:50%}
+.km-leaf button{display:block;width:100%;text-align:left;padding:1rem;overflow-wrap:anywhere}
+.km-leaf button:hover{border-color:var(--accent)}
+.km-leaf small{display:block;color:var(--text-muted);margin-bottom:.35rem}
+@media(max-width:650px){#km-graph{display:block;padding:.7rem}.km-branches{padding-left:1rem}.km-branches::before{display:none}.km-leaf:first-child::after{top:0}.km-leaf{padding-left:1rem}.km-leaf::before{width:1rem}}
 </style>
 </head>
 
@@ -618,6 +640,16 @@ body {
 <li><a href="/spirit/ahlak-and-virtue/noble-character.html">Noble Character — A Field Guide</a></li>
 <li><a href="/spirit/moral-psychology/muhasebe.html">Daily Muhasebe / Günlük Muhasebe</a></li></ol></div>
 </div>
+</section>
+<section class="section-wrap selected" id="knowledge-map" hidden>
+  <div class="section-header"><h2 class="section-label">Knowledge Map</h2><div class="section-line"></div></div>
+  <p>Choose a starting point. Follow a connection to see what two articles share.</p>
+  <div class="km-controls">
+    <label>Section<select id="km-section"><option value="">All sections</option></select></label>
+    <label>Starting article<select id="km-article"></select></label>
+    <button id="km-back" type="button" disabled>← Back</button>
+  </div>
+  <div id="km-graph" aria-live="polite"></div>
 </section>
 <!-- BROWSE SECTIONS -->
 <div class="section-wrap" style="padding-top: 1.5rem;">
