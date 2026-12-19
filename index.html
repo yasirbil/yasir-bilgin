@@ -247,6 +247,7 @@ body {
   font-weight: 600;
 }
 
+.result-summary { font-size: .89rem; line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; }
 .result-path {
   font-size: 11.5px;
   color: var(--text-faint);
@@ -539,7 +540,7 @@ body {
         class="search-input"
         id="searchInput"
         type="text"
-        placeholder="Search titles and keywords…"
+        placeholder="Search titles, keywords and summaries…"
         autocomplete="off"
         spellcheck="false"
       />
@@ -687,6 +688,7 @@ async function loadSitemap() {
         url:        a.url,
         title:      a.title,
         breadcrumb: [a.section, a.subsec].filter(Boolean).join(' › '),
+        desc:       a.desc || '',
         tags:       a.tags || [],
       }));
     } else {
@@ -709,14 +711,53 @@ async function loadSitemap() {
 }
 
 function highlight(text, query) {
-  if (!query) return text;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+  const terms = foldSearch(query).split(' ').filter(Boolean);
+  const words = new Set(terms);
+  for (const group of concepts) {
+    if (group.some(t => words.has(t))) group.forEach(t => words.add(t));
+  }
+  return cleanText(text).split(/([\p{L}\p{M}\p{N}’'ʾʿ]+)/gu).map((part,index) => {
+    const safe = escapeText(part);
+    return index%2 && words.has(foldSearch(part)) ? '<mark>'+safe+'</mark>' : safe;
+  }).join('');
 }
 
 function foldSearch(value) {
   return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
     .replace(/ı/g, 'i').replace(/['’‘`ʿʾ]/g, '').replace(/[-\s]+/g, ' ').trim();
+}
+
+function cleanText(value) {
+  return String(value || '').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+}
+function escapeText(value) {
+  return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+const concepts = [
+  ['quran','kuran','koran'], ['hadis','hadith'], ['sufism','tasavvuf'],
+  ['prayer','namaz'], ['wisdom','hikmet'], ['civilization','medeniyet'],
+  ['spirituality','maneviyat'], ['psychology','psikoloji']
+];
+function rankPages(pages, term) {
+  const words = [...new Set(term.split(' '))];
+  const groups = words.map(word => [word, ...(concepts.find(g => g.includes(word)) || []).filter(w => w !== word)]);
+  return pages.map(page => {
+    const title = foldSearch(cleanText(page.title));
+    const tags = page.tags.map(t => foldSearch(cleanText(t)));
+    const summary = foldSearch(cleanText(page.desc));
+    let score = title === term ? 10000 : title.includes(term) ? 500 : 0;
+    for (const group of groups) {
+      let best = 0;
+      for (const word of group) {
+        const points = title.includes(word) ? 90 : tags.some(t => t.includes(word)) ? 55 :
+          word.length >= 3 && summary.includes(word) ? 20 : 0;
+        best = Math.max(best, word === group[0] ? points : points / 2);
+      }
+      if (!best) return null;
+      score += best;
+    }
+    return {page,score};
+  }).filter(Boolean).sort((a,b) => b.score-a.score).map(hit => hit.page);
 }
 
 function runSearch(q) {
@@ -738,16 +779,13 @@ function runSearch(q) {
     return;
   }
 
-  const results = sitemapPages.filter(p =>
-    foldSearch(p.title).includes(term) || p.tags.some(t => foldSearch(t).includes(term))
-  );
-  const matches = results;
+  const matches = rankPages(sitemapPages, term);
   searchResults.scrollTop = 0;
 
   searchResults.classList.add('visible');
 
   if (!matches.length) {
-    searchResults.innerHTML = '<span class="search-status">No pages found.</span>';
+    searchResults.innerHTML = '<span class="search-status">No results. Try fewer words or a related term.</span>';
     return;
   }
 
@@ -759,9 +797,10 @@ function runSearch(q) {
         ? `<span class="result-tags">${p.tags.map(t => `<span class="result-tag">${highlight(t, q)}</span>`).join('')}</span>`
         : '';
       return `
-    <a class="search-result-item" href="${p.url}">
+    <a class="search-result-item" href="${escapeText(p.url)}">
       <span class="result-title">${highlight(p.title, q)}</span>
       <span class="result-path">${highlight(p.breadcrumb, q)}</span>
+      ${p.desc ? `<span class="result-summary">${highlight(p.desc, q)}</span>` : ''}
       ${tagPills}
     </a>`;
     }).join('');

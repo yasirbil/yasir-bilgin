@@ -14,7 +14,7 @@ vm.runInNewContext(index.slice(index.indexOf('function highlight('),index.indexO
 function search(q){
   ctx.runSearch(q);
   assert.equal(new URL(ctx.location.href).searchParams.get('q'),q || null);
-  return ctx.searchResults.innerHTML;
+  return ctx.searchResults.innerHTML.replace(/<\/?mark>/g,'');
 }
 assert(search('gulen').includes('Gülen'));
 assert(search('Kuran ilimleri atlası').includes('Kur’an İlimleri Atlası'));
@@ -22,6 +22,13 @@ assert.equal(ctx.foldSearch('Gülen'),ctx.foldSearch('gulen'));
 const expected=ctx.sitemapPages.filter(p=>[p.title,...p.tags].some(s=>ctx.foldSearch(s).includes('a')));
 assert(expected.length>12);
 assert.equal(search('a').split('class="search-result-item"').length-1,expected.length);
+assert(search('every enduring home').includes('Global Home Design Philosophies'));
+assert(search('atlas kuran').includes('Kur’an İlimleri Atlası'));
+assert(search('quran ilimleri').includes('Kur’an İlimleri Atlası'));
+assert.equal(ctx.rankPages(ctx.sitemapPages,'kuran ilimleri atlasi')[0].title,'Kur’an İlimleri Atlası');
+assert(search('gulen').includes('result-summary'));
+assert.equal(ctx.highlight('Gülen','gulen'),'<mark>Gülen</mark>');
+assert.equal(ctx.highlight('<p>','x'),'&lt;p&gt;');
 assert.equal(search(''),'');
 const picker={options:Array.from(atlas.matchAll(/<option[^>]*value="([^"]+)"/g),m=>({value:m[1]}))};
 for (const id of ['s67','f','i']){
