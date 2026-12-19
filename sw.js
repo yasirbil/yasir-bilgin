@@ -4,7 +4,7 @@
    visits and works offline for previously visited pages.
    ============================================================ */
 
-const CACHE = 'ynb-v94';
+const CACHE = 'ynb-v95';
 const SHELL = [
   '/',
   '/index.html',
@@ -20,7 +20,7 @@ const SHELL = [
 // Install: pre-cache shell assets
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(c => c.addAll(SHELL.map(path => new Request(path, {cache: "reload"})))).then(() => self.skipWaiting())
   );
 });
 
@@ -39,6 +39,24 @@ self.addEventListener('fetch', e => {
 
   // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
+
+  // Reader updates must reach returning visitors even with a cached nav.js.
+  if (url.pathname === '/assets/reader.js' && e.request.method === 'GET') {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await fetch(e.request, {cache:'no-cache'});
+        if (!res.ok) return (await cache.match(e.request)) || res;
+        try { await cache.put(e.request, res.clone()); } catch {}
+        return res;
+      } catch (error) {
+        const saved = await cache.match(e.request);
+        if (saved) return saved;
+        throw error;
+      }
+    })());
+    return;
+  }
 
   // Network-first for HTML (always fresh content)
   if (e.request.headers.get('accept')?.includes('text/html')) {
