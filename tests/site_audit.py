@@ -109,6 +109,12 @@ with sync_playwright() as pw:
                 if page.locator('template[data-pack]').count():
                     page.evaluate("() => guidePacks.all()")
                 issues=page.evaluate(inspect)
+                if path=='index.html':
+                    page.evaluate("document.fonts.ready")
+                    page.locator('.hero').screenshot(path=out/f'hero-{width}.png',animations='disabled')
+                    page.locator('footer.footer').screenshot(path=out/f'footer-{width}.png',animations='disabled')
+                    for link in page.locator('footer.footer a[href^="#"]').all():
+                        assert page.locator(link.get_attribute('href')).count()==1
                 selectors=['details:not([open]) > summary','.section-toggle','.sec-heading[role=button]']
                 if path=='index.html':
                     selectors[:1]=['details > summary:has-text("more questions")','details > summary:has-text("more reading paths")']
