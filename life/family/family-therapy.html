@@ -688,6 +688,27 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
   #main-layout { flex-direction: column; }
   #sidebar { width: 100%; max-height: 200px; border-right: none; border-bottom: 1px solid #d8d0c4; }
 }
+
+#content-area, #sidebar, #search-input, #scb-section-label { min-width: 0; min-height: 0; }
+#content-area { padding-bottom: 96px; overflow-wrap: anywhere; }
+#scroll-context-bar .scb-top-btn { flex: none; white-space: nowrap; }
+#filter-actions { flex-wrap: wrap; }
+#sidebar select { max-width: 100%; }
+@media (max-width: 850px) {
+  #scroll-context-bar { padding: 6px 8px; gap: 5px; flex-wrap: wrap; }
+  #scb-section-label, #search-mode-label { display: none; }
+  #scb-part-label { margin-right: auto; }
+}
+@media (max-width: 540px), (max-height: 500px) {
+  #sidebar-header { position: static; }
+  #sidebar-header p { display: none; }
+}
+@media (max-width: 540px) {
+  #sidebar { max-height: min(150px, 32dvh); }
+  #sidebar-header { display: flex; flex-direction: column; padding: 6px 10px; }
+  #sidebar-header > [id$="-switcher-wrap"] { order: -1; }
+  #searchbar { padding-inline: 8px; gap: 5px; }
+}
 </style>
   <meta name="description" content="Family therapy begins with a shift in vision. Instead of seeing human problems only as internal defects within individuals, family therapy asks how…" />
   <script type="application/ld+json">
@@ -799,12 +820,12 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
       <p>Select one or more filters to find relevant content</p>
       <div id="filter-actions">
         <button class="filter-action-btn" onclick="clearAllFilters()">Clear all</button>
-        <button class="filter-action-btn" onclick="expandAllGroups()">Expand all</button>
-        <button class="filter-action-btn" onclick="collapseAllGroups()">Collapse all</button>
+        <button class="filter-action-btn" onclick="expandAllGroups()">Expand filters</button>
+        <button class="filter-action-btn" onclick="collapseAllGroups()">Collapse filters</button>
       </div>
       <div id="part-switcher-wrap">
         <label for="part-select">Jump to part:</label>
-        <select id="part-select" onchange="showPart(parseInt(this.value))">
+        <select id="part-select" onchange="chooseGuidePart(Number(this.value))">
           <option value="1">Part I — Foundations</option>
           <option value="2">Part II — Theories &amp; Schools</option>
           <option value="3">Part III — Assessment</option>
@@ -1045,9 +1066,11 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
     <div id="scroll-context-bar">
       <span class="scb-part" id="scb-part-label">Part I</span>
       <span class="scb-section" id="scb-section-label">Foundations of Family Therapy</span>
+      <button class="scb-top-btn" onclick="setGuideSections(true)">Expand all</button>
+      <button class="scb-top-btn" onclick="setGuideSections(false)">Collapse all</button>
       <button class="scb-top-btn" onclick="scrollToTop()">↑ Top</button>
     </div>
-    <article class="part-section" id="part-1" data-part="1">
+    <article class="part-section visible" id="part-1" data-part="1">
 <div class="section level-1" id="p1-part-i-foundations-of-family-therapy" data-tags="culture-diversity" data-heading="part i — foundations of family therapy" data-expanded="false">
   <h1 class="sec-heading" onclick="toggleSection(this.parentElement)" tabindex="0" role="button" aria-expanded="false">
     <span class="sec-toggle-icon">▶</span>
@@ -25502,26 +25525,8 @@ window.scrollTo(0, 0);
 
 // ── Detect external nav height and shift our fixed headers below it ───────
 function applyExternalNavOffset() {
-  let extH = 0;
-  // Check all direct children of body that are fixed/sticky and aren't ours
-  const ours = new Set(['topbar','searchbar','search-results-panel',
-                        'filter-banner','main-layout','back-to-top']);
-  document.querySelectorAll('body > *').forEach(el => {
-    if (ours.has(el.id)) return;
-    const s = window.getComputedStyle(el);
-    if (s.position === 'fixed' || s.position === 'sticky') {
-      extH = Math.max(extH, el.getBoundingClientRect().bottom);
-    }
-  });
-  // Also check common site-nav selectors injected by nav.js
-  ['#site-header','#site-nav','#global-nav','.site-header',
-   'header[role="banner"]','[class*="site-nav"]'].forEach(sel => {
-    try {
-      const el = document.querySelector(sel);
-      if (el && el.offsetHeight) extH = Math.max(extH, el.offsetHeight);
-    } catch(e) {}
-  });
-  if (extH > 0) document.documentElement.style.setProperty('--ext-nav-h', extH + 'px');
+  const bar = document.querySelector('.ynb-nav');
+  if (bar) document.documentElement.style.setProperty('--ext-nav-h', bar.offsetHeight + 'px');
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(applyExternalNavOffset, 150));
 window.addEventListener('load', () => setTimeout(applyExternalNavOffset, 300));
@@ -25550,13 +25555,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ── Part navigation ────────────────────────────────────────────────────────
+function chooseGuidePart(n) {
+  clearTimeout(searchTimer);
+  if (activeFilters.size || searchQuery || document.getElementById('search-input').value) clearAllFilters();
+  showPart(n);
+}
+function setGuideSections(open) {
+  document.querySelectorAll('.part-section.visible .section:not(.filter-no-match)')
+    .forEach(open ? expandSection : collapseSection);
+}
 function showPart(n) {
   if (activeFilters.size > 0 || searchQuery) return; // filters/search take over
   activePart = n;
   // Show only the target part
   document.querySelectorAll('.part-section').forEach(el => el.classList.remove('visible'));
   const target = document.getElementById(`part-${n}`);
-  if (target) target.classList.add('visible');
+  if (target) {
+    target.classList.add('visible');
+    target.querySelectorAll('.section').forEach(expandSection);
+  }
   // Scroll to the very top of the content area — no scrollIntoView which overshoots
   const ca = document.getElementById('content-area');
   ca.scrollTop = 0;
@@ -25564,7 +25581,7 @@ function showPart(n) {
   updateMenuActive(n);
   // Reset context bar immediately so it always matches the selected part
   const scbPart = document.getElementById('scb-part-label');
-  const scbSec  = document.getElementById('scb-section-heading');
+  const scbSec  = document.getElementById('scb-section-label');
   if (scbPart) scbPart.textContent = PART_SHORT[n] || ('Part ' + n);
   if (scbSec)  scbSec.textContent  = '';
 }

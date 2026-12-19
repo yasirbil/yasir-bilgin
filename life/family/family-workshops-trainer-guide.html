@@ -625,6 +625,27 @@ body.show-all-mode .part-section { display: block; }
 }
 #session-select:focus { outline: 2px solid #4a9090; }
 #session-select option { background: #1a3a4a; color: #e8d5a0; }
+
+#content-area, #sidebar, #search-input, #scb-section-label { min-width: 0; min-height: 0; }
+#content-area { padding-bottom: 96px; overflow-wrap: anywhere; }
+#scroll-context-bar .scb-top-btn { flex: none; white-space: nowrap; }
+#filter-actions { flex-wrap: wrap; }
+#sidebar select { max-width: 100%; }
+@media (max-width: 850px) {
+  #scroll-context-bar { padding: 6px 8px; gap: 5px; flex-wrap: wrap; }
+  #scb-section-label, #search-mode-label { display: none; }
+  #scb-part-label { margin-right: auto; }
+}
+@media (max-width: 540px), (max-height: 500px) {
+  #sidebar-header { position: static; }
+  #sidebar-header p { display: none; }
+}
+@media (max-width: 540px) {
+  #sidebar { max-height: min(150px, 32dvh); }
+  #sidebar-header { display: flex; flex-direction: column; padding: 6px 10px; }
+  #sidebar-header > [id$="-switcher-wrap"] { order: -1; }
+  #searchbar { padding-inline: 8px; gap: 5px; }
+}
 </style>
   <meta name="author" content="Yasir Bilgin" />
 </head>
@@ -677,12 +698,12 @@ body.show-all-mode .part-section { display: block; }
       <p>Select filters to find relevant modules</p>
       <div id="filter-actions">
         <button class="filter-action-btn" onclick="clearAllFilters()">Clear all</button>
-        <button class="filter-action-btn" onclick="expandAllGroups()">Expand all</button>
-        <button class="filter-action-btn" onclick="collapseAllGroups()">Collapse all</button>
+        <button class="filter-action-btn" onclick="expandAllGroups()">Expand filters</button>
+        <button class="filter-action-btn" onclick="collapseAllGroups()">Collapse filters</button>
       </div>
       <div id="session-switcher-wrap">
         <label for="session-select">Jump to session:</label>
-        <select id="session-select" onchange="showPart(parseInt(this.value))">
+        <select id="session-select" onchange="chooseGuidePart(Number(this.value))">
           <option value="1">Session 1 — Opening &amp; Ground Rules</option>
           <option value="2">Session 2 — Family Life Cycle</option>
           <option value="3">Session 3 — The Mature Person</option>
@@ -757,6 +778,8 @@ body.show-all-mode .part-section { display: block; }
     <div id="scroll-context-bar">
       <span class="scb-part" id="scb-part-label">Session 1</span>
       <span class="scb-section" id="scb-section-label">Opening &amp; Ground Rules</span>
+      <button class="scb-top-btn" onclick="setGuideSections(true)">Expand all</button>
+      <button class="scb-top-btn" onclick="setGuideSections(false)">Collapse all</button>
       <button class="scb-top-btn" onclick="scrollToTop()">↑ Top</button>
     </div>
 
@@ -1741,18 +1764,30 @@ document.addEventListener('DOMContentLoaded', () => {
   showPart(1);
 });
 
+function chooseGuidePart(n) {
+  clearTimeout(searchTimer);
+  if (activeFilters.size || searchQuery || document.getElementById('search-input').value) clearAllFilters();
+  showPart(n);
+}
+function setGuideSections(open) {
+  document.querySelectorAll('.part-section.visible .section:not(.filter-no-match)')
+    .forEach(open ? expandSection : collapseSection);
+}
 function showPart(n) {
   if (activeFilters.size > 0 || searchQuery) return;
   activePart = n;
   document.querySelectorAll('.part-section').forEach(el => el.classList.remove('visible'));
   const target = document.getElementById('part-' + n);
-  if (target) target.classList.add('visible');
+  if (target) {
+    target.classList.add('visible');
+    target.querySelectorAll('.section').forEach(expandSection);
+  }
   const ca = document.getElementById('content-area');
   ca.scrollTop = 0;
   window.scrollTo(0,0);
   updateMenuActive(n);
   const scbPart = document.getElementById('scb-part-label');
-  const scbSec  = document.getElementById('scb-section-heading');
+  const scbSec  = document.getElementById('scb-section-label');
   if (scbPart) scbPart.textContent = 'Session ' + n;
   if (scbSec)  scbSec.textContent  = '';
 }
