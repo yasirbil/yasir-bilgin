@@ -4,7 +4,7 @@
    visits and works offline for previously visited pages.
    ============================================================ */
 
-const CACHE = 'ynb-v104';
+const CACHE = 'ynb-v105';
 const SHELL = [
   '/',
   '/index.html',
@@ -28,7 +28,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('ynb-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -38,10 +38,10 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
 
   // Only handle same-origin requests
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || e.request.method !== 'GET' || e.request.headers.has('range')) return;
 
   // Reader updates must reach returning visitors even with a cached nav.js.
-  if (['/nav.js','/assets/metrics.js','/assets/reader.js'].includes(url.pathname) && e.request.method === 'GET') {
+  if (url.pathname.startsWith('/assets/body-') || ['/nav.js','/assets/metrics.js','/assets/reader.js','/assets/search-index.json','/sitemap.xml'].includes(url.pathname) && e.request.method === 'GET') {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
@@ -62,7 +62,7 @@ self.addEventListener('fetch', e => {
   if (e.request.headers.get('accept')?.includes('text/html')) {
     e.respondWith(
       fetch(e.request)
-        .then(res => { caches.open(CACHE).then(c => c.put(e.request, res.clone())); return res; })
+        .then(res => { if(res.ok){const copy=res.clone();caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{});} return res; })
         .catch(() => caches.match(e.request).then(r => r || caches.match('/404.html')))
     );
     return;
@@ -73,7 +73,7 @@ self.addEventListener('fetch', e => {
     caches.match(e.request).then(cached => {
       if (cached) return cached;
       return fetch(e.request).then(res => {
-        if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
+        if (res.ok) {const copy=res.clone();caches.open(CACHE).then(c => c.put(e.request,copy)).catch(()=>{});}
         return res;
       });
     })

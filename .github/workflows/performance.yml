@@ -1,0 +1,27 @@
+name: Mobile Lighthouse comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: ['review/search-atlas-navigation']
+    paths: ['tests/performance.py', '.github/workflows/performance.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g lighthouse@12.8.2
+      - run: python3 tests/performance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: performance-results/
+          retention-days: 14
