@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
   <meta name="keywords" content="Datadog, observability, monitoring">
-  <meta property="og:title"       content="Datadog — Complete Reference Guide" />
-  <meta property="og:description" content="A comprehensive guide to Datadog" />
+  <meta property="og:title"       content="How to Use Datadog: Monitoring Best Practices" />
+  <meta property="og:description" content="Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action." />
   <meta property="og:type"        content="article" />
   <meta property="og:url"         content="https://yasirbilgin.com/tech/observability/datadog.html" />
   <meta property="og:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
-  <meta property="og:image:alt" content="Datadog — Complete Reference Guide" />
+  <meta property="og:image:alt" content="How to Use Datadog: Monitoring Best Practices" />
   <meta name="twitter:card"       content="summary_large_image" />
-  <meta name="twitter:title" content="Datadog — Complete Reference Guide">
-  <meta name="twitter:description" content="A comprehensive guide to Datadog">
+  <meta name="twitter:title" content="How to Use Datadog: Monitoring Best Practices">
+  <meta name="twitter:description" content="Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action.">
   <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
   <link rel="canonical"           href="https://yasirbilgin.com/tech/observability/datadog.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Yasir Bilgin" />
   
-<title>Datadog — Complete Reference Guide | Yasir Bilgin</title>
+<title>How to Use Datadog: Monitoring Best Practices | Yasir Bilgin</title>
 <script src="https://yasirbilgin.com/nav.js"></script> 
 <link rel="icon" type="image/x-icon"   href="/favicon/favicon.ico">
 <link rel="icon" type="image/svg+xml"  href="/favicon/favicon.svg">
@@ -132,13 +132,23 @@ tr:last-child td{border-bottom:none}
       opacity: 0.55;
       background: transparent;
     }
-  </style>
-  <meta name="description" content="A comprehensive guide to Datadog's agent, metrics, logs, APM, infrastructure monitoring, alerting, dashboards, synthetics, security, and integrations —…" />
+  
+.page section[id]{scroll-margin-top:118px}
+.page .dd-intro{padding:2rem 0}
+.dd-intro a,.hero .dd-jump a{color:#cfb0ff;text-decoration:underline;text-underline-offset:.24em}
+.dd-intro p,.dd-intro li{line-height:1.7;max-width:76ch;color:#d5d5e3}
+.dd-intro ol,.dd-intro ul{padding-left:1.35rem;margin:1rem 0}
+.dd-intro li{margin:.75rem 0;padding-left:.35rem}
+.dd-intro li::marker{color:#c7a2fc;font-weight:700}
+.hero .dd-jump{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;margin:1rem 0 1.75rem}
+.hero h1 span{font-size:.62em;color:#bf94ff;display:inline-block;letter-spacing:-.02em}
+</style>
+  <meta name="description" content="Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action." />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Datadog — Complete Reference Guide",
+  "headline": "How to Use Datadog: Monitoring Best Practices",
   "author": {
     "@type": "Person",
     "name": "Yasir Bilgin",
@@ -152,7 +162,7 @@ tr:last-child td{border-bottom:none}
   "datePublished": "2026-05-23",
     "dateModified": "2026-05-23",
   "url": "https://yasirbilgin.com/tech/observability/datadog.html",
-  "description": "A comprehensive guide to Datadog's agent, metrics, logs, APM, infrastructure monitoring, alerting, dashboards, synthetics, security, and integrations —…"
+  "description": "Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action."
 }
   </script>
 
@@ -176,7 +186,7 @@ tr:last-child td{border-bottom:none}
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Datadog — Complete Reference Guide",
+      "name": "How to Use Datadog: Monitoring Best Practices",
       "item": "https://yasirbilgin.com/tech/observability/datadog.html"
     }
   ]
@@ -190,28 +200,31 @@ tr:last-child td{border-bottom:none}
 <article style="display:contents">
 <nav>
   <span class="nav-logo">▪ DATADOG</span>
-  <a href="#" onclick="goTo('overview');return false;">Overview</a>
-  <a href="#" onclick="goTo('architecture');return false;">Architecture</a>
-  <a href="#" onclick="goTo('agent');return false;">Agent</a>
-  <a href="#" onclick="goTo('metrics');return false;">Metrics</a>
-  <a href="#" onclick="goTo('logs');return false;">Logs</a>
-  <a href="#" onclick="goTo('apm');return false;">APM</a>
-  <a href="#" onclick="goTo('infra');return false;">Infrastructure</a>
-  <a href="#" onclick="goTo('monitors');return false;">Monitors</a>
-  <a href="#" onclick="goTo('dashboards');return false;">Dashboards</a>
-  <a href="#" onclick="goTo('synthetics');return false;">Synthetics &amp; RUM</a>
-  <a href="#" onclick="goTo('security');return false;">Security</a>
-  <a href="#" onclick="goTo('integrations');return false;">Integrations</a>
-  <a href="#" onclick="goTo('tagging');return false;">Tagging</a>
-  <a href="#" onclick="goTo('api');return false;">API &amp; IaC</a>
-  <a href="#" onclick="goTo('glossary');return false;">Glossary</a>
+  <a href="#quickstart">Start here</a>
+  <a href="#best-practices">Best practices</a>
+  <a href="#overview">Overview</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#agent">Agent</a>
+  <a href="#metrics">Metrics</a>
+  <a href="#logs">Logs</a>
+  <a href="#apm">APM</a>
+  <a href="#infra">Infrastructure</a>
+  <a href="#monitors">Monitors</a>
+  <a href="#dashboards">Dashboards</a>
+  <a href="#synthetics">Synthetics &amp; RUM</a>
+  <a href="#security">Security</a>
+  <a href="#integrations">Integrations</a>
+  <a href="#tagging">Tagging</a>
+  <a href="#api">API &amp; IaC</a>
+  <a href="#glossary">Glossary</a>
 </nav>
 
 <div class="hero">
       <div class="eyebrow">Tech · Observability</div>
   <div class="hero-inner">
-    <h1>Datadog<br><span>Observability Platform</span></h1>
-    <p class="hero-sub">A comprehensive guide to Datadog's agent, metrics, logs, APM, infrastructure monitoring, alerting, dashboards, synthetics, security, and integrations — built from official documentation.</p>
+    <h1>How to Use Datadog<br> <span>Monitoring Best Practices</span></h1>
+    <p class="hero-sub">Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action.</p>
+    <div class="dd-jump"><a href="#quickstart">Investigate slow requests</a><a href="#best-practices">Review your setup</a><a href="#overview">Browse the reference</a></div>
     <div class="hero-pills">
       <span class="pill pill-purple">Agent v7</span>
       <span class="pill pill-green">Metrics &amp; Logs</span>
@@ -227,6 +240,30 @@ tr:last-child td{border-bottom:none}
 
 <div class="page">
 
+<section id="quickstart" class="dd-intro">
+  <div class="sec-tag">Worked example · Checkout latency</div>
+  <h2>How to use Datadog to investigate a slow service</h2>
+  <p>Imagine checkout usually takes 300 ms at the 95th percentile. After a release, that number climbs to 1.8 seconds. Most purchases still succeed. Which signal should you check first?</p>
+  <ol>
+    <li><strong>Start with the request.</strong> On the <a href="#apm">APM</a> service page, select production and the checkout endpoint. Compare p95 latency, request volume and error rate before and after the release. A jump in traffic could explain a slowdown even if the code stayed the same.</li>
+    <li><strong>Compare versions.</strong> If both versions are serving traffic, compare the same endpoint in the same region and time window. If only the new version is slow, put the release at the top of your list of suspects.</li>
+    <li><strong>Follow the time in a trace.</strong> Open a slow request and compare it with a fast one. Suppose the slow trace shows three consecutive payment calls of 500 ms each. The fast trace has one call of 90 ms. Check whether those extra calls were retries.</li>
+    <li><strong>Check the evidence.</strong> If trace correlation is enabled, open the <a href="#logs">related logs</a>. Otherwise filter by service, environment and the narrow time window. Look for timeouts and retry messages. Compare them with the payment service’s own latency before attributing the delay to that service.</li>
+    <li><strong>Verify recovery.</strong> After a fix, compare p95, errors and successful checkouts at similar traffic levels. A faster response means little if more customers now receive an error.</li>
+  </ol>
+  <p>Starting with an empty account? Begin with the <a href="#agent">Agent setup</a>, then check that a test request produces a trace before trying this exercise.</p>
+</section>
+<section id="best-practices" class="dd-intro">
+  <div class="sec-tag">Production checklist</div>
+  <h2>Datadog best practices for service monitoring</h2>
+  <ul>
+    <li><strong>Make releases comparable.</strong> Use the same <a href="#tagging">env, service and version tags</a> across telemetry. Check that a known deployment appears under the expected version.</li>
+    <li><strong>Keep metric dimensions bounded.</strong> Group by route template such as <code>/orders/:id</code>. Keep individual order IDs out of <a href="#metrics">metric tags</a>.</li>
+    <li><strong>Give every page an owner.</strong> Include the affected service, the customer impact, a <a href="#dashboards">dashboard</a> and the first diagnostic step in each <a href="#monitors">monitor</a> notification.</li>
+    <li><strong>Review noisy alerts.</strong> For the last three pages, write down what the responder actually did. If nobody needed to act immediately, consider a ticket or a dashboard instead.</li>
+  </ul>
+  <p>Further reading from Datadog · <a href="https://docs.datadoghq.com/getting_started/tagging/unified_service_tagging/">Unified service tagging</a> · <a href="https://docs.datadoghq.com/tracing/trace_explorer/trace_view/">Reading a trace</a></p>
+</section>
 <!-- 01 OVERVIEW -->
 <section id="overview">
   <div class="sec-tag">01 — Product Overview</div>
@@ -1128,14 +1165,7 @@ datadog-ci junit upload --service my-app ./test-results.xml</code></pre>
 <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--muted)">
   DATADOG OBSERVABILITY PLATFORM — TECHNICAL REFERENCE GUIDE &nbsp;·&nbsp; SOURCE: docs.datadoghq.com &nbsp;·&nbsp; BUILT APRIL 2026
 </footer>
-<script>
-function goTo(id) {
-  var el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-</script>
+
 </article>
 </main>
 </body>

@@ -1953,13 +1953,16 @@
     "url": "https://yasirbilgin.com/tech/observability/datadog.html",
     "section": "Tech",
     "subsec": "Observability",
-    "title": "Datadog — Complete Reference Guide",
-    "desc": "A comprehensive guide to Datadog",
+    "title": "How to Use Datadog: Monitoring Best Practices",
+    "desc": "Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action.",
     "date": "2026-05-23",
     "tags": [
       "Datadog",
       "observability",
-      "monitoring"
+      "monitoring",
+      "APM",
+      "tracing",
+      "SRE"
     ]
   }
 ]
