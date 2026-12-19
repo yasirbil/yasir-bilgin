@@ -646,13 +646,15 @@ body.show-all-mode .part-section { display: block; }
   #sidebar-header > [id$="-switcher-wrap"] { order: -1; }
   #searchbar { padding-inline: 8px; gap: 5px; }
 }
+#content-area { background: #f8f7f4; }
+#content-area > main { margin: 0; padding: 0; max-width: none; }
 </style>
   <meta name="author" content="Yasir Bilgin" />
 </head>
 <body>
 
 <!-- ⚠ main#main-content is required — it is the skip-link target injected by nav.js -->
-<main id="main-content">
+
 
 <div id="topbar">
   <div id="logo">🏠 Workshop<br>Trainer Guide</div>
@@ -786,6 +788,7 @@ body.show-all-mode .part-section { display: block; }
     <!-- ═══════════════════════════════════════════════════════
          SESSION 1 — Opening & Ground Rules
     ════════════════════════════════════════════════════════════ -->
+    <main id="main-content">
     <article class="part-section visible" id="part-1" data-part="1">
       <div class="part-band"><h2>Session 1</h2><div class="part-title">Opening &amp; Ground Rules</div></div>
 
@@ -1733,19 +1736,21 @@ body.show-all-mode .part-section { display: block; }
         </div>
       </div>
     </article>
+    <footer style="background:#1a3a4a; color:#8faab5; padding:16px 48px; font-size:.75rem; display:flex; flex-wrap:wrap; align-items:center; gap:1rem;">
+  <span style="color:#e8d5a0; font-weight:bold;">Yasir Bilgin</span>
+  <span>Family Workshops — Trainer Guide</span>
+  <span style="margin-left:auto;">© 2026 Yasir Bilgin Editorial.</span>
+</footer>
+    </main>
 
   </div><!-- end content-area -->
 </div><!-- end main-layout -->
 
 <button id="back-to-top" onclick="scrollToTop()" title="Back to top" aria-label="Back to top">↑</button>
 
-</main><!-- /main#main-content -->
+<!-- /main#main-content -->
 
-<footer style="background:#1a3a4a; color:#8faab5; padding:16px 48px; font-size:.75rem; display:flex; align-items:center; gap:1rem;">
-  <span style="color:#e8d5a0; font-weight:bold;">Yasir Bilgin</span>
-  <span>Family Workshops — Trainer Guide</span>
-  <span style="margin-left:auto;">© 2026 Yasir Bilgin Editorial.</span>
-</footer>
+
 
 <script>
 let activePart = 1;

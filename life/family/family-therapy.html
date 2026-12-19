@@ -709,6 +709,8 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
   #sidebar-header > [id$="-switcher-wrap"] { order: -1; }
   #searchbar { padding-inline: 8px; gap: 5px; }
 }
+#content-area { background: #f8f7f4; }
+#content-area > main { margin: 0; padding: 0; max-width: none; }
 </style>
   <meta name="description" content="Family therapy begins with a shift in vision. Instead of seeing human problems only as internal defects within individuals, family therapy asks how…" />
   <script type="application/ld+json">
@@ -761,7 +763,7 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
 </script>
 </head>
 <body>
-<main id="main-content">
+
 
 
 
@@ -1070,6 +1072,7 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
       <button class="scb-top-btn" onclick="setGuideSections(false)">Collapse all</button>
       <button class="scb-top-btn" onclick="scrollToTop()">↑ Top</button>
     </div>
+    <main id="main-content">
     <article class="part-section visible" id="part-1" data-part="1">
 <div class="section level-1" id="p1-part-i-foundations-of-family-therapy" data-tags="culture-diversity" data-heading="part i — foundations of family therapy" data-expanded="false">
   <h1 class="sec-heading" onclick="toggleSection(this.parentElement)" tabindex="0" role="button" aria-expanded="false">
@@ -25507,6 +25510,8 @@ Ethics helps the therapist protect safety and dignity.</p>
 <p>The final guiding question for the entire guide is:</p></div>
 </div>
 </article>
+    
+    </main>
   </div>
 
 </div><!-- #main-layout -->
@@ -25895,6 +25900,6 @@ function copyAnchor(id) {
   navigator.clipboard?.writeText(url).catch(() => {});
 }
 </script>
-</main>
+
 </body>
 </html>

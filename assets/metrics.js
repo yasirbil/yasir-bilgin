@@ -92,7 +92,8 @@
     action(t('Allow','İzin ver'),()=>choose('yes'));
   }
   settings.onclick=()=>panel.hidden?show():panel.hidden=true;
-  document.body.append(host);
+  const guide = document.querySelector('#content-area > main#main-content');
+  (guide ? guide.parentElement : document.body).append(host);
   if(staff || privacy || allowed==='no')stop();else start();
   if((!allowed && !privacy && !staff) || entering)show();
   window.addEventListener('storage',e=>{
