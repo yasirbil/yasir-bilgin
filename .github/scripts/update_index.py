@@ -71,6 +71,32 @@ out = root / 'assets' / 'search-index.json'
 out.write_text(json.dumps(entries, ensure_ascii=False, indent=2))
 print(f'search-index.json: {len(entries)} entries ({out.stat().st_size // 1024} KB)')
 
+# Render article links into HTML so sections also work without JavaScript.
+from html import escape, unescape
+def render_sections(root, entries):
+    metadata=json.loads((root/'assets/meta.json').read_text())
+    for section in SECTION_NAMES:
+        page=root/section/'index.html'
+        cards=[]
+        for item in entries:
+            path=item['url'].removeprefix('https://yasirbilgin.com')
+            if not path.startswith('/'+section+'/'):
+                continue
+            label=escape(unescape(item['subsec']))
+            title=escape(unescape(item['title']))
+            desc=escape(unescape(metadata.get(path,{}).get('desc') or ''))
+            extra=f'<div class="card-desc">{desc}</div>' if desc else ''
+            cards.append(f'      <a class="article-card" href="{escape(path)}"><div class="card-category">{label}</div><div class="card-title">{title}</div>{extra}</a>')
+        if not cards:
+            raise ValueError(section)
+        html=page.read_text()
+        html=re.sub(r'(<span class="article-count" id="countLabel">).*?</span>',lambda m:m[1]+str(len(cards))+' articles</span>',html)
+        start=html.index('<div class="articles-grid" id="articleGrid">')+len('<div class="articles-grid" id="articleGrid">')
+        end=html.index('\n    </div>',start)
+        page.write_text(html[:start]+'\n'+'\n'.join(cards)+html[end:])
+
+render_sections(root,entries)
+
 # Regenerate sitemap.xml from the same entries
 today = _date.today().isoformat()
 sitemap_lines = [
@@ -80,15 +106,19 @@ sitemap_lines = [
 ]
 for e in entries:
     d = e.get('date') or ''
+    if e['url'].endswith('/tech/observability/datadog.html'):
+        d = max(d, '2026-12-19')
     # Only include lastmod if date looks valid (2020 or later)
     lastmod_tag = f'<lastmod>{d}</lastmod>' if d >= '2020' else ''
     sitemap_lines.append(
         f'  <url><loc>{e["url"]}</loc>{lastmod_tag}'
         f'<changefreq>monthly</changefreq><priority>0.8</priority></url>'
     )
+for section in SECTION_NAMES:
+    sitemap_lines.append(f'  <url><loc>https://yasirbilgin.com/{section}/</loc></url>')
 sitemap_lines.append('</urlset>')
 (root / 'sitemap.xml').write_text('\n'.join(sitemap_lines) + '\n')
-print(f'sitemap.xml: {len(entries)+1} URLs')
+print(f'sitemap.xml: {len(entries)+1+len(SECTION_NAMES)} URLs')
 
 # Bump service worker cache version so browsers discard the old cached search-index.json
 sw = root / 'sw.js'

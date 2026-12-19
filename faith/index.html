@@ -56,12 +56,32 @@
   <div class="articles-section">
     <div class="articles-header">
       <h2>Articles</h2>
-      <span class="article-count" id="countLabel">Loading…</span>
+      <span class="article-count" id="countLabel">23 articles</span>
     </div>
     <div class="articles-grid" id="articleGrid">
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+      <a class="article-card" href="/faith/comparative-religion/anthropocentrism.html"><div class="card-category">Comparative Religion</div><div class="card-title">Two Centres, Two Skies — Anthropocentrism in Islamic and Western Thought</div></a>
+      <a class="article-card" href="/faith/comparative-religion/ascension-narratives-abrahamic.html"><div class="card-category">Comparative Religion</div><div class="card-title">The Ladder of Heaven: Ascension Narratives</div></a>
+      <a class="article-card" href="/faith/comparative-religion/bridging-the-sects.html"><div class="card-category">Comparative Religion</div><div class="card-title">Bridging the Sects — Yasir Bilgin</div></a>
+      <a class="article-card" href="/faith/comparative-religion/chaplaincy.html"><div class="card-category">Comparative Religion</div><div class="card-title">The Chaplaincy Guide</div></a>
+      <a class="article-card" href="/faith/comparative-religion/holiness-across-traditions.html"><div class="card-category">Comparative Religion</div><div class="card-title">The Sacred — Holiness Across Traditions</div></a>
+      <a class="article-card" href="/faith/comparative-religion/religions-timeline.html"><div class="card-category">Comparative Religion</div><div class="card-title">World Religions — Historical Timeline</div></a>
+      <a class="article-card" href="/faith/comparative-religion/shared-themes-of-religions.html"><div class="card-category">Comparative Religion</div><div class="card-title">Faiths of the World — Shared Themes, Roles &amp; Rituals Across Religions</div></a>
+      <a class="article-card" href="/faith/comparative-religion/truth-and-power.html"><div class="card-category">Comparative Religion</div><div class="card-title">The Tension Between Theology and Governance</div></a>
+      <a class="article-card" href="/faith/islamic-intellectual-history/ibn-arabi.html"><div class="card-category">Islamic Intellectual History</div><div class="card-title">Ibn ʿArabī: A Detailed Guide</div></a>
+      <a class="article-card" href="/faith/islamic-intellectual-history/mujtahid&#x27;s-path.html"><div class="card-category">Islamic Intellectual History</div><div class="card-title">The Mujtahid&#x27;s Path — A Comprehensive Formation Guide</div></a>
+      <a class="article-card" href="/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html"><div class="card-category">Islamic Intellectual History</div><div class="card-title">The Hidden Wires of Ibn Khaldun</div></a>
+      <a class="article-card" href="/faith/islamic-studies/essential-books--islam.html"><div class="card-category">Islamic Studies</div><div class="card-title">Essential Books of the Islamic Tradition</div></a>
+      <a class="article-card" href="/faith/islamic-studies/islam-in-china.html"><div class="card-category">Islamic Studies</div><div class="card-title">Islam in China: Civilization, Synthesis, and Mutual Influence</div></a>
+      <a class="article-card" href="/faith/islamic-studies/madrasa-books.html"><div class="card-category">Islamic Studies</div><div class="card-title">Medrese Kitapları</div></a>
+      <a class="article-card" href="/faith/islamic-studies/science-of-the-heart.html"><div class="card-category">Islamic Studies</div><div class="card-title">The Science of the Heart: A Complete Methodology of Sufism | Religious Sciences</div></a>
+      <a class="article-card" href="/faith/islamic-studies/tafseer.html"><div class="card-category">Islamic Studies</div><div class="card-title">The Science of Listening: A Complete Guide to Tafsīr</div></a>
+      <a class="article-card" href="/faith/islamic-studies/the-grammar-of-belief-kalam.html"><div class="card-category">Islamic Studies</div><div class="card-title">The Grammar of Belief: A Complete Guide to Kalām</div></a>
+      <a class="article-card" href="/faith/islamic-studies/usul-fiqh.html"><div class="card-category">Islamic Studies</div><div class="card-title">The Architecture of the Law: A Complete Methodology of Uṣūl al-Fiqh | Fikir Defteri</div></a>
+      <a class="article-card" href="/faith/islamic-studies/usul-hadith.html"><div class="card-category">Islamic Studies</div><div class="card-title">The Custodians of the Word: A Complete Methodology of ʿUlūm al-Ḥadīth | Religious Sciences</div></a>
+      <a class="article-card" href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"><div class="card-category">Quran &amp; Hadith</div><div class="card-title">Kur’an İlimleri Atlası</div></a>
+      <a class="article-card" href="/faith/quran-and-hadith/resources.html"><div class="card-category">Quran &amp; Hadith</div><div class="card-title">Pages — Study Qur&#x27;an</div></a>
+      <a class="article-card" href="/faith/quran-and-hadith/sunnet-okumalar.html"><div class="card-category">Quran &amp; Hadith</div><div class="card-title">Sünnet Okumalar: Vakit Vakit Sûre ve Âyetler</div></a>
+      <a class="article-card" href="/faith/quran-and-hadith/which-surah-for-which-condition.html"><div class="card-category">Quran &amp; Hadith</div><div class="card-title">Which Sūrah for Which Condition</div></a>
     </div>
   </div>
 
@@ -72,39 +92,6 @@
     <span>© 2026 Yasir Bilgin Editorial</span>
   </footer>
 
-  <script>
-  (async function() {
-    const SECTION = 'faith';
-    const grid = document.getElementById('articleGrid');
-    const countLabel = document.getElementById('countLabel');
-    let metaMap = {};
-    try { const mRes = await fetch('/assets/meta.json'); if (mRes.ok) metaMap = await mRes.json(); } catch(e) {}
-    try {
-      const res = await fetch('https://yasirbilgin.com/sitemap.xml');
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, 'application/xml');
-      const urls = Array.from(xml.querySelectorAll('url > loc'))
-        .map(el => el.textContent.trim())
-        .filter(u => { const p = new URL(u).pathname.toLowerCase().split('/').filter(Boolean); return p[0] === SECTION && p.length >= 2; });
-      grid.innerHTML = '';
-      if (urls.length === 0) { grid.innerHTML = '<p class="empty-msg">No articles published yet in this section.</p>'; countLabel.textContent = '0 articles'; return; }
-      countLabel.textContent = urls.length + ' article' + (urls.length !== 1 ? 's' : '');
-      urls.forEach(url => {
-        const parts = new URL(url).pathname.split('/').filter(Boolean);
-        const slug = parts[parts.length - 1].replace(/\.html$/i, '');
-        const category = parts.length > 2 ? parts[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) : '';
-        const meta = metaMap[url] || metaMap[new URL(url).pathname] || {};
-        const title = meta.title || slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-        const desc  = meta.desc  || '';
-        const a = document.createElement('a');
-        a.className = 'article-card';
-        a.href = url;
-        a.innerHTML = `${category ? `<div class="card-category">${category}</div>` : ''}<div class="card-title">${title}</div>${desc ? `<div class="card-desc">${desc}</div>` : ''}`;
-        grid.appendChild(a);
-      });
-    } catch(err) { grid.innerHTML = '<p class="empty-msg">Could not load articles at this time.</p>'; countLabel.textContent = ''; }
-  })();
-  </script>
+
 </body>
 </html>

@@ -55,12 +55,28 @@
   <div class="articles-section">
     <div class="articles-header">
       <h2>Articles</h2>
-      <span class="article-count" id="countLabel">Loading…</span>
+      <span class="article-count" id="countLabel">19 articles</span>
     </div>
     <div class="articles-grid" id="articleGrid">
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+      <a class="article-card" href="/civilization/civilizations/atlas-of-melody-muslim-world.html"><div class="card-category">Civilizations</div><div class="card-title">Atlas of Melody in the Muslim World</div></a>
+      <a class="article-card" href="/civilization/civilizations/typologies-of-societies.html"><div class="card-category">Civilizations</div><div class="card-title">Typologies of Societies</div></a>
+      <a class="article-card" href="/civilization/geopolitics/cultural-and-religious-conflict-zones.html"><div class="card-category">Geopolitics</div><div class="card-title">Cultural &amp; Religious Conflict Zones</div></a>
+      <a class="article-card" href="/civilization/geopolitics/erdogan-guc-konsolidasyonu.html"><div class="card-category">Geopolitics</div><div class="card-title">Erdoğan ve Güç Konsolidasyonu: 2002–2026</div></a>
+      <a class="article-card" href="/civilization/geopolitics/frontier-nations.html"><div class="card-category">Geopolitics</div><div class="card-title">Zone X: Frontier Nations — Boundary Zones &amp; Frontier Regions</div></a>
+      <a class="article-card" href="/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html"><div class="card-category">Geopolitics</div><div class="card-title">Güç Konsolidasyonuna Karşı Demokratik Direniş</div></a>
+      <a class="article-card" href="/civilization/geopolitics/how-global-power-shifts.html"><div class="card-category">Geopolitics</div><div class="card-title">How Global Power Shifts</div></a>
+      <a class="article-card" href="/civilization/geopolitics/international-governance.html"><div class="card-category">Geopolitics</div><div class="card-title">International Governance — A Systems Guide</div></a>
+      <a class="article-card" href="/civilization/social-movements/lifecycle-of-movements.html"><div class="card-category">Social Movements</div><div class="card-title">Lifecycle of Social &amp; Religious Movements</div></a>
+      <a class="article-card" href="/civilization/social-movements/refugee-integration-guide.html"><div class="card-category">Social Movements</div><div class="card-title">The Refugee Integration Guide</div></a>
+      <a class="article-card" href="/civilization/world-cultures/guide-to-the-turkic-world.html"><div class="card-category">World Cultures</div><div class="card-title">A Guide to the Turkic World</div></a>
+      <a class="article-card" href="/civilization/world-cultures/influential-cultures.html"><div class="card-category">World Cultures</div><div class="card-title">World Influence Spheres — Master Guide</div></a>
+      <a class="article-card" href="/civilization/world-cultures/japan/japan-cultural-guide.html"><div class="card-category">World Cultures</div><div class="card-title">Japan — A Cultural Guide</div></a>
+      <a class="article-card" href="/civilization/world-cultures/japan/japan-factsheet.html"><div class="card-category">World Cultures</div><div class="card-title">Japan — Fact Sheet</div></a>
+      <a class="article-card" href="/civilization/world-cultures/japan/japan-itinerary.html"><div class="card-category">World Cultures</div><div class="card-title">Japan Family Trip — Apr 11–19</div></a>
+      <a class="article-card" href="/civilization/world-cultures/japan/japan-japanese-mind.html"><div class="card-category">World Cultures</div><div class="card-title">The Japanese Mind — A Global Map of Concepts</div></a>
+      <a class="article-card" href="/civilization/world-cultures/japan/japan-philosophy-of-making.html"><div class="card-category">World Cultures</div><div class="card-title">The Japanese Design Mindset — A Guide</div></a>
+      <a class="article-card" href="/civilization/world-cultures/japan/japan-spiritual-japan.html"><div class="card-category">World Cultures</div><div class="card-title">Spiritual Japan — A Study Guide</div></a>
+      <a class="article-card" href="/civilization/world-cultures/jewish-intellectual-artistic-achievement.html"><div class="card-category">World Cultures</div><div class="card-title">Jewish Intellectual and Artistic Achievement</div></a>
     </div>
   </div>
 
@@ -71,39 +87,6 @@
     <span>© 2026 Yasir Bilgin Editorial</span>
   </footer>
 
-  <script>
-  (async function() {
-    const SECTION = 'civilization';
-    const grid = document.getElementById('articleGrid');
-    const countLabel = document.getElementById('countLabel');
-    let metaMap = {};
-    try { const mRes = await fetch('/assets/meta.json'); if (mRes.ok) metaMap = await mRes.json(); } catch(e) {}
-    try {
-      const res = await fetch('https://yasirbilgin.com/sitemap.xml');
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, 'application/xml');
-      const urls = Array.from(xml.querySelectorAll('url > loc'))
-        .map(el => el.textContent.trim())
-        .filter(u => { const p = new URL(u).pathname.toLowerCase().split('/').filter(Boolean); return p[0] === SECTION && p.length >= 2; });
-      grid.innerHTML = '';
-      if (urls.length === 0) { grid.innerHTML = '<p class="empty-msg">No articles published yet in this section.</p>'; countLabel.textContent = '0 articles'; return; }
-      countLabel.textContent = urls.length + ' article' + (urls.length !== 1 ? 's' : '');
-      urls.forEach(url => {
-        const parts = new URL(url).pathname.split('/').filter(Boolean);
-        const slug = parts[parts.length - 1].replace(/\.html$/i, '');
-        const category = parts.length > 2 ? parts[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) : '';
-        const meta = metaMap[url] || metaMap[new URL(url).pathname] || {};
-        const title = meta.title || slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-        const desc  = meta.desc  || '';
-        const a = document.createElement('a');
-        a.className = 'article-card';
-        a.href = url;
-        a.innerHTML = `${category ? `<div class="card-category">${category}</div>` : ''}<div class="card-title">${title}</div>${desc ? `<div class="card-desc">${desc}</div>` : ''}`;
-        grid.appendChild(a);
-      });
-    } catch(err) { grid.innerHTML = '<p class="empty-msg">Could not load articles at this time.</p>'; countLabel.textContent = ''; }
-  })();
-  </script>
+
 </body>
 </html>

@@ -56,12 +56,17 @@
   <div class="articles-section">
     <div class="articles-header">
       <h2>Articles</h2>
-      <span class="article-count" id="countLabel">Loading…</span>
+      <span class="article-count" id="countLabel">8 articles</span>
     </div>
     <div class="articles-grid" id="articleGrid">
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+      <a class="article-card" href="/tech/ai-and-mlops/ai-field-guide.html"><div class="card-category">Ai &amp; Mlops</div><div class="card-title">The AI Practitioner&#x27;s Field Guide</div></a>
+      <a class="article-card" href="/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html"><div class="card-category">Ai &amp; Mlops</div><div class="card-title">LLM vs RAG vs AI Agent vs Agentic AI — Practitioner&#x27;s Build Guide</div></a>
+      <a class="article-card" href="/tech/devops/ansible.html"><div class="card-category">Devops</div><div class="card-title">Ansible Cheat Sheet</div></a>
+      <a class="article-card" href="/tech/devops/datacenter.html"><div class="card-category">Devops</div><div class="card-title">Datacenter Cage Engineering Guide</div></a>
+      <a class="article-card" href="/tech/devops/devops-reference.html"><div class="card-category">Devops</div><div class="card-title">DevOps Reference</div></a>
+      <a class="article-card" href="/tech/devops/ocient.html"><div class="card-category">Devops</div><div class="card-title">Ocient Hyperscale Data Warehouse — Complete Guide</div></a>
+      <a class="article-card" href="/tech/devops/responsibilities.html"><div class="card-category">Devops</div><div class="card-title">DevOps Roles &amp; Responsibilities</div></a>
+      <a class="article-card" href="/tech/observability/datadog.html"><div class="card-category">Observability</div><div class="card-title">How to Use Datadog: Monitoring Best Practices</div></a>
     </div>
   </div>
 
@@ -72,39 +77,6 @@
     <span>© 2026 Yasir Bilgin Editorial</span>
   </footer>
 
-  <script>
-  (async function() {
-    const SECTION = 'tech';
-    const grid = document.getElementById('articleGrid');
-    const countLabel = document.getElementById('countLabel');
-    let metaMap = {};
-    try { const mRes = await fetch('/assets/meta.json'); if (mRes.ok) metaMap = await mRes.json(); } catch(e) {}
-    try {
-      const res = await fetch('https://yasirbilgin.com/sitemap.xml');
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, 'application/xml');
-      const urls = Array.from(xml.querySelectorAll('url > loc'))
-        .map(el => el.textContent.trim())
-        .filter(u => { const p = new URL(u).pathname.toLowerCase().split('/').filter(Boolean); return p[0] === SECTION && p.length >= 2; });
-      grid.innerHTML = '';
-      if (urls.length === 0) { grid.innerHTML = '<p class="empty-msg">No articles published yet in this section.</p>'; countLabel.textContent = '0 articles'; return; }
-      countLabel.textContent = urls.length + ' article' + (urls.length !== 1 ? 's' : '');
-      urls.forEach(url => {
-        const parts = new URL(url).pathname.split('/').filter(Boolean);
-        const slug = parts[parts.length - 1].replace(/\.html$/i, '');
-        const category = parts.length > 2 ? parts[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) : '';
-        const meta = metaMap[url] || metaMap[new URL(url).pathname] || {};
-        const title = meta.title || slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-        const desc  = meta.desc  || '';
-        const a = document.createElement('a');
-        a.className = 'article-card';
-        a.href = url;
-        a.innerHTML = `${category ? `<div class="card-category">${category}</div>` : ''}<div class="card-title">${title}</div>${desc ? `<div class="card-desc">${desc}</div>` : ''}`;
-        grid.appendChild(a);
-      });
-    } catch(err) { grid.innerHTML = '<p class="empty-msg">Could not load articles at this time.</p>'; countLabel.textContent = ''; }
-  })();
-  </script>
+
 </body>
 </html>
