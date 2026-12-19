@@ -168,7 +168,15 @@ function safeRS(s,t,u){try{history.replaceState(s,t,u)}catch(e){}}
 function showPanel(id){
   var el=document.getElementById(id); if(!el||!el.classList.contains('panel')) return false;
   var view=el.closest('.view');
-  if(view){view.querySelectorAll('.panel.on').forEach(function(p){p.classList.remove('on')});
+  if(view){
+    var radio=document.getElementById(view.id.slice(1));
+    var picker=document.getElementById('surepick');
+    if(radio && radio.name==='surah' && picker && Array.from(picker.options).some(function(o){return o.value===radio.id})){
+      radio.checked=true;
+      picker.value=radio.id;
+      radio.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    view.querySelectorAll('.panel.on').forEach(function(p){p.classList.remove('on')});
     view.querySelectorAll('.fallback-tab[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
     var tab=view.querySelector('.fallback-tab[href="#'+id+'"]'); if(tab) tab.setAttribute('aria-current','true');}
   el.classList.add('on');
@@ -182,7 +190,9 @@ document.addEventListener('click',function(e){
   if(showPanel(id)){ e.preventDefault(); return; }
   var t=document.getElementById(id); if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
 });
-(function(){var h=location.hash.slice(1); if(h) showPanel(h);})();
+function restoreAtlasPanel(){var h=location.hash.slice(1);if(h) showPanel(h);}
+window.addEventListener('hashchange',restoreAtlasPanel);
+restoreAtlasPanel();
 </script><script>
 function pickSura(v){var r=document.getElementById(v);if(r){r.checked=true;safeRS(null,"",location.pathname+location.search);window.scrollTo(0,0)}}
 

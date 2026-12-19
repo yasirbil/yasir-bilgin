@@ -1,0 +1,38 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const index = fs.readFileSync('index.html','utf8');
+const atlas = fs.readFileSync('faith/quran-and-hadith/kuran-ilimleri-atlasi.html','utf8');
+const ctx = {
+  URL, location:{href:'https://yasirbilgin.com/'},
+  history:{replaceState(_,__,url){ctx.location.href=url.href}},
+  searchResults:{classList:{add(){},remove(){}}},
+  sitemapLoaded:true,
+  sitemapPages:JSON.parse(fs.readFileSync('assets/search-index.json')).map(p=>({...p,breadcrumb:p.section,tags:p.tags||[]}))
+};
+vm.runInNewContext(index.slice(index.indexOf('function highlight('),index.indexOf('let debounceTimer')),ctx);
+function search(q){
+  ctx.runSearch(q);
+  assert.equal(new URL(ctx.location.href).searchParams.get('q'),q || null);
+  return ctx.searchResults.innerHTML;
+}
+assert(search('gulen').includes('Gülen'));
+assert(search('Kuran ilimleri atlası').includes('Kur’an İlimleri Atlası'));
+assert.equal(ctx.foldSearch('Gülen'),ctx.foldSearch('gulen'));
+assert(search('a').includes('Showing 12 of'));
+assert.equal(search(''),'');
+const picker={options:Array.from(atlas.matchAll(/<option[^>]*value="([^"]+)"/g),m=>({value:m[1]}))};
+for (const id of ['s67','f','i']){
+  const panelId=id+(id.startsWith('s')?'-':'')+'0';
+  const radio={name:'surah',id,dispatchEvent(){}};
+  const view={id:'v'+id,querySelectorAll(){return []},querySelector(){return null}};
+  for(const key of [id,view.id,panelId]) assert(atlas.includes('id="'+key+'"'),key);
+  const panel={closest:()=>view,classList:{contains:()=>true,add(){}}};
+  const elements={surepick:picker,[panelId]:panel,[id]:radio};
+  const context={document:{getElementById:key=>elements[key]},window:{innerWidth:1200},Event,location:{protocol:'about:'}};
+  vm.runInNewContext(atlas.slice(atlas.indexOf('function showPanel('),atlas.indexOf("document.addEventListener('click'",atlas.indexOf('function showPanel('))),context);
+  assert(context.showPanel(panelId));
+  assert.equal(picker.value,id);
+  assert(radio.checked);
+}
+console.log('Search and atlas state tests passed');
