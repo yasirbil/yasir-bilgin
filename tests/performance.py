@@ -1,5 +1,5 @@
 """Local Lighthouse comparison of the checkout and a fixed pre-optimization revision."""
-import json, os, subprocess, tempfile, threading, gzip
+import io, json, subprocess, tempfile, threading, gzip
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from functools import partial
@@ -11,6 +11,18 @@ out.mkdir(exist_ok=True)
 
 class Static(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
+    def send_head(self):
+        path=Path(self.translate_path(self.path))
+        if path.suffix in {'.html','.css','.js','.json','.xml','.svg'} and path.is_file() and 'gzip' in self.headers.get('Accept-Encoding',''):
+            payload=gzip.compress(path.read_bytes(),compresslevel=6)
+            self.send_response(200)
+            self.send_header('Content-Type',self.guess_type(str(path)))
+            self.send_header('Content-Encoding','gzip')
+            self.send_header('Content-Length',str(len(payload)))
+            self.send_header('Vary','Accept-Encoding')
+            self.end_headers()
+            return io.BytesIO(payload)
+        return super().send_head()
     def end_headers(self):
         self.send_header('Content-Security-Policy',"default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'")
         super().end_headers()
@@ -36,5 +48,5 @@ with tempfile.TemporaryDirectory() as folder:
                   {k:round(data['audits'][k]['numericValue'],3) for k in
                    ['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','dom-size']
                    if data['audits'].get(k,{}).get('numericValue') is not None},
-                  'gzip',len(gzip.compress(Path(folder,name).read_bytes())),flush=True)
+                  'gzip',len(gzip.compress(Path(folder,name).read_bytes(),compresslevel=6)),flush=True)
     server.shutdown()
