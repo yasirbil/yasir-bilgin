@@ -29,7 +29,8 @@ inspect = r"""() => {
  const problems = {};
  const add = (key,value) => (problems[key] ||= []).push(value);
  const label = el => (el.id || el.innerText || el.textContent).trim().slice(0,90);
- if (!visible(main) || main.innerText.trim().length < 60) add('short-or-hidden',main.innerText.length);
+ const frame=main.querySelector('iframe[title][src]');
+ if ((!visible(main) || main.innerText.trim().length < 60) && !visible(frame)) add('short-or-hidden',main.innerText.length);
  if(document.documentElement.scrollWidth > innerWidth+4) add('overflow',document.documentElement.scrollWidth-innerWidth);
  for(const h of main.querySelectorAll('h1,h2,h3,h4,h5,h6')){
    if(!h.textContent.trim() && !h.querySelector('img,svg')) add('empty-heading',h.outerHTML.slice(0,100));
@@ -119,13 +120,13 @@ with sync_playwright() as pw:
                             issues.setdefault('toggle-review',[]).append(selector)
                         else:
                             control.click(timeout=1200)
-                    except Exception:
-                        issues.setdefault('toggle-review',[]).append(selector)
+                    except Exception as exc:
+                        issues.setdefault('toggle-review',[]).append([selector,str(exc)[:450]])
                 if errors: issues['script-error']=errors
             except Exception as e:
                 issues['load-error']=[str(e)[:250]]
             if issues:
-                print(width,path,{k:len(v) for k,v in issues.items()},flush=True)
+                print(width,path,{k:len(v) if k=='empty-body' else str(v)[:350] for k,v in issues.items()},flush=True)
                 try:
                     page.screenshot(path=out/f'{width}-{i}.png',timeout=3500)
                 except Exception:

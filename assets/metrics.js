@@ -56,7 +56,7 @@
   ui.innerHTML=`<style>
   :host{display:block;clear:both;text-align:center;font:14px/1.5 system-ui;color:inherit}
   section{margin:auto;padding:12px 16px;max-width:650px}
-  aside{position:fixed;bottom:16px;left:16px;z-index:2147483600;box-sizing:border-box;width:min(365px,calc(100vw - 32px));max-height:55vh;overflow:auto;background:#fff;color:#253e33;border:1px solid #bacdc2;border-radius:15px;padding:16px;text-align:left;box-shadow:0 6px 26px #0002}
+  aside{margin:auto;box-sizing:border-box;width:min(365px,calc(100vw - 32px));max-height:55vh;overflow:auto;background:#fff;color:#253e33;border:1px solid #bacdc2;border-radius:15px;padding:16px;text-align:left;box-shadow:0 6px 26px #0002}
   button{font:inherit;background:transparent;border:0;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px}
   aside button{padding:8px 16px;border:1px solid currentColor;border-radius:9px;margin:10px 8px 0 0;text-decoration:none}
   p{margin:0} @media(prefers-color-scheme:dark){aside{background:#202720;color:#e4efe7}}
@@ -73,6 +73,7 @@
     allowed=value;
     if(value==='yes')start();else stop();
     panel.hidden=true;
+    dock();
   }
   function show(){
     panel.hidden=false;panel.replaceChildren(msg);
@@ -92,13 +93,20 @@
     action(t('Allow','İzin ver'),()=>choose('yes'));
   }
   settings.onclick=()=>panel.hidden?show():panel.hidden=true;
-  const guide = document.querySelector('#content-area > main#main-content');
-  (guide ? guide.parentElement : document.body).append(host);
+  const guide = document.querySelector('#content-area > main#main-content, .layout > main.main#main-content');
+  const slot = guide?.parentElement?.id === 'content-area' ? guide.parentElement : null;
+  const end = slot || guide || document.body;
+  function dock(){ settings.hidden=false; end.append(host); }
+  dock();
   if(staff || privacy || allowed==='no')stop();else start();
-  if((!allowed && !privacy && !staff) || entering)show();
+  if(!allowed && !privacy && !staff){
+    const first=slot ? guide : guide?.firstElementChild || document.querySelector('body > main');
+    if(first){first.before(host);settings.hidden=true}
+    show();
+  }else if(entering)show();
   window.addEventListener('storage',e=>{
     if(e.key!==key && e.key!==internal && e.key!==null)return;
-    staff=get(internal)==='yes';allowed=get(key);panel.hidden=true;
+    staff=get(internal)==='yes';allowed=get(key);panel.hidden=true;dock();
     if(staff || allowed!=='yes')stop();else start();
   });
   document.addEventListener('click',e=>{

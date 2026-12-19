@@ -232,7 +232,8 @@
       transition-duration: 0.01ms !important;
     }
   }
-  </style>
+  @media(min-width:861px){.layout,.layout>.main,.layout>.sidebar{height:calc(100dvh - 62px)}.layout>.main{min-width:0}}
+</style>
   <meta name="description" content="Six fundamental questions of human existence explored through Said Nursi's Islamic thought alongside Plato, Kant, Camus, and other Western philosophers." />
   <script type="application/ld+json">
 {
@@ -284,7 +285,7 @@
 </script>
 </head>
 <body>
-<main id="main-content">
+
 
 
 <div class="layout">
@@ -322,7 +323,7 @@
   <a href="#references">Guiding Works</a>
 </nav>
 
-<main class="main">
+<main class="main" id="main-content">
 
 <header class="hero">
   <span class="hero-ornament">✦ &nbsp; ✦ &nbsp; ✦</span>
@@ -843,6 +844,5 @@
     });
   });
 </script>
-</main>
 </body>
 </html>
