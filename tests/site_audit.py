@@ -71,7 +71,7 @@ inspect = r"""() => {
    const r=el.getBoundingClientRect(), x=(r.left+r.right)/2,y=r.top+10;
    if(y<65 || y>=innerHeight || x<0 || x>=innerWidth) continue;
    const top=document.elementFromPoint(x,y);
-   if(top && !el.contains(top) && !top.contains(el)) add('possible-obstruction',label(el));
+   if(top && !el.contains(top) && !top.contains(el)) add('possible-obstruction',[label(el),top.tagName,top.id,top.className?.toString()]);
  }
  return problems;
 }"""
@@ -130,5 +130,5 @@ print('AUDIT',len(files),len(reports),dict(counts))
 for r in reports:
     for k in ('script-error','load-error','guide-layout'):
         if k in r['issues']: print(r['path'],k,r['issues'][k][:2])
-if counts['guide-layout'] or counts['load-error']:
+if counts['script-error'] or counts['guide-layout'] or counts['load-error']:
     sys.exit(1)
