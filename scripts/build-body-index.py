@@ -1,0 +1,41 @@
+from html.parser import HTMLParser
+import json, pathlib, re, urllib.parse
+class Body(HTMLParser):
+ def __init__(self):
+  super().__init__()
+  self.skip=None
+  self.parts=[]
+ def handle_starttag(self,t,a):
+  if not self.skip and t in 'style script nav head footer form svg noscript'.split(): self.skip=t
+ def handle_endtag(self,t):
+  if self.skip==t:self.skip=None
+ def handle_data(self,d):
+  if not self.skip:self.parts.append(d)
+
+def extract(path):
+ source=path.read_text(encoding='utf8')
+ if re.search(r'noindex|subtle\.decrypt|type\s*=\s*["\x27]?password',source,re.I):return ''
+ if path.name=='noble-character.html':
+  source+=' '.join(re.findall(r'^\s*(?:core|tradContext|nature|nuance|people|practice|reflection|example|meaning):\s*"(.+?)"[,]?\s*$',source,re.M))
+ p=Body()
+ p.feed(source)
+ return ' '.join(' '.join(p.parts).split())
+
+docs={}
+for item in json.loads(pathlib.Path('assets/search-index.json').read_text()):
+ url=item['url']
+ name=urllib.parse.unquote(urllib.parse.urlsplit(url).path.lstrip('/'))
+ if 'kalbin-zumrut-tepeleri-arama' in name:continue
+ path=pathlib.Path(name)
+ if path.is_file() and path.suffix=='.html':
+  body=extract(path)
+  if body:docs[url]=body
+
+import gzip
+groups=[{} for _ in range(4)]
+for url,body in sorted(docs.items(),key=lambda pair:-len(pair[1])):
+ min(groups,key=lambda g:sum(map(len,g.values())))[url]=body
+for i,group in enumerate(groups):
+ data=json.dumps(group,ensure_ascii=False).encode()
+ pathlib.Path(f'assets/body-{i}.json.gz').write_bytes(gzip.compress(data,mtime=0))
+print(len(docs),'indexed')
