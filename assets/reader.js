@@ -699,10 +699,31 @@
         const title=document.createElement('strong');
         title.textContent=path.name+' · '+(step+1)+' / '+path.links.length;
         block.append(title);
-        if(next) block.append(link(next,'Next → '));
+        if(next) {
+          const onward=link(next,'Next → ');
+          onward.dataset.route=path.name;
+          onward.dataset.step=String(step+2);
+          block.append(onward);
+        }
         else block.append(link({path:'/#reading-paths',title:'All reading paths'},'↩ '));
       }
       if(picks.length) block.append(heading,...picks.map(p=>link(p,'')));
+      const share=document.createElement('button');
+      share.type='button';
+      share.style.cssText='font:inherit;background:transparent;color:inherit;padding:.45em .9em;border:1px solid currentColor;border-radius:8px;cursor:pointer';
+      const native=typeof navigator.share==='function';
+      share.textContent=native?(tr?'Yazıyı paylaş':'Share article'):(tr?'Bağlantıyı kopyala':'Copy article link');
+      const status=document.createElement('span');
+      status.setAttribute('role','status');
+      share.onclick=async()=>{
+        const url=location.origin+location.pathname;
+        try{
+          if(native)await navigator.share({title:current.title,url});
+          else {await navigator.clipboard.writeText(url);status.textContent=tr?' Kopyalandı':' Copied'}
+          document.dispatchEvent(new CustomEvent('yb-share',{detail:native?'link':'copy'}));
+        }catch(err){if(err.name!=='AbortError')status.textContent=' '+url}
+      };
+      block.append(share,status);
       const style=document.createElement('style');
       style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}@media print{.yb-reading{display:none}}';
       document.head.append(style);

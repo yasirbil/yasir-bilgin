@@ -4,7 +4,7 @@
    visits and works offline for previously visited pages.
    ============================================================ */
 
-const CACHE = 'ynb-v101';
+const CACHE = 'ynb-v102';
 const SHELL = [
   '/',
   '/index.html',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
 
   // Reader updates must reach returning visitors even with a cached nav.js.
-  if (url.pathname === '/assets/reader.js' && e.request.method === 'GET') {
+  if (['/nav.js','/assets/metrics.js','/assets/reader.js'].includes(url.pathname) && e.request.method === 'GET') {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {

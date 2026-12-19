@@ -1018,6 +1018,7 @@ function bodyMatches(pages, term, existing) {
 }
 function runSearch(q, failed=false) {
   const generation = ++searchGeneration;
+  if(typeof document!=='undefined')document.dispatchEvent(new CustomEvent('yb-search',{detail:null}));
   const full = typeof fullToggle !== 'undefined' && fullToggle.checked;
   const term = foldSearch(q);
   const url = new URL(location.href);
@@ -1055,6 +1056,8 @@ function runSearch(q, failed=false) {
 
   searchResults.classList.add('visible');
 
+  if(typeof document!=='undefined' && (!full || term.length<3 || bodies || failed))
+    document.dispatchEvent(new CustomEvent('yb-search',{detail:{count:matches.length,full:!!(full && bodies && term.length>=3)}}));
   if (!matches.length) {
     searchResults.innerHTML = `<span class="search-status">${notice || "No results. Try fewer words or a related term."}</span>`;
     return;
