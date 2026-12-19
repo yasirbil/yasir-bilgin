@@ -38,7 +38,7 @@ inspect = r"""() => {
  for(const body of main.querySelectorAll('.sec-body,.section-content,details')){
    if(!body.querySelector('img,video,audio,iframe,canvas,svg') &&
       !body.textContent.replace(body.querySelector(':scope > summary')?.textContent || '', '').trim())
-     add('empty-body',label(body.parentElement));
+     add(body.parentElement.querySelector('.sec-heading:not([role])') ? 'heading-only' : 'empty-body',label(body.parentElement));
  }
  for(const el of main.querySelectorAll('[aria-controls]')){
    for(const id of el.getAttribute('aria-controls').split(/\s+/))
@@ -107,26 +107,34 @@ with sync_playwright() as pw:
                 if page.locator('#content-area .part-section').count():
                     page.locator('.yb-reading').first.wait_for(state='attached',timeout=3000)
                 issues=page.evaluate(inspect)
-                for selector in ('details:not([open]) > summary','.section-toggle','.sec-heading'):
+                selectors=['details:not([open]) > summary','.section-toggle','.sec-heading[role=button]']
+                if path=='index.html':
+                    selectors[:1]=['details > summary:has-text("more questions")','details > summary:has-text("more reading paths")']
+                for selector in selectors:
                     candidate=page.locator('main '+selector+':visible').first
                     control=candidate.element_handle(timeout=1000) if candidate.count() else None
-                    if not control: continue
+                    if not control:
+                        if path=='index.html' and selector.startswith('details'):
+                            issues.setdefault('toggle-review',[]).append(selector)
+                        continue
                     state="e=>[e.getAttribute('aria-expanded'),e.parentElement.open,e.parentElement.className,e.nextElementSibling?.className,e.nextElementSibling?.hidden,e.parentElement.innerText.length]"
                     before=control.evaluate(state)
                     try:
-                        control.click(timeout=1200)
+                        control.click(timeout=4000)
                         page.wait_for_timeout(70)
                         if before==control.evaluate(state):
                             issues.setdefault('toggle-review',[]).append(selector)
                         else:
-                            control.click(timeout=1200)
+                            control.click(timeout=4000)
+                            if selector.startswith('details') and control.evaluate("e=>e.parentElement.open"):
+                                issues.setdefault('toggle-review',[]).append(selector+' did not close')
                     except Exception as exc:
                         issues.setdefault('toggle-review',[]).append([selector,str(exc)[:450]])
                 if errors: issues['script-error']=errors
             except Exception as e:
                 issues['load-error']=[str(e)[:250]]
             if issues:
-                print(width,path,{k:len(v) if k=='empty-body' else str(v)[:350] for k,v in issues.items()},flush=True)
+                print(width,path,{k:len(v) if k in ('empty-body','heading-only') else str(v)[:350] for k,v in issues.items()},flush=True)
                 try:
                     page.screenshot(path=out/f'{width}-{i}.png',timeout=3500)
                 except Exception:
