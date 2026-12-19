@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Page moved | Yasir Bilgin</title>
 <link rel="canonical" href="{{ site.url }}{{ page.destination | escape }}">
-<script>location.replace({{ page.destination | jsonify }} + location.search + location.hash);</script>
+<script data-destination="{{ page.destination | escape }}">location.replace(document.currentScript.dataset.destination + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0;url={{ page.destination | escape }}">
 </head>
 <body><a href="{{ page.destination | escape }}">Continue to the current page</a></body>
