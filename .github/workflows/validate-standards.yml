@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check inline scripts, closing tags and internal links
+        run: node --experimental-vm-modules tests/check-content.cjs
+
       - name: Run site standards validator
         run: python3 .github/scripts/validate_site_standards.py
 

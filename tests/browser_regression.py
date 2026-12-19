@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     page = browser.new_page()
     def local(route):
         path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
-        if path in ('index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/moral-psychology/worship-ego-nearness.html', atlas):
+        if path in ('index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas):
             route.fulfill(path=Path(path))
         else:
             route.abort()
@@ -65,4 +65,12 @@ with sync_playwright() as pw:
         assert page.locator('#'+panel).is_visible()
         print(panel,'OK')
     assert page.locator('.ynb-nav').get_attribute('lang') == 'en'
+    page.goto(base+'spirit/ahlak-and-virtue/noble-character.html#yb-read-10000')
+    page.locator('.virtue-card').last.wait_for()
+    assert page.locator('.virtue-card').count()==45
+    page.locator('.section-toggle').first.click()
+    page.locator('.section-content.open').first.wait_for()
+    page.goto(base+'spirit/spiritual-growth/prophetic-cognitive-balance.html')
+    for section in ('perceiving','distortions','conclusion'):
+        page.locator('#'+section).wait_for()
     browser.close()

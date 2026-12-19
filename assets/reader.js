@@ -69,7 +69,7 @@
         if(!box.checked) return;
         const saved=JSON.parse(localStorage.getItem(bookmark)||'null');
         const article=find(saved?.path);
-        if(!article || !Number.isFinite(saved.ratio)) return;
+        if(!article || !Number.isFinite(saved.ratio) || saved.ratio>=1) return;
         const a=link(article,'Continue reading · ');
         a.hash='yb-read-'+Math.round(saved.ratio*10000);
         a.append(' · '+Math.round(saved.ratio*100)+'%');
@@ -123,7 +123,11 @@
     if(current.path.endsWith('/kuran-ilimleri-atlasi.html')) return;
     const range=()=>document.documentElement.scrollHeight-innerHeight;
     const target=location.hash.match(/^#yb-read-(\d{1,5})$/);
-    if(target && Number(target[1])<=10000){
+    if(target && Number(target[1])===10000){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      window.scrollTo(0,0);
+    }
+    if(target && Number(target[1])<10000){
       await document.fonts.ready;
       requestAnimationFrame(()=>window.scrollTo(0,Math.max(0,range())*Number(target[1])/10000));
     }
@@ -134,6 +138,10 @@
       try{
         if(localStorage.getItem(pref)!=='yes') return;
         const ratio=Math.min(1,Math.max(0,scrollY/range()));
+        if(ratio===1){
+          if(JSON.parse(localStorage.getItem(bookmark)||'null')?.path===current.path) localStorage.removeItem(bookmark);
+          return;
+        }
         if(ratio>=.02) localStorage.setItem(bookmark,JSON.stringify({path:current.path,ratio}));
       }catch{}
     }
