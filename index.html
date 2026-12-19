@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Yasir Bilgin | Knowledge, Faith &amp; Civilization</title>
-<meta name="description" content="Writings, reflections, and community resources on faith, civilization, spirituality, learning, and technology." />
+<meta name="description" content="Explore Yasir Bilgin’s essays and interactive atlases on faith, human nature, civilization and technology, in English and Turkish." />
 <meta property="og:title"       content="Yasir Bilgin | Knowledge, Faith &amp; Civilization" />
-<meta property="og:description" content="Writings, reflections, and community resources on faith, civilization, spirituality, learning, and technology." />
+<meta property="og:description" content="Explore Yasir Bilgin’s essays and interactive atlases on faith, human nature, civilization and technology, in English and Turkish." />
 <meta property="og:type"        content="website" />
 <meta property="og:url"         content="https://yasirbilgin.com/" />
 <meta property="og:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
@@ -247,6 +247,7 @@ body {
   font-weight: 600;
 }
 
+.result-summary { font-size: .89rem; line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; }
 .result-path {
   font-size: 11.5px;
   color: var(--text-faint);
@@ -499,6 +500,56 @@ body {
   .search-row { flex-wrap: wrap; }
   .search-btn { width: 100%; justify-content: center; }
 }
+
+.hero-sub{font-size:clamp(1rem,1.6vw,1.15rem);font-weight:400;max-width:63ch;text-wrap:pretty}
+.selected{padding-block:2rem 0}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.work,.inquiry{color:var(--text);text-decoration:none;display:flex}
+.work{flex-direction:column;gap:.9rem;padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--border);border-top:3px solid #ad8744;border-radius:6px;background:var(--accent-light)}
+.work:first-child{background:#173e35;color:#fffaf0}
+.work small{font-size:.8rem;font-weight:500;letter-spacing:.04em}
+.work:first-child small{color:#f4d79e}
+.work h3,.inquiry{font-family:'Playfair Display',Georgia,serif;line-height:1.3}
+.work h3{font-size:clamp(1.25rem,2.1vw,1.65rem)}
+.work p{font-size:.94rem;line-height:1.55}
+.work small:last-child{margin-top:auto}
+.inquiry{justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--border);padding:.85rem 0;font-size:clamp(1.05rem,2vw,1.28rem)}
+.work:hover h3,.inquiry:hover{text-decoration:underline;text-underline-offset:4px}
+.selected a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.shelf{grid-template-columns:1fr}.hero{padding-block:2rem 1.3rem}}
+@media(prefers-reduced-motion:reduce){.hero,.section-wrap,.search-wrap{animation:none}}
+
+.reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.reading-grid h3{font:600 1.35rem Georgia,serif}
+.reading-grid p{margin:.6rem 0;line-height:1.55;color:var(--text-muted)}
+.reading-grid ol{padding-left:1.5rem}
+.reading-grid a,#resume-reading a{display:inline-block;color:var(--accent);padding:.55rem 0;text-underline-offset:3px}
+#reader-settings{font-size:.88rem;padding-bottom:1rem}
+#reader-settings input{accent-color:var(--accent);vertical-align:middle;width:1rem;height:1rem}
+#reader-settings label{cursor:pointer}
+#resume-reading{font-size:1rem;font-weight:500;margin-bottom:.45rem}
+
+#knowledge-map{scroll-margin-top:75px}
+.km-controls{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin:1rem 0}
+.km-controls label{font-size:.85rem;flex:1 1 9rem;min-width:0}
+.km-controls label:nth-child(2){flex:3 1 18rem}
+.km-controls select,.km-controls button,.km-leaf button{font:inherit;color:var(--accent);background:var(--bg);border:1px solid var(--border);padding:.7rem;border-radius:8px;min-height:44px;cursor:pointer}
+.km-controls select{display:block;margin-top:.35rem;width:100%;text-overflow:ellipsis}
+.km-controls button:disabled{opacity:.5;cursor:default}
+#km-graph{display:grid;grid-template-columns:2fr 3fr;align-items:center;padding:1.25rem;border:1px solid var(--border);border-radius:14px;background:var(--accent-light)}
+.km-root{padding:1.35rem;border-radius:12px;background:#173e35;color:#fffaf0;overflow-wrap:anywhere}
+.km-root small{color:#f1cc8e}
+.km-root a{display:block;margin-top:.8rem;color:inherit;font:600 1.35rem/1.35 Georgia,serif;text-underline-offset:4px}
+.km-branches{padding-left:2rem;position:relative}
+.km-branches::before,.km-leaf::before{content:"";position:absolute;width:2rem;left:0;top:50%;border-top:2px solid #ac915e}
+.km-leaf{position:relative;padding:.45rem 0 .45rem 2rem;display:block}
+.km-leaf::after{content:"";position:absolute;inset:0 auto 0 0;border-left:2px solid #ac915e}
+.km-leaf:first-child::after{top:50%}
+.km-leaf:last-child::after{bottom:50%}
+.km-leaf button{display:block;width:100%;text-align:left;padding:1rem;overflow-wrap:anywhere}
+.km-leaf button:hover{border-color:var(--accent)}
+.km-leaf small{display:block;color:var(--text-muted);margin-bottom:.35rem}
+@media(max-width:650px){#km-graph{display:block;padding:.7rem}.km-branches{padding-left:1rem}.km-branches::before{display:none}.km-leaf:first-child::after{top:0}.km-leaf{padding-left:1rem}.km-leaf::before{width:1rem}}
 </style>
 </head>
 
@@ -507,11 +558,16 @@ body {
 <main id="main-content">
 
 <section class="hero">
-  <p class="hero-eyebrow">Knowledge · Reflection · Community</p>
+  <p class="hero-eyebrow">Faith · Human Nature · Civilization · Technology</p>
   <h1 style="font-family:'Playfair Display',Georgia,serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:600; letter-spacing:-0.02em; color:var(--text); margin:0.4rem 0 0.8rem; line-height:1.15;">Yasir Bilgin</h1>
-  <p class="hero-sub">Writings, reflections, and community resources in one place.</p>
+  <p class="hero-sub">What changes in how we live when we understand something more deeply? I follow that question from the study of faith and human nature to the design of complex systems.</p>
 </section>
 
+<div class="search-wrap" id="reader-settings" hidden>
+<div id="resume-reading" hidden></div>
+<label><input type="checkbox" id="remember-reading"> Remember my last reading position on this browser</label>
+<span id="reading-notice" role="status"></span>
+</div>
 <!-- SEARCH -->
 <div class="search-wrap">
   <div class="search-box-container">
@@ -521,7 +577,7 @@ body {
         class="search-input"
         id="searchInput"
         type="text"
-        placeholder="Search all content on yasirbilgin.com…"
+        placeholder="Search titles, keywords and summaries…"
         autocomplete="off"
         spellcheck="false"
       />
@@ -530,10 +586,33 @@ body {
         Search
       </button>
     </div>
+    <label style="display:block;margin-top:.8rem;font-size:.9rem;cursor:pointer"><input type="checkbox" id="fullText"> Search article text <small>(~2 MB)</small></label>
     <div class="search-results" id="searchResults" role="status" aria-live="polite" aria-atomic="false"></div>
   </div>
 </div>
 
+<section class="section-wrap selected">
+<div class="section-header"><h2 class="section-label">Signature Works</h2><div class="section-line"></div></div>
+<div class="shelf">
+<a class="work" href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">
+<small>01 &nbsp; / &nbsp; Qur’anic studies · Türkçe</small>
+<h3 lang="tr">Kur’an İlimleri Atlası</h3>
+<p>Explore 49 surahs through 40 fields of study, from recitation to reflection.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">
+<small>02 &nbsp; / &nbsp; Technology · English</small>
+<h3 lang="en">Atlas of Potential Breakthroughs</h3>
+<p>Which discoveries have put new ideas within reach? Explore 150 possibilities across 15 fields.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/universal-principles/universal-principles.html">
+<small>03 &nbsp; / &nbsp; Learning · English</small>
+<h3 lang="en">100 Universal Principles</h3>
+<p>Trace recurring ideas across disciplines through a collection drawn from over 1,620 book summaries.</p><small>Explore ↗</small></a></div>
+</section>
+<section class="section-wrap selected">
+<div class="section-header"><h2 class="section-label">Explore by Question</h2><div class="section-line"></div></div>
+<a class="inquiry" href="/spirit/moral-psychology/worship-ego-nearness.html">When does worship become a performance?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/ahlak-and-virtue/noble-character.html">How can I learn to notice goodness in others?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">How does knowledge become wisdom?<span aria-hidden="true">→</span></a>
+</section>
 <!-- RECENTLY PUBLISHED -->
 <div class="section-wrap" style="padding-top: 1.5rem; padding-bottom: 0;">
   <div class="section-header">
@@ -548,13 +627,48 @@ body {
   </div>
 </div>
 
+<section class="section-wrap selected" id="reading-paths">
+<div class="section-header"><h2 class="section-label">Reading Paths</h2><div class="section-line"></div></div>
+<div class="reading-grid">
+<div><h3>From knowledge to wisdom</h3>
+<p>Start with a principle, test it in a decision, then reflect on what changed.</p>
+<ol><li><a href="/atlas/universal-principles/universal-principles.html">100 Universal Principles</a></li>
+<li><a href="/atlas/mental-models/reality-wisdom-loop.html">The Reality–Wisdom Loop</a></li>
+<li><a href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">Āfāq–Enfüs Wisdom Formation Model</a></li></ol></div>
+<div><h3>From intention to character</h3>
+<p>Examine your motives, notice virtue in others, then review your day.</p>
+<ol><li><a href="/spirit/moral-psychology/worship-ego-nearness.html">Worship, Ego, and Spiritual Nearness</a></li>
+<li><a href="/spirit/ahlak-and-virtue/noble-character.html">Noble Character — A Field Guide</a></li>
+<li><a href="/spirit/moral-psychology/muhasebe.html">Daily Muhasebe / Günlük Muhasebe</a></li></ol></div>
+</div>
+</section>
+<section class="section-wrap selected" id="knowledge-map" hidden>
+  <div class="section-header"><h2 class="section-label">Knowledge Map</h2><div class="section-line"></div></div>
+  <p>Choose a starting point. Follow a connection to see what two articles share.</p>
+  <div class="km-controls">
+    <label>Section<select id="km-section"><option value="">All sections</option></select></label>
+    <label>Starting article<select id="km-article"></select></label>
+    <button id="km-back" type="button" disabled>← Back</button>
+  </div>
+  <div id="km-graph" aria-live="polite"></div>
+</section>
 <!-- BROWSE SECTIONS -->
 <div class="section-wrap" style="padding-top: 1.5rem;">
   <div class="section-header">
     <h2 class="section-label">Browse all sections</h2>
     <div class="section-line"></div>
   </div>
-  <div class="grid" id="cardGrid"></div>
+  <div class="grid" id="cardGrid">
+<a class="card" href="/arts/"><div class="card-icon" aria-hidden="true">🎨</div><div class="card-name">Arts</div><div class="card-desc">Calligraphy, music, culinary arts, and design</div><div class="card-url">yasirbilgin.com/arts</div></a>
+<a class="card" href="/atlas/"><div class="card-icon" aria-hidden="true">🌐</div><div class="card-name">Atlas</div><div class="card-desc">Universal knowledge, big questions, science and reality</div><div class="card-url">yasirbilgin.com/atlas</div></a>
+<a class="card" href="/civilization/"><div class="card-icon" aria-hidden="true">🏛️</div><div class="card-name">Civilization</div><div class="card-desc">Cultures, geopolitics, travels, and the lifecycle of societies</div><div class="card-url">yasirbilgin.com/civilization</div></a>
+<a class="card" href="/faith/"><div class="card-icon" aria-hidden="true">🕌</div><div class="card-name">Faith</div><div class="card-desc">Islamic disciplines, Qur’an, comparative religion, and intellectual history</div><div class="card-url">yasirbilgin.com/faith</div></a>
+<a class="card" href="/hizmet/"><div class="card-icon" aria-hidden="true">🤝</div><div class="card-name">Hizmet</div><div class="card-desc">Vision, resources, and toolbox for the Hizmet movement</div><div class="card-url">yasirbilgin.com/hizmet</div></a>
+<a class="card" href="/learning/"><div class="card-icon" aria-hidden="true">📖</div><div class="card-name">Learning</div><div class="card-desc">Languages — Arabic, Japanese, and world language studies</div><div class="card-url">yasirbilgin.com/learning</div></a>
+<a class="card" href="/life/"><div class="card-icon" aria-hidden="true">🧠</div><div class="card-name">Life</div><div class="card-desc">Personality, wellbeing, MBTI, and Ramadan guides</div><div class="card-url">yasirbilgin.com/life</div></a>
+<a class="card" href="/spirit/"><div class="card-icon" aria-hidden="true">🤲</div><div class="card-name">Spirit</div><div class="card-desc">Spirituality, Sufism, virtue, and inner transformation</div><div class="card-url">yasirbilgin.com/spirit</div></a>
+<a class="card" href="/tech/"><div class="card-icon" aria-hidden="true">🖥️</div><div class="card-name">Tech</div><div class="card-desc">DevOps, AI &amp; LLMs, SRE, and platform engineering</div><div class="card-url">yasirbilgin.com/tech</div></a>
+</div>
 </div>
 
 <!-- REFERENCES & TOOLS -->
@@ -563,7 +677,19 @@ body {
     <h2 class="section-label">References &amp; Tools</h2>
     <div class="section-line"></div>
   </div>
-  <div class="ref-grid" id="refGrid"></div>
+  <div class="ref-grid" id="refGrid">
+<a class="ref-btn" href="https://medium.com/@yasirbil" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>📰 Medium Articles ↗</a>
+<a class="ref-btn" href="/atlas/global-history/global-history.html"><span class="ref-btn-dot"></span>🌍 Global History</a>
+<a class="ref-btn" href="/atlas/universal-principles/universal-principles.html"><span class="ref-btn-dot"></span>💡 Universal Principles</a>
+<a class="ref-btn" href="/atlas/reference-guides/essential-books.html"><span class="ref-btn-dot"></span>📚 Essential Books</a>
+<a class="ref-btn" href="/faith/islamic-studies/essential-books--islam.html"><span class="ref-btn-dot"></span>🕌 Essential Books — Islam</a>
+<a class="ref-btn" href="/faith/islamic-studies/madrasa-books.html"><span class="ref-btn-dot"></span>🎓 Madrasa Books</a>
+<a class="ref-btn" href="/atlas/reference-guides/500-facts.html"><span class="ref-btn-dot"></span>🔢 500 Facts</a>
+<a class="ref-btn" href="https://mailchi.mp/939b3b8716af/ktphane" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>📄 CRISD Papers ↗</a>
+<a class="ref-btn" href="https://usul.ai/" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>🔗 Usul.ai ↗</a>
+<a class="ref-btn" href="https://openalex.org/works" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>🔗 OpenAlex Works ↗</a>
+<a class="ref-btn" href="https://signals.yasirbilgin.com/" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>🌐 World Signals ↗</a>
+</div>
 </div>
 
 </main>
@@ -573,114 +699,6 @@ body {
 </footer>
 
 <script>
-const BASE = 'https://yasirbilgin.com';
-
-const SECTIONS = [
-  {
-    icon: '🎨',
-    name: 'Arts',
-    desc: 'Calligraphy, music, culinary arts, and design',
-    url: BASE + '/arts/',
-    display: 'yasirbilgin.com/arts'
-  },
-  {
-    icon: '🌐',
-    name: 'Atlas',
-    desc: 'Universal knowledge, big questions, science and reality',
-    url: BASE + '/atlas/',
-    display: 'yasirbilgin.com/atlas'
-  },
-  {
-    icon: '🏛️',
-    name: 'Civilization',
-    desc: 'Cultures, geopolitics, travels, and the lifecycle of societies',
-    url: BASE + '/civilization/',
-    display: 'yasirbilgin.com/civilization'
-  },
-  {
-    icon: '🕌',
-    name: 'Faith',
-    desc: 'Islamic disciplines, Qur\'an, comparative religion, and intellectual history',
-    url: BASE + '/faith/',
-    display: 'yasirbilgin.com/faith'
-  },
-  {
-    icon: '🤝',
-    name: 'Hizmet',
-    desc: 'Vision, resources, and toolbox for the Hizmet movement',
-    url: BASE + '/hizmet/',
-    display: 'yasirbilgin.com/hizmet'
-  },
-  {
-    icon: '📖',
-    name: 'Learning',
-    desc: 'Languages — Arabic, Japanese, and world language studies',
-    url: BASE + '/learning/',
-    display: 'yasirbilgin.com/learning'
-  },
-  {
-    icon: '🧠',
-    name: 'Life',
-    desc: 'Personality, wellbeing, MBTI, and Ramadan guides',
-    url: BASE + '/life/',
-    display: 'yasirbilgin.com/life'
-  },
-  {
-    icon: '🤲',
-    name: 'Spirit',
-    desc: 'Spirituality, Sufism, virtue, and inner transformation',
-    url: BASE + '/spirit/',
-    display: 'yasirbilgin.com/spirit'
-  },
-  {
-    icon: '🖥️',
-    name: 'Tech',
-    desc: 'DevOps, AI & LLMs, SRE, and platform engineering',
-    url: BASE + '/tech/',
-    display: 'yasirbilgin.com/tech'
-  },
-];
-
-const REFERENCES = [
-  { icon: '📰', name: 'Medium Articles',           url: 'https://medium.com/@yasirbil',                                                           external: true  },
-  { icon: '🌍', name: 'Global History',            url: BASE + '/atlas/global-history/global-history.html',                    external: false },
-  { icon: '💡', name: 'Universal Principles',      url: BASE + '/atlas/universal-principles/universal-principles.html',              external: false },
-  { icon: '📚', name: 'Essential Books',           url: BASE + '/atlas/reference-guides/essential-books.html',                   external: false },
-  { icon: '🕌', name: 'Essential Books — Islam',   url: BASE + '/faith/islamic-studies/essential-books--islam.html',                              external: false },
-  { icon: '🎓', name: 'Madrasa Books',             url: BASE + '/faith/islamic-studies/madrasa-books.html',                                       external: false },
-  { icon: '🔢', name: '500 Facts',                 url: BASE + '/atlas/reference-guides/500-facts.html',                         external: false },
-  { icon: '📄', name: 'CRISD Papers',              url: 'https://mailchi.mp/939b3b8716af/ktphane',                                                external: true  },
-  { icon: '🔗', name: 'Usul.ai',                   url: 'https://usul.ai/',                                                                       external: true  },
-  { icon: '🔗', name: 'OpenAlex Works',            url: 'https://openalex.org/works',                                                             external: true  },
-  { icon: '🌐', name: 'World Signals',             url: 'https://signals.yasirbilgin.com/',                                                        external: true  },
-];
-
-// Render section cards
-const grid = document.getElementById('cardGrid');
-SECTIONS.forEach(s => {
-  const a = document.createElement('a');
-  a.className = 'card';
-  a.href = s.url;
-  a.innerHTML = `
-    <div class="card-icon">${s.icon}</div>
-    <div class="card-name">${s.name}</div>
-    <div class="card-desc">${s.desc}</div>
-    <div class="card-url">${s.display}</div>
-  `;
-  grid.appendChild(a);
-});
-
-// Render reference pills
-const refGrid = document.getElementById('refGrid');
-REFERENCES.forEach(r => {
-  const a = document.createElement('a');
-  a.className = 'ref-btn';
-  a.href = r.url;
-  if (r.external) a.target = '_blank';
-  a.innerHTML = `<span class="ref-btn-dot"></span>${r.icon} ${r.name}${r.external ? ' ↗' : ''}`;
-  refGrid.appendChild(a);
-});
-
 // ── Sitemap-powered live search ──────────────────────────────────────────────
 
 const searchInput   = document.getElementById('searchInput');
@@ -733,6 +751,7 @@ async function loadSitemap() {
         url:        a.url,
         title:      a.title,
         breadcrumb: [a.section, a.subsec].filter(Boolean).join(' › '),
+        desc:       a.desc || '',
         tags:       a.tags || [],
       }));
     } else {
@@ -755,9 +774,15 @@ async function loadSitemap() {
 }
 
 function highlight(text, query) {
-  if (!query) return text;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+  const terms = foldSearch(query).split(' ').filter(Boolean);
+  const words = new Set(terms);
+  for (const group of concepts) {
+    if (group.some(t => words.has(t))) group.forEach(t => words.add(t));
+  }
+  return cleanText(text).split(/([\p{L}\p{M}\p{N}’'ʾʿ]+)/gu).map((part,index) => {
+    const safe = escapeText(part);
+    return index%2 && words.has(foldSearch(part)) ? '<mark>'+safe+'</mark>' : safe;
+  }).join('');
 }
 
 function foldSearch(value) {
@@ -765,14 +790,90 @@ function foldSearch(value) {
     .replace(/ı/g, 'i').replace(/['’‘`ʿʾ]/g, '').replace(/[-\s]+/g, ' ').trim();
 }
 
-function runSearch(q) {
+function cleanText(value) {
+  return String(value || '').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+}
+function escapeText(value) {
+  return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+const concepts = [
+  ['quran','kuran','koran'], ['hadis','hadith'], ['sufism','tasavvuf'],
+  ['prayer','namaz'], ['wisdom','hikmet'], ['civilization','medeniyet'],
+  ['spirituality','maneviyat'], ['psychology','psikoloji']
+];
+function rankPages(pages, term) {
+  const words = [...new Set(term.split(' '))];
+  const groups = words.map(word => [word, ...(concepts.find(g => g.includes(word)) || []).filter(w => w !== word)]);
+  return pages.map(page => {
+    const title = foldSearch(cleanText(page.title));
+    const tags = page.tags.map(t => foldSearch(cleanText(t)));
+    const summary = foldSearch(cleanText(page.desc));
+    let score = title === term ? 10000 : title.includes(term) ? 500 : 0;
+    for (const group of groups) {
+      let best = 0;
+      for (const word of group) {
+        const points = title.includes(word) ? 90 : tags.some(t => t.includes(word)) ? 55 :
+          word.length >= 3 && summary.includes(word) ? 20 : 0;
+        best = Math.max(best, word === group[0] ? points : points / 2);
+      }
+      if (!best) return null;
+      score += best;
+    }
+    return {page,score};
+  }).filter(Boolean).sort((a,b) => b.score-a.score).map(hit => hit.page);
+}
+
+let bodies, pendingBodies, searchGeneration = 0;
+function loadBodies() {
+  if (!pendingBodies) pendingBodies = Promise.all([0,1,2,3].map(async n => {
+    const response = await fetch('/assets/body-' + n + '.json.gz?v=1');
+    if (!response.ok) throw Error('Index unavailable');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const stream = new Blob([bytes]).stream();
+    return new Response(bytes[0] === 31 && bytes[1] === 139 ?
+      stream.pipeThrough(new DecompressionStream('gzip')) : stream).json();
+  })).then(parts => {
+    bodies = new Map(Object.entries(Object.assign({}, ...parts)).map(([url, raw]) =>
+      [url, {raw, folded:foldSearch(raw)}]));
+  }).catch(error => { pendingBodies = null; throw error; });
+  return pendingBodies;
+}
+function bodyMatches(pages, term, existing) {
+  const seen = new Set(existing.map(p => p.url));
+  const words = term.split(' ').sort((a,b)=>b.length-a.length);
+  const exact = [], other = [];
+  for (const page of pages) {
+    const body = bodies.get(page.url);
+    if (!body || seen.has(page.url) || !words.every(w => body.folded.includes(w))) continue;
+    const phrase = body.folded.indexOf(term);
+    const pos = phrase >= 0 ? phrase : body.folded.indexOf(words[0]);
+    // Fold only the prefix up to the match to account for removed punctuation.
+    let offset = pos;
+    while (offset < body.raw.length) {
+      const gap = pos - foldSearch(body.raw.slice(0,offset)).length;
+      if (gap < 24) break;
+      offset += gap;
+    }
+    const start=Math.max(0,offset-65);
+    const desc=(start?'…':'') + body.raw.slice(start,start+240) + (start+240<body.raw.length?'…':'');
+    (phrase >= 0 ? exact : other).push({...page,desc});
+  }
+  return exact.concat(other);
+}
+function runSearch(q, failed=false) {
+  const generation = ++searchGeneration;
+  const full = typeof fullToggle !== 'undefined' && fullToggle.checked;
   const term = foldSearch(q);
   const url = new URL(location.href);
+  if (full) url.searchParams.set('full','1');
+  else url.searchParams.delete('full');
   if (q) url.searchParams.set('q', q);
   else url.searchParams.delete('q');
-  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  if (/^https?:$/.test(url.protocol) && url.href !== location.href) {
+    history.replaceState(history.state, '', url);
+  }
   if (!term) {
-    searchResults.classList.remove('visible');
+    ++searchGeneration; searchResults.classList.remove('visible');
     searchResults.innerHTML = '';
     return;
   }
@@ -782,37 +883,51 @@ function runSearch(q) {
     return;
   }
 
-  const results = sitemapPages.filter(p =>
-    foldSearch(p.title).includes(term) || p.tags.some(t => foldSearch(t).includes(term))
-  );
-  const matches = results.slice(0, 12);
+  const matches = rankPages(sitemapPages, term);
+  let notice = '';
+  if (full && term.length < 3) notice = ' Enter at least 3 characters to search article text.';
+  else if (full && failed) notice = ' Article text unavailable. Press Search to retry.';
+  else if (full && !bodies) {
+    notice = ' Searching article text…';
+    loadBodies().then(() => {
+      if (generation === searchGeneration) runSearch(q);
+    }, () => {
+      if (generation === searchGeneration) runSearch(q,true);
+    });
+  } else if (full) matches.push(...bodyMatches(sitemapPages,term,matches));
+  searchResults.scrollTop = 0;
 
   searchResults.classList.add('visible');
 
   if (!matches.length) {
-    searchResults.innerHTML = '<span class="search-status">No pages found.</span>';
+    searchResults.innerHTML = `<span class="search-status">${notice || "No results. Try fewer words or a related term."}</span>`;
     return;
   }
 
-  const countMsg = results.length > 12 ? `Showing 12 of ${results.length} results.` : matches.length === 1 ? '1 result found.' : `${matches.length} results found.`;
+  const countMsg = matches.length === 1 ? '1 result found.' : `${matches.length} results found.`;
   searchResults.innerHTML =
-    `<span class="search-status">${countMsg}</span>` +
+    `<span class="search-status">${countMsg}${notice}</span>` +
     matches.map(p => {
       const tagPills = p.tags.length
         ? `<span class="result-tags">${p.tags.map(t => `<span class="result-tag">${highlight(t, q)}</span>`).join('')}</span>`
         : '';
       return `
-    <a class="search-result-item" href="${p.url}">
+    <a class="search-result-item" href="${escapeText(p.url)}">
       <span class="result-title">${highlight(p.title, q)}</span>
       <span class="result-path">${highlight(p.breadcrumb, q)}</span>
+      ${p.desc ? `<span class="result-summary">${highlight(p.desc, q)}</span>` : ''}
       ${tagPills}
     </a>`;
     }).join('');
 }
 
 let debounceTimer;
+const fullToggle = document.getElementById('fullText');
+fullToggle.checked = new URLSearchParams(location.search).get('full') === '1';
+fullToggle.addEventListener('change',()=>{ clearTimeout(debounceTimer); runSearch(searchInput.value.trim()); });
 searchInput.addEventListener('input', function() {
   clearTimeout(debounceTimer);
+  ++searchGeneration;
   const q = this.value.trim();
   if (!q) return runSearch('');
   debounceTimer = setTimeout(() => runSearch(q), 180);
@@ -821,7 +936,7 @@ searchInput.addEventListener('input', function() {
 searchBtn.addEventListener('click', () => runSearch(searchInput.value.trim()));
 searchInput.addEventListener('keydown', function(e) {
   if (e.key === 'Enter')  runSearch(this.value.trim());
-  if (e.key === 'Escape') { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
+  if (e.key === 'Escape') { clearTimeout(debounceTimer); ++searchGeneration; searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
   if (e.key === 'ArrowDown') {
     e.preventDefault();
     const first = searchResults.querySelector('.search-result-item');
@@ -835,12 +950,13 @@ searchResults.addEventListener('keydown', function(e) {
   const idx   = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown')  { e.preventDefault(); items[Math.min(idx + 1, items.length - 1)]?.focus(); }
   if (e.key === 'ArrowUp')    { e.preventDefault(); idx > 0 ? items[idx - 1].focus() : searchInput.focus(); }
-  if (e.key === 'Escape')     { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; searchInput.focus(); }
+  if (e.key === 'Escape')     { ++searchGeneration; searchResults.classList.remove('visible'); searchResults.innerHTML = ''; searchInput.focus(); }
 });
 
 document.addEventListener('click', function(e) {
   if (!e.target.closest('.search-box-container')) {
-    searchResults.classList.remove('visible');
+    clearTimeout(debounceTimer);
+    ++searchGeneration; searchResults.classList.remove('visible');
   }
 });
 
