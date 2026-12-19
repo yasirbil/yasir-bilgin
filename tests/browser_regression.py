@@ -40,7 +40,17 @@ with sync_playwright() as pw:
     page.locator('.search-result-item').nth(12).wait_for(state='attached')
     assert urlsplit(page.url).query == 'q=a'
     page.goto(base+atlas)
+    assert page.locator('.view').count()==1
+    assert page.locator('.panel').count()==40
+    page.locator('#atlas-search summary').click()
+    page.fill('#atlas-term','mulk mekki')
+    page.press('#atlas-term','Enter')
+    page.locator('#atlas-hits a[href="#s67-0"]').click()
+    assert page.input_value('#surepick')=='s67'
+    page.locator('.src-tab').click()
+    page.locator('#vk').wait_for()
     page.select_option('#surepick','s67')
+    assert page.locator('.view').count()==1
     assert page.url.endswith('#sure-s67')
     page.locator('#vs67 a[href="#s67-0"]').click()
     page.locator('#s67-0').wait_for()

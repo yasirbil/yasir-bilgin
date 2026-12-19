@@ -38,7 +38,7 @@ for (const id of ['s67','f','i']){
   for(const key of [id,view.id,panelId]) assert(atlas.includes('id="'+key+'"'),key);
   const panel={closest:()=>view,classList:{contains:()=>true,add(){}}};
   const elements={surepick:picker,[panelId]:panel,[id]:radio};
-  const context={document:{getElementById:key=>elements[key]},window:{innerWidth:1200},Event,location:{protocol:'about:'}};
+  const context={activateView:key=>assert.equal(key,id),document:{getElementById:key=>elements[key]},window:{innerWidth:1200},Event,location:{protocol:'about:'}};
   vm.runInNewContext(atlas.slice(atlas.indexOf('function showPanel('),atlas.indexOf("document.addEventListener('click'",atlas.indexOf('function showPanel('))),context);
   assert(context.showPanel(panelId,true));
   assert.equal(picker.value,id);
@@ -62,3 +62,12 @@ for(const route of tools.routes){
   }
 }
 console.log('Reading paths and related articles passed');
+
+const panels=new Set([...atlas.matchAll(/class="panel" id="([^"]+)"/g)].map(m=>m[1]));
+assert.equal(panels.size,1960);
+assert.equal((atlas.match(/<template id="store-/g)||[]).length,50);
+for(const {value} of picker.options){
+  if(!value) continue;
+  for(let k=0;k<40;k++)assert(panels.has(value+(value.startsWith('s')?'-':'')+k));
+}
+console.log('All 1960 atlas panel IDs present');
