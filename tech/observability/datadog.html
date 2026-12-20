@@ -201,6 +201,7 @@ tr:last-child td{border-bottom:none}
 <nav>
   <span class="nav-logo">▪ DATADOG</span>
   <a href="#quickstart">Start here</a>
+  <a href="#trace-search">Trace search</a>
   <a href="#best-practices">Best practices</a>
   <a href="#overview">Overview</a>
   <a href="#architecture">Architecture</a>
@@ -252,6 +253,17 @@ tr:last-child td{border-bottom:none}
     <li><strong>Verify recovery.</strong> After a fix, compare p95, errors and successful checkouts at similar traffic levels. A faster response means little if more customers now receive an error.</li>
   </ol>
   <p>Starting with an empty account? Begin with the <a href="#agent">Agent setup</a>, then check that a test request produces a trace before trying this exercise.</p>
+</section>
+<section id="trace-search" class="dd-intro">
+  <div class="sec-tag">Worked example · Checkout</div>
+  <h2>How to search traces in Datadog APM</h2>
+  <p>In <a href="https://docs.datadoghq.com/tracing/trace_explorer/search/">Trace Explorer</a>, choose a time window that covers the rollout. Replace the sample service and environment below with the values your application reports.</p>
+  <ol>
+    <li><code>service:checkout env:prod</code> finds production checkout spans. Select the same request resource for both releases so a slow payment submission is never compared with a fast cart lookup.</li>
+    <li><code>service:checkout env:prod version:2.4.1</code> narrows the search to the new release. Open a second view with <code>version:2.4.0</code> for the previous release. If either view is empty, remove the version filter and inspect the tags on a matching span.</li>
+    <li>Open a slow trace and follow the payment calls. Three consecutive 500 ms calls account for 1.5 seconds of a 1.8 second request. Three overlapping calls may account for only 500 ms. Check the timeline before adding durations.</li>
+  </ol>
+  <p>If retries appear in both releases, compare the first payment attempt in each. A slow first attempt points toward the dependency. A change in the gap between attempts points toward the client’s retry policy. Confirm the pattern across several requests before changing either.</p>
 </section>
 <section id="best-practices" class="dd-intro">
   <div class="sec-tag">Production checklist</div>

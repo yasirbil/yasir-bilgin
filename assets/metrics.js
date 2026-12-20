@@ -99,11 +99,12 @@
   function dock(){ settings.hidden=false; end.append(host); }
   dock();
   if(staff || privacy || allowed==='no')stop();else start();
+  if(entering){show();host.scrollIntoView?.({block:'center'})}
   if(!allowed && !privacy && !staff){
     const first=slot ? guide : guide?.firstElementChild || document.querySelector('body > main');
     if(first){first.before(host);settings.hidden=true}
     show();
-  }else if(entering)show();
+  }else if(entering){show();host.scrollIntoView?.({block:'center'})}
   window.addEventListener('storage',e=>{
     if(e.key!==key && e.key!==internal && e.key!==null)return;
     staff=get(internal)==='yes';allowed=get(key);panel.hidden=true;dock();
