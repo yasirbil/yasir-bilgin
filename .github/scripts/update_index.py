@@ -116,9 +116,10 @@ for e in entries:
     )
 for section in SECTION_NAMES:
     sitemap_lines.append(f'  <url><loc>https://yasirbilgin.com/{section}/</loc></url>')
+sitemap_lines.append('  <url><loc>https://yasirbilgin.com/articles/</loc></url>')
 sitemap_lines.append('</urlset>')
 (root / 'sitemap.xml').write_text('\n'.join(sitemap_lines) + '\n')
-print(f'sitemap.xml: {len(entries)+1+len(SECTION_NAMES)} URLs')
+print(f'sitemap.xml: {len(entries)+2+len(SECTION_NAMES)} URLs')
 
 # Bump service worker cache version so browsers discard the old cached search-index.json
 sw = root / 'sw.js'
@@ -133,3 +134,5 @@ if m:
 # Keep social metadata ready for crawlers on every catalog rebuild.
 import subprocess
 subprocess.run([sys.executable, str(root/'scripts/share_cards.py')], check=True)
+
+subprocess.run([sys.executable, str(root/'scripts/archive.py')], check=True)
