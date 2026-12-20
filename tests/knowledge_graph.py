@@ -53,3 +53,45 @@ with sync_playwright() as pw:
         page.keyboard.press('Escape')
         page.wait_for_function('!document.fullscreenElement && !document.documentElement.classList.contains("yb-focus")')
     browser.close()
+
+# The studio must work with third party requests blocked.
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(channel='chrome' if not os.getenv('CHROME') else None, executable_path=os.getenv('CHROME') or None)
+    page=browser.new_page(service_workers='block')
+    page.route('**/*',local)
+    page.set_default_timeout(8000)
+    page.on('pageerror',lambda e:print('Studio error',e))
+    page.goto(base+'arts/islamic-arts/calligraphy-generator.html')
+    page.wait_for_selector('#lv-art svg')
+    for i,font in enumerate(['amiri','arefruqaa','reemkufi']):
+        page.set_viewport_size({'width':[375,768,1280][i],'height':900})
+        page.select_option('#lv-theme',['blue','ivory','wine'][i])
+        page.select_option('#lv-format',['1500','800','1000'][i])
+        page.select_option('#lv-font',font)
+        page.fill('#text-input','بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\nالحمد لله')
+        page.wait_for_selector('#lv-art text[font-family^="lv'+font+'"]')
+        assert page.locator('#lv-art text').count()==2
+        assert page.locator('#levha').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        assert page.locator('#lv-art svg').evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{
+            const b=t.getBBox();return b.width>0&&b.x>0&&b.x+b.width<s.viewBox.baseVal.width&&b.y>0&&b.y+b.height<1000
+        })""")
+        for kind in ('png','svg','pdf'):
+            with page.expect_download() as ev:
+                page.click('[data-kind="'+kind+'"]')
+            d=ev.value
+            data=d.path().read_bytes()
+            assert len(data)>5000 and d.suggested_filename.endswith(font+'.'+kind)
+            if kind=='svg':
+                import xml.etree.ElementTree as ET
+                ET.fromstring(data)
+                assert b'data:font/ttf;base64,' in data and 'الحمد لله'.encode() in data
+            elif kind=='png':
+                assert data.startswith(b'\x89PNG') and int.from_bytes(data[20:24],'big')==2000
+            else:
+                assert data.startswith(b'%PDF') and data.endswith(b'%%EOF\n')
+                pos=int(data.split(b'startxref\n')[-1].splitlines()[0])
+                assert data[pos:pos+4]==b'xref'
+    page.locator('#style-chips .chip').first.click()
+    page.click('#gen-btn')
+    assert 'الحمد لله' in page.inner_text('#result-body')
+    browser.close()
