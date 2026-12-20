@@ -104,6 +104,16 @@ with sync_playwright() as pw:
         with page.expect_download() as ev:
             page.click('[data-kind="png"]')
         assert ev.value.path().stat().st_size>5000
+    original=page.input_value('#text-input')
+    page.click('#open-texts')
+    page.locator('#text-groups button').nth(1).click()
+    assert page.locator('#text-options button').count()==99
+    page.fill('#text-search','94:6')
+    page.locator('#text-options button').click()
+    assert page.input_value('#text-input')=='إن مع العسر يسرا'
+    assert page.locator('#lv-art text').first.text_content()=='إن مع العسر يسرا'
+    page.click('#text-undo')
+    assert page.input_value('#text-input')==original
     page.locator('#style-chips .chip').first.click()
     page.click('#gen-btn')
     assert 'الحمد لله' in page.inner_text('#result-body')

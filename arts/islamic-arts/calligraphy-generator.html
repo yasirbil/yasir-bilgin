@@ -634,8 +634,8 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/levha/studio.css?v=12a">
-<script defer src="/assets/levha/studio.js?v=12a"></script>
+<link rel="stylesheet" href="/assets/levha/studio.css?v=13a">
+<script defer src="/assets/levha/studio.js?v=13a"></script>
 </head>
 <body>
 <main id="main-content">
@@ -663,6 +663,13 @@
         <span class="section-label">Text / Verse</span>
         <span class="section-hint">Required</span>
       </div>
+      <details id="texts">
+        <summary>Text library · Choose Arabic text</summary>
+        <input id="text-search" type="search" dir="auto" aria-label="Search all texts" placeholder="Search all texts · رحمن, Rahman, 94:6…">
+        <div id="text-groups" role="group" aria-label="Text categories"></div>
+        <div id="text-options"></div>
+      </details>
+      <button type="button" hidden id="text-undo">Restore previous text</button>
       <div class="text-area-wrap">
         <textarea aria-label="Text or verse" id="text-input" rows="2" placeholder="أدخل النص العربي — Qur'an verse, hadith, name, or phrase…" dir="rtl"></textarea>
       </div>
@@ -672,7 +679,7 @@
     <hr class="divider">
 
     <section id="levha" aria-label="Print studio">
-      <div class="lv-head"><strong>Live preview</strong><a href="#levha-designs">Browse 12 designs ↓</a><a href="#prompt-builder">AI prompt builder ↓</a></div>
+      <div class="lv-head"><strong>Live preview</strong><a href="#texts" id="open-texts">Text library ↑</a><a href="#levha-designs">Browse 12 designs ↓</a><a href="#prompt-builder">AI prompt builder ↓</a></div>
       <div id="lv-art" role="img" aria-label="Arabic lettering preview"></div>
       <div id="levha-designs"><strong>12 designs</strong><p>Select a frame to apply it to your text.</p></div>
       <div class="lv-bar">

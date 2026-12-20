@@ -33,3 +33,13 @@
 
 #levha-designs{scroll-margin-top:110px}
 #levha-designs .lv-designs{margin-top:1rem}
+#texts,#text-input{scroll-margin-top:110px}
+#texts{margin:0 0 14px;background:#fff9eb;border:1px solid #cbb888;border-radius:8px;color:#153e37;padding:10px}
+#texts summary{cursor:pointer;font:600 16px/1.6 Georgia,serif}
+#text-search{width:100%;font:16px system-ui;padding:9px;margin:10px 0;color:#153e37;background:white;border:1px solid #ad9156;border-radius:5px}
+#text-groups{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+#texts button,#text-undo{background:#fffdf7;border:1px solid #d8c8a7;color:#46361d;cursor:pointer;padding:7px;border-radius:6px;font:13px/1.4 system-ui;min-height:42px}
+#text-undo{margin-bottom:10px}
+#texts button[aria-pressed=true],#texts button:hover{background:#153e37;color:#fff4ce}
+#text-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:6px;max-height:260px;overflow:auto;padding:3px}
+#text-options span{display:block;font:24px/1.65 serif}

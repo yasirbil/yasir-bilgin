@@ -222,5 +222,54 @@
     }catch{status.textContent='Could not prepare the file. Check your connection and try again.'}
     finally{saving=false;lock()}
   };
+  function textLibrary(){
+    const names='الرحمن الرحيم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر الخالق البارئ المصور الغفار القهار الوهاب الرزاق الفتاح العليم القابض الباسط الخافض الرافع المعز المذل السميع البصير الحكم العدل اللطيف الخبير الحليم العظيم الغفور الشكور العلي الكبير الحفيظ المقيت الحسيب الجليل الكريم الرقيب المجيب الواسع الحكيم الودود المجيد الباعث الشهيد الحق الوكيل القوي المتين الولي الحميد المحصي المبدئ المعيد المحيي المميت الحي القيوم الواجد الماجد الواحد الأحد الصمد القادر المقتدر المقدم المؤخر الأول الآخر الظاهر الباطن الوالي المتعالي البر التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع الضار النافع النور الهادي البديع الباقي الوارث الرشيد الصبور'.split(' ');
+    const roman='Rahman Rahim Malik Quddus Salam Mumin Muhaymin Aziz Jabbar Mutakabbir Khaliq Bari Musawwir Ghaffar Qahhar Wahhab Razzaq Fattah Alim Qabid Basit Khafid Rafi Muizz Mudhill Sami Basir Hakam Adl Latif Khabir Halim Azim Ghafur Shakur Ali Kabir Hafiz Muqit Hasib Jalil Karim Raqib Mujib Wasi Hakim Wadud Majid Baith Shahid Haqq Wakil Qawiyy Matin Waliyy Hamid Muhsi Mubdi Muid Muhyi Mumit Hayy Qayyum Wajid Maajid Wahid Ahad Samad Qadir Muqtadir Muqaddim Muakhkhir Awwal Akhir Zahir Batin Wali Mutaali Barr Tawwab Muntaqim Afuww Rauf Malik-al-Mulk Dhul-Jalali-wal-Ikram Muqsit Jami Ghani Mughni Mani Darr Nafi Nur Hadi Badi Baqi Warith Rashid Sabur'.split(' ');
+    const groups={
+      'Remembrance':[['Bismillah','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'],['Allah','الله'],['Praise','الحمد لله'],['Glory','سبحان الله'],['Takbir','الله أكبر'],['Oneness','لا إله إلا الله']],
+      '99 Names':names.map((n,i)=>[(i+1)+' · '+roman[i],n.replaceAll('_',' ')]),
+      'Verses':[['Ease · 94:5','فإن مع العسر يسرا'],['Ease · 94:6','إن مع العسر يسرا'],['Unity · 112:1','قل هو الله أحد'],['Refuge · 112:2','الله الصمد'],['Mercy · 55:13','فبأي آلاء ربكما تكذبان'],['Hope · 93:5','ولسوف يعطيك ربك فترضى']],
+      'Prayers':[['Knowledge · 20:114 excerpt','رب زدني علما'],['Openness · 20:25–26 excerpt','رب اشرح لي صدري\nويسر لي أمري'],['Goodness · 2:201 excerpt','ربنا آتنا في الدنيا حسنة\nوفي الآخرة حسنة\nوقنا عذاب النار'],['Parents · 17:24 excerpt','رب ارحمهما كما ربياني صغيرا'],['Guidance · 1:6','اهدنا الصراط المستقيم']],
+      'Proverbs':[['Patience','الصبر مفتاح الفرج'],['Effort','من جد وجد'],['Learning','العلم نور'],['Time','الوقت كالسيف إن لم تقطعه قطعك'],['Friendship','الصديق وقت الضيق']]
+    };
+    const area=get('texts'), results=get('text-options'), search=get('text-search'), undo=get('text-undo');
+    let group='Remembrance', previous='';
+    function apply(value){
+      input.value=value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      get('result-panel').classList.remove('visible');
+      area.open=false;
+      input.focus({preventScroll:true});
+      input.scrollIntoView({block:'start'});
+    }
+    undo.onclick=()=>{undo.hidden=true;apply(previous)};
+    const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f\u0670\s·’'-]/g,'');
+    function list(){
+      const q=norm(search.value);
+      results.replaceChildren();
+      for(const [label,value] of q?Object.values(groups).flat():groups[group]){
+        if(q&&!norm(label+' '+value).includes(q))continue;
+        const btn=document.createElement('button'), ar=document.createElement('span');
+        btn.type='button';ar.dir='rtl';ar.lang='ar';ar.textContent=value;
+        btn.append(ar,label);
+        btn.onclick=()=>{previous=input.value;undo.hidden=!previous;apply(value)};
+        results.append(btn);
+      }
+      if(!results.childElementCount)results.textContent='No matches. Try Arabic or a verse number.';
+      results.scrollTop=0;
+      for(const b of get('text-groups').children)b.setAttribute('aria-pressed',String(!q&&b.textContent===group));
+    }
+    for(const name in groups){
+      const b=document.createElement('button');b.type='button';b.textContent=name;
+      b.onclick=()=>{group=name;search.value='';list()};
+      get('text-groups').append(b);
+    }
+    search.oninput=list;
+    input.addEventListener('input',e=>{if(e.isTrusted)undo.hidden=true});
+    list();
+  }
+  textLibrary();
+  get('open-texts').onclick=()=>{get('texts').open=true};
+  if(location.hash==='#texts')get('texts').open=true;
   render();
 })();
