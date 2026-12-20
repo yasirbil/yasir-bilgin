@@ -4,6 +4,10 @@
   const art=field('art'), status=field('status'), input=get('text-input');
   const buttons=[...get('levha').querySelectorAll('button[data-kind]')];
   const palette={
+    tulip:['#122b43','#fff2cf','#efc579'],reed:['#faf0da','#123d41','#ae792c'],
+    cordoba:['#f7e8ca','#562322','#83371f'],mosaic:['#122835','#faf0d7','#f7cc7b'],
+    iris:['#412344','#ffe7c4','#ffd28e'],garden:['#e1eddf','#173a37','#ad762b'],
+    konya:['#302821','#f8e6c9','#ffd18a'],knot:['#122938','#eafafa','#8ae0d4'],
     jade:['#103d35','#ffe8ac','#d9b772'], ivory:['#f8eed7','#39291c','#af7836'],
     blue:['#122f55','#fff2d9','#7bc5c4'], wine:['#571d2b','#fce6c3','#e4af76']
   };
@@ -29,7 +33,42 @@
     }
     return '<g transform="translate('+x+' '+y+') scale('+r/100+')" stroke-width="2">'+paths+'<circle r="21"/><circle r="9" fill="currentColor"/></g>';
   }
+  // Repeat a motif along each edge, leaving a clear central field for lettering.
+  const borders=new Map();
+  function ornament(w,h,theme){
+    const key=theme+w;
+    if(borders.has(key))return borders.get(key);
+    const [accent,detail,spacing,path,crown]=patterns[theme];
+    const rule=(p,t)=>'<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" stroke-width="'+t+'"/>';
+    let out=rule(14,3)+rule(23,1)+rule(75,2)+rule(82,4);
+    for(const [x,y,angle,len] of [[0,0,0,w],[w,0,90,h],[w,h,180,w],[0,h,270,h]]){
+      const n=Math.round((len-168)/spacing), pitch=(len-168)/n;
+      let band='';
+      for(let i=0;i<n;i++)band+='M'+(84+(i+.5)*pitch)+' 49 '+path+' ';
+      out+='<g transform="translate('+x+' '+y+') rotate('+angle+')"><path stroke-width="2" fill="'+detail+'" d="'+band+'"/>'+
+        '<g transform="translate(49 49)"><path fill="'+accent+'" d="M0 -33L10 -22H22V-10L33 0L22 10V22H10L0 33L-10 22H-22V10L-33 0L-22 -10V-22H-10Z"/><circle r="12" fill="'+detail+'"/></g></g>';
+    }
+    for(const side of [1,-1]){
+      out+='<g transform="translate('+w/2+' '+(side===1?137:h-137)+') scale(1 '+side+')" stroke-width="2.5">'+
+        '<path d="M-282 0H-122L-102 -14H102L122 0H282M-215 8H-120L-100 24H100L120 8H215"/>'+
+        '<path fill="'+detail+'" d="'+crown+'"/><circle r="6" fill="currentColor"/></g>';
+    }
+    borders.set(key,out);
+    return out;
+  }
+  // Band paths use relative coordinates from each tile's center.
+  const patterns={
+    tulip:['#b94345','#9e343a',56,'m-21 16q-1 -19 4 -34l12 14 5 -18 6 18 13 -14q5 34 -19 38z','M0 50Q-66 26 -56 -34L-18 -8L0 -44L18 -8L56 -34Q66 26 0 50Z'],
+    reed:['#166a68','#187673',72,'m-34 12q21 -46 68 -23q-19 37 -68 23zm4 -1l54 -19','M-110 12Q-52 -50 0 -8Q52 -50 110 12Q46 2 0 47Q-46 2 -110 12Z'],
+    cordoba:['#a44229','#ae492d',52,'m-23 20v-12q-6 -21 23 -30q29 9 23 30v12h-9q12 -23 -14 -31q-26 8 -14 31z','M-72 34Q-102 -20 -42 -24Q0 -53 42 -24Q102 -20 72 34H46Q65 -10 0 -20Q-65 -10 -46 34Z'],
+    mosaic:['#227f87','#247481',48,'m0 -22l7 7h9v9l6 6 -6 6v9h-9l-7 7 -7 -7h-9v-9l-6 -6 6 -6v-9h9z','M0 -45L17 -26H44L48 -10L92 0L48 10L44 26H17L0 45L-17 26H-44L-48 10L-92 0L-48 -10L-44 -26H-17Z'],
+    iris:['#ce7983','#9b4768',62,'m0 20q-42 -7 -24 -26l14 7 10 -23 10 23 14 -7q18 19 -24 26z','M0 43Q-110 18 -80 -20L-28 -6Q-27 -34 0 -45Q27 -34 28 -6L80 -20Q110 18 0 43Z'],
+    garden:['#195851','#235f56',78,'m-36 0q18 -40 36 0t36 0q-18 40 -36 0t-36 0z','M-116 0Q-74 -43 -36 -21L0 -46L36 -21Q74 -43 116 0Q74 43 36 21L0 46L-36 21Q-74 43 -116 0Z'],
+    konya:['#b66b37','#a75c30',64,'m-30 0l15 -20h30l15 20 -15 20h-30zm0 0h60m-45 -20l30 40m0 -40l-30 40','M-94 0L-60 -34H60L94 0L60 34H-60ZM-60 -34L0 34L60 -34M-60 34L0 -34L60 34'],
+    knot:['#428c9c','#256779',68,'m-32 0l21 -21 43 21 -21 21zm0 0l21 21 43 -21 -21 -21z','M-105 0L-60 -35L60 35L105 0L60 -35L-60 35ZM-42 0L0 -44L42 0L0 44Z']
+  };
   function frame(w,h,theme){
+    if(patterns[theme])return ornament(w,h,theme);
     const x=w/2,y=h/2,round=theme==='wine'?104:theme==='jade'?32:2;
     const border=(p,s)=>'<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" rx="'+round+'" stroke-width="'+s+'"/>';
     let lines=border(22,2)+border(32,1)+border(50,3);
@@ -102,13 +141,19 @@
   gallery.className='lv-designs';
   gallery.setAttribute('role','group');
   gallery.setAttribute('aria-label','Choose a design');
+  const names={tulip:'Tulip · Ottoman',reed:'Saz · Ottoman',cordoba:'Córdoba · Andalusian',mosaic:'Zellij · Andalusian',iris:'Iris · Persian',garden:'Garden · Persian',konya:'Konya · Seljuk',knot:'Knot · Seljuk'};
+  for(const [key,label] of Object.entries(names))picker.add(new Option(label,key));
   const cards=Array.from(picker.options,option=>{
     const card=document.createElement('button');
     card.type='button';
     card.dataset.design=option.value;
     card.innerHTML='<span aria-hidden="true"></span>';
     card.append(option.text.split(' · ')[0]);
+    const caption=document.createElement('small');
+    caption.textContent=option.text.split(' · ')[1];
+    card.append(caption);
     card.title=option.text;
+    card.setAttribute('aria-label',option.text);
     card.setAttribute('aria-pressed',String(option.selected));
     card.onclick=()=>{
       if(picker.value===option.value)return;

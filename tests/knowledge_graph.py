@@ -73,7 +73,7 @@ with sync_playwright() as pw:
         page.fill('#text-input','بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\nالحمد لله')
         page.wait_for_selector('#lv-art text[font-family^="lv'+font+'"]')
         assert page.locator('#lv-art text').count()==2
-        assert page.locator('.lv-designs svg text').count()==8
+        assert page.locator('.lv-designs svg text').count()==24
         assert page.locator('.lv-designs [aria-pressed=true] svg').inner_html()==page.locator('#lv-art svg').inner_html()
         assert page.locator('#levha').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         assert page.locator('#lv-art svg').evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{
@@ -95,6 +95,15 @@ with sync_playwright() as pw:
                 assert data.startswith(b'%PDF') and data.endswith(b'%%EOF\n')
                 pos=int(data.split(b'startxref\n')[-1].splitlines()[0])
                 assert data[pos:pos+4]==b'xref'
+    page.set_viewport_size({'width':375,'height':850})
+    assert page.locator('[data-design]').count()==12
+    for card in page.locator('[data-design]').all():
+        card.click()
+        assert card.locator('svg').inner_html()==page.locator('#lv-art svg').inner_html()
+        assert page.locator('#levha').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        with page.expect_download() as ev:
+            page.click('[data-kind="png"]')
+        assert ev.value.path().stat().st_size>5000
     page.locator('#style-chips .chip').first.click()
     page.click('#gen-btn')
     assert 'الحمد لله' in page.inner_text('#result-body')
