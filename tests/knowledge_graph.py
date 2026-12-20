@@ -112,7 +112,26 @@ with sync_playwright() as pw:
     page.locator('#text-options button').click()
     assert page.input_value('#text-input')=='إن مع العسر يسرا'
     assert page.locator('#lv-art text').first.text_content()=='إن مع العسر يسرا'
+    assert 'hardship' in page.inner_text('#lv-translation')
+    page.check('#lv-english')
+    page.check('#lv-source')
+    page.wait_for_selector('#lv-art text:has-text("94:6")')
+    assert 'hardship' in page.text_content('#lv-art')
+    assert page.locator('#lv-font option').count()==9
+    for font in ['lateef','scheherazade','mirza','lalezar','changa','katibeh']:
+        page.select_option('#lv-font',font)
+        page.wait_for_selector('#lv-art text[font-family^="lv'+font+'"]')
+        with page.expect_download() as ev:
+            page.click('[data-kind="svg"]')
+        data=ev.value.path().read_bytes()
+        assert b'94:6' in data and b'hardship' in data and b'data:font/ttf' in data
+        ET.fromstring(data)
+    page.uncheck('#lv-english')
+    assert 'hardship' not in page.text_content('#lv-art')
+    assert '94:6' in page.text_content('#lv-art')
     page.click('#text-undo')
+    assert page.is_disabled('#lv-source')
+    assert '94:6' not in page.text_content('#lv-art')
     assert page.input_value('#text-input')==original
     page.locator('#style-chips .chip').first.click()
     page.click('#gen-btn')

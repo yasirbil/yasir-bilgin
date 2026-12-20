@@ -90,12 +90,16 @@
     }
     return lines;
   }
+  const library=new Map();
   let revision=0, current=null, saving=false;
   function lock(){buttons.forEach(b=>b.disabled=!current||saving)}
   async function render(){
     const seq=++revision;
     current=null;lock();
     const raw=input.value.trim(),value=raw||example,lines=value.split(/\r?\n/);
+    const entry=library.get(value);
+    field('translation').textContent=entry?entry.meaning+' — '+entry.source:'Choose a library text to add a meaning or source.';
+    for(const id of ['english','source'])field(id).disabled=!entry;
     if(lines.length>6||value.length>400||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)){
       cards.forEach(card=>card.querySelector('span').replaceChildren());art.replaceChildren();status.textContent='For the artwork use up to six lines and 400 characters. Longer texts can still be used for prompts.';return;
     }
@@ -112,12 +116,31 @@
       const up=Math.max(100,...metrics.map(m=>m.actualBoundingBoxAscent));
       const down=Math.max(35,...metrics.map(m=>m.actualBoundingBoxDescent));
       const step=up+down+55, height=up+down+(lines.length-1)*step;
+      const captions=[];
+      pen.font='34px Georgia, serif';
+      if(entry&&field('english').checked){
+        let row='';
+        for(const word of entry.meaning.split(' ')){
+          const next=row?row+' '+word:word;
+          if(row&&pen.measureText(next).width>(w-310)*.91){captions.push([row,34]);row=word}
+          else row=next;
+        }
+        captions.push([row,34]);
+      }
+      if(entry&&field('source').checked)captions.push([entry.source,24]);
+      const reserve=captions.length?captions.length*42+30:0;
       function compose(theme,paper,ink){
-        const ratio=Math.min(1.85,(w-(theme==='wine'?260:184))/width,(theme==='wine'?480:565)/height)*field('scale').value/100;
-        const start=(h-height*ratio)/2+up*ratio;
+        const ratio=Math.min(1.85,(w-(theme==='wine'?260:184))/width,((theme==='wine'?460:545)-reserve)/height)*field('scale').value/100;
+        const start=(h-reserve-height*ratio)/2+up*ratio;
+        const caption=captions.map(([line,size],i)=>{
+          pen.font=size+'px Georgia, serif';
+          const fs=Math.min(size,size*(w-320)*.92/Math.max(1,pen.measureText(line).width));
+          const y=(h-reserve+height*ratio)/2+55+42*i;
+          return '<text x="'+w/2+'" y="'+y+'" text-anchor="middle" direction="ltr" font-family="Georgia, serif" font-size="'+fs+'" fill="'+ink+'">'+escape(line)+'</text>';
+        }).join('');
         const accent=palette[theme][2];
         const lettering=lines.map((l,i)=>'<text x="'+w/2+'" y="'+(start+i*step*ratio)+'" direction="rtl" text-anchor="middle" font-size="'+200*ratio+'" font-family="lv'+name+', serif" fill="'+ink+'">'+escape(l)+'</text>').join('');
-        const body='<rect width="100%" height="100%" fill="'+paper+'"/><g color="'+accent+'" fill="none" stroke="'+accent+'">'+frame(w,h,theme)+'</g>'+lettering;
+        const body='<rect width="100%" height="100%" fill="'+paper+'"/><g color="'+accent+'" fill="none" stroke="'+accent+'">'+frame(w,h,theme)+'</g>'+lettering+caption;
         const svg=(extra='')=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w*2+'" height="'+h*2+'" viewBox="0 0 '+w+' '+h+'">'+extra+body+'</svg>';
         return svg;
       }
@@ -129,7 +152,7 @@
       art.style.aspectRatio=w+'/'+h;
       art.style.maxWidth=w*.48+'px';
       art.innerHTML=svg();
-      art.setAttribute('aria-label',value);
+      art.setAttribute('aria-label',[value,...captions.map(row=>row[0])].join(' · '));
       current={svg,name,bytes,w,h};lock();
       status.textContent=(raw?'':'Sample · ')+w*2+' × '+h*2+' px'+(ink===paper?' · Choose contrasting ink and paper.':'');
     }catch(e){
@@ -232,6 +255,23 @@
       'Prayers':[['Knowledge · 20:114 excerpt','رب زدني علما'],['Openness · 20:25–26 excerpt','رب اشرح لي صدري\nويسر لي أمري'],['Goodness · 2:201 excerpt','ربنا آتنا في الدنيا حسنة\nوفي الآخرة حسنة\nوقنا عذاب النار'],['Parents · 17:24 excerpt','رب ارحمهما كما ربياني صغيرا'],['Guidance · 1:6','اهدنا الصراط المستقيم']],
       'Proverbs':[['Patience','الصبر مفتاح الفرج'],['Effort','من جد وجد'],['Learning','العلم نور'],['Time','الوقت كالسيف إن لم تقطعه قطعك'],['Friendship','الصديق وقت الضيق']]
     };
+    const english={
+      Remembrance:['In the name of God, the All-Compassionate, the Ever-Merciful.','God','All praise belongs to God.','Glory be to God.','God is greater than all.','There is no god but God.'],
+      '99 Names':["The All-Compassionate","The Ever-Merciful","The Sovereign","The Most Holy","The Source of Peace","The Giver of Security","The Guardian over All","The Almighty","The Compeller","The Supremely Great","The Creator","The Maker","The Giver of Form","The Ever-Forgiving","The All-Subduing","The Bestower of Gifts","The Provider","The Opener","The All-Knowing","The Withholder","The Expander","The One Who Lowers","The One Who Raises","The Giver of Honor","The One Who Humbles","The All-Hearing","The All-Seeing","The Judge","The Just","The Subtle and Kind","The All-Aware","The Forbearing","The Magnificent","The Forgiving","The Appreciative","The Most High","The Great","The Preserver","The Sustainer","The Reckoner","The Majestic","The Generous","The Watchful","The One Who Answers","The All-Encompassing","The Wise","The Loving","The Glorious","The One Who Resurrects","The Witness","The Truth","The Trustee","The All-Strong","The Firm","The Protecting Friend","The Praiseworthy","The One Who Counts All Things","The Originator","The Restorer","The Giver of Life","The Bringer of Death","The Ever-Living","The Sustainer of All","The Finder","The Noble","The One","The Unique","The Eternal Refuge","The Able","The All-Powerful","The One Who Brings Forward","The One Who Delays","The First","The Last","The Manifest","The Hidden","The Governor","The Exalted","The Source of Goodness","The Accepter of Repentance","The One Who Exacts Justice","The Pardoner","The Most Kind","The Owner of All Dominion","Lord of Majesty and Honor","The Equitable","The Gatherer","The Self-Sufficient","The Enricher","The Preventer","The One Who Can Bring Harm","The Giver of Benefit","The Light","The Guide","The Incomparable Originator","The Everlasting","The Inheritor","The Guide to Right Conduct","The Patient"],
+      Verses:['For indeed, with hardship comes ease.','Indeed, with hardship comes ease.','Say, “He is God, the One.”','God, the eternal refuge.','Which of your Lord’s blessings will you both deny?','Your Lord will surely give you so much that you will be content.'],
+      Prayers:['My Lord, increase me in knowledge.','My Lord, open my heart and ease my task.','Our Lord, grant us good in this world and in the next, and shield us from the torment of the Fire.','My Lord, have mercy on my parents, as they raised me when I was small.','Guide us along the straight path.'],
+      Proverbs:['Patience is the key to relief.','Whoever strives succeeds.','Knowledge is light.','Time is like a sword. If you do not cut it, it will cut you.','A true friend is there in times of hardship.']
+    };
+    for(const [category,items] of Object.entries(groups)){
+      items.forEach(([label,value],i)=>{
+        const source=category==='99 Names'?'Asma al-Husna · Traditional list · '+(i+1):
+          category==='Proverbs'?'Arabic proverb · Anonymous':
+          category==='Remembrance'?(i===0?'Qur’an 1:1':'Dhikr · '+label):
+          'Qur’an '+label.split(' · ')[1];
+        library.set(value,{meaning:english[category][i],source});
+      });
+    }
+    library.set(example,library.get(groups.Remembrance[0][1]));
     const area=get('texts'), results=get('text-options'), search=get('text-search'), undo=get('text-undo');
     let group='Remembrance', previous='';
     function apply(value){
@@ -248,10 +288,13 @@
       const q=norm(search.value);
       results.replaceChildren();
       for(const [label,value] of q?Object.values(groups).flat():groups[group]){
-        if(q&&!norm(label+' '+value).includes(q))continue;
+        const {meaning,source}=library.get(value);
+        if(q&&!norm(label+' '+value+' '+meaning+' '+source).includes(q))continue;
         const btn=document.createElement('button'), ar=document.createElement('span');
         btn.type='button';ar.dir='rtl';ar.lang='ar';ar.textContent=value;
-        btn.append(ar,label);
+        const en=document.createElement('small');
+        en.textContent=meaning;
+        btn.append(ar,en,label);
         btn.onclick=()=>{previous=input.value;undo.hidden=!previous;apply(value)};
         results.append(btn);
       }
