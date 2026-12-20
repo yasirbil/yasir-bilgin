@@ -1,0 +1,17 @@
+name: Published link check
+on:
+  workflow_dispatch:
+  push:
+    branches: ['review/search-atlas-navigation']
+    paths: ['.github/workflows/live-links.yml','tests/live_links.py']
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tests/live_links.py
