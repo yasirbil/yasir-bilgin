@@ -141,4 +141,16 @@ with sync_playwright() as pw:
     shelf.get_by_text('Delete',exact=True).click()
     shelf.get_by_text('Confirm deletion',exact=True).click()
     assert shelf.locator('#entries section').count()==0
+    page.goto(base)
+    page.locator('#knowledge-map').wait_for()
+    for button in page.locator('#concepts .concept-list button').all():
+        button.click()
+        panel=page.locator('#'+button.get_attribute('aria-controls'))
+        assert panel.is_visible()
+        assert panel.locator('a').count()==4
+        for edge in panel.locator('button[data-start]').all():
+            edge.click()
+            assert page.locator('#km-graph .km-root a').get_attribute('href')==edge.get_attribute('data-start')
+    page.reload()
+    page.locator('#concept-feedback').wait_for()
     browser.close()

@@ -577,6 +577,22 @@ body {
 #reader-settings label{cursor:pointer}
 #resume-reading{font-size:1rem;font-weight:500;margin-bottom:.45rem}
 
+.concept-list{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.concept-list button,.lens button{font:inherit;font-size:.9rem;cursor:pointer;color:var(--accent);background:transparent;min-height:44px}
+.concept-list button{border:1px solid var(--border-strong);border-radius:2rem;padding:.45rem 1rem}
+.concept-list button[aria-pressed=true]{background:#17483e;color:#fff}
+.concept-panel{scroll-margin-top:135px;margin-bottom:2rem}
+.concept-panel h3{font:400 clamp(1.25rem,2.4vw,1.65rem)/1.35 Georgia,serif;text-wrap:balance;text-align:center;padding:1.25rem 1rem;background:#163e36;color:#fff7df;border-radius:12px}
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem}
+.lens{position:relative;display:flex;flex-direction:column;gap:.65rem;background:var(--surface);border:1px solid var(--border);padding:1.1rem 1.1rem .55rem;border-radius:12px;margin-top:1.2rem}
+.lens::before{content:"";position:absolute;bottom:100%;left:50%;height:1.25rem;border-left:2px solid #b59762}
+.lens small{font-size:.77rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.lens p{font:1.13rem/1.45 Georgia,serif;margin:0 0 auto}
+.lens a{font-size:.92rem;color:var(--accent);text-underline-offset:3px;line-height:1.45}
+.lens button{border:none;border-top:1px solid var(--border);text-align:left}
+.lens button:hover{text-decoration:underline}
+@media(max-width:1050px){.lenses{grid-template-columns:1fr 1fr;gap:.75rem}.lens{margin-top:.75rem}.lens::before{height:.8rem}}
+@media(max-width:600px){.lenses{grid-template-columns:1fr;gap:0}.lens{gap:.45rem}.concept-list button{padding:.4rem .72rem}}
 #knowledge-map{scroll-margin-top:75px}
 .km-controls{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin:1rem 0}
 .km-controls label{font-size:.85rem;flex:1 1 9rem;min-width:0}
@@ -825,6 +841,95 @@ body {
 </script>
 <section class="section-wrap selected" id="knowledge-map" hidden>
   <div class="section-header"><h2 class="section-label">Knowledge Map</h2><div class="section-line"></div></div>
+<div id="concepts">
+  <div class="concept-list" role="group" aria-label="Choose a concept">
+    <button type="button" aria-pressed="true" aria-controls="concept-balance">Balance</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-resilience">Resilience</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-discernment">Discernment</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-listening">Listening</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-feedback">Feedback</button>
+  </div>
+  <div id="concept-balance" class="concept-panel">
+    <h3>When does a useful practice become too much of a good thing?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Character</small><p>How can scarcity and abundance both distort judgment?</p><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html" data-concept="Balance">The Moral Distortion Framework ↗</a><button type="button" data-start="/spirit/ahlak-and-virtue/moral-distortion-framework.html" aria-label="Explore connections from The Moral Distortion Framework">Map connections ↓</button></div>
+      <div class="lens"><small>Psychology</small><p>What happens when attention and energy run out at different times?</p><a href="/life/self-knowledge/internal-energy-management.html" data-concept="Balance">Internal Energy Management ↗</a><button type="button" data-start="/life/self-knowledge/internal-energy-management.html" aria-label="Explore connections from Internal Energy Management">Map connections ↓</button></div>
+      <div class="lens"><small>Spiritual practice</small><p>Which habits become visible when the daily rhythm changes?</p><a href="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html" data-concept="Balance">Ramadan as a Universal Calibrator ↗</a><button type="button" data-start="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html" aria-label="Explore connections from Ramadan as a Universal Calibrator">Map connections ↓</button></div>
+      <div class="lens"><small>Engineering</small><p>How much strain can a system absorb before it needs a pause?</p><a href="/life/wellbeing/devops-psychological-resilience.html" data-concept="Balance">DevOps and Psychological Resilience ↗</a><button type="button" data-start="/life/wellbeing/devops-psychological-resilience.html" aria-label="Explore connections from DevOps and Psychological Resilience">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-resilience" class="concept-panel" hidden>
+    <h3>What makes recovery possible after a disruption?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Biology</small><p>What conditions help damaged tissue repair itself?</p><a href="/life/wellbeing/how-body-repairs-itself.html" data-concept="Resilience">How the Body Repairs Itself ↗</a><button type="button" data-start="/life/wellbeing/how-body-repairs-itself.html" aria-label="Explore connections from How the Body Repairs Itself">Map connections ↓</button></div>
+      <div class="lens"><small>Engineering</small><p>How does a system keep working when one part fails?</p><a href="/life/wellbeing/devops-psychological-resilience.html" data-concept="Resilience">DevOps and Psychological Resilience ↗</a><button type="button" data-start="/life/wellbeing/devops-psychological-resilience.html" aria-label="Explore connections from DevOps and Psychological Resilience">Map connections ↓</button></div>
+      <div class="lens"><small>Family therapy</small><p>How can a family change a pattern that keeps a problem alive?</p><a href="/life/family/family-therapy.html" data-concept="Resilience">Family Therapy — Complete Clinical Guide ↗</a><button type="button" data-start="/life/family/family-therapy.html" aria-label="Explore connections from Family Therapy — Complete Clinical Guide">Map connections ↓</button></div>
+      <div class="lens"><small>Sociology</small><p>What allows a movement to adapt across generations?</p><a href="/civilization/social-movements/lifecycle-of-movements.html" data-concept="Resilience">Lifecycle of Social &amp; Religious Movements ↗</a><button type="button" data-start="/civilization/social-movements/lifecycle-of-movements.html" aria-label="Explore connections from Lifecycle of Social &amp; Religious Movements">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-discernment" class="concept-panel" hidden>
+    <h3>How do we know when to trust our own judgment?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Decision science</small><p>Where can a decision go wrong before the choice is made?</p><a href="/atlas/mental-models/why-humans-make-bad-decisions.html" data-concept="Discernment">Why Humans Make Bad Decisions ↗</a><button type="button" data-start="/atlas/mental-models/why-humans-make-bad-decisions.html" aria-label="Explore connections from Why Humans Make Bad Decisions">Map connections ↓</button></div>
+      <div class="lens"><small>Philosophy</small><p>How does an observation become a reason to act?</p><a href="/atlas/mental-models/reality-wisdom-loop.html" data-concept="Discernment">The Reality–Wisdom Loop ↗</a><button type="button" data-start="/atlas/mental-models/reality-wisdom-loop.html" aria-label="Explore connections from The Reality–Wisdom Loop">Map connections ↓</button></div>
+      <div class="lens"><small>Spiritual practice</small><p>Which of today’s actions would I judge differently tomorrow?</p><a href="/spirit/moral-psychology/muhasebe.html" data-concept="Discernment">Daily Muhasebe / Günlük Muhasebe ↗</a><button type="button" data-start="/spirit/moral-psychology/muhasebe.html" aria-label="Explore connections from Daily Muhasebe / Günlük Muhasebe">Map connections ↓</button></div>
+      <div class="lens"><small>Ethics</small><p>What does having too much or too little do to our perceptions?</p><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html" data-concept="Discernment">The Moral Distortion Framework ↗</a><button type="button" data-start="/spirit/ahlak-and-virtue/moral-distortion-framework.html" aria-label="Explore connections from The Moral Distortion Framework">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-listening" class="concept-panel" hidden>
+    <h3>What changes when we listen for context as well as words?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Communication</small><p>What might the same silence mean in two cultures?</p><a href="/atlas/mental-models/global-communication-styles.html" data-concept="Listening">The Grammar of Global Communication ↗</a><button type="button" data-start="/atlas/mental-models/global-communication-styles.html" aria-label="Explore connections from The Grammar of Global Communication">Map connections ↓</button></div>
+      <div class="lens"><small>Family life</small><p>What unspoken rules do we bring into a conversation?</p><a href="/life/family/family-of-origin-guide.html" data-concept="Listening">Family of Origin: The Hidden Operating System ↗</a><button type="button" data-start="/life/family/family-of-origin-guide.html" aria-label="Explore connections from Family of Origin: The Hidden Operating System">Map connections ↓</button></div>
+      <div class="lens"><small>Pastoral care</small><p>When does listening help more than offering an answer?</p><a href="/faith/comparative-religion/chaplaincy.html" data-concept="Listening">The Chaplaincy Guide ↗</a><button type="button" data-start="/faith/comparative-religion/chaplaincy.html" aria-label="Explore connections from The Chaplaincy Guide">Map connections ↓</button></div>
+      <div class="lens"><small>Qur’anic studies</small><p>How does a listener approach a text received through recitation?</p><a href="/faith/islamic-studies/tafseer.html" data-concept="Listening">The Science of Listening: A Complete Guide to Tafsīr ↗</a><button type="button" data-start="/faith/islamic-studies/tafseer.html" aria-label="Explore connections from The Science of Listening: A Complete Guide to Tafsīr">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-feedback" class="concept-panel" hidden>
+    <h3>Which signals tell us that something needs to change?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Observability</small><p>How can a trace reveal where a checkout slowed down?</p><a href="/tech/observability/datadog.html" data-concept="Feedback">How to Use Datadog: Monitoring Best Practices ↗</a><button type="button" data-start="/tech/observability/datadog.html" aria-label="Explore connections from How to Use Datadog: Monitoring Best Practices">Map connections ↓</button></div>
+      <div class="lens"><small>Self-awareness</small><p>What might an internal warning signal feel like?</p><a href="/spirit/moral-psychology/inner-observability-dashboard.html" data-concept="Feedback">Inner Observability Dashboard ↗</a><button type="button" data-start="/spirit/moral-psychology/inner-observability-dashboard.html" aria-label="Explore connections from Inner Observability Dashboard">Map connections ↓</button></div>
+      <div class="lens"><small>Community</small><p>Where do individual experiences point to a shared problem?</p><a href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html" data-concept="Feedback">Community Assessment Wheel ↗</a><button type="button" data-start="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html" aria-label="Explore connections from Community Assessment Wheel">Map connections ↓</button></div>
+      <div class="lens"><small>Self-examination</small><p>How can a daily review change tomorrow’s decisions?</p><a href="/spirit/moral-psychology/muhasebe.html" data-concept="Feedback">Daily Muhasebe / Günlük Muhasebe ↗</a><button type="button" data-start="/spirit/moral-psychology/muhasebe.html" aria-label="Explore connections from Daily Muhasebe / Günlük Muhasebe">Map connections ↓</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const host=document.getElementById('concepts');
+  const buttons=[...host.querySelectorAll('[aria-controls]')];
+  function pick(button){
+    for(const b of buttons){
+      b.setAttribute('aria-pressed',String(b===button));
+      document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button;
+    }
+  }
+  function restore(){
+    const b=buttons.find(b=>'#'+b.getAttribute('aria-controls')===location.hash);
+    if(b)pick(b);
+  }
+  host.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.start){
+      const section=document.getElementById('km-section'),article=document.getElementById('km-article');
+      section.value='';
+      section.dispatchEvent(new Event('change'));
+      article.value=b.dataset.start;
+      article.dispatchEvent(new Event('change'));
+      const graph=document.getElementById('km-graph');
+      graph.scrollIntoView({block:'center'});
+      graph.querySelector('a')?.focus({preventScroll:true});
+    }else{
+      pick(b);
+      history.replaceState(history.state,'','#'+b.getAttribute('aria-controls'));
+    }
+  });
+  restore();
+  window.addEventListener('hashchange',restore);
+})();
+</script>
   <p>Choose a starting point. Follow a connection to see what two articles share.</p>
   <div class="km-controls">
     <label>Section<select id="km-section"><option value="">All sections</option></select></label>
@@ -880,7 +985,7 @@ body {
     <a class="footer-brand" href="#top"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="7" ry="14" transform="rotate(-25 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(-30 20 20)"/><circle cx="37" cy="10" r="1.6" fill="currentColor"/></svg>Yasir Bilgin</a>
     <nav class="footer-links" aria-label="Explore the collection">
       <a href="#signature">Signature Works</a><a href="#inquiries">Explore by Question</a>
-      <a href="#reading-paths">Reading Paths</a><a href="#sections">All Sections</a>
+      <a href="#reading-paths">Reading Paths</a><a href="#knowledge-map">Knowledge Map</a><a href="#sections">All Sections</a>
     </nav>
   </div>
   <div class="footer-base"><span>© 2026 Yasir Bilgin</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
