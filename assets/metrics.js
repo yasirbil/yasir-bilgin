@@ -113,7 +113,8 @@
     const a=e.target.closest?.('a[href]');
     if(!active || !a || a.origin!==location.origin)return;
     const common={article_path:a.pathname};
-    if(a.matches('.work'))emit('signature_work_click',common);
+    if(a.dataset?.concept)emit('concept_article_click',{...common,concept:a.dataset.concept});
+    else if(a.matches('.work'))emit('signature_work_click',common);
     else if(a.matches('.inquiry'))emit('question_click',{...common,placement:a.closest('details')?'archive':'daily'});
     else if(a.closest('.reading-grid,.yb-reading')){
       const card=a.closest('.reading-grid > div');
@@ -133,19 +134,30 @@
   if(!main || !location.pathname.endsWith('.html') || location.pathname.endsWith('/index.html'))return;
   const seen=new Set();
   let frame=false;
-  window.addEventListener('scroll',()=>{
+  const viewport=slot || (guide===main ? main : null);
+  function measure(){
     if(!active || frame || document.hidden)return;
     frame=true;
     requestAnimationFrame(()=>{
       frame=false;
-      const rect=main.getBoundingClientRect();
-      if(rect.height<=innerHeight || rect.bottom<0 || rect.top>=innerHeight)return;
-      const percent=100*(innerHeight-rect.top)/rect.height;
+      const part=slot && main.querySelector('.part-section.visible');
+      const target=part && !main.querySelector('.part-section.visible ~ .part-section.visible') ? part : main;
+      const rect=target.getBoundingClientRect();
+      const box=viewport && (viewport!==main || main.scrollHeight>main.clientHeight+1) ? viewport.getBoundingClientRect() : null;
+      const top=box?.top ?? 0, bottom=box?.bottom ?? innerHeight;
+      const own=!!box && viewport===main;
+      const height=own ? main.scrollHeight : rect.height;
+      if(height<=bottom-top || rect.bottom<top || rect.top>=bottom)return;
+      const percent=100*(own ? main.scrollTop+main.clientHeight : bottom-rect.top)/height;
+      const section=target===main?'article':target.id;
       for(const depth of [25,50,75,90]){
-        if(percent>=depth && !seen.has(depth)){
-          seen.add(depth);emit('reading_depth',{percent_scrolled:depth});
+        const key=section+'-'+depth;
+        if(percent>=depth && !seen.has(key)){
+          seen.add(key);emit('reading_depth',{percent_scrolled:depth,reading_section:section});
         }
       }
     });
-  },{passive:true});
+  }
+  if(viewport)viewport.addEventListener('scroll',measure,{passive:true});
+  if(!slot)window.addEventListener('scroll',measure,{passive:true});
 })();
