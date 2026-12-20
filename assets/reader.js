@@ -281,12 +281,11 @@
     heading.tabIndex=-1;
     const intro=el('p',items.length+' concepts · '+items.length*4+' article links. Select a branch to explore an article or follow a shared idea.');
     host.prepend(heading,intro,picker,visual,related);
-    list.setAttribute('aria-label','Featured concepts');
+    list.remove();
     let active;
     function show(item){
       active=item;
       select.value=id(item);
-      for(const btn of list.children)btn.setAttribute('aria-pressed',String(btn.textContent===item.name));
       for(const other of items)if(other.panel)other.panel.hidden=other!==item;
       if(!item.panel){
         const panel=el('div',null,'concept-panel');
@@ -343,10 +342,6 @@
     for(const [btn,step] of [[prev,-1],[next,1]])btn.onclick=()=>{
       select.selectedIndex=(select.selectedIndex+step+items.length)%items.length;
       select.onchange();
-    };
-    list.onclick=e=>{
-      const btn=e.target.closest('button');
-      if(btn)go(items.find(v=>v.name===btn.textContent));
     };
     host.addEventListener('click',e=>{
       const start=e.target.closest('[data-start]');

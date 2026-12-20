@@ -143,9 +143,12 @@ with sync_playwright() as pw:
     assert shelf.locator('#entries section').count()==0
     page.goto(base)
     page.locator('#knowledge-map').wait_for()
-    for button in page.locator('#concepts .concept-list button').all():
-        button.click()
-        panel=page.locator('#'+button.get_attribute('aria-controls'))
+    picker=page.locator('#concepts .kg-picker select')
+    picker.wait_for()
+    assert not page.locator('#concepts .concept-list button:visible').count()
+    for topic in ('balance','resilience','discernment','listening','feedback'):
+        picker.select_option('concept-'+topic)
+        panel=page.locator('#concept-'+topic)
         assert panel.is_visible()
         assert panel.locator('a').count()==4
         for edge in panel.locator('button[data-start]').all():

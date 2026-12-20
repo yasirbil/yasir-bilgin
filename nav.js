@@ -38,7 +38,7 @@ const n="https://yasirbilgin.com",e=n+"/sitemap.xml",t=62,a=[{code:"en",label:"E
   if (!/^https?:$/.test(location.protocol)) return;
   if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) return;
   const reader = document.createElement('script');
-  reader.src = '/assets/reader.js?v=graph1';
+  reader.src = '/assets/reader.js?v=graph2';
   document.head.appendChild(reader);
 })();
 

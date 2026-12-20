@@ -577,10 +577,8 @@ body {
 #reader-settings label{cursor:pointer}
 #resume-reading{font-size:1rem;font-weight:500;margin-bottom:.45rem}
 
-.concept-list{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
-.concept-list button,.lens button{font:inherit;font-size:.9rem;cursor:pointer;color:var(--accent);background:transparent;min-height:44px}
-.concept-list button{border:1px solid var(--border-strong);border-radius:2rem;padding:.45rem 1rem}
-.concept-list button[aria-pressed=true]{background:#17483e;color:#fff}
+.concept-list[hidden]{display:none}
+.lens button{font:inherit;font-size:.9rem;cursor:pointer;color:var(--accent);background:transparent;min-height:44px}
 .concept-panel{scroll-margin-top:135px;margin-bottom:2rem}
 .concept-panel h3{font:400 clamp(1.25rem,2.4vw,1.65rem)/1.35 Georgia,serif;text-wrap:balance;text-align:center;padding:1.25rem 1rem;background:#163e36;color:#fff7df;border-radius:12px}
 .lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem}
@@ -592,7 +590,7 @@ body {
 .lens button{border:none;border-top:1px solid var(--border);text-align:left}
 .lens button:hover{text-decoration:underline}
 @media(max-width:1050px){.lenses{grid-template-columns:1fr 1fr;gap:.75rem}.lens{margin-top:.75rem}.lens::before{height:.8rem}}
-@media(max-width:600px){.lenses{grid-template-columns:1fr;gap:0}.lens{gap:.45rem}.concept-list button{padding:.4rem .72rem}}
+@media(max-width:600px){.lenses{grid-template-columns:1fr;gap:0}.lens{gap:.45rem}}
 #concepts{scroll-margin-top:90px}
 #concepts>h3{font:400 1.75rem Georgia,serif;color:var(--accent)}
 .kg-picker,.kg-related{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
@@ -866,7 +864,7 @@ body {
 <section class="section-wrap selected" id="knowledge-map" hidden>
   <div class="section-header"><h2 class="section-label">Knowledge Map</h2><div class="section-line"></div></div>
 <div id="concepts">
-  <div class="concept-list" role="group" aria-label="Choose a concept">
+  <div class="concept-list" hidden>
     <button type="button" aria-pressed="true" aria-controls="concept-balance">Balance</button>
     <button type="button" aria-pressed="false" aria-controls="concept-resilience">Resilience</button>
     <button type="button" aria-pressed="false" aria-controls="concept-discernment">Discernment</button>
