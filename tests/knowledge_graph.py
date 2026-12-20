@@ -14,7 +14,7 @@ def local(route):
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome' if not os.getenv('CHROME') else None, executable_path=os.getenv('CHROME') or None)
-    page=browser.new_page()
+    page=browser.new_page(service_workers='block')
     page.set_default_timeout(3500)
     page.route('**/*',local)
     page.on('pageerror',lambda e:print('Error',e))
@@ -30,7 +30,10 @@ with sync_playwright() as pw:
         assert page.locator('.kg-node').count()==4
         assert page.locator('.kg-related button').count(),value
     page.locator('.kg-related button').first.click()
+    expected=page.url
     page.reload()
+    page.locator('.kg-picker select').wait_for()
+    assert picker.input_value()==expected.split('#')[-1]
     page.locator('.kg-node').first.click()
     assert page.locator('#km-graph .km-root a').get_attribute('href')==page.locator('.kg-node').first.get_attribute('data-start')
     for width in (375,1280):
