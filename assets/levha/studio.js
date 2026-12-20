@@ -164,7 +164,7 @@
     return card;
   });
   picker.closest('label').hidden=true;
-  art.after(gallery);
+  get('levha-designs').append(gallery);
   picker.oninput=()=>{
     cards.forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.design===picker.value)));
     const [bg,fg]=palette[field('theme').value];

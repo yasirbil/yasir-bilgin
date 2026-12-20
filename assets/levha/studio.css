@@ -30,3 +30,6 @@
 #levha .lv-designs button[aria-pressed=true]{background:#153e37;color:#fff2ce;box-shadow:0 0 0 2px #cba767}
 @media(max-width:520px){.lv-designs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
 #levha .lv-designs small{display:block;font:normal 11px Georgia,serif;margin-top:2px}
+
+#levha-designs{scroll-margin-top:110px}
+#levha-designs .lv-designs{margin-top:1rem}

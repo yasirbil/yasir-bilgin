@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin || e.request.method !== 'GET' || e.request.headers.has('range')) return;
 
   // Reader updates must reach returning visitors even with a cached nav.js.
-  if (url.pathname.startsWith('/assets/body-') || ['/nav.js','/assets/metrics.js','/assets/reader.js','/assets/search-index.json','/sitemap.xml'].includes(url.pathname) && e.request.method === 'GET') {
+  if (url.pathname.startsWith('/assets/body-') || ['/assets/levha/studio.js','/assets/levha/studio.css','/nav.js','/assets/metrics.js','/assets/reader.js','/assets/search-index.json','/sitemap.xml'].includes(url.pathname) && e.request.method === 'GET') {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
