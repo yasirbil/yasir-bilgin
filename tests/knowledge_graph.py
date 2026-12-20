@@ -50,7 +50,7 @@ with sync_playwright() as pw:
             control=shelf.locator(button)
             assert control.get_attribute('aria-label') and control.bounding_box()['width']>=44
         shelf.locator('#launch').click()
-        assert shelf.locator('dialog').is_visible()
+        assert shelf.locator('dialog[aria-labelledby="title"]').is_visible()
         page.keyboard.press('Escape')
         page.set_viewport_size({'width':1280,'height':850})
         focus=page.locator('#yb-shelf').locator('#quickFocus')
