@@ -129,3 +129,7 @@ if m:
     new_v = old_v + 1
     sw.write_text(sw_text.replace(f"ynb-v{old_v}", f"ynb-v{new_v}"))
     print(f'sw.js: cache bumped ynb-v{old_v} → ynb-v{new_v}')
+
+# Keep social metadata ready for crawlers on every catalog rebuild.
+import subprocess
+subprocess.run([sys.executable, str(root/'scripts/share_cards.py')], check=True)

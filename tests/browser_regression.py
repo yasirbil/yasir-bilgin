@@ -154,3 +154,7 @@ with sync_playwright() as pw:
     page.reload()
     page.locator('#concept-feedback').wait_for()
     browser.close()
+
+# Run the graph, responsive layout and fullscreen checks in a fresh browser.
+import runpy
+runpy.run_path('tests/knowledge_graph.py')

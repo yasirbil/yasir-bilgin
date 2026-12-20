@@ -64,6 +64,12 @@ def check_file(rel: Path, html: str, is_article: bool):
         og_img_m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html, re.I)
     if not og_img_m:
         err(p, "missing og:image")
+    elif re.fullmatch(r'https://yasirbilgin\.com/assets/cards/[a-f0-9]{16}\.png',og_img_m.group(1)):
+        card = ROOT / 'assets/cards' / og_img_m.group(1).split('/')[-1]
+        if not card.is_file() or card.read_bytes()[16:24] != bytes.fromhex('000004b000000276'):
+            err(p, "Expected a 1200 by 630 sharing card")
+        if html.count(og_img_m.group(1)) != 2:
+            err(p, "Open Graph and Twitter must use the same card")
     elif og_img_m.group(1) != CORRECT_OG_IMAGE:
         warn(p, f"og:image is '{og_img_m.group(1)}' — expected '{CORRECT_OG_IMAGE}'")
 
