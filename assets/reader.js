@@ -425,7 +425,14 @@
         button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c48d37;outline-offset:2px}
         #launch,button[aria-pressed=true]{background:#17483d;color:white;border-color:#386257}
         #quickFocus{border-radius:24px;margin-right:4px;min-height:44px;background:#17483d;color:white}
-        @media(max-width:500px){#quickFocus,#launch{font-size:12px;padding:8px}}
+        #quickFocus svg,#launch svg{display:none}
+        @media(max-width:600px){
+          :host{white-space:nowrap}
+          dialog{white-space:normal}
+          button#quickFocus,button#launch{width:44px;height:44px;padding:10px;border-radius:50%;vertical-align:middle;box-shadow:0 2px 8px #0002}
+          #quickFocus span,#launch span{display:none}
+          #quickFocus svg,#launch svg{display:block;width:22px;height:22px}
+        }
         #launch{box-shadow:0 3px 16px #0002;border-radius:24px;font-weight:600;padding:10px 17px}
         dialog{position:fixed;inset:auto clamp(10px,2vw,28px) calc(12px + env(safe-area-inset-bottom)) auto;margin:0;width:min(390px,calc(100vw - 20px));max-width:none;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #a5bcb0;border-radius:18px;background:#fffdf7;color:#173e35;padding:18px;box-shadow:0 10px 40px #0003}
         dialog::backdrop{background:#091c1938}
@@ -557,15 +564,23 @@
       color=themes.includes(prefs.color)?prefs.color:'original';
       apply();
     }
+    function readerButton(button,label,path){
+      button.setAttribute('aria-label',label.replace(/^[☆⛶] /,''));
+      button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span></span>';
+      button.querySelector('span').textContent=label;
+    }
     function focusMode(on){
       focused=on;
-      quick.textContent=on?t('Exit focus','Çık'):t('⛶ Focus','⛶ Odak');
+      readerButton(quick,on?t('Exit focus','Çık'):t('⛶ Focus','⛶ Odak'),
+        on?'M3 8h5V3M16 3v5h5M3 16h5v5M16 21v-5h5':'M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5');
       quick.setAttribute('aria-pressed',String(on));
       quick.title=on?t('Exit focus (Esc)','Odaktan çık (Esc)'):t('Full screen','Tam ekran');
       root.classList.toggle('yb-focus',on);
       $('#focus').textContent=on?t('Exit focus mode','Odaktan çık'):t('Focus mode','Odak modu');
       $('#focus').setAttribute('aria-pressed',String(on));
-      launch.textContent=home?t('☆ My Library','☆ Kütüphanem'):t('Aa · Library','Aa · Kitaplık');
+      readerButton(launch,home?t('☆ My Library','☆ Kütüphanem'):t('Aa · Library','Aa · Kitaplık'),
+        'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20');
+      launch.title=launch.getAttribute('aria-label');
     }
     const quick=$('#quickFocus');
     const fullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;

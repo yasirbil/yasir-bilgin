@@ -42,6 +42,17 @@ with sync_playwright() as pw:
         assert page.locator('#concepts').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     for path in ('','tech/observability/datadog.html'):
         page.goto(base+path)
+        page.set_viewport_size({'width':390,'height':844})
+        shelf=page.locator('#yb-shelf')
+        shelf.wait_for()
+        assert shelf.bounding_box()['width']<=105
+        for button in ('#quickFocus','#launch'):
+            control=shelf.locator(button)
+            assert control.get_attribute('aria-label') and control.bounding_box()['width']>=44
+        shelf.locator('#launch').click()
+        assert shelf.locator('dialog').is_visible()
+        page.keyboard.press('Escape')
+        page.set_viewport_size({'width':1280,'height':850})
         focus=page.locator('#yb-shelf').locator('#quickFocus')
         focus.click()
         page.wait_for_function('!!document.fullscreenElement')
