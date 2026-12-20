@@ -8,7 +8,7 @@ Run from the repo root:
 Exit code 0 = all clear. Exit code 1 = violations found.
 """
 
-import re, sys
+import re, sys, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -70,6 +70,11 @@ def check_file(rel: Path, html: str, is_article: bool):
             err(p, "Expected a 1200 by 630 sharing card")
         if html.count(og_img_m.group(1)) != 2:
             err(p, "Open Graph and Twitter must use the same card")
+    elif p in {'index.html','atlas/mental-models/global-communication-styles.html'}:
+        image = 'inquiry.jpg' if p == 'index.html' else 'communication.jpg'
+        expected = 'https://yasirbilgin.com/assets/images/' + image
+        if og_img_m.group(1) != expected or not (ROOT / 'assets/images' / image).is_file():
+            err(p, 'Missing or incorrect custom social image: ' + image)
     elif og_img_m.group(1) != CORRECT_OG_IMAGE:
         warn(p, f"og:image is '{og_img_m.group(1)}' — expected '{CORRECT_OG_IMAGE}'")
 
@@ -97,9 +102,24 @@ def check_file(rel: Path, html: str, is_article: bool):
         err(p, f"duplicate og:type ({html.count('og:type')} occurrences)")
 
     if is_article:
-        # ── Article JSON-LD ───────────────────────────────────────────────
-        if '"@type": "Article"' not in html and '"@type":"Article"' not in html:
-            warn(p, 'missing Article JSON-LD (@type: Article)')
+        kind = {
+            'arts/islamic-arts/calligraphy-generator.html': 'WebApplication',
+            'arts/music/suno-structure-extractor.html': 'WebApplication',
+            'faith/comparative-religion/religions-timeline.html': 'CollectionPage',
+        }.get(p, 'Article')
+        if kind == 'Article':
+            if '"@type": "Article"' not in html and '"@type":"Article"' not in html:
+                warn(p, 'missing Article JSON-LD (@type: Article)')
+        else:
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            try:
+                records = [json.loads(block) for block in blocks]
+                if not any(isinstance(r,dict) and r.get('@type') == kind and r.get('name')
+                           and r.get('url') == 'https://yasirbilgin.com/'+p and r.get('dateModified')
+                           for r in records):
+                    err(p, 'missing or incomplete '+kind+' JSON-LD')
+            except ValueError:
+                err(p, 'Invalid JSON-LD')
 
         # ── BreadcrumbList JSON-LD ────────────────────────────────────────
         if 'BreadcrumbList' not in html:
@@ -114,7 +134,7 @@ def check_file(rel: Path, html: str, is_article: bool):
             err(p, "missing twitter:description")
 
         # ── datePublished ─────────────────────────────────────────────────
-        if '"datePublished"' not in html:
+        if kind == 'Article' and '"datePublished"' not in html:
             warn(p, 'missing datePublished in JSON-LD')
 
 

@@ -18,11 +18,11 @@ jobs:
   axe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20'
+          node-version: 24
 
       - name: Install axe-core CLI and matching ChromeDriver
         run: |
@@ -36,7 +36,7 @@ jobs:
         run: axe https://yasirbilgin.com --exit
 
       - name: Run axe on a sample article
-        run: axe https://yasirbilgin.com/spirit/Moral-Psychology/worship-ego-nearness.html --exit
+        run: axe https://yasirbilgin.com/spirit/moral-psychology/worship-ego-nearness.html --exit
 
       - name: Run axe on 404 page
         run: axe https://yasirbilgin.com/404.html --exit

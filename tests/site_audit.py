@@ -157,5 +157,5 @@ print('AUDIT',len(files),len(reports),dict(counts))
 for r in reports:
     for k in ('script-error','load-error','guide-layout'):
         if k in r['issues']: print(r['path'],k,r['issues'][k][:2])
-if counts['script-error'] or counts['guide-layout'] or counts['load-error']:
+if any(counts[k] for k in ('script-error','guide-layout','load-error','empty-body','short-or-hidden','possible-overlap','missing-target')):
     sys.exit(1)

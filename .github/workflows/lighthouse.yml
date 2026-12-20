@@ -9,22 +9,22 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Lighthouse CI
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           urls: |
             https://yasirbilgin.com
-            https://yasirbilgin.com/arts/Aesthetics/home-design-philosophies.html
-            https://yasirbilgin.com/atlas/Big-Questions/nursi-big-questions.html
-            https://yasirbilgin.com/civilization/Civilizations/atlas-of-melody-Muslim-World.html
-            https://yasirbilgin.com/faith/Comparative-Religion/anthropocentrism.html
-            https://yasirbilgin.com/hizmet/Community/social-issues-and-hizmet.html
-            https://yasirbilgin.com/learning/Languages/arabic-balaghah.html
-            https://yasirbilgin.com/life/Family/family-therapy.html
-            https://yasirbilgin.com/spirit/Ahlak-and-Virtue/moral-distortion-framework.html
-            https://yasirbilgin.com/tech/AI-and-MLOps/ai-field-guide.html
+            https://yasirbilgin.com/arts/aesthetics/home-design-philosophies.html
+            https://yasirbilgin.com/atlas/big-questions/nursi-big-questions.html
+            https://yasirbilgin.com/civilization/civilizations/atlas-of-melody-muslim-world.html
+            https://yasirbilgin.com/faith/comparative-religion/anthropocentrism.html
+            https://yasirbilgin.com/hizmet/community/social-issues-and-hizmet.html
+            https://yasirbilgin.com/learning/languages/arabic-balaghah.html
+            https://yasirbilgin.com/life/family/family-therapy.html
+            https://yasirbilgin.com/spirit/ahlak-and-virtue/moral-distortion-framework.html
+            https://yasirbilgin.com/tech/ai-and-mlops/ai-field-guide.html
           budgetPath: .github/lighthouse-budget.json
           uploadArtifacts: true
           temporaryPublicStorage: true
