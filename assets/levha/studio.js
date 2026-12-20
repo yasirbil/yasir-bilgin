@@ -2,7 +2,7 @@
   'use strict';
   const get=id=>document.getElementById(id), field=id=>get('lv-'+id);
   const art=field('art'), status=field('status'), input=get('text-input');
-  const buttons=[...get('levha').querySelectorAll('button')];
+  const buttons=[...get('levha').querySelectorAll('button[data-kind]')];
   const palette={
     jade:['#103d35','#ffe8ac','#d9b772'], ivory:['#f8eed7','#39291c','#af7836'],
     blue:['#122f55','#fff2d9','#7bc5c4'], wine:['#571d2b','#fce6c3','#e4af76']
@@ -58,7 +58,7 @@
     current=null;lock();
     const raw=input.value.trim(),value=raw||example,lines=value.split(/\r?\n/);
     if(lines.length>6||value.length>400||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)){
-      art.replaceChildren();status.textContent='For the artwork use up to six lines and 400 characters. Longer texts can still be used for prompts.';return;
+      cards.forEach(card=>card.querySelector('span').replaceChildren());art.replaceChildren();status.textContent='For the artwork use up to six lines and 400 characters. Longer texts can still be used for prompts.';return;
     }
     const name=field('font').value,theme=field('theme').value;
     const w=+field('format').value,h=1000,ink=field('ink').value,paper=field('paper').value;
@@ -73,12 +73,20 @@
       const up=Math.max(100,...metrics.map(m=>m.actualBoundingBoxAscent));
       const down=Math.max(35,...metrics.map(m=>m.actualBoundingBoxDescent));
       const step=up+down+55, height=up+down+(lines.length-1)*step;
-      const ratio=Math.min(1.85,(w-(theme==='wine'?260:184))/width,(theme==='wine'?480:565)/height)*field('scale').value/100;
-      const start=(h-height*ratio)/2+up*ratio;
-      const accent=palette[theme][2];
-      const lettering=lines.map((l,i)=>'<text x="'+w/2+'" y="'+(start+i*step*ratio)+'" direction="rtl" text-anchor="middle" font-size="'+200*ratio+'" font-family="lv'+name+', serif" fill="'+ink+'">'+escape(l)+'</text>').join('');
-      const body='<rect width="100%" height="100%" fill="'+paper+'"/><g color="'+accent+'" fill="none" stroke="'+accent+'">'+frame(w,h,theme)+'</g>'+lettering;
-      const svg=(extra='')=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w*2+'" height="'+h*2+'" viewBox="0 0 '+w+' '+h+'">'+extra+body+'</svg>';
+      function compose(theme,paper,ink){
+        const ratio=Math.min(1.85,(w-(theme==='wine'?260:184))/width,(theme==='wine'?480:565)/height)*field('scale').value/100;
+        const start=(h-height*ratio)/2+up*ratio;
+        const accent=palette[theme][2];
+        const lettering=lines.map((l,i)=>'<text x="'+w/2+'" y="'+(start+i*step*ratio)+'" direction="rtl" text-anchor="middle" font-size="'+200*ratio+'" font-family="lv'+name+', serif" fill="'+ink+'">'+escape(l)+'</text>').join('');
+        const body='<rect width="100%" height="100%" fill="'+paper+'"/><g color="'+accent+'" fill="none" stroke="'+accent+'">'+frame(w,h,theme)+'</g>'+lettering;
+        const svg=(extra='')=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w*2+'" height="'+h*2+'" viewBox="0 0 '+w+' '+h+'">'+extra+body+'</svg>';
+        return svg;
+      }
+      const svg=compose(theme,paper,ink);
+      for(const card of cards){
+        const key=card.dataset.design;
+        card.querySelector('span').innerHTML=key===theme?svg():compose(key,...palette[key])();
+      }
       art.style.aspectRatio=w+'/'+h;
       art.style.maxWidth=w*.48+'px';
       art.innerHTML=svg();
@@ -87,10 +95,33 @@
       status.textContent=(raw?'':'Sample · ')+w*2+' × '+h*2+' px'+(ink===paper?' · Choose contrasting ink and paper.':'');
     }catch(e){
       cache.delete(name);
-      if(seq===revision){art.replaceChildren();status.textContent='Font unavailable. Check your connection and select the font again.'}
+      if(seq===revision){cards.forEach(card=>card.querySelector('span').replaceChildren());art.replaceChildren();status.textContent='Font unavailable. Check your connection and select the font again.'}
     }
   }
-  field('theme').oninput=()=>{
+  const picker=field('theme'), gallery=document.createElement('div');
+  gallery.className='lv-designs';
+  gallery.setAttribute('role','group');
+  gallery.setAttribute('aria-label','Choose a design');
+  const cards=Array.from(picker.options,option=>{
+    const card=document.createElement('button');
+    card.type='button';
+    card.dataset.design=option.value;
+    card.innerHTML='<span aria-hidden="true"></span>';
+    card.append(option.text.split(' · ')[0]);
+    card.title=option.text;
+    card.setAttribute('aria-pressed',String(option.selected));
+    card.onclick=()=>{
+      if(picker.value===option.value)return;
+      picker.value=option.value;
+      picker.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    gallery.append(card);
+    return card;
+  });
+  picker.closest('label').hidden=true;
+  art.after(gallery);
+  picker.oninput=()=>{
+    cards.forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.design===picker.value)));
     const [bg,fg]=palette[field('theme').value];
     field('paper').value=bg;field('ink').value=fg;
   };

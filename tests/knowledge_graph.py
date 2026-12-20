@@ -65,12 +65,16 @@ with sync_playwright() as pw:
     page.wait_for_selector('#lv-art svg')
     for i,font in enumerate(['amiri','arefruqaa','reemkufi']):
         page.set_viewport_size({'width':[375,768,1280][i],'height':900})
-        page.select_option('#lv-theme',['blue','ivory','wine'][i])
+        card=page.locator('[data-design="'+['blue','ivory','wine'][i]+'"]')
+        card.click()
+        assert card.get_attribute('aria-pressed')=='true'
         page.select_option('#lv-format',['1500','800','1000'][i])
         page.select_option('#lv-font',font)
         page.fill('#text-input','بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\nالحمد لله')
         page.wait_for_selector('#lv-art text[font-family^="lv'+font+'"]')
         assert page.locator('#lv-art text').count()==2
+        assert page.locator('.lv-designs svg text').count()==8
+        assert page.locator('.lv-designs [aria-pressed=true] svg').inner_html()==page.locator('#lv-art svg').inner_html()
         assert page.locator('#levha').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         assert page.locator('#lv-art svg').evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{
             const b=t.getBBox();return b.width>0&&b.x>0&&b.x+b.width<s.viewBox.baseVal.width&&b.y>0&&b.y+b.height<1000
