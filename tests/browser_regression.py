@@ -121,7 +121,7 @@ with sync_playwright() as pw:
     shelf.locator('[data-value="night"]').click()
     shelf.locator('[data-value="21"]').click()
     shelf.locator('#focus').click()
-    assert not page.locator('.ynb-nav').is_visible()
+    assert page.locator('.ynb-nav').is_visible()
     page.keyboard.press('Escape')
     page.locator('.ynb-nav').wait_for()
     page.goto(base)

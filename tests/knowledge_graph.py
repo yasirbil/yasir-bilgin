@@ -65,6 +65,54 @@ with sync_playwright() as pw:
         page.wait_for_function('!!document.fullscreenElement')
         page.keyboard.press('Escape')
         page.wait_for_function('!document.fullscreenElement && !document.documentElement.classList.contains("yb-focus")')
+    # Navigation stays visible, and a native-fullscreen session survives two
+    # successive article selections from the actual site menu.
+    page.goto(base+'tech/observability/datadog.html')
+    page.set_viewport_size({'width':1280,'height':850})
+    page.locator('#yb-shelf').wait_for()
+    page.locator('.ynb-trigger[aria-haspopup=true]').first.wait_for()
+    page.locator('#yb-shelf').locator('#quickFocus').click()
+    page.wait_for_function('!!document.fullscreenElement')
+    assert page.locator('.ynb-nav').is_visible()
+    page.locator('.ynb-trigger[aria-haspopup=true]').first.click()
+    first=page.locator('.ynb-dropdown.ynb-visible a.ynb-link[href$=".html"]').first
+    expected=first.get_attribute('href')
+    first.click()
+    frame=page.frame_locator('#yb-focus-frame')
+    frame.locator('#yb-shelf').wait_for()
+    assert page.evaluate('!!document.fullscreenElement')
+    assert frame.locator('.ynb-nav').is_visible()
+    assert frame.locator('#yb-shelf').locator('#quickFocus').get_attribute('aria-pressed')=='true'
+    assert frame.locator('html').evaluate('()=>location.href')==expected
+    frame.locator('.ynb-trigger[aria-haspopup=true]').first.click()
+    second=frame.locator('.ynb-dropdown.ynb-visible a.ynb-link[href$=".html"]').nth(1)
+    expected=second.get_attribute('href')
+    second.click()
+    frame.locator('#yb-shelf').wait_for()
+    page.wait_for_function('(url)=>document.querySelector("#yb-focus-frame").contentWindow.location.href===url',arg=expected)
+    assert page.evaluate('!!document.fullscreenElement')
+    frame.locator('#yb-shelf').locator('#quickFocus').click()
+    page.wait_for_url(expected)
+    page.locator('#yb-shelf').wait_for()
+    assert not page.evaluate('!!document.fullscreenElement')
+    assert page.locator('#yb-shelf').locator('#quickFocus').get_attribute('aria-pressed')=='false'
+
+    # If native fullscreen is denied, reading focus still persists across a normal
+    # navigation and is explicitly cleared by the exit button.
+    page.goto(base+'tech/observability/datadog.html')
+    page.locator('#yb-shelf').wait_for()
+    page.evaluate("document.documentElement.requestFullscreen=()=>Promise.reject(new Error('not allowed'))")
+    page.locator('#yb-shelf').locator('#quickFocus').click()
+    page.locator('.ynb-trigger[aria-haspopup=true]').first.click()
+    first=page.locator('.ynb-dropdown.ynb-visible a.ynb-link[href$=".html"]').first
+    expected=first.get_attribute('href')
+    first.click()
+    page.wait_for_url(expected)
+    page.locator('#yb-shelf').wait_for()
+    assert page.locator('#yb-shelf').locator('#quickFocus').get_attribute('aria-pressed')=='true'
+    assert page.locator('.ynb-nav').is_visible()
+    page.locator('#yb-shelf').locator('#quickFocus').click()
+    assert page.locator('#yb-shelf').locator('#quickFocus').get_attribute('aria-pressed')=='false'
     browser.close()
 
 # The studio must work with third party requests blocked.

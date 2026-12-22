@@ -7,8 +7,8 @@ from pathlib import Path
 from functools import partial
 
 pages = ['index.html','faith/quran-and-hadith/kuran-ilimleri-atlasi.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html', 'arts/aesthetics/home-design-philosophies.html', 'atlas/big-questions/nursi-big-questions.html', 'civilization/civilizations/atlas-of-melody-muslim-world.html', 'tech/ai-and-mlops/ai-field-guide.html']
-baseline='fb954ab4dc202b68a5bb562e8a2cbcbf5a8faf5a'
-focus={pages[1],pages[5]} # Repeat the two pilot pages; other pages are smoke tests.
+baseline='d052729107cb8b4394173b822ab85f675e37621c'
+focus={pages[4],pages[6],pages[7]} # Repeat the three rollout pages; other pages are smoke tests.
 out=Path('performance-results')
 out.mkdir(exist_ok=True)
 

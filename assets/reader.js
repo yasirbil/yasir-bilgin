@@ -576,8 +576,7 @@
     style.textContent=`
       @media screen {
         ::highlight(yb-passage){background-color:#ffdf85;color:#2c2315}
-        html.yb-focus .ynb-nav,html.yb-focus .ynb-breadcrumb,html.yb-focus .yb-reading{display:none!important}
-        html.yb-focus body{padding-top:0!important}
+        html.yb-focus .ynb-breadcrumb,html.yb-focus .yb-reading{display:none!important}
         html[data-yb-size] #main-content :is(p,li,blockquote,.card-core,.section-inner,.collector-prompt,.nuance-box):not(nav *,button *,footer *,svg *){font-size:var(--yb-size)!important;line-height:1.7!important}
         html[data-yb-color="night"]{--yb-paper:#15201e;--yb-ink:#eeeade;--yb-link:#a4dbc8;--yb-rule:#50615a;color-scheme:dark}
         html[data-yb-color="sepia"]{--yb-paper:#f5e8ca;--yb-ink:#473422;--yb-link:#6a4118;--yb-rule:#bba780;color-scheme:light}
@@ -653,25 +652,107 @@
     }
     const quick=$('#quickFocus');
     const fullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
-    let ownsScreen=false;
+    const focusKey='yb.focus.v1';
+    const remembered=()=>{try{return sessionStorage.getItem(focusKey)==='yes'}catch{return false}};
+    function remember(on){try{if(on)sessionStorage.setItem(focusKey,'yes');else sessionStorage.removeItem(focusKey)}catch{}}
+    // A same-origin child is hosted by the already-fullscreen document. Normal page
+    // navigation inside it does not terminate the browser's fullscreen session.
+    const inFocusFrame=()=>{try{return window.frameElement?.id==='yb-focus-frame' && parent.location.origin===location.origin}catch{return false}};
+    let ownsScreen=false, focusFrame=null, frameUrl='', leaving=false, suspended=[];
+    const articlePaths=new Set(pages.map(p=>{try{return decodeURIComponent(p.path)}catch{return p.path}}));
+    function internalPage(url){
+      if(url.origin!==location.origin)return false;
+      let path;try{path=decodeURIComponent(url.pathname)}catch{return false}
+      return articlePaths.has(path)||path==='/'||path==='/index.html'||/^\/(arts|atlas|civilization|faith|hizmet|learning|life|spirit|tech)(\/(index\.html)?)?$/.test(path);
+    }
+    function frameDestination(){
+      if(focusFrame){try{
+        const href=focusFrame.contentWindow.location.href;
+        if(new URL(href).origin===location.origin)return href;
+      }catch{}}
+      return frameUrl;
+    }
+    function endFocus(keep=false){
+      const destination=frameDestination();
+      const hadFrame=!!focusFrame;
+      if(focusFrame){focusFrame.remove();focusFrame=null}
+      for(const node of suspended)node.inert=false;
+      suspended=[];
+      frameUrl='';
+      focusMode(false);
+      remember(keep);
+      if(ownsScreen&&fullscreen()===root){
+        ownsScreen=false;
+        const exit=document.exitFullscreen||document.webkitExitFullscreen;
+        if(exit)try{Promise.resolve(exit.call(document)).catch(()=>{})}catch{}
+      }
+      ownsScreen=false;
+      if(hadFrame && destination && destination!==location.href){
+        leaving=true;
+        // Return to the selected document as a normal top-level page.
+        location.assign(destination);
+      }
+    }
     function syncScreen(){
       if(ownsScreen&&!fullscreen()){
         ownsScreen=false;
-        focusMode(false);
+        endFocus(leaving);
       }
     }
     document.addEventListener('fullscreenchange',syncScreen);
     document.addEventListener('webkitfullscreenchange',syncScreen);
+    window.addEventListener('yb-focus-exit',()=>{if(focusFrame)endFocus()});
+    window.addEventListener('pagehide',()=>{leaving=true});
+    window.addEventListener('pageshow',()=>{leaving=false;if(!focusFrame)focusMode(inFocusFrame()||remembered())});
+    function openFocusPage(url){
+      frameUrl=url.href;
+      const frame=document.createElement('iframe');
+      frame.id='yb-focus-frame';
+      frame.title=t('Article in focus mode','Odak modunda makale');
+      frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#f7f3ec;z-index:2147483647';
+      frame.src=url.href;
+      focusFrame=frame;
+      frame.addEventListener('load',()=>{
+        if(focusFrame!==frame)return;
+        try{
+          const next=new URL(frame.contentWindow.location.href);
+          if(next.origin!==location.origin)throw Error('External page');
+          frameUrl=next.href;
+          if(!frame.contentDocument?.getElementById('main-content'))throw Error('Page unavailable');
+          frame.contentWindow.focus();
+        }catch{
+          // If framing is blocked or a page cannot load, keep the reading preference
+          // and use ordinary navigation rather than trapping the visitor.
+          endFocus(true);
+        }
+      });
+      document.querySelector('.ynb-hamburger[aria-expanded="true"]')?.click();
+      suspended=[...document.body.children,...document.querySelectorAll('.ynb-dropdown,.ynb-drawer')].filter(node=>!node.inert);
+      for(const node of suspended)node.inert=true;
+      document.body.append(frame);
+    }
+    // Only intercept ordinary, same-tab site-navigation clicks. Modified clicks,
+    // downloads, hashes, and external destinations keep normal browser behavior.
+    document.addEventListener('click',e=>{
+      if(!focused||inFocusFrame()||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const a=e.target.closest?.('a[href]');
+      if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+      let url;try{url=new URL(a.href,location.href)}catch{return}
+      if(!internalPage(url)||(url.pathname===location.pathname&&url.search===location.search))return;
+      if(ownsScreen&&fullscreen()===root&&a.closest('.ynb-nav,.ynb-dropdown,.ynb-drawer')){
+        e.preventDefault();
+        openFocusPage(url);
+      }else leaving=true;
+    });
     function toggleFocus(){
       if(modal.open)modal.close();
-      focusMode(!focused);
-      if(!focused){
-        if(ownsScreen&&fullscreen()===root){
-          const exit=document.exitFullscreen||document.webkitExitFullscreen;
-          Promise.resolve(exit.call(document)).catch(syncScreen);
-        }
+      if(inFocusFrame()){
+        parent.dispatchEvent(new Event('yb-focus-exit'));
         return;
       }
+      if(focused){endFocus();return}
+      focusMode(true);
+      remember(true);
       const enter=root.requestFullscreen||root.webkitRequestFullscreen;
       if(!enter||fullscreen())return;
       ownsScreen=true;
@@ -909,7 +990,7 @@
       redraw();
     }
     initNotes();
-    focusMode(false);
+    focusMode(inFocusFrame()||remembered());
     syncDisplay();
     render();
   }
