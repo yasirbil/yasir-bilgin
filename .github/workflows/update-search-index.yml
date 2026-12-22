@@ -25,6 +25,8 @@ on:
       - '.github/workflows/update-search-index.yml'
       - 'scripts/share_cards.py'
       - 'scripts/archive.py'
+      - 'scripts/knowledge_integration.py'
+      - 'scripts/knowledge-editorial.json'
       - 'scripts/build-body-index.py'
       - 'assets/body-*.json.gz'
       - 'assets/parts/**'
@@ -46,6 +48,7 @@ jobs:
 
       - name: Regenerate and check for drift
         run: |
+          python3 scripts/knowledge_integration.py --check
           python3 scripts/build-body-index.py --check
           cp assets/search-index.json assets/search-index.committed.json
           cp sitemap.xml /tmp/sitemap.committed.xml

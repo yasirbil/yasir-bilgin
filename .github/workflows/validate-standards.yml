@@ -31,6 +31,8 @@ jobs:
 
       - name: Test search and atlas selection
         run: |
+          python3 scripts/knowledge_integration.py --check
+          python3 tests/test_knowledge_integration.py
           node tests/site-regression.cjs
           node tests/body-search.cjs
           node tests/metrics.cjs

@@ -14,6 +14,7 @@ catalog = re.search(r'\bconst\s+topicCatalog\s*=\s*(\[.*?\]);', reader, re.S)
 if not catalog:
     raise ValueError('Missing reader topicCatalog')
 topics = json.loads(catalog[1])
+approved = json.loads((root/'scripts/knowledge-editorial.json').read_text())['approved']
 if len(topics)!=50 or len(titles)!=len(entries):
     raise ValueError('Check graph and catalog counts')
 sections = sorted(set(e['section'] for e in entries))
@@ -51,7 +52,11 @@ for name,question,*links in sorted(topics):
     page.append(f'<details><summary>{escape(name)}</summary>{escape(question)}<ul>')
     for p,angle in links:
         page.append(f'<li><span>{escape(angle or p.split("/")[1].title())}</span><a href="{escape(p)}">{titles[p]}</a></li>')
-    page.append(f'</ul><a href="/#concept-{name.lower()}">Explore {escape(name)} in the graph →</a></details>')
+    page.append('</ul>')
+    for p,item in sorted(approved.items()):
+        if name in item['concepts']:
+            page.append(f'<p>Additional reading · {escape(item["concepts"][name])}: <a href="{escape(p)}">{titles[p]}</a></p>')
+    page.append(f'<a href="/#concept-{name.lower()}">Explore {escape(name)} in the graph →</a></details>')
 page.append('</section><p><a href="#top">Back to sections ↑</a></p></main><script src="/nav.js" defer></script></body></html>')
 (root/'articles').mkdir(exist_ok=True)
 (root/'articles/index.html').write_text('\n'.join(page)+'\n')

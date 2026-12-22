@@ -266,6 +266,29 @@
     ['kubernetes','devops','sre','observability']
   ];
   const groupNames=['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'];
+  /* KNOWLEDGE:approved:START */
+  const approvedIntegrations = {
+  "/atlas/global-history/global-awakening-enlightenment-movements.html": {
+    "concepts": {
+      "Change": "Reform and continuity",
+      "Identity": "Tradition and modernity",
+      "Learning": "Schools, translation and intellectual renewal",
+      "Power": "Constitutional reform and the limits of authority"
+    },
+    "note": "Pilot: the essay explicitly compares cultural renewal, education, constitutional limits and continuity across ten movements.",
+    "paths": [
+      "Reading a civilization"
+    ],
+    "question": "How can a civilization modernize without losing its identity?",
+    "related": [
+      "/atlas/global-history/modern-turkish-history-global-context.html",
+      "/atlas/global-history/islamic-history-civilization.html",
+      "/civilization/world-cultures/jewish-intellectual-artistic-achievement.html",
+      "/civilization/world-cultures/japan/japan-japanese-mind.html"
+    ]
+  }
+};
+/* KNOWLEDGE:approved:END */
   const themeMembership = new Map();
   function addMembership(path,group){
     if(!themeMembership.has(path))themeMembership.set(path,[]);
@@ -275,6 +298,20 @@
     for(const [path,lens] of links)addMembership(path,{name,lens,concept:true});
   for(const [name,...links] of readingThemes)
     for(const path of links)addMembership(path,{name,concept:false});
+  // Approved supplementary readings do not replace the four curated core lenses.
+  const editorialPeers = new Map();
+  function addPeer(a,b){
+    if(!editorialPeers.has(a))editorialPeers.set(a,new Set());
+    editorialPeers.get(a).add(b);
+  }
+  for(const [path,item] of Object.entries(approvedIntegrations)){
+    for(const [name,lens] of Object.entries(item.concepts))addMembership(path,{name,lens,concept:true});
+    for(const name of item.paths){
+      addMembership(path,{name,concept:false});
+      for(const peer of paths.find(p=>p.name===name)?.links||[])addMembership(peer,{name,concept:false});
+    }
+    for(const peer of item.related){addPeer(path,peer);addPeer(peer,path)}
+  }
   const fold=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   function connections(current,pages,skip){
     const sourceTopics=themeMembership.get(current.path)||[];
@@ -292,10 +329,11 @@
       const exact=(p.tags||[]).filter(t=>tags.has(fold(t)));
       const same=p.section===current.section;
       const sameCollection=same && p.subsec && p.subsec===current.subsec;
-      const score=curated.length*13+themed.length*12+exact.length*7+groups.length*3+(sameCollection?3:0);
+      const explicit=editorialPeers.get(current.path)?.has(p.path);
+      const score=(explicit?24:0)+curated.length*13+themed.length*12+exact.length*7+groups.length*3+(sameCollection?3:0);
       const bridge=curated[0], reading=themed[0];
-      const reason=bridge?'Concept · '+bridge.name+' · '+bridge.lens:reading?'Reading theme · '+reading.name:exact.length?'Shared tag · '+exact[0]:groups.length?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
-      return {p,score,reason,concept:bridge?.name,curated:shared.length>0,direct:!!(themed.length||exact.length||sameCollection),same};
+      const reason=explicit?'Editorial connection':bridge?'Concept · '+bridge.name+' · '+bridge.lens:reading?'Reading theme · '+reading.name:exact.length?'Shared tag · '+exact[0]:groups.length?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
+      return {p,score,reason,explicit,concept:bridge?.name,curated:shared.length>0,direct:!!(explicit||themed.length||exact.length||sameCollection),same};
     }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.path.localeCompare(b.p.path));
     // Preserve a close subject match, then offer a genuinely supported cross-disciplinary bridge.
     const chosen=[];
@@ -354,10 +392,12 @@
     picker.append(prev,select,next);
     const visual=el('div',null,'kg-network');
     const related=el('div',null,'kg-related');
+    const extra=el('div',null,'knowledge-extra');
+    extra.hidden=true;
     const heading=el('h3','Knowledge Graph');
     heading.tabIndex=-1;
     const intro=el('p',items.length+' concepts · '+items.length*4+' article links. Select a branch to explore an article or follow a shared idea.');
-    host.prepend(heading,intro,picker,visual,related);
+    host.prepend(heading,intro,picker,visual,related,extra);
     list.remove();
     let active;
     function show(item){
@@ -408,6 +448,19 @@
         }
       });
       related.prepend(el('small','Connected concepts'));
+      extra.replaceChildren();
+      const additions=Object.entries(approvedIntegrations).filter(([path,row])=>row.concepts[item.name] && byPath.has(path));
+      extra.hidden=additions.length===0;
+      if(additions.length){
+        extra.append(el('h3','Additional readings'));
+        const ul=el('ul');
+        for(const [path,row] of additions){
+          const li=el('li');
+          li.append(el('small',row.concepts[item.name]),' ',link(byPath.get(path),''));
+          ul.append(li);
+        }
+        extra.append(ul);
+      }
     }
     function go(item){
       show(item);
@@ -1071,7 +1124,8 @@
     const tr=document.documentElement.lang.startsWith('tr');
     const editorial=new Set(Array.from(document.querySelectorAll('.yb-reading-links a[href]'),a=>new URL(a.href).pathname));
     const picks=connections(current,pages.filter(p=>!editorial.has(p.path)),next?.path);
-    if(path || picks.length || editorial.size){
+    const integration=approvedIntegrations[current.path];
+    if(integration || path || picks.length || editorial.size){
       const block=document.createElement('div');
       block.setAttribute('role','complementary');
       block.setAttribute('aria-label',tr?'Okuma önerileri':'Reading suggestions');
@@ -1090,11 +1144,23 @@
         }
         else block.append(link({path:'/#reading-paths',title:'All reading paths'},'↩ '));
       }
+      if(integration){
+        const explore=document.createElement('h2');
+        explore.textContent='Explore this article';
+        block.append(explore);
+        block.append(link({path:'/#inquiries',title:integration.question},'Question · '));
+        for(const name of integration.paths)block.append(link({path:'/#reading-paths',title:name},'Reading path · '));
+        for(const name of Object.keys(integration.concepts)){
+          const a=link({path:'/#concept-'+name.toLowerCase(),title:name},'Concept · ');
+          a.dataset.mapAction='from_article';a.dataset.mapConcept=name;
+          block.append(a);
+        }
+      }
       if(picks.length){
         block.append(heading);
         for(const hit of picks){
           const a=link(hit.p,'');
-          a.dataset.relatedKind=hit.concept?'concept':hit.curated?'reading_theme':'metadata';
+          a.dataset.relatedKind=hit.explicit?'editorial':hit.concept?'concept':hit.curated?'reading_theme':'metadata';
           if(hit.concept)a.dataset.relatedConcept=hit.concept;
           const reason=document.createElement('small');
           reason.className='yb-connection-reason';
@@ -1103,7 +1169,7 @@
           block.append(a);
         }
         const topic=(themeMembership.get(current.path)||[]).find(t=>t.concept);
-        if(topic){
+        if(topic && !integration){
           const graphLink=document.createElement('a');
           graphLink.href='/#concept-'+topic.name.toLowerCase();
           graphLink.dataset.mapAction='from_article';graphLink.dataset.mapConcept=topic.name;

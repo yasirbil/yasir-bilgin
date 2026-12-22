@@ -31,6 +31,13 @@ with sync_playwright() as pw:
         assert page.locator('.kg-node').evaluate_all('nodes=>nodes.every(b=>!b.hasAttribute(\"aria-label\") && b.textContent.trim() && b.title.startsWith(\"Map connections from \"))')
         assert page.locator('#'+value+' [data-start]').evaluate_all('buttons=>buttons.every(b=>b.getAttribute(\"aria-label\").includes(b.textContent.trim()))')
         assert page.locator('.kg-related button').count(),value
+    pilot='/atlas/global-history/global-awakening-enlightenment-movements.html'
+    for section in ('inquiries','reading-paths'):
+        assert page.locator(f'#{section} .knowledge-extra a[href="{pilot}"]').is_visible()
+    picker.select_option('concept-change')
+    assert page.locator(f'#concepts .knowledge-extra a[href="{pilot}"]').is_visible()
+    picker.select_option('concept-feedback')
+    assert not page.locator(f'#concepts .knowledge-extra a[href="{pilot}"]').count()
     page.locator('.kg-related button').first.click()
     expected=page.url
     page.reload()
@@ -42,6 +49,10 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':width,'height':850})
         page.locator('#concepts').scroll_into_view_if_needed()
         assert page.locator('#concepts').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    page.goto(base+pilot.lstrip('/'))
+    page.locator('.yb-reading a[href="/#concept-change"]').wait_for()
+    assert page.locator('.yb-reading a[href="/#reading-paths"]').is_visible()
+    assert page.locator('.yb-reading a[href="/#inquiries"]').is_visible()
     for path in ('','tech/observability/datadog.html'):
         page.goto(base+path)
         page.set_viewport_size({'width':390,'height':844})

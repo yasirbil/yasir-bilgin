@@ -125,6 +125,13 @@ for(const current of pages){
   assert(!tools.connections(current,pages,hits[0].p.path).some(h=>h.p.path===hits[0].p.path));
 }
 assert(interdisciplinary>=100);
+const pilot=pages.find(p=>p.path==='/atlas/global-history/global-awakening-enlightenment-movements.html');
+assert(pilot);
+const pilotHits=tools.connections(pilot,pages);
+assert(pilotHits.some(h=>h.reason==='Editorial connection'));
+const reciprocal=pages.filter(p=>tools.connections(p,pages).some(h=>h.p.path===pilot.path&&h.reason==='Editorial connection'));
+assert(reciprocal.length>=1,'Pilot must be discoverable from an editorial peer');
+console.log('Pilot editorial connections verified in both directions');
 const therapy=tools.connections(pages.find(p=>p.path==='/life/family/family-therapy.html'),pages);
 assert(therapy.some(h=>h.p.path==='/life/family/family-of-origin-guide.html' || h.p.path==='/life/family/family-workshops-trainer-guide.html'));
 console.log('All articles have explained, distinct connections; interdisciplinary coverage:',interdisciplinary);

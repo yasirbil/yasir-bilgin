@@ -140,6 +140,7 @@ if m:
 import subprocess
 subprocess.run([sys.executable, str(root/'scripts/share_cards.py')], check=True)
 
+subprocess.run([sys.executable, str(root/'scripts/knowledge_integration.py'), '--build'], check=True)
 subprocess.run([sys.executable, str(root/'scripts/archive.py')], check=True)
 
 # Keep optional full-text search in sync with the same published catalog.
