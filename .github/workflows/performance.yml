@@ -3,13 +3,13 @@ on:
   workflow_dispatch:
   push:
     branches: ['review/search-atlas-navigation']
-    paths: ['tests/performance.py', '.github/workflows/performance.yml', 'assets/fonts.css', 'assets/nav-fonts.css', 'assets/fonts/**', 'nav.js']
+    paths: ['tests/performance.py', '.github/workflows/performance.yml', 'assets/fonts.css', 'assets/nav-fonts.css', 'assets/fonts/**', 'nav.js', 'faith/quran-and-hadith/kuran-ilimleri-atlasi.html', 'atlas/big-questions/nursi-big-questions.html']
 permissions:
   contents: read
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

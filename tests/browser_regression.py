@@ -4,12 +4,13 @@ from playwright.sync_api import sync_playwright
 
 base = 'https://yasirbilgin.com/'
 atlas = 'faith/quran-and-hadith/kuran-ilimleri-atlasi.html'
+nursi = 'atlas/big-questions/nursi-big-questions.html'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page()
     def local(route):
         path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
-        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas):
+        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas, nursi):
             route.fulfill(path=Path(path))
         else:
             route.abort()
@@ -171,6 +172,28 @@ with sync_playwright() as pw:
             assert page.locator('#km-graph .km-root a').get_attribute('href')==edge.get_attribute('data-start')
     page.reload()
     page.locator('#concept-feedback').wait_for()
+    # Deferred navigation must reserve space even if its script is unavailable.
+    pilot=browser.new_page(viewport={'width':390,'height':844},service_workers="block")
+    pilot.route('**/*',local)
+    pilot.route('**/nav.js',lambda route: route.abort())
+    for path in (atlas,nursi):
+        pilot.goto(base+path)
+        assert pilot.locator('script[src$="/nav.js"][defer]').count()==1
+        assert pilot.locator('#ynb-nav-space').count()==1
+        assert pilot.evaluate("getComputedStyle(document.body).paddingTop")=='62px'
+        assert pilot.locator('h1').first.is_visible()
+    pilot.unroute('**/nav.js')
+    for path in (atlas,nursi):
+        pilot.goto(base+path)
+        pilot.locator('.ynb-nav').wait_for()
+        assert pilot.locator('#ynb-nav-space').count()==1
+        assert pilot.evaluate("getComputedStyle(document.body).paddingTop")=='62px'
+        hamburger=pilot.locator('.ynb-hamburger')
+        hamburger.click()
+        assert hamburger.get_attribute('aria-expanded')=='true'
+        pilot.keyboard.press('Escape')
+        assert hamburger.get_attribute('aria-expanded')=='false'
+    pilot.close()
     browser.close()
 
 # Run the graph, responsive layout and fullscreen checks in a fresh browser.
