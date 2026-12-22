@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -68,6 +69,15 @@ with sync_playwright() as pw:
         page.fill('#search-input','therapy')
         page.wait_for_function("document.querySelectorAll('template[data-pack]').length===0")
         assert page.locator('article.part-section').count()==last
+        if guide == 'life/family/family-therapy.html':
+            expected=set(json.loads(Path('tests/guide_heading_review.json').read_text())[guide])
+            pending=page.locator('.section[data-source-review=pending]')
+            assert set(pending.evaluate_all('sections=>sections.map(s=>s.id)'))==expected
+            assert pending.count()==len(expected)
+            assert page.locator('.source-review-status').count()==len(expected)
+            assert not pending.locator('.sec-toggle').count()
+        else:
+            assert not page.locator('.source-review-status').count()
         assert not page.locator('.sec-heading[role=button]').count()
         assert page.locator('.sec-toggle').evaluate_all('buttons=>buttons.every(b=>!!document.getElementById(b.getAttribute(\"aria-controls\")))')
         page.fill('#search-input','')

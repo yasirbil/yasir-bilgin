@@ -6,7 +6,8 @@
     "links": [
       "/atlas/universal-principles/universal-principles.html",
       "/atlas/mental-models/reality-wisdom-loop.html",
-      "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html"
+      "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html",
+      "/spirit/spiritual-growth/harmony-with-reality.html"
     ]
   },
   {
@@ -14,7 +15,8 @@
     "links": [
       "/spirit/moral-psychology/worship-ego-nearness.html",
       "/spirit/ahlak-and-virtue/noble-character.html",
-      "/spirit/moral-psychology/muhasebe.html"
+      "/spirit/moral-psychology/muhasebe.html",
+      "/spirit/spiritual-growth/foci-of-transformation.html"
     ]
   },
   {
@@ -22,7 +24,8 @@
     "links": [
       "/atlas/global-history/historical-pattern-atlas.html",
       "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
-      "/civilization/geopolitics/how-global-power-shifts.html"
+      "/civilization/geopolitics/how-global-power-shifts.html",
+      "/civilization/civilizations/typologies-of-societies.html"
     ]
   },
   {
@@ -30,7 +33,8 @@
     "links": [
       "/learning/languages/arabic-balaghah.html",
       "/faith/islamic-studies/tafseer.html",
-      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"
+      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/resources.html"
     ]
   },
   {
@@ -38,7 +42,8 @@
     "links": [
       "/life/family/family-of-origin-guide.html",
       "/life/family/family-therapy.html",
-      "/spirit/spiritual-growth/heavenly-home.html"
+      "/spirit/spiritual-growth/heavenly-home.html",
+      "/life/family/family-workshops-trainer-guide.html"
     ]
   },
   {
@@ -46,7 +51,8 @@
     "links": [
       "/atlas/mental-models/universal-problem-taxonomy.html",
       "/atlas/mental-models/from-problem-to-value.html",
-      "/atlas/reference-guides/atlas-of-potential-breakthroughs.html"
+      "/atlas/reference-guides/atlas-of-potential-breakthroughs.html",
+      "/atlas/mental-models/architecture-of-experience.html"
     ]
   },
   {
@@ -54,7 +60,8 @@
     "links": [
       "/faith/comparative-religion/shared-themes-of-religions.html",
       "/faith/comparative-religion/holiness-across-traditions.html",
-      "/faith/comparative-religion/chaplaincy.html"
+      "/faith/comparative-religion/chaplaincy.html",
+      "/spirit/ahlak-and-virtue/signs-of-spiritual-health.html"
     ]
   },
   {
@@ -62,7 +69,8 @@
     "links": [
       "/civilization/world-cultures/japan/japan-cultural-guide.html",
       "/civilization/world-cultures/japan/japan-japanese-mind.html",
-      "/civilization/world-cultures/japan/japan-philosophy-of-making.html"
+      "/civilization/world-cultures/japan/japan-philosophy-of-making.html",
+      "/civilization/world-cultures/japan/japan-spiritual-japan.html"
     ]
   },
   {
@@ -70,7 +78,8 @@
     "links": [
       "/tech/devops/responsibilities.html",
       "/tech/observability/datadog.html",
-      "/life/wellbeing/devops-psychological-resilience.html"
+      "/life/wellbeing/devops-psychological-resilience.html",
+      "/tech/devops/devops-reference.html"
     ]
   },
   {
@@ -78,7 +87,8 @@
     "links": [
       "/faith/islamic-studies/science-of-the-heart.html",
       "/spirit/sufism/sufi-path-to-spirituality.html",
-      "/spirit/sufism/insan-kamil.html"
+      "/spirit/sufism/insan-kamil.html",
+      "/spirit/moral-psychology/veils-that-block-divine-guidance.html"
     ]
   },
   {
@@ -86,7 +96,8 @@
     "links": [
       "/atlas/reference-guides/reading-spring.html",
       "/atlas/science-and-mathematics/math-as-a-language.html",
-      "/atlas/science-and-mathematics/physics-map-scales-questions.html"
+      "/atlas/science-and-mathematics/physics-map-scales-questions.html",
+      "/atlas/science-and-mathematics/thermodynamics.html"
     ]
   },
   {
@@ -94,7 +105,8 @@
     "links": [
       "/atlas/universal-principles/the-enduring-nature-of-tribalism.html",
       "/civilization/geopolitics/cultural-and-religious-conflict-zones.html",
-      "/faith/comparative-religion/bridging-the-sects.html"
+      "/faith/comparative-religion/bridging-the-sects.html",
+      "/civilization/social-movements/refugee-integration-guide.html"
     ]
   },
   {
@@ -102,7 +114,8 @@
     "links": [
       "/faith/islamic-studies/usul-hadith.html",
       "/faith/islamic-studies/usul-fiqh.html",
-      "/faith/islamic-intellectual-history/mujtahid's-path.html"
+      "/faith/islamic-intellectual-history/mujtahid's-path.html",
+      "/faith/islamic-studies/essential-books--islam.html"
     ]
   },
   {
@@ -110,7 +123,8 @@
     "links": [
       "/civilization/social-movements/lifecycle-of-movements.html",
       "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html",
-      "/hizmet/community/social-issues-and-hizmet.html"
+      "/hizmet/community/social-issues-and-hizmet.html",
+      "/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html"
     ]
   },
   {
@@ -118,7 +132,8 @@
     "links": [
       "/spirit/spiritual-growth/meaning-patterns.html",
       "/spirit/spiritual-growth/meaning-we-choose.html",
-      "/spirit/moral-psychology/why-do-you-matter.html"
+      "/spirit/moral-psychology/why-do-you-matter.html",
+      "/spirit/moral-psychology/theology-of-vulnerability.html"
     ]
   },
   {
@@ -126,7 +141,8 @@
     "links": [
       "/faith/comparative-religion/religions-timeline.html",
       "/atlas/global-history/islamic-history-civilization.html",
-      "/faith/islamic-studies/islam-in-china.html"
+      "/faith/islamic-studies/islam-in-china.html",
+      "/civilization/civilizations/atlas-of-melody-muslim-world.html"
     ]
   },
   {
@@ -134,7 +150,8 @@
     "links": [
       "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
       "/spirit/ramadan-and-practice/fasting-the-mind.html",
-      "/spirit/moral-psychology/spiritual-digestion-divine-presence.html"
+      "/spirit/moral-psychology/spiritual-digestion-divine-presence.html",
+      "/spirit/spiritual-growth/preparing-the-vessel.html"
     ]
   },
   {
@@ -142,7 +159,8 @@
     "links": [
       "/learning/languages/world-languages.html",
       "/atlas/mental-models/global-communication-styles.html",
-      "/atlas/mental-models/language-under-surveillance.html"
+      "/atlas/mental-models/language-under-surveillance.html",
+      "/civilization/world-cultures/influential-cultures.html"
     ]
   },
   {
@@ -150,7 +168,8 @@
     "links": [
       "/tech/ai-and-mlops/ai-field-guide.html",
       "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
-      "/tech/devops/ocient.html"
+      "/tech/devops/ocient.html",
+      "/tech/devops/datacenter.html"
     ]
   },
   {
@@ -158,7 +177,8 @@
     "links": [
       "/atlas/mental-models/why-humans-make-bad-decisions.html",
       "/spirit/ahlak-and-virtue/moral-distortion-framework.html",
-      "/spirit/spiritual-growth/prophetic-cognitive-balance.html"
+      "/spirit/spiritual-growth/prophetic-cognitive-balance.html",
+      "/life/self-knowledge/internal-energy-management.html"
     ]
   }
 ];

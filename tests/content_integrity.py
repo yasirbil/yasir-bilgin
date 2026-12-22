@@ -10,6 +10,11 @@ GUIDES = {'life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-
 errors = []
 reviewed_leaves = json.loads(Path('tests/guide_heading_review.json').read_text(encoding='utf8'))
 
+family='life/family/family-therapy.html'
+marker=re.search(r'const reviewedMissing = new Set\((\[.*?\])\);',Path(family).read_text(encoding='utf8'),re.S)
+if not marker or set(json.loads(marker[1]))!=set(reviewed_leaves[family]):
+    errors.append('Family Therapy source-review indicators differ from reviewed heading list')
+
 def git(*args):
     return subprocess.check_output(['git',*args]).decode()
 

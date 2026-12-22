@@ -348,6 +348,8 @@ body.show-all-mode .part-section {
   gap: 6px;
   user-select: none;
 }
+.source-review-status { font: italic .85rem/1.5 system-ui,sans-serif; margin: .25rem 0 .5rem; padding-left: 1rem; }
+.section[data-source-review="pending"] > .sec-body { display:none; }
 .sec-toggle:focus-visible { outline: 2px solid #4a9090; outline-offset: 2px; border-radius: 2px; }
 .sec-toggle::before {
   content: "▶";
@@ -2988,14 +2990,159 @@ What strengths can support change?</p>
 <script>
 // Load only the requested group. Keep failed requests retryable.
 // Keep document headings semantic; inner native buttons handle disclosure.
+const reviewedMissing = new Set([
+  "p1-when-introducing-the-systemic-lens",
+  "p1-when-reducing-blame",
+  "p1-when-explaining-circular-causality",
+  "p1-when-discussing-symptoms-relationally",
+  "p1-when-discussing-boundaries",
+  "p1-when-discussing-adolescents",
+  "p1-when-discussing-culture",
+  "p1-when-discussing-family-life-cycle",
+  "p2-bowenian",
+  "p2-structural",
+  "p2-strategic",
+  "p2-milan",
+  "p2-experiential",
+  "p2-contextual",
+  "p2-narrative",
+  "p2-solution-focused",
+  "p2-emotionally-focused",
+  "p2-cognitive-behavioral",
+  "p2-psychoeducational",
+  "p2-integrative",
+  "p3-integrated-template-family-therapy-assessment-and-case-conceptualization",
+  "p4-request-practice",
+  "p4-when-the-family-blames-one-person",
+  "p4-when-conflict-escalates",
+  "p4-when-someone-withdraws",
+  "p4-when-someone-criticizes",
+  "p4-when-someone-becomes-defensive",
+  "p4-when-power-is-unequal",
+  "p4-when-spiritual-language-appears",
+  "p4-when-repair-is-needed",
+  "p5-couples-conflict",
+  "p5-parent-child-conflict",
+  "p5-adolescents",
+  "p5-blended-families-1",
+  "p5-divorce",
+  "p5-trauma-1",
+  "p5-grief-1",
+  "p5-addiction-1",
+  "p5-mental-illness-1",
+  "p5-domestic-violence-1",
+  "p5-chronic-illness",
+  "p5-neurodiversity-1",
+  "p6-when-asking-about-culture",
+  "p6-when-addressing-economic-stress",
+  "p6-when-discussing-religion",
+  "p6-when-distinguishing-faith-from-coercion",
+  "p6-when-discussing-gender-roles",
+  "p6-when-addressing-lgbtq-identity",
+  "p7-when-asking-about-culture",
+  "p7-when-addressing-economic-stress",
+  "p7-when-discussing-religion",
+  "p7-when-distinguishing-faith-from-coercion",
+  "p7-when-discussing-gender-roles",
+  "p7-when-addressing-lgbtq-identity",
+  "p7-when-explaining-confidentiality",
+  "p7-when-explaining-mandated-reporting",
+  "p7-when-managing-secrets",
+  "p7-when-court-issues-arise",
+  "p7-when-explaining-confidentiality-1",
+  "p7-when-explaining-mandated-reporting-1",
+  "p7-when-managing-secrets-1",
+  "p7-when-court-issues-arise-1",
+  "p7-when-clarifying-the-treatment-unit",
+  "p7-when-setting-ethical-boundaries",
+  "p7-when-addressing-safety",
+  "p7-when-documenting-carefully",
+  "p8-integrated-practice-template-family-therapy-session-design",
+  "p9-request-practice",
+  "p9-when-the-family-blames-one-person",
+  "p9-when-conflict-escalates",
+  "p9-when-someone-withdraws",
+  "p9-when-someone-criticizes",
+  "p9-when-someone-becomes-defensive",
+  "p9-when-power-is-unequal",
+  "p9-when-spiritual-language-appears",
+  "p9-when-repair-is-needed",
+  "p10-when-using-neuroscience-carefully",
+  "p10-when-explaining-co-regulation",
+  "p10-when-discussing-trauma-adaptations",
+  "p10-when-addressing-spiritual-meaning",
+  "p10-when-distinguishing-forgiveness-and-reconciliation",
+  "p10-when-discussing-ai-use",
+  "p10-when-naming-larger-systems",
+  "p10-when-practicing-cultural-humility",
+  "p11-hypothesis",
+  "p11-hypothesis-1",
+  "p11-hypothesis-2",
+  "p11-hypothesis-3",
+  "p11-hypothesis-4",
+  "p11-hypothesis-5",
+  "p11-hypothesis-6",
+  "p11-integrated-hypothesis",
+  "p12-1226-what-happened-in-the-session",
+  "p12-1227-what-pattern-did-i-observe",
+  "p12-1228-what-did-i-miss-in-the-moment",
+  "p12-1229-who-did-i-feel-closest-to",
+  "p12-1230-who-did-i-feel-judgment-toward",
+  "p12-1231-what-role-did-the-family-invite-me-into",
+  "p12-1233-what-theory-best-explains-the-case",
+  "p12-1234-what-intervention-should-come-next",
+  "p12-1235-what-ethical-cultural-or-safety-concern-needs-attention",
+  "p12-1236-what-do-i-need-from-supervision",
+  "p13-a1-systems-theory-terms",
+  "p13-a2-structural-terms",
+  "p13-a3-bowenian-terms",
+  "p13-a4-narrative-terms",
+  "p13-a5-emotion-focused-terms",
+  "p13-a6-ethical-and-legal-terms",
+  "p13-d1-first-session-template",
+  "p13-structure",
+  "p13-d2-structural-family-therapy-session-template",
+  "p13-structure-1",
+  "p13-d3-bowenian-session-template",
+  "p13-structure-2",
+  "p13-d4-narrative-session-template",
+  "p13-structure-3",
+  "p13-d5-solution-focused-session-template",
+  "p13-structure-4",
+  "p13-d6-emotionally-focused-session-template",
+  "p13-structure-5",
+  "p13-d7-termination-session-template",
+  "p13-structure-6",
+  "p13-f1-beginner-path",
+  "p13-beginner-mantra",
+  "p13-f2-intermediate-path",
+  "p13-intermediate-mantra",
+  "p13-f3-advanced-clinical-path",
+  "p13-advanced-mantra",
+  "p13-f4-research-oriented-path",
+  "p13-research-mantra",
+  "p13-f5-spiritual-and-cultural-integration-path",
+  "p13-integration-mantra"
+]);
 function upgradeGuideHeadings(root) {
   for (const heading of root.querySelectorAll('.sec-heading')) {
     const anchor=heading.querySelector('.anchor-link');
     const label=heading.querySelector('.sec-heading-text');
     if(anchor && label) anchor.setAttribute('aria-label','Copy link to '+label.textContent.trim());
-    if(!heading.matches('[role="button"]') || !label) continue;
     const section=heading.closest('.section');
     const body=section?.querySelector(':scope > .sec-body');
+    if(section && reviewedMissing.has(section.id) && body && !body.textContent.trim() && !body.querySelector('img,svg,video,iframe,table')){
+      section.dataset.sourceReview='pending';
+      if(!section.querySelector(':scope > .source-review-status')){
+        const note=document.createElement('p');
+        note.className='source-review-status';
+        note.textContent='Source text pending verification.';
+        heading.after(note);
+      }
+      for(const attr of ['role','tabindex','aria-expanded']) heading.removeAttribute(attr);
+      continue;
+    }
+    if(!heading.matches('[role="button"]') || !label) continue;
     // Packed heading upgrades run before template insertion; section/body already share the fragment.
     const toggle=document.createElement('button');
     toggle.type='button';

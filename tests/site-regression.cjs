@@ -52,7 +52,15 @@ const reader=fs.readFileSync('assets/reader.js','utf8');
 const tools={};
 vm.runInNewContext(reader.slice(reader.indexOf('const paths ='),reader.indexOf('function link('))+'this.routes=paths;this.catalog=topicCatalog;this.themes=readingThemes;',tools);
 const pages=ctx.sitemapPages.map(p=>({...p,path:new URL(p.url).pathname}));
+assert.equal(tools.routes.length,20);
+const readingCards=index.slice(index.indexOf('id="reading-paths"'),index.indexOf('</section>',index.indexOf('id="reading-paths"')));
 for(const route of tools.routes){
+  assert.equal(route.links.length,4);
+  assert.equal(new Set(route.links).size,4);
+  const offset=readingCards.indexOf('<h3>'+route.name+'</h3>');
+  assert(offset>=0,route.name);
+  const card=readingCards.slice(offset,readingCards.indexOf('</ol>',offset));
+  assert.deepEqual(Array.from(card.matchAll(/href="([^"]+)"/g),m=>m[1]),Array.from(route.links));
   for(const [n,path] of route.links.entries()){
     assert(index.includes('href="'+path+'"'));
     const current=pages.find(p=>p.path===path);
