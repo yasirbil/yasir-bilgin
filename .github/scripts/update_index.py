@@ -7,7 +7,7 @@ Run from the repo root before committing:
 """
 
 import json, re, sys
-from datetime import date as _date
+from article_dates import article_dates, sitemap_day
 from pathlib import Path
 
 SECTION_NAMES = {
@@ -34,18 +34,18 @@ def extract_meta(html):
                 desc = value.group(2).strip()
                 break
 
-    date_m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html)
-    date = date_m.group(1) if date_m else ''
+    date, modified = article_dates(html)
 
     kw_m = re.search(r'<meta[^>]+name=["\']keywords["\'][^>]+content=["\']([^"\']+)', html, re.I)
     if not kw_m:
         kw_m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']keywords["\']', html, re.I)
     tags = [t.strip() for t in kw_m.group(1).split(',')] if kw_m else []
 
-    return title, desc, date, tags
+    return title, desc, date, modified, tags
 
 root = Path(__file__).resolve().parent.parent.parent  # repo root
 entries = []
+revision_dates = {}
 
 for section_dir in sorted(root.iterdir()):
     if not section_dir.is_dir() or section_dir.name not in SECTION_NAMES:
@@ -61,7 +61,8 @@ for section_dir in sorted(root.iterdir()):
             rel = html_file.relative_to(root)
             url = 'https://yasirbilgin.com/' + str(rel).replace('\\', '/').lower()
             html = html_file.read_text(errors='ignore')
-            title, desc, date, tags = extract_meta(html)
+            title, desc, date, modified, tags = extract_meta(html)
+            revision_dates[url] = sitemap_day(date, modified)
             if not title:
                 continue
             entries.append({
@@ -103,18 +104,17 @@ def render_sections(root, entries):
 render_sections(root,entries)
 
 # Regenerate sitemap.xml from the same entries
-today = _date.today().isoformat()
 sitemap_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     '  <url><loc>https://yasirbilgin.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>',
 ]
 for e in entries:
-    d = e.get('date') or ''
+    d = revision_dates[e['url']]
     if e['url'].endswith('/tech/observability/datadog.html'):
         d = max(d, '2026-12-19')
-    # Only include lastmod if date looks valid (2020 or later)
-    lastmod_tag = f'<lastmod>{d}</lastmod>' if d >= '2020' else ''
+    # Omit unknown dates; preserve verified historical dates.
+    lastmod_tag = f'<lastmod>{d}</lastmod>' if d else ''
     sitemap_lines.append(
         f'  <url><loc>{e["url"]}</loc>{lastmod_tag}'
         f'<changefreq>monthly</changefreq><priority>0.8</priority></url>'

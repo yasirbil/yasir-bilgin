@@ -20,6 +20,8 @@ on:
       - 'tech/**/*.html'
       - 'assets/search-index.json'
       - '.github/scripts/update_index.py'
+      - '.github/scripts/article_dates.py'
+      - 'sitemap.xml'
 
 permissions:
   contents: read
@@ -33,10 +35,16 @@ jobs:
       - name: Regenerate and check for drift
         run: |
           cp assets/search-index.json assets/search-index.committed.json
+          cp sitemap.xml /tmp/sitemap.committed.xml
           python3 .github/scripts/update_index.py
           if ! diff -q assets/search-index.json assets/search-index.committed.json > /dev/null; then
             echo "⚠️  search-index.json is out of date."
             echo "Run: python3 .github/scripts/update_index.py && git add assets/search-index.json"
             exit 1
           fi
-          echo "✓ search-index.json is up to date."
+          if ! diff -q sitemap.xml /tmp/sitemap.committed.xml > /dev/null; then
+            echo "⚠️  sitemap.xml is out of date."
+            echo "Run: python3 .github/scripts/update_index.py && git add sitemap.xml"
+            exit 1
+          fi
+          echo "✓ search-index.json and sitemap.xml are up to date."
