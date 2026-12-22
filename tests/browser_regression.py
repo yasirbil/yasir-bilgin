@@ -209,3 +209,5 @@ with sync_playwright() as pw:
 # Run the graph, responsive layout and fullscreen checks in a fresh browser.
 import runpy
 runpy.run_path('tests/knowledge_graph.py')
+
+runpy.run_path('tests/error_page.py')

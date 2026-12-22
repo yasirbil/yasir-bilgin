@@ -138,3 +138,18 @@ for(const {value} of picker.options){
   for(let k=0;k<40;k++)assert(panels.has(value+(value.startsWith('s')?'-':'')+k));
 }
 console.log('All 1960 atlas panel IDs present');
+
+// The error recovery page must use the same metadata search and return all results.
+const errorPage = fs.readFileSync('404.html','utf8');
+const errorCtx = {sitemapPages:ctx.sitemapPages, sitemapLoaded:true, searchResults:{classList:{add(){},remove(){}}}};
+vm.runInNewContext(errorPage.slice(errorPage.indexOf('function highlight('),errorPage.indexOf('let debounceTimer')),errorCtx);
+for (const query of ['gulen', 'Kuran ilimleri atlası', 'quran ilimleri', 'a', 'every enduring home']) {
+  const term=ctx.foldSearch(query);
+  const expected=ctx.rankPages(ctx.sitemapPages,term).map(p=>p.url);
+  const actual=errorCtx.rankPages(ctx.sitemapPages,term).map(p=>p.url);
+  assert.deepEqual(Array.from(actual),Array.from(expected),query);
+  errorCtx.runSearch(query);
+  assert.equal((errorCtx.searchResults.innerHTML.match(/class="search-result-item"/g)||[]).length,expected.length,query);
+}
+assert.equal(errorCtx.highlight('<p>','x'),'&lt;p&gt;');
+console.log('404 recovery search matches homepage metadata ranking');

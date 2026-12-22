@@ -37,7 +37,7 @@
   <link rel="canonical"           href="https://yasirbilgin.com/" />
   <title>Page Not Found | Yasir Bilgin</title>
 
-  <script src="https://yasirbilgin.com/nav.js"></script>
+  <script src="/nav.js"></script>
 
   <link rel="icon" type="image/x-icon"   href="/favicon/favicon.ico">
   <link rel="icon" type="image/svg+xml"  href="/favicon/favicon.svg">
@@ -60,7 +60,8 @@
       --text-faint: #5e5a55;
       --accent: #2d4a3e;
       --accent-light: #e8f0ec;
-      --error-num: #8a8278;
+      --error-num: #746b60;
+      --button-text: #ffffff;
       --radius-md: 10px;
       --radius-lg: 16px;
     }
@@ -73,10 +74,11 @@
         --border-strong: rgba(255,255,255,0.26);
         --text: #f0ede5;
         --text-muted: #a8a4a0;
-        --text-faint: #6b6864;
+        --text-faint: #a8a4a0;
         --accent: #7fbf9e;
         --accent-light: rgba(127,191,158,0.10);
-        --error-num: rgba(255,255,255,0.35);
+        --error-num: #a8a4a0;
+        --button-text: #131310;
       }
     }
 
@@ -85,7 +87,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 400;
       min-height: 100vh;
       padding-top: 62px;
@@ -98,7 +100,6 @@
       align-items: center;
       text-align: center;
       padding: 3.5rem 1.5rem 2rem;
-      animation: fadeUp 0.5s ease both;
     }
 
     .error-code {
@@ -122,7 +123,7 @@
 
     .hero p {
       font-size: 15px;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--text-muted);
       max-width: 480px;
       line-height: 1.6;
@@ -134,7 +135,6 @@
       max-width: 720px;
       margin: 2rem auto 0;
       padding: 0 2rem;
-      animation: fadeUp 0.5s 0.05s ease both;
     }
 
     .search-box-container {
@@ -168,9 +168,9 @@
       border: 0.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 14.5px;
-      outline: none;
+      min-width: 0;
       transition: border-color 0.15s;
     }
 
@@ -181,10 +181,10 @@
       height: 44px;
       padding: 0 1.25rem;
       background: var(--accent);
-      color: #fff;
+      color: var(--button-text);
       border: none;
       border-radius: var(--radius-md);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
@@ -195,11 +195,11 @@
       gap: 6px;
     }
 
-    .search-btn:hover { opacity: 0.88; }
+    .search-btn:hover { box-shadow: 0 0 0 2px var(--accent); }
 
     .search-btn svg {
       width: 15px; height: 15px;
-      stroke: #fff; fill: none;
+      stroke: currentColor; fill: none;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -243,6 +243,8 @@
       color: var(--accent);
       font-weight: 600;
     }
+
+    .result-summary { font-size: 13px; color: var(--text-muted); }
 
     .result-path {
       font-size: 11.5px;
@@ -289,7 +291,6 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      animation: fadeUp 0.5s 0.1s ease both;
     }
 
     .ref-btn {
@@ -330,10 +331,10 @@
       color: var(--text-faint);
     }
 
-    /* ── Animation ───────────────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
+    /* Error recovery must be readable immediately, including during initial load. */
+    main :is(a, button, input):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     /* ── Screen-reader only ──────────────────────────────── */
@@ -377,7 +378,7 @@
   <!-- Search — identical engine to the main index page -->
   <div class="search-wrap">
     <div class="search-box-container">
-      <span class="search-label">Search all content</span>
+      <label class="search-label" for="searchInput">Search all content</label>
       <div class="search-row">
         <input
           class="search-input"
@@ -386,10 +387,9 @@
           placeholder="Search yasirbilgin.com…"
           autocomplete="off"
           spellcheck="false"
-          autofocus
         />
         <button class="search-btn" id="searchBtn">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           Search
         </button>
       </div>
@@ -508,24 +508,29 @@
 
       // Load title index
       try {
-        const res  = await fetch('https://yasirbilgin.com/assets/search-index.json');
+        const res = await fetch('/assets/search-index.json');
+        if (!res.ok) throw Error("Index unavailable");
         const data = await res.json();
         sitemapPages = data.map(a => ({
           url:        a.url,
           title:      a.title || pathToTitle(a.url),
           breadcrumb: [a.section, a.subsec].filter(Boolean).join(' › ') || pathToBreadcrumb(a.url),
+          desc:       a.desc || '',
           tags:       a.tags || [],
         }));
         sitemapLoaded = true;
       } catch {
         // Fallback: sitemap.xml
         try {
-          const res  = await fetch('https://yasirbilgin.com/sitemap.xml');
+          const res = await fetch('/sitemap.xml');
+          if (!res.ok) throw Error('Sitemap unavailable');
           const text = await res.text();
           const xml  = new DOMParser().parseFromString(text, 'application/xml');
-          sitemapPages = Array.from(xml.querySelectorAll('url > loc')).map(el => {
+          const locations = Array.from(xml.querySelectorAll('url > loc'));
+          if (xml.querySelector('parsererror') || !locations.length) throw Error('Invalid sitemap');
+          sitemapPages = locations.map(el => {
             const url = el.textContent.trim();
-            return { url, title: pathToTitle(url), breadcrumb: pathToBreadcrumb(url) };
+            return { url, title: pathToTitle(url), breadcrumb: pathToBreadcrumb(url), tags: [], desc: '' };
           });
           sitemapLoaded = true;
         } catch {
@@ -538,22 +543,63 @@
     }
 
     function highlight(text, query) {
-      if (!query) return text;
-      const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+      const terms = foldSearch(query).split(' ').filter(Boolean);
+      const words = new Set(terms);
+      for (const group of concepts) {
+        if (group.some(t => words.has(t))) group.forEach(t => words.add(t));
+      }
+      return cleanText(text).split(/([\p{L}\p{M}\p{N}’'ʾʿ]+)/gu).map((part,index) => {
+        const safe = escapeText(part);
+        return index%2 && words.has(foldSearch(part)) ? '<mark>'+safe+'</mark>' : safe;
+      }).join('');
     }
+
+    function foldSearch(value) {
+      return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+        .replace(/ı/g, 'i').replace(/['’‘`ʿʾ]/g, '').replace(/[-\s]+/g, ' ').trim();
+    }
+
+    function cleanText(value) {
+      return String(value || '').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    }
+    function escapeText(value) {
+      return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    const concepts = [
+      ['quran','kuran','koran'], ['hadis','hadith'], ['sufism','tasavvuf'],
+      ['prayer','namaz'], ['wisdom','hikmet'], ['civilization','medeniyet'],
+      ['spirituality','maneviyat'], ['psychology','psikoloji']
+    ];
+    function rankPages(pages, term) {
+      const words = [...new Set(term.split(' '))];
+      const groups = words.map(word => [word, ...(concepts.find(g => g.includes(word)) || []).filter(w => w !== word)]);
+      return pages.map(page => {
+        const title = foldSearch(cleanText(page.title));
+        const tags = page.tags.map(t => foldSearch(cleanText(t)));
+        const summary = foldSearch(cleanText(page.desc));
+        let score = title === term ? 10000 : title.includes(term) ? 500 : 0;
+        for (const group of groups) {
+          let best = 0;
+          for (const word of group) {
+            const points = title.includes(word) ? 90 : tags.some(t => t.includes(word)) ? 55 :
+              word.length >= 3 && summary.includes(word) ? 20 : 0;
+            best = Math.max(best, word === group[0] ? points : points / 2);
+          }
+          if (!best) return null;
+          score += best;
+        }
+        return {page,score};
+      }).filter(Boolean).sort((a,b) => b.score-a.score).map(hit => hit.page);
+    }
+
 
     function runSearch(q) {
       if (!q) { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; return; }
       if (!sitemapLoaded) { loadSitemap(); return; }
 
-      const lower = q.toLowerCase();
-      const matches = sitemapPages
-        .filter(p =>
-          p.title.toLowerCase().includes(lower) ||
-          p.tags.some(t => t.toLowerCase().includes(lower))
-        )
-        .slice(0, 12);
+      const term = foldSearch(q);
+      if (!term) { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; return; }
+      const matches = rankPages(sitemapPages, term);
 
       searchResults.classList.add('visible');
 
@@ -568,9 +614,10 @@
           ? `<span class="result-tags">${p.tags.map(t => `<span class="result-tag">${highlight(t, q)}</span>`).join('')}</span>`
           : '';
         return `
-        <a class="search-result-item" href="${p.url}">
+        <a class="search-result-item" href="${escapeText(p.url)}">
           <span class="result-title">${highlight(p.title, q)}</span>
           <span class="result-path">${highlight(p.breadcrumb, q)}</span>
+          ${p.desc ? `<span class="result-summary">${highlight(p.desc, q)}</span>` : ""}
           ${tagPills}
         </a>`;
       }).join('');
