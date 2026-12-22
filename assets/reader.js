@@ -1069,8 +1069,9 @@
     const step=path?.links.indexOf(current.path);
     const next=path && find(path.links[step+1]);
     const tr=document.documentElement.lang.startsWith('tr');
-    const picks=connections(current,pages,next?.path);
-    if(path || picks.length){
+    const editorial=new Set(Array.from(document.querySelectorAll('.yb-reading-links a[href]'),a=>new URL(a.href).pathname));
+    const picks=connections(current,pages.filter(p=>!editorial.has(p.path)),next?.path);
+    if(path || picks.length || editorial.size){
       const block=document.createElement('div');
       block.setAttribute('role','complementary');
       block.setAttribute('aria-label',tr?'Okuma önerileri':'Reading suggestions');

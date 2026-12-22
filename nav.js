@@ -40,7 +40,7 @@ const n="https://yasirbilgin.com",e=n+"/sitemap.xml",t=62,a=[{code:"en",label:"E
   if (!/^https?:$/.test(location.protocol)) return;
   if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) return;
   const reader = document.createElement('script');
-  reader.src = '/assets/reader.js?v=engagement7';
+  reader.src = '/assets/reader.js?v=engagement8';
   document.head.appendChild(reader);
 })();
 
@@ -49,7 +49,7 @@ const n="https://yasirbilgin.com",e=n+"/sitemap.xml",t=62,a=[{code:"en",label:"E
     if(location.origin !== 'https://yasirbilgin.com' || document.getElementById('yb-metrics-script'))return;
     const script=document.createElement('script');
     script.id='yb-metrics-script';
-    script.src='/assets/metrics.js?v=2';
+    script.src='/assets/metrics.js?v=3';
     document.head.append(script);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadMetrics,{once:true});

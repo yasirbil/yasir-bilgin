@@ -80,6 +80,30 @@ for path in sorted(before-now):
     errors.append('Removed page: '+path)
 for path in sorted(before & now):
     compare(path,expand(read(path,True),True),expand(read(path,False),False))
+# Curated static article links are deliberate editorial choices, not an automatic link farm.
+editorial=json.loads(Path('tests/editorial_links.json').read_text(encoding='utf8'))
+covered=set()
+for entry in editorial['sources']:
+    source=entry['source']
+    raw=read(source,False)
+    matches=list(re.finditer(r'<div class="yb-reading-links" data-editorial-links="true"[^>]*>(.*?)</div>',raw,re.S))
+    if len(matches)!=1:
+        errors.append(f'{source}: missing or duplicate editorial link block')
+        continue
+    block=matches[0]
+    if not raw.find('<main id="main-content"') < block.start() < raw.rfind('</main>'):
+        errors.append(f'{source}: editorial links outside main')
+    actual=[html.unescape(x).lstrip('/') for x in re.findall(r'href="(/[^"]+)"',block[1])]
+    if actual!=entry['targets'] or len(actual)!=len(set(actual)):
+        errors.append(f'{source}: editorial link targets differ from reviewed map')
+    for target in actual:
+        if target==source or target not in now:
+            errors.append(f'{source}: invalid editorial target {target}')
+        else:
+            covered.add(target)
+if set(editorial['baseline_no_inbound'])-covered:
+    errors.append('Editorial link coverage regressed')
+print('Editorial static links:',len(editorial['sources']),'source pages;',len(covered),'distinct targets')
 print('Integrity baseline:',len(before),'pages;',len(errors),'regressions')
 if errors:
     print(*errors,sep='\n')

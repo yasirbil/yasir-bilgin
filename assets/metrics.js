@@ -136,11 +136,11 @@
     if(a.dataset?.concept)emit('concept_article_click',{...common,concept:a.dataset.concept});
     else if(a.matches('.work'))emit('signature_work_click',common);
     else if(a.matches('.inquiry'))emit('question_click',{...common,placement:a.closest('details')?'archive':'daily'});
-    else if(a.closest('.reading-grid,.yb-reading')){
+    else if(a.closest('.reading-grid,.yb-reading,.yb-reading-links')){
       const card=a.closest('.reading-grid > div');
       if(card)emit('reading_path_click',{...common,path_name:card.querySelector('h3').textContent,step:[...card.querySelectorAll('a')].indexOf(a)+1});
       else if(a.dataset.route)emit('reading_path_click',{...common,path_name:a.dataset.route,step:Number(a.dataset.step)});
-      else if(['concept','reading_theme','metadata'].includes(a.dataset.relatedKind)){
+      else if(['concept','reading_theme','metadata','editorial'].includes(a.dataset.relatedKind)){
         const params={...common,connection_kind:a.dataset.relatedKind};
         if(a.dataset.relatedConcept && /^[A-Za-z]{2,24}$/.test(a.dataset.relatedConcept))params.concept=a.dataset.relatedConcept;
         emit('related_article_click',params);
