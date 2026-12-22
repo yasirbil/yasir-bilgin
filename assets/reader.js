@@ -316,6 +316,12 @@
       items.push({name,question,links,paths:links.map(([path])=>path)});
     }
     const id=item=>'concept-'+item.name.toLowerCase();
+    for(const item of items){
+      if(!item.panel)continue;
+      for(const b of item.panel.querySelectorAll('[data-start]')){
+        b.dataset.mapAction='article_branch';b.dataset.mapPath=b.dataset.start;b.dataset.mapConcept=item.name;
+      }
+    }
     const select=el('select');
     select.setAttribute('aria-label','All concepts');
     for(const item of [...items].sort((a,b)=>a.name.localeCompare(b.name)))
@@ -347,6 +353,7 @@
           anchor.dataset.concept=item.name;
           const start=el('button','Map connections ↓');
           start.dataset.start=path;
+          start.dataset.mapAction='article_branch';start.dataset.mapPath=path;start.dataset.mapConcept=item.name;
           start.setAttribute('aria-label','Map connections from '+page.title);
           box.append(el('small',page.section),el('p',angle),anchor,start);
           lenses.append(box);
@@ -366,6 +373,7 @@
         const branch=el('button',null,'kg-node');
         branch.append(el('small',card.querySelector('small').textContent),el('span',title));
         branch.dataset.start=path;
+        branch.dataset.mapAction='article_branch';branch.dataset.mapPath=path;branch.dataset.mapConcept=item.name;
         branch.setAttribute('aria-label','Map connections from '+title);
         visual.append(branch);
         for(const other of items){
@@ -373,6 +381,7 @@
           added.add(other);
           const bridge=el('button',other.name+' ↗');
           bridge.title='Shared article: '+title;
+          bridge.dataset.mapAction='concept_bridge';bridge.dataset.mapConcept=other.name;
           bridge.onclick=()=>{go(other);heading.focus()};
           related.append(bridge);
         }
@@ -388,7 +397,12 @@
       show(item||items[0]);
       if(item)host.scrollIntoView({block:'start'});
     }
-    select.onchange=()=>go(items.find(v=>id(v)===select.value));
+    select.onchange=()=>{
+      const item=items.find(v=>id(v)===select.value);
+      if(!item)return;
+      go(item);
+      document.dispatchEvent(new CustomEvent('yb-map-select',{detail:item.name}));
+    };
     for(const [btn,step] of [[prev,-1],[next,1]])btn.onclick=()=>{
       select.selectedIndex=(select.selectedIndex+step+items.length)%items.length;
       select.onchange();
@@ -433,7 +447,9 @@
       root.className='km-root';branches.className='km-branches';
       const section=document.createElement('small');
       section.textContent=group(p)+' · Open article ↗';
-      root.append(section,link(p,''));
+      const rootLink=link(p,'');
+      rootLink.dataset.mapAction='open_article';rootLink.dataset.mapPath=p.path;
+      root.append(section,rootLink);
       let hits=connections(p,pages);
       if(!hits.length) hits=pages.filter(a=>a!==p && group(a)===group(p)).slice(0,3).map(a=>({p:a,reason:'Same section · '+group(a)}));
       for(const hit of hits){
@@ -441,6 +457,8 @@
         leaf.className='km-leaf';
         reason.textContent=hit.reason;
         button.type='button';
+        button.dataset.mapAction='follow_connection';button.dataset.mapPath=hit.p.path;
+        if(hit.concept)button.dataset.mapConcept=hit.concept;
         button.append(reason,title(hit.p)+' →');
         button.onclick=()=>{draw(hit.p);rootFocus()};
         leaf.append(button);branches.append(leaf);
@@ -971,6 +989,8 @@
         block.append(heading);
         for(const hit of picks){
           const a=link(hit.p,'');
+          a.dataset.relatedKind=hit.concept?'concept':hit.curated?'reading_theme':'metadata';
+          if(hit.concept)a.dataset.relatedConcept=hit.concept;
           const reason=document.createElement('small');
           reason.className='yb-connection-reason';
           reason.textContent=hit.reason;
@@ -981,6 +1001,7 @@
         if(topic){
           const graphLink=document.createElement('a');
           graphLink.href='/#concept-'+topic.name.toLowerCase();
+          graphLink.dataset.mapAction='from_article';graphLink.dataset.mapConcept=topic.name;
           graphLink.textContent=tr?'Bilgi haritasında keşfet →':'Explore in the Knowledge Map →';
           block.append(graphLink);
         }
