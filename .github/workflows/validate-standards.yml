@@ -49,9 +49,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 -m pip install playwright==1.51.0
       - run: python3 tests/site_audit.py
+      - name: Combine static health and browser findings
+        if: always()
+        run: |
+          if [ -f audit-results/report.json ]; then
+            python3 tests/content_health.py --browser-report audit-results/report.json --output audit-results/content-health
+          else
+            python3 tests/content_health.py --output audit-results/content-health
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: site-audit
           path: audit-results/
           retention-days: 14
+
+  content-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test content health rules
+        run: python3 -m unittest discover -s tests -p 'test_content_health.py'
+      - name: Generate article-level health report
+        run: python3 tests/content_health.py
+      - name: Publish audit summary
+        run: cat health-results/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: content-health
+          path: health-results/
+          retention-days: 30
