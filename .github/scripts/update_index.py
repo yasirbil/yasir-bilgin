@@ -24,10 +24,15 @@ def extract_meta(html):
     title = title_m.group(1).strip() if title_m else ''
     title = re.sub(r'\s*\|\s*Yasir Bilgin\s*$', '', title).strip()
 
-    desc_m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', html, re.I)
-    if not desc_m:
-        desc_m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']description["\']', html, re.I)
-    desc = desc_m.group(1).strip() if desc_m else ''
+    # Match the closing quote to the opening quote: apostrophes inside
+    # double-quoted descriptions (and vice versa) are ordinary content.
+    desc = ''
+    for tag in re.findall(r'<meta\b[^>]*>', html, re.I):
+        if re.search(r'\bname\s*=\s*(["\'])description\1', tag, re.I):
+            value = re.search(r'\bcontent\s*=\s*(["\'])(.*?)\1', tag, re.I | re.S)
+            if value:
+                desc = value.group(2).strip()
+                break
 
     date_m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html)
     date = date_m.group(1) if date_m else ''

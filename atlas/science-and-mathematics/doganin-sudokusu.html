@@ -259,6 +259,7 @@
     .tag { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.5rem; }
     .xlink { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.8rem; color: var(--accent); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
     .xlink:hover { text-decoration: underline; }
+    .xlink-unavailable { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.8rem; color: inherit; opacity: 0.8; }
     .card { scroll-margin-top: 90px; }
     .card.pulse { box-shadow: 0 0 0 3px var(--gold); transition: box-shadow var(--duration-slow, 0.4s) ease; }
 
@@ -399,7 +400,7 @@
           <div class="stat"><b>151</b><span>icat fikri</span></div>
           <div class="stat"><b>57</b><span>tamamen açık fikir</span></div>
         </div>
-        <p class="note">“Örnekleri var” etiketi, fikrin dünyada denendiğini ama henüz ucuz, yaygın ve gündelik bir çözüme dönüşmediğini gösterir. “Açık kare” ise bildiğimiz kadarıyla yaygın bir uygulaması olmayan fikirdir. Fikirler güvenlik ve maliyet açısından test edilmemiştir; her biri bir başlangıç noktasıdır. Yasaların kendisi ve evde deneyleri için: <a href="doganin-100-temel-yasasi.html">Doğanın 100 Temel Yasası</a>.</p>
+        <p class="note">“Örnekleri var” etiketi, fikrin dünyada denendiğini ama henüz ucuz, yaygın ve gündelik bir çözüme dönüşmediğini gösterir. “Açık kare” ise bildiğimiz kadarıyla yaygın bir uygulaması olmayan fikirdir. Fikirler güvenlik ve maliyet açısından test edilmemiştir; her biri bir başlangıç noktasıdır. Yasaların kendisi ve evde deneyleri için: <span data-pending-href="doganin-100-temel-yasasi.html">Doğanın 100 Temel Yasası (henüz yayında değil)</span>.</p>
       </section>
 
       <div class="controls" id="controls" role="search">
@@ -476,7 +477,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kum torbası lambası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Gündüz yukarı çekilen bir kum torbası, gece yavaş yavaş inerken küçük bir dinamoyu çevirip bir LED&#x27;i yakar.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Çatı deposundan yangın hattı</p><span class="st st-acik">Açık kare</span></div><p data-f>Apartman çatısındaki su deposunu, elektrik kesildiğinde bile basınçla çalışan bir yangın hortumuna bağlamak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-1">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-1">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-2" data-sec="kuvvet" data-dom="afet su sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">02</span><h3 data-f>Serbest Düşüş</h3></div>
@@ -495,7 +496,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Obruk erken uyarı haritası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Tarlalarda düzenli yapılan hassas yerçekimi ölçümleriyle yeraltında büyüyen boşlukları çökmeden önce haritalamak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Balkon güvenlik rafı</p><span class="st st-acik">Açık kare</span></div><p data-f>Saksıları balkonun iç tarafına eğimli tutan, düşme yolunu kesen basit raf standardı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-2">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-2">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-3" data-sec="kuvvet" data-dom="ulasim engel" data-st="acik kismi">
             <div class="card-top"><span class="num">03</span><h3 data-f>Eylemsizlik</h3></div>
@@ -514,7 +515,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Fren öncesi tutamak uyarısı</p><span class="st st-acik">Açık kare</span></div><p data-f>Sürücü frene dokunduğu anda ayakta duranların tutunduğu barlarda hafif bir titreşim ya da ışık yanması.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Salınımlı tepsi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Ağır tabanı sayesinde bardakları hep dik tutan, sarkaç gibi asılı tepsi.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Erişilebilirlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-3">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Erişilebilirlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-3">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-4" data-sec="kuvvet" data-dom="engel ulasim" data-st="acik">
             <div class="card-top"><span class="num">04</span><h3 data-f>F = ma</h3></div>
@@ -532,7 +533,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yokuşta yay yardımı</p><span class="st st-acik">Açık kare</span></div><p data-f>İnişte kurulan bir yay, yokuş başındaki ilk itişte enerjisini bırakarak arabayı harekete geçirir.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ulaşım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-4">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ulaşım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-4">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-5" data-sec="kuvvet" data-dom="afet su" data-st="acik">
             <div class="card-top"><span class="num">05</span><h3 data-f>Etki–Tepki</h3></div>
@@ -550,7 +551,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Dengeli hortum başlığı</p><span class="st st-acik">Açık kare</span></div><p data-f>Suyun küçük bir kısmını ters yöne püskürterek itfaiyecinin taşıdığı geri tepmeyi azaltan başlık.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-5">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-5">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-6" data-sec="kuvvet" data-dom="engel saglik sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">06</span><h3 data-f>Sürtünme</h3></div>
@@ -570,7 +571,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Islanınca pürüzlenen zemin</p><span class="st st-acik">Açık kare</span></div><p data-f>Kuruyken pürüzsüz, ıslanınca mikro çıkıntıları ortaya çıkan banyo karosu.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Açılır kapanır taban dişleri</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Ayakkabı tabanına gizlenmiş, buzda bir tık ile dışarı çıkan küçük çiviler.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-6">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-6">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-7" data-sec="kuvvet" data-dom="ulasim enerji su" data-st="acik kismi">
             <div class="card-top"><span class="num">07</span><h3 data-f>Hava Direnci</h3></div>
@@ -590,7 +591,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kanatlı tohum kapsülü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Akçaağaç tohumu gibi dönerek yavaş düşen biyobozunur kapsüllerle havadan ağaçlandırma.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Bisiklet yolu rüzgâr çiti</p><span class="st st-acik">Açık kare</span></div><p data-f>Hâkim rüzgâr yönünde dikilen alçak çalılarla bisiklet yollarını korumak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-7">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-7">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-8" data-sec="kuvvet" data-dom="ulasim afet" data-st="acik">
             <div class="card-top"><span class="num">08</span><h3 data-f>Momentumun Korunumu</h3></div>
@@ -608,7 +609,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kum şişesi tamponları</p><span class="st st-acik">Açık kare</span></div><p data-f>Geri dönüştürülmüş şişelere kum doldurup okul önlerine ucuz çarpışma yastıkları dizmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-8">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-8">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-9" data-sec="kuvvet" data-dom="saglik engel ev" data-st="kismi">
             <div class="card-top"><span class="num">09</span><h3 data-f>İtme</h3></div>
@@ -628,7 +629,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Darbede yumuşayan zemin</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Normalde yürümesi sert, ani bir düşüşte esneyen bakım evi döşemesi.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Mantar ambalaj</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Tarım atığında büyütülen mantar kökleriyle darbe emen, gömülünce çürüyen ambalaj.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-9">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-9">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-10" data-sec="kuvvet" data-dom="saglik" data-st="acik kismi">
             <div class="card-top"><span class="num">10</span><h3 data-f>Merkezcil Kuvvet</h3></div>
@@ -647,7 +648,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kâğıt santrifüj</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Fırfır oyuncağından esinlenen, 20 sentlik kâğıt santrifüj Stanford&#x27;da 2017&#x27;de geliştirildi. Böyle aletlerin kırsal sağlık ocaklarına yaygınlaşması hâlâ boş bir kare.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Bisiklet tekerleği santrifüjü</p><span class="st st-acik">Açık kare</span></div><p data-f>Ters çevrilmiş bir bisikletin tekerleğine takılan numune tüpleriyle pedallı ayrıştırma.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-10">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-10">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-11" data-sec="kuvvet" data-dom="saglik engel" data-st="kismi">
             <div class="card-top"><span class="num">11</span><h3 data-f>Açısal Momentumun Korunumu</h3></div>
@@ -664,7 +665,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Jiroskoplu eldiven ve kaşık</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Minik dönen disklerle el titremesini sönümleyen eldiven ve kaşıklar denendi; ucuz ve yaygın bir sürümü henüz yok.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-11">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-11">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-12" data-sec="kuvvet" data-dom="ev engel afet" data-st="acik">
             <div class="card-top"><span class="num">12</span><h3 data-f>Ağırlık Merkezi</h3></div>
@@ -683,7 +684,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kum tabanlı kitaplık</p><span class="st st-acik">Açık kare</span></div><p data-f>En alt rafa gizlenen kum bölmesiyle ağırlık merkezini alçaltan, duvara vidalanmadan da zor devrilen dolap.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Öne uzanan kalkış kolu</p><span class="st st-acik">Açık kare</span></div><p data-f>Ayağa kalkarken ağırlık merkezini ayakların üstüne getirecek şekilde öne doğru uzanan sandalye kolları.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Erişilebilirlik</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-12">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Erişilebilirlik</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-12">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-13" data-sec="kuvvet" data-dom="engel ev" data-st="acik kismi">
             <div class="card-top"><span class="num">13</span><h3 data-f>Tork</h3></div>
@@ -701,7 +702,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Evrensel tork kılıfı</p><span class="st st-acik">Açık kare</span></div><p data-f>Her yuvarlak düğmeye, musluğa ya da anahtara takılıp onu uzun bir kola çeviren kauçuk kılıf.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kollu musluk</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Hastanelerde kullanılan dirsekle açılan musluklar evlerde nadir.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-13">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-13">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-14" data-sec="kuvvet" data-dom="saglik engel su" data-st="acik kismi">
             <div class="card-top"><span class="num">14</span><h3 data-f>Basınç = Kuvvet / Alan</h3></div>
@@ -721,7 +722,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Renk değiştiren minder</p><span class="st st-acik">Açık kare</span></div><p data-f>Uzun süre basınç kalan bölgede rengi koyulaşan, &#x27;kıpırda&#x27; uyarısı veren minder.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Geniş, alçak basınçlı traktör lastiği</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Lastik basıncını tarlada düşürüp yolda artıran sistemler var ama küçük çiftçiye pahalı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-14">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-14">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-15" data-sec="kuvvet" data-dom="afet sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">15</span><h3 data-f>Sarkaç Yasası</h3></div>
@@ -740,7 +741,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Su deposu sönümleyici</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Çatıdaki su deposunu, içindeki suyun çalkalanmasıyla binanın salınımını azaltacak şekilde ayarlamak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Sarkaçlı deprem zili</p><span class="st st-acik">Açık kare</span></div><p data-f>Belli bir sarsıntıda metal bir halkaya değip ses çıkaran, elektriksiz uyarıcı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-15">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-15">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -765,7 +766,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yaylı bisiklet freni</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Durma enerjisini bir yayda ya da dönen bir diskte saklayıp kalkışta geri veren bisiklet.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ulaşım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-16">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ulaşım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-16">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-17" data-sec="enerji" data-dom="enerji ev" data-st="acik kismi">
             <div class="card-top"><span class="num">17</span><h3 data-f>Enerjinin Dağılması</h3></div>
@@ -784,7 +785,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Duş suyu ısı dönüştürücü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Giden sıcak atık su borusunu, gelen soğuk su borusuna sararak ısının bir kısmını geri almak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Fırın atık ısısıyla mahalle kurutucusu</p><span class="st st-acik">Açık kare</span></div><p data-f>Ekmek fırınlarının bacasındaki ısıyla meyve ve sebze kurutan ortak dolaplar.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-17">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-17">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-18" data-sec="enerji" data-dom="enerji afet" data-st="kismi">
             <div class="card-top"><span class="num">18</span><h3 data-f>Potansiyel Enerji</h3></div>
@@ -803,7 +804,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Maden kuyusunda ağırlık pili</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kullanılmayan maden kuyularında ağır blokları kaldırıp indirerek enerji saklamak; deneme tesisleri var.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kurmalı acil durum feneri</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kolu çevrilerek kurulan fenerler var; afet çantalarında standart olması boş bir kare.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-18">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-18">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-19" data-sec="enerji" data-dom="ulasim enerji afet" data-st="acik kismi">
             <div class="card-top"><span class="num">19</span><h3 data-f>Kinetik Enerji</h3></div>
@@ -822,7 +823,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Hızın karesi tabelası</p><span class="st st-acik">Açık kare</span></div><p data-f>Okul önlerinde &#x27;50 km/sa&#x27;de çarpma, 30 km/sa&#x27;e göre yaklaşık 3 kat enerji&#x27; gibi somut karşılaştırma gösteren tabela.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Akıntı türbini</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Baraj kurmadan nehir akıntısına bırakılan küçük türbinler.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Enerji ve İklim</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-19">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Enerji ve İklim</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-19">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-20" data-sec="enerji" data-dom="enerji ev" data-st="acik">
             <div class="card-top"><span class="num">20</span><h3 data-f>Güç</h3></div>
@@ -839,7 +840,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>İnsan gücü etiketi</p><span class="st st-acik">Açık kare</span></div><p data-f>Cihaz etiketlerine &#x27;bu su ısıtıcısını çalıştırmak için kaç kişinin pedal çevirmesi gerekir&#x27; karşılığını yazmak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-20">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-20">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -865,7 +866,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kırağı yalıtım haritası</p><span class="st st-acik">Açık kare</span></div><p data-f>Soğuk bir sabah çatılardaki kırağının nerede eridiğine bakarak ısı kaçağını elektriksiz tespit etmek.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yerel yünle duvar yalıtımı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Değerlendirilmeyen koyun yününü ucuz yalıtım malzemesine çevirmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Enerji ve İklim</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-21">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Enerji ve İklim</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-21">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-22" data-sec="isi" data-dom="sehir enerji ev" data-st="kismi">
             <div class="card-top"><span class="num">22</span><h3 data-f>Taşınım</h3></div>
@@ -883,7 +884,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Güneş bacası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Güneşte ısınan siyah bir baca, yükselen sıcak havayla evin havasını fansız olarak dışarı çeker.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-22">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-22">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-23" data-sec="isi" data-dom="enerji su sehir" data-st="kismi">
             <div class="card-top"><span class="num">23</span><h3 data-f>Isıl Işınım</h3></div>
@@ -902,7 +903,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Işınımsal soğutma boyası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Gökyüzüne ısı yayarak gündüz bile çevresinden serin kalan beyaz boyalar laboratuvarda gösterildi; yaygın değil.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Don gecesi örtüsü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Bitkilerin üstüne gerilen yansıtıcı örtü, gökyüzüne ısı kaybını keser.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-23">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-23">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-24" data-sec="isi" data-dom="su sehir enerji" data-st="acik kismi">
             <div class="card-top"><span class="num">24</span><h3 data-f>Isıl Genleşme</h3></div>
@@ -921,7 +922,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Elektriksiz sera penceresi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Isınınca genleşen mum dolu bir silindir sera penceresini kendiliğinden açar. Bu sistem var ama az bilinir.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kendiliğinden açılan gölgelik</p><span class="st st-acik">Açık kare</span></div><p data-f>Sıcakta kıvrılıp gölge yapan bimetal pul kaplı cephe.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-24">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-24">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-25" data-sec="isi" data-dom="ev saglik sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">25</span><h3 data-f>Buharlaşmalı Soğutma</h3></div>
@@ -940,7 +941,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Islak perde balkon</p><span class="st st-acik">Açık kare</span></div><p data-f>Balkona gerilen, bir hortumla ıslak tutulan ince bez perde.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Pişmiş toprak petek duvar</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>İçinden su süzülen toprak petek duvarlarla sınıfları serinletmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-25">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-25">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-26" data-sec="isi" data-dom="saglik enerji ev" data-st="acik kismi">
             <div class="card-top"><span class="num">26</span><h3 data-f>Gizli Isı</h3></div>
@@ -959,7 +960,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Parafinli duvar paneli</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Gündüz ısıyı emerek eriyen, gece donarak ısıyı geri veren duvar panelleri.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kesinti kalkanı</p><span class="st st-acik">Açık kare</span></div><p data-f>Dondurucuda hep hazır duran, kesinti anında buzdolabına geçen tuzlu su blokları için standart raf.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-26">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-26">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-27" data-sec="isi" data-dom="su enerji ev" data-st="acik kismi">
             <div class="card-top"><span class="num">27</span><h3 data-f>Özgül Isı</h3></div>
@@ -978,7 +979,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Su varili duvarı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Serada güneşe bakan siyah su varilleri gündüz ısınır, gece ısıyı geri verir.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Su hücreli tuğla</p><span class="st st-acik">Açık kare</span></div><p data-f>İçinde kapalı su odacıkları bulunan, duvarı ısı deposuna çeviren tuğla.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-27">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-27">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-28" data-sec="isi" data-dom="su ev" data-st="acik kismi">
             <div class="card-top"><span class="num">28</span><h3 data-f>Yoğuşma ve Çiy Noktası</h3></div>
@@ -997,7 +998,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Gece çiy çatısı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Gece gökyüzüne ısı yayıp soğuyan eğimli bir çatıdan çiyi oluklarla toplamak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Pencere yoğuşma oluğu</p><span class="st st-acik">Açık kare</span></div><p data-f>Cam dibindeki yoğuşmayı toplayıp saksılara akıtan ince oluk.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-28">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-28">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-29" data-sec="isi" data-dom="su ev" data-st="acik">
             <div class="card-top"><span class="num">29</span><h3 data-f>Süblimleşme</h3></div>
@@ -1014,7 +1015,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Köy kış kurutma odası</p><span class="st st-acik">Açık kare</span></div><p data-f>Soğuk ve kuru kış havasını kullanarak sebze ve meyveyi dondurup kurutan ortak depo.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-29">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-29">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-30" data-sec="isi" data-dom="su ev" data-st="acik">
             <div class="card-top"><span class="num">30</span><h3 data-f>Kaynama Noktası ve Basınç</h3></div>
@@ -1031,7 +1032,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Güneşli vakum damıtıcı</p><span class="st st-acik">Açık kare</span></div><p data-f>Güneşte 60°C&#x27;ye ısınan suyu düşük basınçlı bir kapta kaynatarak damıtmak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-30">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-30">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-31" data-sec="isi" data-dom="sehir ulasim ev" data-st="acik kismi">
             <div class="card-top"><span class="num">31</span><h3 data-f>Donma Noktası Alçalması</h3></div>
@@ -1049,7 +1050,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Pancar suyu karışımı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Şeker pancarı artığıyla karıştırılmış tuzlu su daha az tuzla aynı işi görür; bazı şehirlerde kullanılıyor.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Uzun soğuk çanta</p><span class="st st-acik">Açık kare</span></div><p data-f>0°C&#x27;nin altında daha uzun kalan tuzlu buz aküleriyle aşı ve süt çantası.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Ulaşım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-31">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Ulaşım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-31">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-32" data-sec="isi" data-dom="su sehir ev" data-st="kismi">
             <div class="card-top"><span class="num">32</span><h3 data-f>Suyun Anomalisi</h3></div>
@@ -1067,7 +1068,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Boru içi genleşme çubuğu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Borunun içine yerleştirilen, sıkışabilen köpük çubuk donan suya genişleyecek yer açar.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-32">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-32">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1092,7 +1093,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Gevşeyince uyaran vantuz</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Tutunma gücü azaldığında rengi değişen gösterge pencereli vantuz.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-33">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-33">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-34" data-sec="hava" data-dom="saglik sehir ev" data-st="acik">
             <div class="card-top"><span class="num">34</span><h3 data-f>Basınç Farkı</h3></div>
@@ -1110,7 +1111,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Evde negatif basınç odası</p><span class="st st-acik">Açık kare</span></div><p data-f>Hasta odasının penceresine dışarı üfleyen basit bir fan koyup kapı altından içeri hava çekmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-34">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-34">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-35" data-sec="hava" data-dom="sehir enerji" data-st="acik">
             <div class="card-top"><span class="num">35</span><h3 data-f>Baca Etkisi</h3></div>
@@ -1128,7 +1129,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Merdiven boşluğu bacası</p><span class="st st-acik">Açık kare</span></div><p data-f>Apartman merdiven boşluğunun tepesine açılan pencereyle bütün binayı gece doğal yoldan havalandırmak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-35">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-35">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-36" data-sec="hava" data-dom="engel afet saglik" data-st="kismi">
             <div class="card-top"><span class="num">36</span><h3 data-f>Boyle Yasası</h3></div>
@@ -1147,7 +1148,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Ayak pompalı kaldırma minderi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Düşen kişinin altına yerleştirilip ayakla şişirilerek onu yavaşça oturma yüksekliğine kaldıran minder.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kendini şişiren lastik</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Dönerken içindeki küçük pompayla basıncını koruyan tekerlek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Afet ve Güvenlik</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-36">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Afet ve Güvenlik</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-36">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-37" data-sec="hava" data-dom="su enerji" data-st="acik">
             <div class="card-top"><span class="num">37</span><h3 data-f>Charles Yasası</h3></div>
@@ -1163,7 +1164,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Güneşle çalışan hava pompası</p><span class="st st-acik">Açık kare</span></div><p data-f>Kapalı bir kabın havası gündüz ısınıp genleşerek suyu iter, gece soğuyunca yeni su çeker.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-37">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-37">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-38" data-sec="hava" data-dom="su enerji" data-st="acik kismi">
             <div class="card-top"><span class="num">38</span><h3 data-f>Henry Yasası</h3></div>
@@ -1181,7 +1182,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Rüzgârlı göl havalandırıcısı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kıyıdaki küçük bir yel değirmeniyle göl dibine hava basmak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Soğuk dip suyu sirkülatörü</p><span class="st st-acik">Açık kare</span></div><p data-f>Güneş enerjisiyle dipteki serin, oksijence zengin suyu yüzeye taşımak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-38">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-38">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1207,7 +1208,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yüksekliği ayarlanan damla sulama</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kovanın yüksekliğini değiştirerek akışı ayarlayan tarla sulama kiti.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Depo basınç cetveli</p><span class="st st-acik">Açık kare</span></div><p data-f>Deponun ne kadar yüksekte olduğunu musluktaki basınçla eşleştiren renkli şerit.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-39">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-39">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-40" data-sec="su" data-dom="afet sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">40</span><h3 data-f>Kaldırma Kuvveti</h3></div>
@@ -1226,7 +1227,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yüzen ev temeli</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Su yükselince kılavuz direkler boyunca kalkan evler Hollanda ve Louisiana&#x27;da denendi.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Sel kutusu</p><span class="st st-acik">Açık kare</span></div><p data-f>Evrak ve ilaçları suda yüzen, bağlanabilir bir kapta tutan ev tipi sel çantası.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-40">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-40">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-41" data-sec="su" data-dom="afet engel" data-st="acik kismi">
             <div class="card-top"><span class="num">41</span><h3 data-f>Pascal Yasası</h3></div>
@@ -1244,7 +1245,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Mahalle deprem dolabı</p><span class="st st-acik">Açık kare</span></div><p data-f>Her sokakta el krikosu, hidrolik ayırıcı ve manivela bulunan kilitli ortak dolap.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Şırıngalı robot kol</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Su dolu şırıngalarla çalışan eğitim kolları; okullarda deprem eğitimiyle birleştirilebilir.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Erişilebilirlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-41">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Erişilebilirlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-41">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-42" data-sec="su" data-dom="su afet" data-st="kismi">
             <div class="card-top"><span class="num">42</span><h3 data-f>Sifon</h3></div>
@@ -1262,7 +1263,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kendiliğinden boşalan yağmur deposu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Belli bir seviyeye gelince sifonla kendini bahçeye boşaltan çan sifonlu tank.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-42">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-42">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-43" data-sec="su" data-dom="su ev saglik" data-st="kismi">
             <div class="card-top"><span class="num">43</span><h3 data-f>Kılcallık</h3></div>
@@ -1281,7 +1282,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yeraltı fitil sulaması</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Toprağın altına döşenen kılcal hasırlarla suyu köke doğrudan ulaştırmak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-43">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-43">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-44" data-sec="su" data-dom="su sehir" data-st="kismi">
             <div class="card-top"><span class="num">44</span><h3 data-f>Yüzey Gerilimi</h3></div>
@@ -1300,7 +1301,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Namib böceği yüzeyi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Sırtındaki pürüzlerle sis damlalarını toplayan Namib çölü böceğinden esinlenen su toplayıcı yüzeyler.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Nilüfer etkili cephe</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Nilüfer yaprağı gibi yağmurla kendini temizleyen bina boyası.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-44">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-44">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-45" data-sec="su" data-dom="afet sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">45</span><h3 data-f>Süreklilik</h3></div>
@@ -1318,7 +1319,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Geniş köprü gözleri</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Taşkın hesabında köprü açıklığını hızlanmayı azaltacak şekilde genişletmek.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kalabalık akış çizgisi</p><span class="st st-acik">Açık kare</span></div><p data-f>Kalabalık bir sıvı değildir ama darboğazda benzer davranır; stadyum çıkışlarını genişleyen huni şeklinde tasarlamak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-45">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-45">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-46" data-sec="su" data-dom="afet sehir" data-st="kismi">
             <div class="card-top"><span class="num">46</span><h3 data-f>Bernoulli Prensibi</h3></div>
@@ -1335,7 +1336,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Çatı kenarı rüzgâr kırıcı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Çatı kenarına eklenen alçak parapet, çatı üstündeki emme etkisini azaltır.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-46">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-46">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-47" data-sec="su" data-dom="saglik su sehir" data-st="kismi">
             <div class="card-top"><span class="num">47</span><h3 data-f>Venturi Etkisi</h3></div>
@@ -1353,7 +1354,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Rüzgâr hunili türbin</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Rüzgârı daraltarak hızlandıran huni türbinler denendi ama verim vaatleri tartışmalı. Bu kare hâlâ açık.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-47">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-47">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1379,7 +1380,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Ocak üstü termal kapak</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Belli bir sıcaklıkta eriyip ocağın üstüne söndürücü toz bırakan davlumbaz kapsülü.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yeşil yangın kuşağı</p><span class="st st-acik">Açık kare</span></div><p data-f>Köy çevresine az yanıcı bitkilerden bir kuşak dikmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-48">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-48">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-49" data-sec="ates" data-dom="saglik enerji ev" data-st="acik kismi">
             <div class="card-top"><span class="num">49</span><h3 data-f>Yanma</h3></div>
@@ -1397,7 +1398,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Roket soba</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Yalıtımlı dik bir yanma odasıyla çok daha az odun ve dumanla pişiren soba; var ama köylerde yaygın değil.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Köy fırını baca kiti</p><span class="st st-acik">Açık kare</span></div><p data-f>Açık tandır ve fırınlara takılan, dumanı dışarı alan basit baca seti.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-49">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-49">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-50" data-sec="ates" data-dom="afet ev" data-st="acik">
             <div class="card-top"><span class="num">50</span><h3 data-f>Tutuşma Sıcaklığı</h3></div>
@@ -1415,7 +1416,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Isı gösteren köz kapağı</p><span class="st st-acik">Açık kare</span></div><p data-f>Kömür hâlâ tehlikeli sıcaklıktayken kırmızı, soğuyunca başka renkte görünen seramik kapak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-50">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-50">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-51" data-sec="ates" data-dom="saglik ev afet" data-st="acik">
             <div class="card-top"><span class="num">51</span><h3 data-f>Tam ve Eksik Yanma</h3></div>
@@ -1433,7 +1434,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Çekiş göstergesi</p><span class="st st-acik">Açık kare</span></div><p data-f>Soba borusuna takılan küçük bir kanat, çekiş zayıfladığında kırmızı bölgeye döner.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-51">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-51">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-52" data-sec="ates" data-dom="afet saglik" data-st="kismi">
             <div class="card-top"><span class="num">52</span><h3 data-f>Doğal Çekiş</h3></div>
@@ -1452,7 +1453,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Rüzgârla dönen baca şapkası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Rüzgârı çekişe çeviren dönen şapkalar var ama geri tepme sorunu olan evlerde yaygın değil.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kapalı çadır sobası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Yanma havasını dışarıdan alan, çadırın içindeki oksijeni tüketmeyen soba.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-52">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-52">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1477,7 +1478,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Pencere takvimi</p><span class="st st-acik">Açık kare</span></div><p data-f>Güneş ışığının duvarda bıraktığı lekenin gün ve mevsim içindeki yerini işaretleyerek vakit ve mevsim gösteren duvar.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-53">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-53">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-54" data-sec="isik" data-dom="sehir ev ulasim" data-st="acik kismi">
             <div class="card-top"><span class="num">54</span><h3 data-f>Yansıma</h3></div>
@@ -1496,7 +1497,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Işık rafı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Pencerenin üst kısmına yerleştirilen ayna yüzeyli raf, güneşi tavana yansıtıp odanın derinine taşır.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Avlu aynası</p><span class="st st-acik">Açık kare</span></div><p data-f>Dar apartman avlularında güneşi alt katlara yönlendiren eğimli ayna levhalar.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span><span class="tag">Ulaşım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-54">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span><span class="tag">Ulaşım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-54">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-55" data-sec="isik" data-dom="saglik engel ev" data-st="kismi">
             <div class="card-top"><span class="num">55</span><h3 data-f>Kırılma</h3></div>
@@ -1515,7 +1516,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kendi ayarlanan su merceği</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>İçindeki sıvı miktarı değiştirilerek numarası ayarlanan gözlükler geliştirildi; göz doktoru olmayan yerlerde yaygınlaşması boş bir kare.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-55">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-55">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-56" data-sec="isik" data-dom="sehir saglik" data-st="acik kismi">
             <div class="card-top"><span class="num">56</span><h3 data-f>Tam İç Yansıma</h3></div>
@@ -1533,7 +1534,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Gün ışığı kılavuzu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Çatıdaki toplayıcıdan bodruma güneş ışığı taşıyan fiber sistemler var ama pahalı.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Akrilik çubuk tavan lambası</p><span class="st st-acik">Açık kare</span></div><p data-f>Çatıdan tavana uzanan ucuz akrilik çubukla gündüz ışığını iç odaya indirmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-56">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-56">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-57" data-sec="isik" data-dom="sehir enerji" data-st="acik kismi">
             <div class="card-top"><span class="num">57</span><h3 data-f>Soğurma ve Albedo</h3></div>
@@ -1552,7 +1553,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Açık renkli asfalt</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Bazı şehirler yolları açık renkli kaplamayla serinletmeyi deniyor.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Mevsime göre renk değiştiren çatı</p><span class="st st-acik">Açık kare</span></div><p data-f>Sıcakta açılan, soğukta koyulaşan kaplama.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-57">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Enerji ve İklim</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-57">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-58" data-sec="isik" data-dom="saglik ulasim sehir" data-st="kismi">
             <div class="card-top"><span class="num">58</span><h3 data-f>Saçılma</h3></div>
@@ -1569,7 +1570,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Gökyüzü fotoğrafı haritası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Vatandaşların her gün aynı saatte çektiği gökyüzü fotoğraflarından mahalle mahalle kirlilik tahmini.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ulaşım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-58">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ulaşım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-58">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-59" data-sec="isik" data-dom="saglik su ev" data-st="kismi">
             <div class="card-top"><span class="num">59</span><h3 data-f>Renklere Ayrılma</h3></div>
@@ -1587,7 +1588,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Cep tayf ölçer</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Ucuz bir kırınım filmi ve telefon kamerasıyla gıda sahteciliğini tarayan pazar tezgâhı aracı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-59">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-59">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-60" data-sec="isik" data-dom="su saglik" data-st="kismi">
             <div class="card-top"><span class="num">60</span><h3 data-f>Elektromanyetik Spektrum</h3></div>
@@ -1606,7 +1607,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>İçilebilir göstergesi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Şişenin yanında yeterli UV aldığında renk değiştiren küçük gösterge; benzerleri var, yaygın değil.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>UV renk bileklik</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Güneş yanığı riski arttıkça koyulaşan çocuk bilekliği.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-60">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-60">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-61" data-sec="isik" data-dom="enerji ev saglik" data-st="kismi">
             <div class="card-top"><span class="num">61</span><h3 data-f>Ters Kare Yasası</h3></div>
@@ -1624,7 +1625,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kişiyi ısıtan sandalye</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Odayı değil yalnızca oturan kişiyi yakından ısıtan ışınımlı panel sandalye.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-61">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-61">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1650,7 +1651,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Enkaz dinleme çubuğu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Betona dayanan ucuz bir metal çubuk ve huniyle yapılan dinleme aracı.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Boruya vurma kodu</p><span class="st st-acik">Açık kare</span></div><p data-f>Depremzedelerin borulara vurarak konum bildirmesi için okullarda öğretilen standart ritim.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-62">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-62">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-63" data-sec="ses" data-dom="afet" data-st="acik">
             <div class="card-top"><span class="num">63</span><h3 data-f>Sesin Hızı</h3></div>
@@ -1667,7 +1668,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>30-30 bahçe kartı</p><span class="st st-acik">Açık kare</span></div><p data-f>Şimşekle gürültü arası 30 saniyeden kısaysa içeri gir, son gürültüden sonra 30 dakika bekle kuralını okul bahçelerine asmak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-63">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-63">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-64" data-sec="ses" data-dom="engel" data-st="acik kismi">
             <div class="card-top"><span class="num">64</span><h3 data-f>Yankı</h3></div>
@@ -1685,7 +1686,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Dil şaklatma eğitimi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Bazı görme engelliler dil şaklatıp yankıyı dinleyerek yön bulmayı öğreniyor; bu eğitim yaygın değil.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Tık sesli baston ucu</p><span class="st st-acik">Açık kare</span></div><p data-f>Düzenli ve net tıklama sesi çıkararak yankıyla yön bulmayı kolaylaştıran baston ucu.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-64">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-64">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-65" data-sec="ses" data-dom="engel ulasim" data-st="acik">
             <div class="card-top"><span class="num">65</span><h3 data-f>Doppler Etkisi</h3></div>
@@ -1703,7 +1704,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yaklaşmayı anlatan ses</p><span class="st st-acik">Açık kare</span></div><p data-f>Elektrikli araçların uyarı sesini, yaklaşma hızını perdesiyle belli edecek şekilde tasarlamak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ulaşım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-65">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ulaşım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-65">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-66" data-sec="ses" data-dom="afet sehir ev" data-st="kismi">
             <div class="card-top"><span class="num">66</span><h3 data-f>Rezonans</h3></div>
@@ -1722,7 +1723,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Bina frekansı ölçümü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Telefonun hareket algılayıcısıyla binanın doğal sallanma frekansını ölçüp risk taramasına katkı vermek.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Elektriksiz telefon hoparlörü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Rezonans odası olan ahşap veya kil yuvalar sesi elektriksiz büyütür.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-66">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-66">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1748,7 +1749,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yünlü pencere filtresi</p><span class="st st-acik">Açık kare</span></div><p data-f>Sürtünmeyle yüklenen yün ve plastik liflerden elektriksiz toz tutucu perde.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Elektrostatik sis toplayıcı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Sisi yükleyip bir ağa çekerek su toplayan sistemler araştırılıyor.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-67">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-67">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-68" data-sec="elektrik" data-dom="afet" data-st="kismi">
             <div class="card-top"><span class="num">68</span><h3 data-f>Potansiyel Fark ve Boşalma</h3></div>
@@ -1766,7 +1767,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Tarla yıldırım barınağı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Paratonerli, basit, ucuz tarla sığınakları bazı ülkelerde kuruluyor.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-68">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-68">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-69" data-sec="elektrik" data-dom="ev afet" data-st="acik">
             <div class="card-top"><span class="num">69</span><h3 data-f>Ohm Yasası</h3></div>
@@ -1783,7 +1784,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Isınınca renk değiştiren priz</p><span class="st st-acik">Açık kare</span></div><p data-f>Tehlikeli sıcaklıkta rengi değişen priz kapağı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-69">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-69">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-70" data-sec="elektrik" data-dom="ulasim sehir" data-st="kismi">
             <div class="card-top"><span class="num">70</span><h3 data-f>Manyetizma</h3></div>
@@ -1802,7 +1803,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Mıknatıslı yol süpürücü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Belediye araçlarının altına takılan mıknatıs çubukla yoldaki çivileri toplamak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-70">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ulaşım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-70">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-71" data-sec="elektrik" data-dom="saglik engel" data-st="kismi">
             <div class="card-top"><span class="num">71</span><h3 data-f>Biyoelektrik</h3></div>
@@ -1822,7 +1823,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kas sinyalli protez</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kas elektriğiyle çalışan protezler var ama pahalı; ucuz ve basit bir sürüm boş bir kare.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Defibrilatör haritası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Bina girişlerindeki defibrilatörleri gösteren mahalle haritası.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-71">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Erişilebilirlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-71">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1848,7 +1849,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Tuzlu su ile plastik ayırma</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Yoğun tuzlu suda hafif plastik yüzer, kum batar; laboratuvar yöntemini sahil temizliğine taşımak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Lavabo altı yağ tutucu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Ev lavabolarına takılan küçük yağ tutucu kap.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-72">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-72">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-73" data-sec="madde" data-dom="saglik ev" data-st="kismi">
             <div class="card-top"><span class="num">73</span><h3 data-f>Difüzyon</h3></div>
@@ -1865,7 +1866,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Renk değiştiren CO₂ kartı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Karbondioksit arttıkça rengi değişip &#x27;pencereyi aç&#x27; diyen sınıf kartı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-73">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-73">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-74" data-sec="madde" data-dom="su enerji saglik" data-st="kismi">
             <div class="card-top"><span class="num">74</span><h3 data-f>Ozmoz</h3></div>
@@ -1884,7 +1885,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Ozmoz su kesesi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Şekerli bir keseyle kirli sudan içilebilir tatlı içecek süzen afet keseleri var.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Nehir ağzı tuz enerjisi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Tatlı ve tuzlu suyun karıştığı yerden elektrik almak; Norveç&#x27;te 2009&#x27;da açılan deneme tesisi 2013&#x27;te maliyet nedeniyle kapatıldı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-74">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Enerji ve İklim</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-74">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-75" data-sec="madde" data-dom="engel afet" data-st="kismi">
             <div class="card-top"><span class="num">75</span><h3 data-f>Esneklik</h3></div>
@@ -1903,7 +1904,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yaylı kalkış minderi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kalkarken hafifçe iten yaylı oturak var ama az bilinir.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Lastikten deprem yastığı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Eski araç lastiklerinden yapılan taban yastıklarıyla küçük binaları yalıtmak araştırılıyor.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-75">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-75">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-76" data-sec="madde" data-dom="engel ev" data-st="acik kismi">
             <div class="card-top"><span class="num">76</span><h3 data-f>Kaldıraç</h3></div>
@@ -1923,7 +1924,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kaldıraçlı açacak seti</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Tek bir uzun kolla kavanoz, şişe ve konserveyi açan mutfak aleti.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Tek kişilik taş kaldıracı</p><span class="st st-acik">Açık kare</span></div><p data-f>Tekerlekli, uzun kollu, tarlada tek kişinin kullanabileceği taş sökme aleti.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-76">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-76">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-77" data-sec="madde" data-dom="engel sehir" data-st="kismi">
             <div class="card-top"><span class="num">77</span><h3 data-f>Eğik Düzlem</h3></div>
@@ -1943,7 +1944,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Merdiven kızağı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Merdivenlerin kenarına eklenen iki ince ray, bebek arabası ve bavulun tekerlekle çıkarılmasını sağlar; bazı ülkelerde var.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Katlanır kapı rampası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Esnafın dükkân önüne gerektiğinde açtığı hafif rampa.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-77">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Erişilebilirlik</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-77">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -1968,7 +1969,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Pas uyarı boyası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Altındaki metal paslanmaya başladığında renk değiştiren boya katmanı.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-78">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-78">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-79" data-sec="kimya" data-dom="su ev" data-st="kismi">
             <div class="card-top"><span class="num">79</span><h3 data-f>Asit–Baz Tepkimesi</h3></div>
@@ -1986,7 +1987,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Mor lahana toprak kiti</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Mor lahana suyu ile toprak pH&#x27;ını renk skalasından okuyan ucuz tarla kiti.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-79">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-79">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-80" data-sec="kimya" data-dom="saglik ev" data-st="kismi">
             <div class="card-top"><span class="num">80</span><h3 data-f>Maillard Tepkimesi ve Karamelleşme</h3></div>
@@ -2001,7 +2002,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kızartma renk kartı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Patates ve ekmekte &#x27;altın sarısında dur&#x27; diyen renk kartı; Avrupa&#x27;da işletmelere yönelik rehberlerde benzerleri var.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-80">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-80">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-81" data-sec="kimya" data-dom="sehir su" data-st="kismi">
             <div class="card-top"><span class="num">81</span><h3 data-f>Enzimler / Katalizörler</h3></div>
@@ -2018,7 +2019,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>PET yiyen enzim</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>2016&#x27;da keşfedilen bir bakterinin enzimi PET plastiği yapıtaşlarına ayırabiliyor; endüstriyel ölçek henüz yeni.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-81">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-81">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-82" data-sec="kimya" data-dom="enerji ev su" data-st="kismi">
             <div class="card-top"><span class="num">82</span><h3 data-f>Fermantasyon</h3></div>
@@ -2037,7 +2038,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Torba biyogaz</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Köy evinin yanına kurulan esnek torbada gübreden pişirme gazı; bazı ülkelerde var.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-82">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-82">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-83" data-sec="kimya" data-dom="ev saglik" data-st="kismi">
             <div class="card-top"><span class="num">83</span><h3 data-f>Çözünürlük ve Sıcaklık</h3></div>
@@ -2054,7 +2055,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Kireç tuzağı topu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Isıtıcının içine konan pürüzlü bir top, kirecin kendi üstünde çökmesini sağlar; benzerleri satılıyor.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-83">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Ev ve Mutfak</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-83">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-84" data-sec="kimya" data-dom="su ev" data-st="kismi">
             <div class="card-top"><span class="num">84</span><h3 data-f>Emülsiyon</h3></div>
@@ -2072,7 +2073,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Saç ve yün şamandıra</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Berber artığı saç ve yünle doldurulmuş şamandıralar yüzeydeki petrolü emer; gönüllü girişimler var.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-84">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-84">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-85" data-sec="kimya" data-dom="su saglik" data-st="acik">
             <div class="card-top"><span class="num">85</span><h3 data-f>Kristalleşme</h3></div>
@@ -2089,7 +2090,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Tuzlu tarla hasadı</p><span class="st st-acik">Açık kare</span></div><p data-f>Tuzlanan toprağın yüzeyinde kristalleşen tuzu toplayarak toprağı iyileştirmek.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-85">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-85">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -2115,7 +2116,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Sünger şehir</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Yağmuru hemen kanala değil toprağa ve parklara emdiren şehir planlaması; Çin 2015&#x27;ten beri uyguluyor.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Otopark altı yağmur deposu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Büyük otoparkların altına sızdırmaz yağmur depoları.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-86">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-86">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-87" data-sec="yer" data-dom="enerji saglik" data-st="kismi">
             <div class="card-top"><span class="num">87</span><h3 data-f>Dünya&#x27;nın Dönüşü</h3></div>
@@ -2133,7 +2134,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Elektriksiz güneş takipçisi</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Güneşle ısınıp ağırlık değiştiren sıvıyla kendiliğinden dönen panel yatağı; örnekleri var.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-87">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-87">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-88" data-sec="yer" data-dom="enerji ev sehir" data-st="acik">
             <div class="card-top"><span class="num">88</span><h3 data-f>Mevsimler</h3></div>
@@ -2150,7 +2151,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Saçak cetveli</p><span class="st st-acik">Açık kare</span></div><p data-f>Enleme göre pencere saçağının uzunluğunu veren karton cetvel.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-88">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Ev ve Mutfak</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-88">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-89" data-sec="yer" data-dom="enerji sehir" data-st="kismi">
             <div class="card-top"><span class="num">89</span><h3 data-f>Ay&#x27;ın Evreleri</h3></div>
@@ -2167,7 +2168,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Ay ışığı takvimli sokak lambası</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>19. yüzyılda bazı şehirler parasını ödeyemediği için dolunay gecelerinde lambaları yakmıyordu; bugün bu fikir ayarlı LED&#x27;lerle geri getirilebilir.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-89">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-89">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-90" data-sec="yer" data-dom="enerji su" data-st="acik">
             <div class="card-top"><span class="num">90</span><h3 data-f>Gelgit</h3></div>
@@ -2185,7 +2186,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Gelgit pompası</p><span class="st st-acik">Açık kare</span></div><p data-f>Yükselen suyun bir kapağı kaldırıp bırakmasıyla kıyıdaki tarlaya su basan basit pompa.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-90">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-90">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-91" data-sec="yer" data-dom="su afet" data-st="kismi">
             <div class="card-top"><span class="num">91</span><h3 data-f>Coriolis Etkisi</h3></div>
@@ -2202,7 +2203,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Akıntının topladığı yerden toplamak</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Okyanus akıntılarının plastiği biriktirdiği bölgelerde toplama yapan projeler var; kaynağında durdurmak hâlâ boş bir kare.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-91">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-91">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-92" data-sec="yer" data-dom="saglik enerji ulasim" data-st="acik">
             <div class="card-top"><span class="num">92</span><h3 data-f>Sera Etkisi</h3></div>
@@ -2219,7 +2220,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Araç içi sıcaklık bayrağı</p><span class="st st-acik">Açık kare</span></div><p data-f>Araç içi tehlikeli sıcaklığa ulaştığında rengi dışarıdan fark edilecek şekilde değişen cam etiketi.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Enerji ve İklim</span><span class="tag">Ulaşım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-92">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Enerji ve İklim</span><span class="tag">Ulaşım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-92">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-93" data-sec="yer" data-dom="sehir saglik" data-st="kismi">
             <div class="card-top"><span class="num">93</span><h3 data-f>Deniz ve Kara Meltemi</h3></div>
@@ -2235,7 +2236,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Meltem koridorları</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Kıyı şehirlerinde denizden gelen rüzgârı engellemeyecek cadde yönleri ve bina aralıkları; bazı şehirler planlamada kullanıyor.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Sağlık</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-93">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Şehir ve Yapı</span><span class="tag">Sağlık</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-93">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-94" data-sec="yer" data-dom="enerji" data-st="kismi">
             <div class="card-top"><span class="num">94</span><h3 data-f>Yükseldikçe Soğuma</h3></div>
@@ -2252,7 +2253,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Basınçlı hava deposu</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Fazla elektrikle havayı yeraltı mağaralarına basıp sonra geri almak; Almanya&#x27;da 1978&#x27;den beri çalışan tesis var.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-94">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-94">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-95" data-sec="yer" data-dom="su afet" data-st="acik kismi">
             <div class="card-top"><span class="num">95</span><h3 data-f>Aşınma</h3></div>
@@ -2271,7 +2272,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Canlı kıyı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Beton duvar yerine istiridye resifleri ve kıyı bitkileriyle korunan sahiller.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Lastik mini teras</p><span class="st st-acik">Açık kare</span></div><p data-f>Eski lastiklerle dik bahçe yamaçlarında küçük teraslar.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Afet ve Güvenlik</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-95">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Afet ve Güvenlik</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-95">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
@@ -2295,7 +2296,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yassı soğutma poşetleri</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Artan yemeği ince, yassı poşetlere bölerek hızla soğutmak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-96">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-96">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-97" data-sec="canli" data-dom="saglik sehir" data-st="acik kismi">
             <div class="card-top"><span class="num">97</span><h3 data-f>Denge / Homeostaz</h3></div>
@@ -2312,7 +2313,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Arı kovanı binası</p><span class="st st-acik">Açık kare</span></div><p data-f>Arılar kovanı kanat çırparak ve su buharlaştırarak sabit sıcaklıkta tutar; bu davranışı taklit eden bina havalandırması.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Serinlik odası ağı</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Sıcak dalgalarında mahalle camileri, kütüphaneleri gibi serin mekânların serinleme merkezi olarak açılması.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-97">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Sağlık</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-97">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-98" data-sec="canli" data-dom="enerji su sehir" data-st="kismi">
             <div class="card-top"><span class="num">98</span><h3 data-f>Fotosentez</h3></div>
@@ -2331,7 +2332,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yosunlu cephe</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Cam paneller içinde yosun yetiştirip gölge ve enerji sağlayan bina; Hamburg&#x27;da örneği var.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yapay yaprak</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Güneşle sudan yakıt üreten yapay yaprak araştırmaları sürüyor.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-98">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Enerji ve İklim</span><span class="tag">Su ve Tarım</span><span class="tag">Şehir ve Yapı</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-98">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-99" data-sec="canli" data-dom="su ev" data-st="acik kismi">
             <div class="card-top"><span class="num">99</span><h3 data-f>Işığa Yönelme</h3></div>
@@ -2349,7 +2350,7 @@
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Yansıtıcı sıra örtüsü</p><span class="st st-kismi">Örnekleri var</span></div><p data-f>Sıralar arasına serilen beyaz örtüyle alt yaprakları da aydınlatmak.</p></div>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Saatli dönen saksı altlığı</p><span class="st st-acik">Açık kare</span></div><p data-f>Kum saatine benzer yavaş boşalan su kabıyla gün boyunca dönen altlık.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-99">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span><span class="tag">Ev ve Mutfak</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-99">Deney rehberi beklemede</span></div>
           </div>
           <div class="card" id="yasa-100" data-sec="canli" data-dom="su" data-st="acik">
             <div class="card-top"><span class="num">100</span><h3 data-f>Sonbahar Renkleri</h3></div>
@@ -2366,7 +2367,7 @@
             <div class="blk"><p class="blk-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İcat fikri</p>
               <div class="idea"><div class="idea-top"><p class="idea-t" data-f>Her bitkiye renk kartı</p><span class="st st-acik">Açık kare</span></div><p data-f>Pirinç için geliştirilen yaprak renk kartını buğday, mısır ve bahçe bitkilerine uyarlamak.</p></div>
             </div>
-            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span></div><a class="xlink" href="doganin-100-temel-yasasi.html#yasa-100">Deneyi gör →</a></div>
+            <div class="card-foot"><div class="tags"><span class="tag">Su ve Tarım</span></div><span class="xlink-unavailable" data-pending-href="doganin-100-temel-yasasi.html#yasa-100">Deney rehberi beklemede</span></div>
           </div>
         </div>
       </section>
