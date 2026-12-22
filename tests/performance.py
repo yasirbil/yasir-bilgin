@@ -5,7 +5,7 @@ from pathlib import Path
 from functools import partial
 
 pages = ['index.html','faith/quran-and-hadith/kuran-ilimleri-atlasi.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html', 'arts/aesthetics/home-design-philosophies.html', 'atlas/big-questions/nursi-big-questions.html', 'civilization/civilizations/atlas-of-melody-muslim-world.html', 'tech/ai-and-mlops/ai-field-guide.html']
-baseline='92440ca1acdd40deec167c93a79253c8201cf212'
+baseline='6a45b703be7d81291ba5aca6605edbe5d3e12e87'
 out=Path('performance-results')
 out.mkdir(exist_ok=True)
 
@@ -50,5 +50,8 @@ for rev,label in [(baseline,'before'),('HEAD','after')]:
                ['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','dom-size']
                if data['audits'].get(k,{}).get('numericValue') is not None},
               'gzip',len(gzip.compress(Path(folder,name).read_bytes(),compresslevel=6)),flush=True)
+        print('A11Y',label,name,{a['id']:len(a.get('details',{}).get('items',[]))
+             for ref in data['categories']['accessibility']['auditRefs']
+             if (a:=data['audits'][ref['id']]).get('score') is not None and a['score']<1},flush=True)
     server.shutdown()
     server.server_close()

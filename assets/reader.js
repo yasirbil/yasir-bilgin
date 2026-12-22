@@ -372,10 +372,10 @@
         const card=item.panel.querySelectorAll('.lens')[i];
         const title=card.querySelector('a').textContent.replace(/ ↗$/,'');
         const branch=el('button',null,'kg-node');
-        branch.append(el('small',card.querySelector('small').textContent),el('span',title));
+        branch.append(el('small',card.querySelector('small').textContent),document.createTextNode(' '),el('span',title));
         branch.dataset.start=path;
         branch.dataset.mapAction='article_branch';branch.dataset.mapPath=path;branch.dataset.mapConcept=item.name;
-        branch.setAttribute('aria-label',card.querySelector('small').textContent+' '+title+' — Map connections');
+        branch.title='Map connections from '+title;
         visual.append(branch);
         for(const other of items){
           if(other===item||added.has(other)||!other.paths.includes(path))continue;

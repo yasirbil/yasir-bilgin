@@ -77,6 +77,9 @@ with sync_playwright() as pw:
         page.wait_for_function("document.querySelector('.section.filter-match')!==null")
         assert page.locator('article.part-section').count()==last
     page.goto(base+atlas)
+    labels=page.locator('input[name=surah][type=radio]').evaluate_all("""radios=>radios.filter(r=>r.id!=='k').map(r=>[r.id,r.getAttribute('aria-label')])""")
+    options=page.locator('#surepick option').evaluate_all('opts=>opts.filter(o=>o.value).map(o=>[o.value,o.textContent.trim()])')
+    assert len(labels)==len(options)==49 and dict(labels)==dict(options)
     assert page.locator('template[data-pack]').count()==48
     assert page.locator('.view').count()==1
     assert page.locator('.panel').count()==40

@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         paths=page.locator('#'+value+' a').evaluate_all('links=>links.map(a=>a.pathname)')
         assert len(set(paths))==4 and all(Path(unquote(p[1:])).is_file() for p in paths)
         assert page.locator('.kg-node').count()==4
-        assert page.locator('.kg-node').evaluate_all('nodes=>nodes.every(b=>[...b.children].every(c=>b.getAttribute(\"aria-label\").includes(c.textContent)))')
+        assert page.locator('.kg-node').evaluate_all('nodes=>nodes.every(b=>!b.hasAttribute(\"aria-label\") && b.textContent.trim() && b.title.startsWith(\"Map connections from \"))')
         assert page.locator('#'+value+' [data-start]').evaluate_all('buttons=>buttons.every(b=>b.getAttribute(\"aria-label\").includes(b.textContent.trim()))')
         assert page.locator('.kg-related button').count(),value
     page.locator('.kg-related button').first.click()
