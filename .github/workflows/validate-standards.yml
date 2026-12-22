@@ -41,6 +41,9 @@ jobs:
       - name: Exercise checkout in Chrome with external requests blocked
         run: python3 tests/browser_regression.py
 
+      - name: Exercise generated search, graph, and menu links
+        run: python3 tests/dynamic_navigation.py
+
 
   audit:
     runs-on: ubuntu-latest

@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 from playwright.sync_api import sync_playwright
+from navigation_targets import ARTICLES, check_link
 
 root = Path.cwd()
 site = 'https://yasirbilgin.com/'
@@ -130,16 +131,25 @@ with sync_playwright() as pw:
             page.on('pageerror',lambda e: errors.append(str(e)[:180]))
             issues={}
             structure={'structural': [], 'unfilled': []}
+            dynamic_links=[]
             try:
                 page.goto(site+quote(path),wait_until='load')
                 # Wait for layout and deferred header measurements.
                 page.wait_for_timeout(360 if 'family-' in path or 'spiritual-guidance' in path else 100)
-                if page.locator('#content-area .part-section').count():
+                if '/'+path in ARTICLES or page.locator('#content-area .part-section').count():
                     page.locator('.yb-reading').first.wait_for(state='attached',timeout=3000)
                 if page.locator('template[data-pack]').count():
                     page.evaluate("() => guidePacks.all()")
                 result=page.evaluate(inspect)
                 issues=result['issues']
+                dynamic_links=page.locator('.yb-reading a[href]').evaluate_all('links=>links.map(a=>a.href)')
+                if '/'+path in ARTICLES and not dynamic_links:
+                    issues.setdefault('dynamic-navigation',[]).append('Missing reading recommendations')
+                for href in dynamic_links:
+                    if reason:=check_link(href):
+                        issues.setdefault('dynamic-navigation',[]).append([href,reason])
+                    if urlsplit(href).path=='/'+path:
+                        issues.setdefault('dynamic-navigation',[]).append([href,'Self recommendation'])
                 structure=result['guide_structure']
                 known=reviewed_leaves.get(path,{})
                 for anchor in structure['unfilled']:
@@ -185,15 +195,16 @@ with sync_playwright() as pw:
                     page.screenshot(path=out/f'{width}-{i}.png',timeout=3500)
                 except Exception:
                     pass
-            reports.append(dict(path=path,width=width,issues=issues,guide_structure=structure))
+            reports.append(dict(path=path,width=width,issues=issues,guide_structure=structure,dynamic_links=dynamic_links))
             page.close()
         context.close()
     browser.close()
 (out/'report.json').write_text(json.dumps(reports,indent=2,ensure_ascii=False))
 counts=Counter(k for r in reports for k in r['issues'])
 print('AUDIT',len(files),len(reports),dict(counts))
+print('DYNAMIC READING LINKS',sum(len(r['dynamic_links']) for r in reports), 'across',sum(bool(r['dynamic_links']) for r in reports),'page/viewport pairs')
 for r in reports:
     for k in ('script-error','load-error','guide-layout'):
         if k in r['issues']: print(r['path'],k,r['issues'][k][:2])
-if any(counts[k] for k in ('script-error','guide-layout','load-error','empty-body','short-or-hidden','possible-overlap','missing-target','new-unfilled-leaf')):
+if any(counts[k] for k in ('script-error','guide-layout','load-error','empty-body','short-or-hidden','possible-overlap','missing-target','new-unfilled-leaf','dynamic-navigation')):
     sys.exit(1)

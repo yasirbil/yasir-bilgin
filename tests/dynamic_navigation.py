@@ -1,0 +1,145 @@
+"""Exercise real generated navigation, including failures and full-text search."""
+import gzip, json
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from playwright.sync_api import sync_playwright
+from navigation_targets import ARTICLES, CATALOG, CONCEPTS, assert_links
+
+ROOT=Path.cwd().resolve()
+BASE='https://yasirbilgin.com/'
+OCI='/tech/devops/ocient.html'
+# The full-text shards may intentionally omit protected/non-indexable articles.
+body_urls=set()
+for n in range(4):
+    shard=json.loads(gzip.decompress((ROOT/f'assets/body-{n}.json.gz').read_bytes()))
+    assert isinstance(shard,dict) and shard,n
+    assert not body_urls.intersection(shard),f'Duplicate full-text URLs in shard {n}'
+    assert all(isinstance(text,str) and text.strip() for text in shard.values()),n
+    assert all(url.startswith(BASE) and unquote(urlsplit(url).path) in ARTICLES for url in shard),n
+    assert_links(shard)
+    body_urls.update(shard)
+assert BASE.rstrip('/')+OCI in body_urls
+print('Full-text URL coverage:',len(body_urls),'of',len(ARTICLES))
+
+def run():
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='chrome')
+        for width in (1440,390):
+            page=browser.new_page(viewport={'width':width,'height':900}, service_workers='block',
+                                  is_mobile=width<500,has_touch=width<500)
+            page.set_default_timeout(10000)
+            errors=[]
+            page.on('pageerror',lambda err:errors.append(str(err)))
+            fail=set()
+            def local(route):
+                u=urlsplit(route.request.url)
+                path=(ROOT/unquote(u.path).lstrip('/')).resolve()
+                if path.is_dir():path=path/'index.html'
+                if u.hostname=='yasirbilgin.com' and path.is_relative_to(ROOT) and path.is_file() and u.path not in fail:
+                    route.fulfill(path=path)
+                else:route.abort()
+            page.route('**/*',local)
+            page.goto(BASE)
+            page.locator('#recentStrip a').first.wait_for()
+            page.locator('.kg-picker select').wait_for()
+            page.locator('.ynb-dropdown a').first.wait_for(state='attached')
+            nav=page.locator('.ynb-dropdown a[href],.ynb-drawer a[href],.ynb-list a[href],.ynb-brand,#recentStrip a[href]').evaluate_all('links=>links.map(a=>a.href)')
+            assert len(nav)>=len(CATALOG),('Navigation inventory',len(nav))
+            assert_links(nav)
+            # Every article can be found by its exact title, including punctuation and diacritics.
+            title_misses=page.evaluate("""() => sitemapPages.filter(p =>
+                !rankPages(sitemapPages,foldSearch(cleanText(p.title))).some(x=>x.url===p.url)
+            ).map(p=>p.url)""")
+            assert not title_misses,title_misses
+            for q in ('Gülen','Kuran ilimleri atlası','a','Ocient'):
+                page.fill('#searchInput',q)
+                page.click('#searchBtn')
+                page.locator('.search-result-item').first.wait_for()
+                hrefs=page.locator('.search-result-item').evaluate_all('links=>links.map(a=>a.href)')
+                assert hrefs and len(hrefs)==len(set(hrefs)),q
+                assert_links(hrefs)
+                if q=='a':assert len(hrefs)>12
+                if q=='Ocient':assert BASE.rstrip('/')+OCI in hrefs
+            page.fill('#searchInput','compute adjacent storage')
+            page.check('#fullText')
+            page.wait_for_function("typeof bodies!=='undefined' && !!bodies && document.querySelector('.search-result-item[href=\"https://yasirbilgin.com/tech/devops/ocient.html\"]')",timeout=30000)
+            hrefs=page.locator('.search-result-item').evaluate_all('links=>links.map(a=>a.href)')
+            assert_links(hrefs)
+            assert page.evaluate("bodies.size")==len(body_urls)
+            page.locator('.search-result-item[href="'+BASE.rstrip('/')+OCI+'"]').click()
+            assert urlsplit(page.url).path==OCI
+            page.goto(BASE)
+            page.locator('.kg-picker select').wait_for()
+            # Exercise every rendered concept branch, not just the source data.
+            graph=page.evaluate("""() => {
+              const select=document.querySelector('.kg-picker select');
+              const rows=[], errors=[];
+              for(const option of select.options){
+                select.value=option.value; select.dispatchEvent(new Event('change'));
+                const panel=document.getElementById(option.value);
+                if(!panel || panel.hidden || location.hash!=='#'+option.value){errors.push(option.value);continue}
+                const links=[...panel.querySelectorAll('a')].map(a=>a.href);
+                const branches=[...document.querySelectorAll('.kg-node')];
+                for(const branch of branches){
+                  branch.click();
+                  const root=document.querySelector('#km-graph .km-root a');
+                  if(root?.pathname!==branch.dataset.start)errors.push([option.value,branch.dataset.start]);
+                  const connections=[...document.querySelectorAll('#km-graph [data-map-action="follow_connection"]')].map(b=>b.dataset.mapPath);
+                  if(!connections.length || connections.includes(branch.dataset.start) || new Set(connections).size!==connections.length)
+                    errors.push([option.value,branch.dataset.start,'connections']);
+                  rows.push({concept:option.value,root:root?.href,links,connections});
+                }
+                if(branches.length!==4)errors.push([option.value,branches.length]);
+              }
+              return {rows,errors};
+            }""")
+            assert not graph['errors'],graph['errors']
+            assert len(graph['rows'])==200
+            assert {r['concept'] for r in graph['rows']}==CONCEPTS
+            assert_links([r['root'] for r in graph['rows']]+[href for r in graph['rows'] for href in r['links']])
+            assert all(p in ARTICLES for r in graph['rows'] for p in r['connections'])
+            # Check all indexed article roots, including ones outside the curated concepts.
+            all_roots=page.evaluate("""() => {
+              const sel=document.getElementById('km-article');
+              return [...sel.options].map(option=>{
+                sel.value=option.value;sel.dispatchEvent(new Event('change'));
+                return [option.value,document.querySelector('#km-graph .km-root a')?.pathname];
+              });
+            }""")
+            assert len(all_roots)==len(ARTICLES)
+            assert {a for a,b in all_roots if a==b}==ARTICLES
+            old=page.locator('#km-graph .km-root a').get_attribute('href')
+            page.locator('#km-graph [data-map-action="follow_connection"]').first.click()
+            assert page.locator('#km-graph .km-root a').get_attribute('href')!=old
+            page.click('#km-back')
+            assert page.locator('#km-graph .km-root a').get_attribute('href')==old
+            # Real concept deep link after navigation and reload.
+            page.goto(BASE+'#concept-guidance')
+            page.locator('#concept-guidance').wait_for()
+            assert page.locator('.kg-picker select').input_value()=='concept-guidance'
+            page.reload()
+            page.locator('#concept-guidance').wait_for()
+            assert page.locator('.kg-picker select').input_value()=='concept-guidance'
+            assert not errors,errors
+            print(width,'search,',len(nav),'menu/recent links,',len(all_roots),'article roots,',len(graph['rows']),'concept branches')
+            page.close()
+
+        # Simulate both fallback and complete failure, then retry on the same page.
+        page=browser.new_page(service_workers='block')
+        page.set_default_timeout(10000)
+        fail={'/assets/search-index.json'}
+        page.route('**/*',local)
+        page.goto(BASE+'?q=ocient')
+        page.locator('.search-result-item[href="'+BASE.rstrip('/')+OCI+'"]').wait_for()
+        assert_links(page.locator('.search-result-item').evaluate_all('links=>links.map(a=>a.href)'))
+        fail.add('/sitemap.xml')
+        page.goto(BASE+'?q=ocient')
+        page.get_by_text('Could not load pages.',exact=False).wait_for()
+        fail.clear()
+        page.click('#searchBtn')
+        page.locator('.search-result-item[href="'+BASE.rstrip('/')+OCI+'"]').wait_for()
+        print('Search sitemap fallback and retry passed')
+        browser.close()
+
+if __name__=='__main__':
+    run()

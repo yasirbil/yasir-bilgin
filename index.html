@@ -1019,7 +1019,8 @@ function pathToBreadcrumb(url) {
 let indexRequest;
 function readIndex() {
   if (!indexRequest) indexRequest = fetch('/assets/search-index.json')
-    .then(res => res.ok ? res.json() : null)
+    .then(res => { if (!res.ok) throw Error('Index unavailable'); return res.json(); })
+    .then(data => { if (!Array.isArray(data) || !data.length) throw Error('Invalid index'); return data; })
     .catch(() => { indexRequest = null; return null; });
   return indexRequest;
 }
@@ -1042,17 +1043,20 @@ async function loadSitemap() {
     } else {
       // Fallback: sitemap
       const res  = await fetch('https://yasirbilgin.com/sitemap.xml');
+      if (!res.ok) throw Error('Sitemap unavailable');
       const text = await res.text();
       const parser = new DOMParser();
       const xml    = parser.parseFromString(text, 'application/xml');
-      sitemapPages = Array.from(xml.querySelectorAll('url > loc')).map(el => {
+      const locations = Array.from(xml.querySelectorAll('url > loc'));
+      if (xml.querySelector('parsererror') || !locations.length) throw Error('Invalid sitemap');
+      sitemapPages = locations.map(el => {
         const url = el.textContent.trim();
         return { url, tags: [], title: pathToTitle(url), breadcrumb: pathToBreadcrumb(url) };
       });
     }
     sitemapLoaded = true;
   } catch (e) {
-    searchResults.innerHTML = '<span class="search-status">Could not load pages — check your connection.</span>';
+    searchResults.innerHTML = '<span class="search-status">Could not load pages. Check your connection and press Search to retry.</span>';
     return;
   }
   runSearch(searchInput.value.trim());
