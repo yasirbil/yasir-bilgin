@@ -9,6 +9,7 @@ assert items and len(items)==len(manifest['files']), 'Duplicate or missing manif
 used=set()
 for path in ('assets/fonts.css','assets/nav-fonts.css'):
     source=Path(path).read_text(encoding='utf8')
+    assert re.findall(r'font-display:\s*(\w+)\s*;',source)==['swap']*source.count('@font-face'),path
     assert not re.search(r'url\(\s*[\x27"]?https?://',source,re.I),path
     used.update(re.findall(r"url\('/assets/fonts/([^']+\.woff2)'\)",source))
 assert used==set(items), (used-set(items),set(items)-used)
