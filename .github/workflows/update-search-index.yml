@@ -7,7 +7,7 @@ name: Verify search-index.json
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'review/**']
     paths:
       - 'arts/**/*.html'
       - 'atlas/**/*.html'
@@ -22,6 +22,9 @@ on:
       - '.github/scripts/update_index.py'
       - '.github/scripts/article_dates.py'
       - 'sitemap.xml'
+      - '.github/workflows/update-search-index.yml'
+      - 'scripts/share_cards.py'
+      - 'scripts/archive.py'
 
 permissions:
   contents: read
@@ -32,6 +35,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Install share-card build dependencies
+        run: |
+          python3 -m pip install Pillow==12.0.0
+          fc-match DejaVuSerif
+          fc-match DejaVuSans
+
       - name: Regenerate and check for drift
         run: |
           cp assets/search-index.json assets/search-index.committed.json
@@ -39,11 +48,13 @@ jobs:
           python3 .github/scripts/update_index.py
           if ! diff -q assets/search-index.json assets/search-index.committed.json > /dev/null; then
             echo "⚠️  search-index.json is out of date."
+            diff -u assets/search-index.committed.json assets/search-index.json | head -200 || true
             echo "Run: python3 .github/scripts/update_index.py && git add assets/search-index.json"
             exit 1
           fi
           if ! diff -q sitemap.xml /tmp/sitemap.committed.xml > /dev/null; then
             echo "⚠️  sitemap.xml is out of date."
+            diff -u /tmp/sitemap.committed.xml sitemap.xml | head -200 || true
             echo "Run: python3 .github/scripts/update_index.py && git add sitemap.xml"
             exit 1
           fi
