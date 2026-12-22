@@ -37,18 +37,22 @@ jobs:
 
       # Test this exact checkout, not whichever branch happens to be live.
       - name: Serve checked-out site and wait for readiness
+        id: server
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/yb-axe-server.log 2>&1 &
           echo $! > /tmp/yb-axe-server.pid
           curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8765/ > /dev/null
 
       - name: Run axe on homepage
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
         run: axe http://127.0.0.1:8765 --exit
 
       - name: Run axe on a sample article
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
         run: axe http://127.0.0.1:8765/spirit/moral-psychology/worship-ego-nearness.html --exit
 
       - name: Run axe on 404 page
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
         run: axe http://127.0.0.1:8765/404.html --exit
 
       - name: Stop local test server

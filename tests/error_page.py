@@ -56,5 +56,10 @@ with sync_playwright() as pw:
         assert search.evaluate('el=>document.activeElement===el')
         assert not page.locator('#searchResults').is_visible()
         print(theme, '404: contrast, mobile layout, uncapped search and keyboard recovery passed')
+        page.goto(BASE)
+        assert page.locator('.hero').first.is_visible()
+        assert page.locator('.hero,.search-wrap,.section-wrap').evaluate_all(
+            "els=>els.every(el=>getComputedStyle(el).animationName==='none' && getComputedStyle(el).opacity==='1')")
+        print(theme, 'homepage: initial text is immediately visible')
         page.close()
     browser.close()
