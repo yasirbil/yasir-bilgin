@@ -28,12 +28,14 @@ proof and should be reviewed by an editor.
 
 The 151 pre-pilot catalog paths are a baseline, not a new review backlog. New
 articles appear in the review report until explicitly approved. No generated
-proposals write to the editorial manifest. Existing 100 questions, 20 ordered
-reading paths and 50 four-lens concepts are preserved; additional approved
-readings appear separately. The reader uses approved links in both directions
-when ranking suggestions, subject to its existing three-result limit. The
-homepage includes a static supplemental link, and the static article archive
-also includes matching additional concept readings for non-JavaScript visitors.
+proposals write to the editorial manifest. The original 100 questions are
+preserved and new approved questions join the same daily rotation automatically.
+The original 20 paths grow by adding approved articles as ordered steps; the
+50 concepts grow by adding approved lenses to the graph and static concept
+index. The reader uses approved links in both directions when ranking
+suggestions, subject to its existing three-result limit. Existing concepts
+with four lenses retain their layout; expanded concepts use a responsive grid.
+
 
 Pilot: Global Awakening — one new question, Reading a civilization, four
 concepts (Change, Identity, Learning, Power), four editorial peer articles.

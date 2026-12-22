@@ -53,7 +53,7 @@ def load(root=ROOT):
     pages={urlsplit(p['url']).path:p for p in json.loads((root/'assets/search-index.json').read_text())}
     reader=(root/'assets/reader.js').read_text()
     homepage=(root/'index.html').read_text()
-    return pages,load_array(reader,'paths'),load_array(reader,'topicCatalog'),Questions(homepage).rows,json.loads((root/'scripts/knowledge-editorial.json').read_text())
+    return pages,load_array(reader,'paths'),load_array(reader,'topicCatalog'),Questions(replace_slot(homepage,'questions','')).rows,json.loads((root/'scripts/knowledge-editorial.json').read_text())
 
 def validate(pages,paths,concepts,questions,editorial):
     if editorial.get('schema')!=1 or not isinstance(editorial.get('approved'),dict):
@@ -105,18 +105,28 @@ def replace_slot(source,name,content,comment='html'):
     return source[:source.index(start)+len(start)]+'\n'+content+'\n'+source[source.index(end):]
 
 def render_home(home,pages,approved):
-    def link(path,label):
-        return f'<a href="{escape(path,quote=True)}">{escape(unescape(label))}</a>'
-    inquiries=[]; readings=[]
+    def link(path,label,attrs=''):
+        return f'<a{attrs} href="{escape(path,quote=True)}">{escape(unescape(label))}</a>'
+    inquiries=[]
     for path,item in sorted(approved.items()):
-        inquiries.append('<li>'+link(path,item['question'])+'</li>')
-        for name in item['paths']:
-            readings.append('<li><strong>'+escape(name)+'</strong> · '+link(path,pages[path]['title'])+'</li>')
-    def block(heading,rows):
-        if not rows:return ''
-        return '<aside class="knowledge-extra"><h3>'+heading+'</h3><ul>\n'+'\n'.join(rows)+'\n</ul></aside>'
-    home=replace_slot(home,'questions',block('New questions',inquiries))
-    return replace_slot(home,'paths',block('Additional reading for these paths',readings))
+        inquiries.append(link(path,item['question'],' class="inquiry"').replace('</a>','<span aria-hidden="true">→</span></a>'))
+    home=replace_slot(home,'questions','\n'.join(inquiries))
+    total=len(Questions(home).rows)
+    home=re.sub(r'Explore \d+ more questions',f'Explore {max(0,total-3)} more questions',home,count=1)
+    start=home.index('<div id="weekly"')
+    end=home.index('</section>',start)
+    cards=home[start:end]
+    def route(match):
+        name=unescape(match.group(1))
+        num=match.group(2)
+        chunk=match.group(0)
+        core=replace_slot(chunk,'route-'+num,'')
+        links={unescape(p) for p in re.findall(r'href="([^"]+)"',core)}
+        additions=['<li>'+link(path,pages[path]['title'])+'</li>' for path,item in sorted(approved.items()) if name in item['paths'] and path not in links]
+        return replace_slot(chunk,'route-'+num,'\n'.join(additions))
+    cards,count=re.subn(r'<h3>(.*?)</h3>.*?<!-- KNOWLEDGE:route-(\d+):START -->.*?<!-- KNOWLEDGE:route-\2:END -->',route,cards,flags=re.S)
+    if count!=len(re.findall(r'<!-- KNOWLEDGE:route-\d+:START -->',cards)):raise ValueError('Invalid route generation slots')
+    return home[:start]+cards+home[end:]
 
 def render_reader(reader,approved):
     return replace_slot(reader,'approved','  const approvedIntegrations = '+json.dumps(approved,ensure_ascii=False,sort_keys=True,indent=2)+';',comment='js')
@@ -129,6 +139,12 @@ def main():
     pages,paths,concepts,questions,editorial=load()
     validate(pages,paths,concepts,questions,editorial)
     approved=editorial['approved']
+    for article,item in sorted(approved.items()):
+        questions.append((article,item['question']))
+        for route in paths:
+            if route['name'] in item['paths'] and article not in route['links']:route['links'].append(article)
+        for topic in concepts:
+            if topic[0] in item['concepts'] and article not in {p for p,_ in topic[2:]}:topic.append([article,item['concepts'][topic[0]]])
     if args.suggest:
         key='/'+args.suggest.lstrip('/')
         if key not in pages:parser.error('Article not found in generated catalog')

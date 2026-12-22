@@ -45,17 +45,17 @@ for s in sections:
         label = escape(unescape(e['subsec']))
         page.append(f'<li><span>{label}</span><a href="{escape(p)}">{titles[p]}</a></li>')
     page.append('</ul><a href="#top">Back to sections ↑</a></section>')
-page.append('<section id="concept-index"><h2>Concept Index</h2><p>Choose a concept to see one question and four readings from different fields.</p>')
+page.append('<section id="concept-index"><h2>Concept Index</h2><p>Choose a concept to see one question and readings from different fields.</p>')
 for name,question,*links in sorted(topics):
     if len(set(p for p,_ in links))!=4:
         raise ValueError(name)
     page.append(f'<details><summary>{escape(name)}</summary>{escape(question)}<ul>')
     for p,angle in links:
         page.append(f'<li><span>{escape(angle or p.split("/")[1].title())}</span><a href="{escape(p)}">{titles[p]}</a></li>')
-    page.append('</ul>')
     for p,item in sorted(approved.items()):
-        if name in item['concepts']:
-            page.append(f'<p>Additional reading · {escape(item["concepts"][name])}: <a href="{escape(p)}">{titles[p]}</a></p>')
+        if name in item['concepts'] and p not in {path for path,_ in links}:
+            page.append(f'<li><span>{escape(item["concepts"][name])}</span><a href="{escape(p)}">{titles[p]}</a></li>')
+    page.append('</ul>')
     page.append(f'<a href="/#concept-{name.lower()}">Explore {escape(name)} in the graph →</a></details>')
 page.append('</section><p><a href="#top">Back to sections ↑</a></p></main><script src="/nav.js" defer></script></body></html>')
 (root/'articles').mkdir(exist_ok=True)

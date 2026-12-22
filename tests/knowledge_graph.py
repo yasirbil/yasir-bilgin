@@ -26,18 +26,20 @@ with sync_playwright() as pw:
         picker.select_option(value)
         assert page.url.endswith('#'+value)
         paths=page.locator('#'+value+' a').evaluate_all('links=>links.map(a=>a.pathname)')
-        assert len(set(paths))==4 and all(Path(unquote(p[1:])).is_file() for p in paths)
-        assert page.locator('.kg-node').count()==4
+        assert len(set(paths))>=4 and all(Path(unquote(p[1:])).is_file() for p in paths)
+        assert page.locator('.kg-node').count()==len(paths)
         assert page.locator('.kg-node').evaluate_all('nodes=>nodes.every(b=>!b.hasAttribute(\"aria-label\") && b.textContent.trim() && b.title.startsWith(\"Map connections from \"))')
         assert page.locator('#'+value+' [data-start]').evaluate_all('buttons=>buttons.every(b=>b.getAttribute(\"aria-label\").includes(b.textContent.trim()))')
         assert page.locator('.kg-related button').count(),value
     pilot='/atlas/global-history/global-awakening-enlightenment-movements.html'
-    for section in ('inquiries','reading-paths'):
-        assert page.locator(f'#{section} .knowledge-extra a[href="{pilot}"]').is_visible()
-    picker.select_option('concept-change')
-    assert page.locator(f'#concepts .knowledge-extra a[href="{pilot}"]').is_visible()
+    assert page.locator(f'#questions a.inquiry[href="{pilot}"]').count()==1
+    assert page.locator(f'#weekly ol a[href="{pilot}"]').count()==1
+    for concept in ('change','identity','learning','power'):
+        picker.select_option('concept-'+concept)
+        assert page.locator(f'#concept-{concept} a[href="{pilot}"]').is_visible()
+        assert page.locator(f'.kg-node[data-start="{pilot}"]').is_visible()
     picker.select_option('concept-feedback')
-    assert not page.locator(f'#concepts .knowledge-extra a[href="{pilot}"]').count()
+    assert not page.locator(f'#concept-feedback a[href="{pilot}"]').count()
     page.locator('.kg-related button').first.click()
     expected=page.url
     page.reload()
@@ -51,6 +53,7 @@ with sync_playwright() as pw:
         assert page.locator('#concepts').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     page.goto(base+pilot.lstrip('/'))
     page.locator('.yb-reading a[href="/#concept-change"]').wait_for()
+    assert 'Reading a civilization · 5 / 5' in page.locator('.yb-reading').inner_text()
     assert page.locator('.yb-reading a[href="/#reading-paths"]').is_visible()
     assert page.locator('.yb-reading a[href="/#inquiries"]').is_visible()
     for path in ('','tech/observability/datadog.html'):

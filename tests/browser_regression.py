@@ -180,6 +180,14 @@ with sync_playwright() as pw:
         for edge in panel.locator('button[data-start]').all():
             edge.click()
             assert page.locator('#km-graph .km-root a').get_attribute('href')==edge.get_attribute('data-start')
+    article='/atlas/global-history/global-awakening-enlightenment-movements.html'
+    assert page.locator(f'#questions a.inquiry[href="{article}"]').count()==1
+    assert page.locator(f'#weekly ol a[href="{article}"]').count()==1
+    for topic in ('change','identity','learning','power'):
+        picker.select_option('concept-'+topic)
+        assert page.locator(f'#concept-{topic} a[href="{article}"]').is_visible()
+        assert page.locator(f'.kg-node[data-start="{article}"]').is_visible()
+    picker.select_option('concept-feedback')
     page.reload()
     page.locator('#concept-feedback').wait_for()
     # Deferred navigation must reserve space even if its script is unavailable.

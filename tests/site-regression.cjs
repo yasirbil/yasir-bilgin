@@ -55,8 +55,8 @@ const pages=ctx.sitemapPages.map(p=>({...p,path:new URL(p.url).pathname}));
 assert.equal(tools.routes.length,20);
 const readingCards=index.slice(index.indexOf('id="reading-paths"'),index.indexOf('</section>',index.indexOf('id="reading-paths"')));
 for(const route of tools.routes){
-  assert.equal(route.links.length,4);
-  assert.equal(new Set(route.links).size,4);
+  assert(route.links.length>=4);
+  assert.equal(new Set(route.links).size,route.links.length);
   const offset=readingCards.indexOf('<h3>'+route.name+'</h3>');
   assert(offset>=0,route.name);
   const card=readingCards.slice(offset,readingCards.indexOf('</ol>',offset));
@@ -111,7 +111,8 @@ console.log('Signature Works: 24 valid works; eight weekly sets; no duplicates o
 
 assert.equal(tools.catalog.length,50);
 for (const [name,question,...links] of tools.catalog){
-  assert.equal(new Set(links.map(link=>link[0])).size,4,name);
+  assert(links.length>=4,name);
+  assert.equal(new Set(links.map(link=>link[0])).size,links.length,name);
   assert(links.every(link=>known.has(link[0])),name);
 }
 for(const [name,...links] of tools.themes)assert(links.every(path=>known.has(path)),name);
@@ -127,6 +128,8 @@ for(const current of pages){
 assert(interdisciplinary>=100);
 const pilot=pages.find(p=>p.path==='/atlas/global-history/global-awakening-enlightenment-movements.html');
 assert(pilot);
+assert(tools.routes.find(r=>r.name==='Reading a civilization').links.includes(pilot.path));
+for(const name of ['Change','Identity','Learning','Power'])assert(tools.catalog.find(r=>r[0]===name).slice(2).some(([p])=>p===pilot.path));
 const pilotHits=tools.connections(pilot,pages);
 assert(pilotHits.some(h=>h.reason==='Editorial connection'));
 const reciprocal=pages.filter(p=>tools.connections(p,pages).some(h=>h.p.path===pilot.path&&h.reason==='Editorial connection'));

@@ -43,8 +43,12 @@ class Integration(unittest.TestCase):
         self.assertEqual(home,ki.render_home(home,self.pages,approved))
         self.assertEqual(reader,ki.render_reader(reader,approved))
         self.assertIn(approved[self.pilot]['question'],home)
+        self.assertEqual(len(ki.Questions(home).rows),len(self.questions)+len(approved))
+        self.assertIn((self.pilot,approved[self.pilot]['question']),ki.Questions(home).rows)
+        self.assertIn(f'Explore {len(ki.Questions(home).rows)-3} more questions',home)
+        self.assertNotIn('New questions</h3>',home)
         archive=(ki.ROOT/'articles/index.html').read_text()
         for name,lens in approved[self.pilot]['concepts'].items():
-            self.assertIn('Additional reading · '+lens,archive)
+            self.assertIn('<li><span>'+lens+'</span>',archive)
 
 if __name__=='__main__':unittest.main()

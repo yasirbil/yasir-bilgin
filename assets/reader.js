@@ -292,13 +292,17 @@
   const themeMembership = new Map();
   function addMembership(path,group){
     if(!themeMembership.has(path))themeMembership.set(path,[]);
-    themeMembership.get(path).push(group);
+    if(!themeMembership.get(path).some(g=>g.name===group.name&&g.concept===group.concept))themeMembership.get(path).push(group);
   }
   for(const [name,question,...links] of topicCatalog)
     for(const [path,lens] of links)addMembership(path,{name,lens,concept:true});
   for(const [name,...links] of readingThemes)
     for(const path of links)addMembership(path,{name,concept:false});
-  // Approved supplementary readings do not replace the four curated core lenses.
+  // Grow existing routes and concepts without replacing their curated core readings.
+  for(const [article,item] of Object.entries(approvedIntegrations)){
+    for(const route of paths)if(item.paths.includes(route.name)&&!route.links.includes(article))route.links.push(article);
+    for(const topic of topicCatalog)if(item.concepts[topic[0]]&&!topic.slice(2).some(([p])=>p===article))topic.push([article,item.concepts[topic[0]]]);
+  }
   const editorialPeers = new Map();
   function addPeer(a,b){
     if(!editorialPeers.has(a))editorialPeers.set(a,new Set());
@@ -357,7 +361,7 @@
     const host=document.getElementById('concepts');
     if(!host)return;
     const list=host.querySelector('.concept-list');
-    const topics=topicCatalog.slice(5);
+    const topics=topicCatalog;
     const el=(tag,text,cls)=>{
       const n=document.createElement(tag);
       if(text)n.textContent=text;
@@ -365,10 +369,9 @@
       return n;
     };
     const byPath=new Map(pages.map(p=>[p.path,p]));
-    const items=[...list.children].map(b=>{
-      const panel=document.getElementById(b.getAttribute('aria-controls'));
-      return {name:b.textContent,panel,paths:[...panel.querySelectorAll('a')].map(a=>a.pathname)};
-    });
+    // Rebuild all panels from the canonical catalog, including approved new lenses.
+    for(const b of list.children)document.getElementById(b.getAttribute('aria-controls'))?.remove();
+    const items=[];
     for(const [name,question,...links] of topics){
       if(!links.every(([path])=>byPath.has(path)))continue;
       items.push({name,question,links,paths:links.map(([path])=>path)});
@@ -392,12 +395,10 @@
     picker.append(prev,select,next);
     const visual=el('div',null,'kg-network');
     const related=el('div',null,'kg-related');
-    const extra=el('div',null,'knowledge-extra');
-    extra.hidden=true;
     const heading=el('h3','Knowledge Graph');
     heading.tabIndex=-1;
-    const intro=el('p',items.length+' concepts · '+items.length*4+' article links. Select a branch to explore an article or follow a shared idea.');
-    host.prepend(heading,intro,picker,visual,related,extra);
+    const intro=el('p',items.length+' concepts · '+items.reduce((n,item)=>n+item.paths.length,0)+' article links. Select a branch to explore an article or follow a shared idea.');
+    host.prepend(heading,intro,picker,visual,related);
     list.remove();
     let active;
     function show(item){
@@ -423,7 +424,8 @@
         host.append(panel);
         item.panel=panel;
       }
-      visual.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 21 Q50 21 50 50 T82 79 M82 21 Q50 21 50 50 T18 79" fill="none" stroke="#ba9654" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+      visual.classList.toggle('kg-expanded',item.paths.length!==4);
+      visual.innerHTML=item.paths.length!==4?'':'<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 21 Q50 21 50 50 T82 79 M82 21 Q50 21 50 50 T18 79" fill="none" stroke="#ba9654" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
       const hub=el('strong',item.name);
       visual.append(hub);
       related.replaceChildren();
@@ -448,19 +450,7 @@
         }
       });
       related.prepend(el('small','Connected concepts'));
-      extra.replaceChildren();
-      const additions=Object.entries(approvedIntegrations).filter(([path,row])=>row.concepts[item.name] && byPath.has(path));
-      extra.hidden=additions.length===0;
-      if(additions.length){
-        extra.append(el('h3','Additional readings'));
-        const ul=el('ul');
-        for(const [path,row] of additions){
-          const li=el('li');
-          li.append(el('small',row.concepts[item.name]),' ',link(byPath.get(path),''));
-          ul.append(li);
-        }
-        extra.append(ul);
-      }
+
     }
     function go(item){
       show(item);
@@ -1149,7 +1139,7 @@
         explore.textContent='Explore this article';
         block.append(explore);
         block.append(link({path:'/#inquiries',title:integration.question},'Question · '));
-        for(const name of integration.paths)block.append(link({path:'/#reading-paths',title:name},'Reading path · '));
+        for(const name of integration.paths)if(name!==path?.name)block.append(link({path:'/#reading-paths',title:name},'Reading path · '));
         for(const name of Object.keys(integration.concepts)){
           const a=link({path:'/#concept-'+name.toLowerCase(),title:name},'Concept · ');
           a.dataset.mapAction='from_article';a.dataset.mapConcept=name;
