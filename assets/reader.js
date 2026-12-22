@@ -163,7 +163,80 @@
   }
 ];
   const pref = 'yb.reading.enabled', bookmark = 'yb.reading.last';
-  const concepts = [
+  // One curated catalog serves the homepage graph and article recommendations.
+  const topicCatalog = [
+    ["Balance","When does a useful practice become too much of a good thing?",["/spirit/ahlak-and-virtue/moral-distortion-framework.html","Character"],["/life/self-knowledge/internal-energy-management.html","Psychology"],["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Spiritual practice"],["/life/wellbeing/devops-psychological-resilience.html","Engineering"]],
+    ["Resilience","What makes recovery possible after a disruption?",["/life/wellbeing/how-body-repairs-itself.html","Biology"],["/life/wellbeing/devops-psychological-resilience.html","Engineering"],["/life/family/family-therapy.html","Family therapy"],["/civilization/social-movements/lifecycle-of-movements.html","Sociology"]],
+    ["Discernment","How do we know when to trust our own judgment?",["/atlas/mental-models/why-humans-make-bad-decisions.html","Decision science"],["/atlas/mental-models/reality-wisdom-loop.html","Philosophy"],["/spirit/moral-psychology/muhasebe.html","Spiritual practice"],["/spirit/ahlak-and-virtue/moral-distortion-framework.html","Ethics"]],
+    ["Listening","What changes when we listen for context as well as words?",["/atlas/mental-models/global-communication-styles.html","Communication"],["/life/family/family-of-origin-guide.html","Family life"],["/faith/comparative-religion/chaplaincy.html","Pastoral care"],["/faith/islamic-studies/tafseer.html","Qur’anic studies"]],
+    ["Feedback","Which signals tell us that something needs to change?",["/tech/observability/datadog.html","Observability"],["/spirit/moral-psychology/inner-observability-dashboard.html","Self-awareness"],["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html","Community"],["/spirit/moral-psychology/muhasebe.html","Self-examination"]],
+    ["Attention","What becomes visible when we stop reacting?",["/spirit/ramadan-and-practice/fasting-the-mind.html","Mental fasting"],["/life/self-knowledge/internal-energy-management.html","Energy limits"],["/tech/observability/datadog.html","Signal and noise"],["/faith/comparative-religion/chaplaincy.html","Presence"]],
+    ["Judgment","When should a first impression be revised?",["/atlas/mental-models/why-humans-make-bad-decisions.html","Cognitive bias"],["/faith/islamic-studies/usul-fiqh.html","Legal reasoning"],["/spirit/moral-psychology/muhasebe.html","Self-review"],["/atlas/mental-models/reality-wisdom-loop.html","Evidence"]],
+    ["Trust","What makes testimony worth relying on?",["/faith/islamic-studies/usul-hadith.html","Transmission"],["/life/family/family-therapy.html","Repairing relationships"],["/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html","Checking sources"],["/civilization/geopolitics/international-governance.html","Institutions"]],
+    ["Belonging","How can a group welcome difference?",["/atlas/universal-principles/the-enduring-nature-of-tribalism.html","Tribal loyalties"],["/civilization/social-movements/refugee-integration-guide.html","Integration"],["/hizmet/community/turkish-identity-guide.html","Identity"],["/life/family/family-of-origin-guide.html","Family roles"]],
+    ["Recovery","What should be restored after a crisis?",["/life/wellbeing/how-body-repairs-itself.html","Tissue repair"],["/life/wellbeing/devops-psychological-resilience.html","On-call stress"],["/civilization/social-movements/lifecycle-of-movements.html","Renewal"],["/life/family/family-therapy.html","Family patterns"]],
+    ["Power","Who gets to decide which voices count?",["/faith/comparative-religion/truth-and-power.html","Truth claims"],["/atlas/mental-models/language-under-surveillance.html","Speech"],["/civilization/geopolitics/how-global-power-shifts.html","Global shifts"],["/life/family/family-of-origin-guide.html","Inherited roles"]],
+    ["Meaning","How does experience become a story we live by?",["/atlas/mental-models/architecture-of-experience.html","Perception"],["/spirit/spiritual-growth/meaning-we-choose.html","Choice"],["/faith/comparative-religion/chaplaincy.html","Suffering"],["/learning/languages/arabic-balaghah.html","Rhetoric"]],
+    ["Patterns","Which repetitions reveal a deeper structure?",["/atlas/global-history/historical-pattern-atlas.html","Historical cycles"],["/atlas/science-and-mathematics/doganin-sudokusu.html","Nature"],["/arts/music/bendir-usuller.html","Rhythm"],["/life/family/family-therapy.html","Recurring conflict"]],
+    ["Limits","When is a constraint productive?",["/atlas/science-and-mathematics/thermodynamics.html","Energy costs"],["/life/self-knowledge/internal-energy-management.html","Capacity"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Craft"],["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Fasting"]],
+    ["Change","What must stay stable for change to last?",["/spirit/spiritual-growth/foci-of-transformation.html","Inner growth"],["/civilization/social-movements/lifecycle-of-movements.html","Movements"],["/tech/devops/ansible.html","Configuration"],["/life/family/family-workshops-trainer-guide.html","Family practice"]],
+    ["Language","What can a language express that another cannot?",["/learning/languages/world-languages.html","Translation"],["/atlas/science-and-mathematics/math-as-a-language.html","Mathematics"],["/learning/languages/arabic-balaghah.html","Eloquence"],["/civilization/world-cultures/japan/japan-japanese-mind.html","Culture"]],
+    ["Beauty","How does form shape what we feel?",["/arts/aesthetics/home-design-philosophies.html","Homes"],["/arts/islamic-arts/calligraphy-generator.html","Letterforms"],["/civilization/civilizations/atlas-of-melody-muslim-world.html","Melody"],["/faith/comparative-religion/holiness-across-traditions.html","Sacred space"]],
+    ["Rhythm","How do repeated intervals organize a life?",["/arts/music/bendir-usuller.html","Percussion"],["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Ramadan"],["/arts/music/suno-structure-extractor.html","Song structure"],["/life/self-knowledge/internal-energy-management.html","Work and rest"]],
+    ["Craft","What is learned through patient repetition?",["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Making"],["/arts/food/mechanics-of-cooking.html","Cooking"],["/arts/islamic-arts/calligraphy-generator.html","Calligraphy"],["/spirit/ahlak-and-virtue/noble-character.html","Character"]],
+    ["Silence","When does saying less communicate more?",["/atlas/mental-models/global-communication-styles.html","Social cues"],["/faith/comparative-religion/chaplaincy.html","Accompaniment"],["/spirit/ramadan-and-practice/fasting-the-mind.html","Attention"],["/civilization/world-cultures/japan/japan-japanese-mind.html","Restraint"]],
+    ["Memory","How do communities choose what survives?",["/faith/islamic-studies/usul-hadith.html","Narration"],["/atlas/global-history/global-history.html","Chronology"],["/hizmet/community/turkish-identity-guide.html","Heritage"],["/life/family/family-of-origin-guide.html","Family stories"]],
+    ["Evidence","How do we test what we think we know?",["/tech/observability/datadog.html","Tracing"],["/faith/islamic-studies/usul-hadith.html","Reliability"],["/atlas/mental-models/reality-wisdom-loop.html","Observation"],["/atlas/science-and-mathematics/physics-map-scales-questions.html","Measurement"]],
+    ["Scale","What changes when we zoom out?",["/atlas/science-and-mathematics/physics-map-scales-questions.html","Physics"],["/tech/devops/datacenter.html","Infrastructure"],["/civilization/geopolitics/how-global-power-shifts.html","Nations"],["/faith/comparative-religion/anthropocentrism.html","Human perspective"]],
+    ["Order","How do simple rules produce complex outcomes?",["/atlas/science-and-mathematics/doganin-sudokusu.html","Natural patterns"],["/atlas/science-and-mathematics/math-as-a-language.html","Symbols"],["/tech/devops/ansible.html","Automation"],["/civilization/civilizations/typologies-of-societies.html","Social structure"]],
+    ["Uncertainty","How do we act before we know enough?",["/atlas/mental-models/why-humans-make-bad-decisions.html","Decisions"],["/faith/islamic-intellectual-history/mujtahid's-path.html","Interpretation"],["/life/wellbeing/devops-psychological-resilience.html","Incidents"],["/spirit/moral-psychology/theology-of-vulnerability.html","Vulnerability"]],
+    ["Purpose","How do we decide what deserves our effort?",["/spirit/moral-psychology/why-do-you-matter.html","Worth"],["/atlas/mental-models/from-problem-to-value.html","Value"],["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html","Service"],["/spirit/moral-psychology/worship-ego-nearness.html","Intention"]],
+    ["Responsibility","Where does personal duty meet collective duty?",["/tech/devops/responsibilities.html","Operations"],["/spirit/ahlak-and-virtue/noble-character.html","Conduct"],["/civilization/geopolitics/international-governance.html","Governance"],["/hizmet/community/social-issues-and-hizmet.html","Community"]],
+    ["Learning","How does information turn into skill?",["/faith/islamic-studies/madrasa-books.html","Curriculum"],["/learning/languages/japanese-guide.html","Language"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Apprenticeship"],["/hizmet/hizmet-vision-and-resources/gulen-study-circle.html","Study circles"]],
+    ["Wisdom","How does reflection change a decision?",["/atlas/mental-models/reality-wisdom-loop.html","Action"],["/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html","Outer and inner"],["/atlas/big-questions/philosophy-big-questions.html","Philosophy"],["/spirit/spiritual-growth/prophetic-cognitive-balance.html","Balance"]],
+    ["Perspective","How much of reality depends on the observer?",["/atlas/science-and-mathematics/consciousness-first-physics.html","Consciousness"],["/faith/comparative-religion/anthropocentrism.html","Human bias"],["/atlas/mental-models/global-communication-styles.html","Culture"],["/spirit/ahlak-and-virtue/moral-distortion-framework.html","Distortion"]],
+    ["Conflict","What keeps disagreement from becoming division?",["/faith/comparative-religion/bridging-the-sects.html","Dialogue"],["/civilization/geopolitics/cultural-and-religious-conflict-zones.html","Fault lines"],["/life/family/family-therapy.html","Family systems"],["/atlas/universal-principles/the-enduring-nature-of-tribalism.html","Group loyalty"]],
+    ["Hospitality","What makes a stranger feel at home?",["/civilization/social-movements/refugee-integration-guide.html","Arrival"],["/civilization/world-cultures/japan/japan-cultural-guide.html","Customs"],["/spirit/spiritual-growth/heavenly-home.html","Home life"],["/arts/aesthetics/home-design-philosophies.html","Living spaces"]],
+    ["Identity","Which parts of ourselves do we inherit?",["/hizmet/community/turkish-identity-guide.html","Turkish identity"],["/life/family/family-of-origin-guide.html","Family scripts"],["/faith/islamic-studies/islam-in-china.html","Religious minorities"],["/civilization/world-cultures/japan/japan-japanese-mind.html","Cultural habits"]],
+    ["Tradition","How can a practice travel without losing its meaning?",["/faith/islamic-studies/islam-in-china.html","China"],["/civilization/civilizations/atlas-of-melody-muslim-world.html","Musical lineages"],["/faith/quran-and-hadith/sunnet-okumalar.html","Prophetic example"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Craft lineages"]],
+    ["Interpretation","How does context change what a text means?",["/faith/islamic-studies/tafseer.html","Commentary"],["/learning/languages/arabic-balaghah.html","Figurative speech"],["/atlas/mental-models/language-under-surveillance.html","Political pressure"],["/faith/islamic-studies/usul-fiqh.html","Method"]],
+    ["Inquiry","Which question should come first?",["/atlas/big-questions/philosophy-big-questions.html","Philosophy"],["/atlas/mental-models/universal-problem-taxonomy.html","Problem types"],["/faith/quran-and-hadith/kuran-ilimleri-atlasi.html","Qur’anic studies"],["/tech/ai-and-mlops/ai-field-guide.html","Artificial intelligence"]],
+    ["Discovery","Where do new ideas come from?",["/atlas/reference-guides/atlas-of-potential-breakthroughs.html","Invention"],["/civilization/world-cultures/jewish-intellectual-artistic-achievement.html","Creative communities"],["/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html","Retrieval"],["/atlas/mental-models/reality-wisdom-loop.html","Reflection"]],
+    ["Repair","How can we address causes rather than symptoms?",["/life/wellbeing/how-body-repairs-itself.html","Healing"],["/life/family/family-therapy.html","Relationships"],["/tech/observability/datadog.html","Diagnostics"],["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html","Community assessment"]],
+    ["Systems","Where does a local change affect the whole?",["/life/family/family-therapy.html","Families"],["/tech/devops/datacenter.html","Data centers"],["/civilization/civilizations/typologies-of-societies.html","Societies"],["/atlas/science-and-mathematics/thermodynamics.html","Energy flows"]],
+    ["Adaptation","How do we adjust without losing direction?",["/civilization/social-movements/refugee-integration-guide.html","Migration"],["/life/wellbeing/devops-psychological-resilience.html","Resilience"],["/spirit/spiritual-growth/foci-of-transformation.html","Transformation"],["/civilization/social-movements/lifecycle-of-movements.html","Institutions"]],
+    ["Freedom","What can a person choose under pressure?",["/atlas/mental-models/language-under-surveillance.html","Expression"],["/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html","Civic action"],["/spirit/spiritual-growth/meaning-we-choose.html","Meaning"],["/life/wellbeing/to-tame-or-to-tend.html","Self-control"]],
+    ["Care","How can help preserve another person’s agency?",["/faith/comparative-religion/chaplaincy.html","Chaplaincy"],["/life/family/family-workshops-trainer-guide.html","Parenting"],["/civilization/social-movements/refugee-integration-guide.html","Support"],["/spirit/moral-psychology/theology-of-vulnerability.html","Vulnerability"]],
+    ["Character","How does a repeated choice become a virtue?",["/spirit/ahlak-and-virtue/noble-character.html","Conduct"],["/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html","Sincerity"],["/hizmet/hizmet-vision-and-resources/personal-development-wheel.html","Development"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Standards"]],
+    ["Discipline","How can routine make space for growth?",["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Fasting"],["/arts/music/bendir-usuller.html","Musical practice"],["/tech/devops/ansible.html","Repeatability"],["/hizmet/hizmet-vision-and-resources/personal-development-wheel.html","Self-assessment"]],
+    ["Presence","What brings our attention back to this moment?",["/spirit/moral-psychology/spiritual-digestion-divine-presence.html","Awareness"],["/faith/comparative-religion/chaplaincy.html","Listening"],["/civilization/world-cultures/japan/japan-spiritual-japan.html","Sacred places"],["/atlas/mental-models/architecture-of-experience.html","Experience"]],
+    ["Humility","What helps us recognize our blind spots?",["/spirit/moral-psychology/veils-that-block-divine-guidance.html","Veils"],["/atlas/mental-models/why-humans-make-bad-decisions.html","Bias"],["/faith/comparative-religion/anthropocentrism.html","Perspective"],["/spirit/moral-psychology/inner-observability-dashboard.html","Inner signals"]],
+    ["Guidance","When does advice help someone grow?",["/spirit/spiritual-therapy/spiritual-guidance.html","Mentorship"],["/faith/comparative-religion/chaplaincy.html","Pastoral care"],["/hizmet/hizmet-vision-and-resources/gulen-study-circle.html","Shared study"],["/life/family/family-workshops-trainer-guide.html","Facilitation"]],
+    ["Connection","What bridges distance between people?",["/atlas/mental-models/global-communication-styles.html","Conversation"],["/faith/comparative-religion/shared-themes-of-religions.html","Shared themes"],["/civilization/social-movements/refugee-integration-guide.html","Integration"],["/spirit/spiritual-growth/heavenly-home.html","Family life"]],
+    ["Renewal","How does a fresh start become a lasting change?",["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Ritual"],["/civilization/social-movements/lifecycle-of-movements.html","Organizations"],["/life/wellbeing/how-body-repairs-itself.html","Regeneration"],["/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html","Community review"]],
+    ["Time","How does the timescale change our explanation?",["/atlas/global-history/global-history.html","History"],["/atlas/science-and-mathematics/thermodynamics.html","Irreversibility"],["/arts/music/bendir-usuller.html","Tempo"],["/spirit/spiritual-growth/stages-of-spiritual-journey.html","Spiritual stages"]]
+  ];
+  const readingThemes = [
+    ["Sufi thought and practice","/faith/islamic-intellectual-history/ibn-arabi.html","/faith/islamic-studies/science-of-the-heart.html","/spirit/sufism/sufi-path-to-spirituality.html","/spirit/sufism/insan-kamil.html","/spirit/spiritual-growth/from-survival-to-baqa.html","/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html"],
+    ["Comparative spiritual journeys","/spirit/spiritual-growth/stages-of-spiritual-journey.html","/spirit/sufism/sufi-path-to-spirituality.html","/faith/comparative-religion/ascension-narratives-abrahamic.html","/spirit/spiritual-growth/harmony-with-reality.html","/spirit/ahlak-and-virtue/signs-of-spiritual-health.html","/faith/comparative-religion/shared-themes-of-religions.html"],
+    ["Studying religious traditions","/faith/comparative-religion/religions-timeline.html","/atlas/global-history/islamic-history-civilization.html","/atlas/global-history/european-history-civilization.html","/civilization/world-cultures/japan/japan-spiritual-japan.html","/atlas/reference-guides/polity-atlas.html"],
+    ["History and social structures","/atlas/global-history/european-history-civilization.html","/atlas/global-history/modern-turkish-history-global-context.html","/atlas/global-history/historical-pattern-atlas.html","/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html","/atlas/global-history/islamic-history-civilization.html"],
+    ["Languages and cultural encounters","/civilization/world-cultures/japan/japan-factsheet.html","/civilization/world-cultures/japan/japan-cultural-guide.html","/civilization/world-cultures/japan/japan-itinerary.html","/learning/languages/japanese-guide.html","/learning/languages/survival-japanese.html"],
+    ["Japanese ideas in practice","/civilization/world-cultures/japan/japan-japanese-mind.html","/civilization/world-cultures/japan/japan-philosophy-of-making.html","/civilization/world-cultures/japan/japan-cultural-guide.html","/arts/craft/the-five-arts.html"],
+    ["Reliable data infrastructure","/tech/devops/ocient.html","/tech/devops/datacenter.html","/tech/observability/datadog.html","/tech/devops/ansible.html","/tech/devops/devops-reference.html"],
+    ["Reasoning about reality","/atlas/big-questions/metaphysics-structured-guide.html","/atlas/big-questions/nursi-big-questions.html","/faith/islamic-studies/the-grammar-of-belief-kalam.html","/atlas/big-questions/philosophy-big-questions.html","/spirit/spiritual-growth/sovereignty-of-absent.html"],
+    ["Methods of inquiry","/atlas/big-questions/map-of-the-disciplines.html","/atlas/reference-guides/reference-works-field-guide.html","/atlas/reference-guides/essential-books.html","/atlas/reference-guides/500-facts.html","/atlas/universal-principles/universal-principles.html"],
+    ["Classical Islamic study","/learning/languages/arabic-balaghah.html","/faith/islamic-studies/essential-books--islam.html","/faith/islamic-studies/madrasa-books.html","/faith/quran-and-hadith/resources.html","/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"],
+    ["Cultural and political boundaries","/civilization/geopolitics/frontier-nations.html","/civilization/world-cultures/guide-to-the-turkic-world.html","/civilization/world-cultures/influential-cultures.html","/atlas/universal-principles/the-enduring-nature-of-tribalism.html","/civilization/social-movements/refugee-integration-guide.html"],
+    ["Power and accountability","/civilization/geopolitics/erdogan-guc-konsolidasyonu.html","/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html","/faith/comparative-religion/truth-and-power.html","/civilization/geopolitics/international-governance.html"],
+    ["Community reflection and renewal","/hizmet/hizmet-vision-and-resources/nerede-duruyoruz-100-soruda-hizmet.html","/hizmet/hizmet-vision-and-resources/research-library.html","/hizmet/hizmet-vision-and-resources/resources-and-toolbox.html","/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html","/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html"],
+    ["Spiritual preparation and renewal","/spirit/spiritual-growth/preparing-the-vessel.html","/spirit/moral-psychology/spiritual-digestion-divine-presence.html","/faith/quran-and-hadith/which-surah-for-which-condition.html","/spirit/spiritual-growth/foci-of-transformation.html","/spirit/ahlak-and-virtue/signs-of-spiritual-health.html"],
+    ["Meaning and vulnerability","/spirit/spiritual-growth/meaning-patterns.html","/spirit/spiritual-growth/meaning-we-choose.html","/spirit/moral-psychology/theology-of-vulnerability.html","/faith/comparative-religion/chaplaincy.html"],
+    ["Observation and natural processes","/atlas/reference-guides/reading-spring.html","/atlas/science-and-mathematics/doganin-sudokusu.html","/life/wellbeing/how-body-repairs-itself.html","/life/wellbeing/minor-health-botherings.html"],
+    ["Family relationships and clinical practice","/life/family/family-therapy.html","/life/family/family-of-origin-guide.html","/life/family/family-workshops-trainer-guide.html","/faith/comparative-religion/chaplaincy.html"],
+    ["Arabic language, art and interpretation","/arts/islamic-arts/calligraphy-generator.html","/learning/languages/arabic-balaghah.html","/faith/islamic-studies/tafseer.html","/arts/craft/the-five-arts.html"]
+  ];
+  const keywordGroups = [
     ['wisdom','hikmet','knowledge','marifet','dikw'],
     ['character','virtue','ahlak','ahlâk','muhasebe','ego'],
     ['worship','prayer','ibadet','namaz','dua'],
@@ -172,23 +245,46 @@
     ['sufism','tasavvuf','spiritual','maneviyat'],
     ['kubernetes','devops','sre','observability']
   ];
-  function connections(current, pages, skip) {
+  const groupNames=['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'];
+  const themeMembership = new Map();
+  function addMembership(path,group){
+    if(!themeMembership.has(path))themeMembership.set(path,[]);
+    themeMembership.get(path).push(group);
+  }
+  for(const [name,question,...links] of topicCatalog)
+    for(const [path,lens] of links)addMembership(path,{name,lens,concept:true});
+  for(const [name,...links] of readingThemes)
+    for(const path of links)addMembership(path,{name,concept:false});
+  const fold=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  function connections(current,pages,skip){
+    const sourceTopics=themeMembership.get(current.path)||[];
+    const tags=new Set((current.tags||[]).map(fold));
     function features(p) {
-      const tokens = new Set([p.title,...(p.tags || [])].join(' ').toLowerCase()
-        .replace(/[’']/g,'').split(/[^\p{L}]+/u));
-      return concepts.map(group => group.some(t => tokens.has(t)));
+      const tokens=new Set([p.title,...(p.tags||[])].join(' ').toLowerCase().replace(/[’']/g,'').split(/[^\p{L}]+/u));
+      return keywordGroups.map(group=>group.some(t=>tokens.has(t)));
     }
-    const source = features(current);
-    return pages.filter(p => p.path !== current.path && p.path !== skip).map(p => {
-      const groups=features(p).flatMap((active,k)=>active && source[k]?[['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'][k]]:[]);
-      const shared=groups.length;
-      const tags = (p.tags || []).filter(t => current.tags?.includes(t)).length;
-      const same = p.section === current.section;
-      const score = tags*6 + shared*4 + (same && p.subsec && p.subsec===current.subsec ? 2 : 0);
-      const tag=(p.tags||[]).find(t=>current.tags?.includes(t));
-      const reason=tag?'Shared tag · '+tag:shared?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
-      return {p,score,reason};
-    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+    const source=features(current);
+    const candidates=pages.filter(p=>p.path!==current.path && p.path!==skip).map(p=>{
+      const shared=(themeMembership.get(p.path)||[]).filter(t=>sourceTopics.some(s=>s.name===t.name));
+      const curated=shared.filter(t=>t.concept);
+      const themed=shared.filter(t=>!t.concept);
+      const groups=features(p).flatMap((active,k)=>active && source[k]?[groupNames[k]]:[]);
+      const exact=(p.tags||[]).filter(t=>tags.has(fold(t)));
+      const same=p.section===current.section;
+      const sameCollection=same && p.subsec && p.subsec===current.subsec;
+      const score=curated.length*13+themed.length*12+exact.length*7+groups.length*3+(sameCollection?3:0);
+      const bridge=curated[0], reading=themed[0];
+      const reason=bridge?'Concept · '+bridge.name+' · '+bridge.lens:reading?'Reading theme · '+reading.name:exact.length?'Shared tag · '+exact[0]:groups.length?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
+      return {p,score,reason,concept:bridge?.name,curated:shared.length>0,direct:!!(themed.length||exact.length||sameCollection),same};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.path.localeCompare(b.p.path));
+    // Preserve a close subject match, then offer a genuinely supported cross-disciplinary bridge.
+    const chosen=[];
+    const add=hit=>{if(hit && !chosen.includes(hit))chosen.push(hit)};
+    add(candidates.find(x=>x.same && x.direct)||candidates.find(x=>x.same && x.curated)||candidates[0]);
+    add(candidates.find(x=>!x.same && x.curated && !chosen.includes(x)));
+    add(candidates.find(x=>x.same && x.direct && !chosen.includes(x)));
+    for(const hit of candidates){if(chosen.length>=3)break;add(hit)}
+    return chosen;
   }
   function related(current,pages,skip){
     return connections(current,pages,skip).map(x=>x.p);
@@ -203,53 +299,7 @@
     const host=document.getElementById('concepts');
     if(!host)return;
     const list=host.querySelector('.concept-list');
-    const topics=[
-      ["Attention", "What becomes visible when we stop reacting?", ["/spirit/ramadan-and-practice/fasting-the-mind.html", "Mental fasting"], ["/life/self-knowledge/internal-energy-management.html", "Energy limits"], ["/tech/observability/datadog.html", "Signal and noise"], ["/faith/comparative-religion/chaplaincy.html", "Presence"]],
-      ["Judgment", "When should a first impression be revised?", ["/atlas/mental-models/why-humans-make-bad-decisions.html", "Cognitive bias"], ["/faith/islamic-studies/usul-fiqh.html", "Legal reasoning"], ["/spirit/moral-psychology/muhasebe.html", "Self-review"], ["/atlas/mental-models/reality-wisdom-loop.html", "Evidence"]],
-      ["Trust", "What makes testimony worth relying on?", ["/faith/islamic-studies/usul-hadith.html", "Transmission"], ["/life/family/family-therapy.html", "Repairing relationships"], ["/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html", "Checking sources"], ["/civilization/geopolitics/international-governance.html", "Institutions"]],
-      ["Belonging", "How can a group welcome difference?", ["/atlas/universal-principles/the-enduring-nature-of-tribalism.html", "Tribal loyalties"], ["/civilization/social-movements/refugee-integration-guide.html", "Integration"], ["/hizmet/community/turkish-identity-guide.html", "Identity"], ["/life/family/family-of-origin-guide.html", "Family roles"]],
-      ["Recovery", "What should be restored after a crisis?", ["/life/wellbeing/how-body-repairs-itself.html", "Tissue repair"], ["/life/wellbeing/devops-psychological-resilience.html", "On-call stress"], ["/civilization/social-movements/lifecycle-of-movements.html", "Renewal"], ["/life/family/family-therapy.html", "Family patterns"]],
-      ["Power", "Who gets to decide which voices count?", ["/faith/comparative-religion/truth-and-power.html", "Truth claims"], ["/atlas/mental-models/language-under-surveillance.html", "Speech"], ["/civilization/geopolitics/how-global-power-shifts.html", "Global shifts"], ["/life/family/family-of-origin-guide.html", "Inherited roles"]],
-      ["Meaning", "How does experience become a story we live by?", ["/atlas/mental-models/architecture-of-experience.html", "Perception"], ["/spirit/spiritual-growth/meaning-we-choose.html", "Choice"], ["/faith/comparative-religion/chaplaincy.html", "Suffering"], ["/learning/languages/arabic-balaghah.html", "Rhetoric"]],
-      ["Patterns", "Which repetitions reveal a deeper structure?", ["/atlas/global-history/historical-pattern-atlas.html", "Historical cycles"], ["/atlas/science-and-mathematics/doganin-sudokusu.html", "Nature"], ["/arts/music/bendir-usuller.html", "Rhythm"], ["/life/family/family-therapy.html", "Recurring conflict"]],
-      ["Limits", "When is a constraint productive?", ["/atlas/science-and-mathematics/thermodynamics.html", "Energy costs"], ["/life/self-knowledge/internal-energy-management.html", "Capacity"], ["/civilization/world-cultures/japan/japan-philosophy-of-making.html", "Craft"], ["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html", "Fasting"]],
-      ["Change", "What must stay stable for change to last?", ["/spirit/spiritual-growth/foci-of-transformation.html", "Inner growth"], ["/civilization/social-movements/lifecycle-of-movements.html", "Movements"], ["/tech/devops/ansible.html", "Configuration"], ["/life/family/family-workshops-trainer-guide.html", "Family practice"]],
-      ["Language", "What can a language express that another cannot?", ["/learning/languages/world-languages.html", "Translation"], ["/atlas/science-and-mathematics/math-as-a-language.html", "Mathematics"], ["/learning/languages/arabic-balaghah.html", "Eloquence"], ["/civilization/world-cultures/japan/japan-japanese-mind.html", "Culture"]],
-      ["Beauty", "How does form shape what we feel?", ["/arts/aesthetics/home-design-philosophies.html", "Homes"], ["/arts/islamic-arts/calligraphy-generator.html", "Letterforms"], ["/civilization/civilizations/atlas-of-melody-muslim-world.html", "Melody"], ["/faith/comparative-religion/holiness-across-traditions.html", "Sacred space"]],
-      ["Rhythm", "How do repeated intervals organize a life?", ["/arts/music/bendir-usuller.html", "Percussion"], ["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html", "Ramadan"], ["/arts/music/suno-structure-extractor.html", "Song structure"], ["/life/self-knowledge/internal-energy-management.html", "Work and rest"]],
-      ["Craft", "What is learned through patient repetition?", ["/civilization/world-cultures/japan/japan-philosophy-of-making.html", "Making"], ["/arts/food/mechanics-of-cooking.html", "Cooking"], ["/arts/islamic-arts/calligraphy-generator.html", "Calligraphy"], ["/spirit/ahlak-and-virtue/noble-character.html", "Character"]],
-      ["Silence", "When does saying less communicate more?", ["/atlas/mental-models/global-communication-styles.html", "Social cues"], ["/faith/comparative-religion/chaplaincy.html", "Accompaniment"], ["/spirit/ramadan-and-practice/fasting-the-mind.html", "Attention"], ["/civilization/world-cultures/japan/japan-japanese-mind.html", "Restraint"]],
-      ["Memory", "How do communities choose what survives?", ["/faith/islamic-studies/usul-hadith.html", "Narration"], ["/atlas/global-history/global-history.html", "Chronology"], ["/hizmet/community/turkish-identity-guide.html", "Heritage"], ["/life/family/family-of-origin-guide.html", "Family stories"]],
-      ["Evidence", "How do we test what we think we know?", ["/tech/observability/datadog.html", "Tracing"], ["/faith/islamic-studies/usul-hadith.html", "Reliability"], ["/atlas/mental-models/reality-wisdom-loop.html", "Observation"], ["/atlas/science-and-mathematics/physics-map-scales-questions.html", "Measurement"]],
-      ["Scale", "What changes when we zoom out?", ["/atlas/science-and-mathematics/physics-map-scales-questions.html", "Physics"], ["/tech/devops/datacenter.html", "Infrastructure"], ["/civilization/geopolitics/how-global-power-shifts.html", "Nations"], ["/faith/comparative-religion/anthropocentrism.html", "Human perspective"]],
-      ["Order", "How do simple rules produce complex outcomes?", ["/atlas/science-and-mathematics/doganin-sudokusu.html", "Natural patterns"], ["/atlas/science-and-mathematics/math-as-a-language.html", "Symbols"], ["/tech/devops/ansible.html", "Automation"], ["/civilization/civilizations/typologies-of-societies.html", "Social structure"]],
-      ["Uncertainty", "How do we act before we know enough?", ["/atlas/mental-models/why-humans-make-bad-decisions.html", "Decisions"], ["/faith/islamic-intellectual-history/mujtahid's-path.html", "Interpretation"], ["/life/wellbeing/devops-psychological-resilience.html", "Incidents"], ["/spirit/moral-psychology/theology-of-vulnerability.html", "Vulnerability"]],
-      ["Purpose", "How do we decide what deserves our effort?", ["/spirit/moral-psychology/why-do-you-matter.html", "Worth"], ["/atlas/mental-models/from-problem-to-value.html", "Value"], ["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html", "Service"], ["/spirit/moral-psychology/worship-ego-nearness.html", "Intention"]],
-      ["Responsibility", "Where does personal duty meet collective duty?", ["/tech/devops/responsibilities.html", "Operations"], ["/spirit/ahlak-and-virtue/noble-character.html", "Conduct"], ["/civilization/geopolitics/international-governance.html", "Governance"], ["/hizmet/community/social-issues-and-hizmet.html", "Community"]],
-      ["Learning", "How does information turn into skill?", ["/faith/islamic-studies/madrasa-books.html", "Curriculum"], ["/learning/languages/japanese-guide.html", "Language"], ["/civilization/world-cultures/japan/japan-philosophy-of-making.html", "Apprenticeship"], ["/hizmet/hizmet-vision-and-resources/gulen-study-circle.html", "Study circles"]],
-      ["Wisdom", "How does reflection change a decision?", ["/atlas/mental-models/reality-wisdom-loop.html", "Action"], ["/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html", "Outer and inner"], ["/atlas/big-questions/philosophy-big-questions.html", "Philosophy"], ["/spirit/spiritual-growth/prophetic-cognitive-balance.html", "Balance"]],
-      ["Perspective", "How much of reality depends on the observer?", ["/atlas/science-and-mathematics/consciousness-first-physics.html", "Consciousness"], ["/faith/comparative-religion/anthropocentrism.html", "Human bias"], ["/atlas/mental-models/global-communication-styles.html", "Culture"], ["/spirit/ahlak-and-virtue/moral-distortion-framework.html", "Distortion"]],
-      ["Conflict", "What keeps disagreement from becoming division?", ["/faith/comparative-religion/bridging-the-sects.html", "Dialogue"], ["/civilization/geopolitics/cultural-and-religious-conflict-zones.html", "Fault lines"], ["/life/family/family-therapy.html", "Family systems"], ["/atlas/universal-principles/the-enduring-nature-of-tribalism.html", "Group loyalty"]],
-      ["Hospitality", "What makes a stranger feel at home?", ["/civilization/social-movements/refugee-integration-guide.html", "Arrival"], ["/civilization/world-cultures/japan/japan-cultural-guide.html", "Customs"], ["/spirit/spiritual-growth/heavenly-home.html", "Home life"], ["/arts/aesthetics/home-design-philosophies.html", "Living spaces"]],
-      ["Identity", "Which parts of ourselves do we inherit?", ["/hizmet/community/turkish-identity-guide.html", "Turkish identity"], ["/life/family/family-of-origin-guide.html", "Family scripts"], ["/faith/islamic-studies/islam-in-china.html", "Religious minorities"], ["/civilization/world-cultures/japan/japan-japanese-mind.html", "Cultural habits"]],
-      ["Tradition", "How can a practice travel without losing its meaning?", ["/faith/islamic-studies/islam-in-china.html", "China"], ["/civilization/civilizations/atlas-of-melody-muslim-world.html", "Musical lineages"], ["/faith/quran-and-hadith/sunnet-okumalar.html", "Prophetic example"], ["/civilization/world-cultures/japan/japan-philosophy-of-making.html", "Craft lineages"]],
-      ["Interpretation", "How does context change what a text means?", ["/faith/islamic-studies/tafseer.html", "Commentary"], ["/learning/languages/arabic-balaghah.html", "Figurative speech"], ["/atlas/mental-models/language-under-surveillance.html", "Political pressure"], ["/faith/islamic-studies/usul-fiqh.html", "Method"]],
-      ["Inquiry", "Which question should come first?", ["/atlas/big-questions/philosophy-big-questions.html", "Philosophy"], ["/atlas/mental-models/universal-problem-taxonomy.html", "Problem types"], ["/faith/quran-and-hadith/kuran-ilimleri-atlasi.html", "Qur’anic studies"], ["/tech/ai-and-mlops/ai-field-guide.html", "Artificial intelligence"]],
-      ["Discovery", "Where do new ideas come from?", ["/atlas/reference-guides/atlas-of-potential-breakthroughs.html", "Invention"], ["/civilization/world-cultures/jewish-intellectual-artistic-achievement.html", "Creative communities"], ["/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html", "Retrieval"], ["/atlas/mental-models/reality-wisdom-loop.html", "Reflection"]],
-      ["Repair", "How can we address causes rather than symptoms?", ["/life/wellbeing/how-body-repairs-itself.html", "Healing"], ["/life/family/family-therapy.html", "Relationships"], ["/tech/observability/datadog.html", "Diagnostics"], ["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html", "Community assessment"]],
-      ["Systems", "Where does a local change affect the whole?", ["/life/family/family-therapy.html", "Families"], ["/tech/devops/datacenter.html", "Data centers"], ["/civilization/civilizations/typologies-of-societies.html", "Societies"], ["/atlas/science-and-mathematics/thermodynamics.html", "Energy flows"]],
-      ["Adaptation", "How do we adjust without losing direction?", ["/civilization/social-movements/refugee-integration-guide.html", "Migration"], ["/life/wellbeing/devops-psychological-resilience.html", "Resilience"], ["/spirit/spiritual-growth/foci-of-transformation.html", "Transformation"], ["/civilization/social-movements/lifecycle-of-movements.html", "Institutions"]],
-      ["Freedom", "What can a person choose under pressure?", ["/atlas/mental-models/language-under-surveillance.html", "Expression"], ["/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html", "Civic action"], ["/spirit/spiritual-growth/meaning-we-choose.html", "Meaning"], ["/life/wellbeing/to-tame-or-to-tend.html", "Self-control"]],
-      ["Care", "How can help preserve another person’s agency?", ["/faith/comparative-religion/chaplaincy.html", "Chaplaincy"], ["/life/family/family-workshops-trainer-guide.html", "Parenting"], ["/civilization/social-movements/refugee-integration-guide.html", "Support"], ["/spirit/moral-psychology/theology-of-vulnerability.html", "Vulnerability"]],
-      ["Character", "How does a repeated choice become a virtue?", ["/spirit/ahlak-and-virtue/noble-character.html", "Conduct"], ["/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html", "Sincerity"], ["/hizmet/hizmet-vision-and-resources/personal-development-wheel.html", "Development"], ["/civilization/world-cultures/japan/japan-philosophy-of-making.html", "Standards"]],
-      ["Discipline", "How can routine make space for growth?", ["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html", "Fasting"], ["/arts/music/bendir-usuller.html", "Musical practice"], ["/tech/devops/ansible.html", "Repeatability"], ["/hizmet/hizmet-vision-and-resources/personal-development-wheel.html", "Self-assessment"]],
-      ["Presence", "What brings our attention back to this moment?", ["/spirit/moral-psychology/spiritual-digestion-divine-presence.html", "Awareness"], ["/faith/comparative-religion/chaplaincy.html", "Listening"], ["/civilization/world-cultures/japan/japan-spiritual-japan.html", "Sacred places"], ["/atlas/mental-models/architecture-of-experience.html", "Experience"]],
-      ["Humility", "What helps us recognize our blind spots?", ["/spirit/moral-psychology/veils-that-block-divine-guidance.html", "Veils"], ["/atlas/mental-models/why-humans-make-bad-decisions.html", "Bias"], ["/faith/comparative-religion/anthropocentrism.html", "Perspective"], ["/spirit/moral-psychology/inner-observability-dashboard.html", "Inner signals"]],
-      ["Guidance", "When does advice help someone grow?", ["/spirit/spiritual-therapy/spiritual-guidance.html", "Mentorship"], ["/faith/comparative-religion/chaplaincy.html", "Pastoral care"], ["/hizmet/hizmet-vision-and-resources/gulen-study-circle.html", "Shared study"], ["/life/family/family-workshops-trainer-guide.html", "Facilitation"]],
-      ["Connection", "What bridges distance between people?", ["/atlas/mental-models/global-communication-styles.html", "Conversation"], ["/faith/comparative-religion/shared-themes-of-religions.html", "Shared themes"], ["/civilization/social-movements/refugee-integration-guide.html", "Integration"], ["/spirit/spiritual-growth/heavenly-home.html", "Family life"]],
-      ["Renewal", "How does a fresh start become a lasting change?", ["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html", "Ritual"], ["/civilization/social-movements/lifecycle-of-movements.html", "Organizations"], ["/life/wellbeing/how-body-repairs-itself.html", "Regeneration"], ["/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html", "Community review"]],
-      ["Time", "How does the timescale change our explanation?", ["/atlas/global-history/global-history.html", "History"], ["/atlas/science-and-mathematics/thermodynamics.html", "Irreversibility"], ["/arts/music/bendir-usuller.html", "Tempo"], ["/spirit/spiritual-growth/stages-of-spiritual-journey.html", "Spiritual stages"]]
-    ];
+    const topics=topicCatalog.slice(5);
     const el=(tag,text,cls)=>{
       const n=document.createElement(tag);
       if(text)n.textContent=text;
@@ -897,7 +947,7 @@
     const step=path?.links.indexOf(current.path);
     const next=path && find(path.links[step+1]);
     const tr=document.documentElement.lang.startsWith('tr');
-    const picks=related(current,pages,next?.path);
+    const picks=connections(current,pages,next?.path);
     if(path || picks.length){
       const block=document.createElement('div');
       block.setAttribute('role','complementary');
@@ -917,7 +967,24 @@
         }
         else block.append(link({path:'/#reading-paths',title:'All reading paths'},'↩ '));
       }
-      if(picks.length) block.append(heading,...picks.map(p=>link(p,'')));
+      if(picks.length){
+        block.append(heading);
+        for(const hit of picks){
+          const a=link(hit.p,'');
+          const reason=document.createElement('small');
+          reason.className='yb-connection-reason';
+          reason.textContent=hit.reason;
+          a.append(reason);
+          block.append(a);
+        }
+        const topic=(themeMembership.get(current.path)||[]).find(t=>t.concept);
+        if(topic){
+          const graphLink=document.createElement('a');
+          graphLink.href='/#concept-'+topic.name.toLowerCase();
+          graphLink.textContent=tr?'Bilgi haritasında keşfet →':'Explore in the Knowledge Map →';
+          block.append(graphLink);
+        }
+      }
       const share=document.createElement('button');
       share.type='button';
       share.style.cssText='font:inherit;background:transparent;color:inherit;padding:.45em .9em;border:1px solid currentColor;border-radius:8px;cursor:pointer';
@@ -935,7 +1002,7 @@
       };
       block.append(share,status);
       const style=document.createElement('style');
-      style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}@media print{.yb-reading{display:none}}';
+      style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}.yb-reading .yb-connection-reason{display:block;font:400 .78rem/1.45 system-ui;opacity:.86;text-decoration:none;margin-top:.2rem}@media print{.yb-reading{display:none}}';
       document.head.append(style);
       const footer=main.querySelector('footer');
       if(footer && footer.parentElement===main) footer.before(block);

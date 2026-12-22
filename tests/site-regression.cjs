@@ -50,7 +50,7 @@ console.log('Search and atlas state tests passed');
 
 const reader=fs.readFileSync('assets/reader.js','utf8');
 const tools={};
-vm.runInNewContext(reader.slice(reader.indexOf('const paths ='),reader.indexOf('function link('))+'this.routes=paths;',tools);
+vm.runInNewContext(reader.slice(reader.indexOf('const paths ='),reader.indexOf('function link('))+'this.routes=paths;this.catalog=topicCatalog;this.themes=readingThemes;',tools);
 const pages=ctx.sitemapPages.map(p=>({...p,path:new URL(p.url).pathname}));
 for(const route of tools.routes){
   for(const [n,path] of route.links.entries()){
@@ -64,6 +64,29 @@ for(const route of tools.routes){
   }
 }
 console.log('Reading paths and related articles passed');
+
+// The same curated graph powers the homepage and every article's suggestions.
+const known=new Set(pages.map(p=>p.path));
+assert.equal(tools.catalog.length,50);
+for (const [name,question,...links] of tools.catalog){
+  assert.equal(new Set(links.map(link=>link[0])).size,4,name);
+  assert(links.every(link=>known.has(link[0])),name);
+}
+for(const [name,...links] of tools.themes)assert(links.every(path=>known.has(path)),name);
+let interdisciplinary=0;
+for(const current of pages){
+  const hits=tools.connections(current,pages);
+  assert(hits.length>0 && hits.length<=3,current.path);
+  assert.equal(new Set(hits.map(h=>h.p.path)).size,hits.length);
+  assert(hits.every(h=>known.has(h.p.path) && h.p.path!==current.path && h.reason.length>0));
+  if(hits.some(h=>h.curated && !h.same))interdisciplinary++;
+  assert(!tools.connections(current,pages,hits[0].p.path).some(h=>h.p.path===hits[0].p.path));
+}
+assert(interdisciplinary>=100);
+const therapy=tools.connections(pages.find(p=>p.path==='/life/family/family-therapy.html'),pages);
+assert(therapy.some(h=>h.p.path==='/life/family/family-of-origin-guide.html' || h.p.path==='/life/family/family-workshops-trainer-guide.html'));
+console.log('All articles have explained, distinct connections; interdisciplinary coverage:',interdisciplinary);
+
 
 const panels=new Set([...atlas.matchAll(/class="panel" id="([^"]+)"/g)].map(m=>m[1]));
 assert.equal(panels.size,1960);
