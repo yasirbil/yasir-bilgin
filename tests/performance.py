@@ -4,8 +4,8 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from functools import partial
 
-pages = ['index.html','faith/quran-and-hadith/kuran-ilimleri-atlasi.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html']
-baseline='f3581cd47e7815023b72732e2e7551026c4d43d3'
+pages = ['index.html','faith/quran-and-hadith/kuran-ilimleri-atlasi.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html', 'arts/aesthetics/home-design-philosophies.html', 'atlas/big-questions/nursi-big-questions.html', 'civilization/civilizations/atlas-of-melody-muslim-world.html', 'tech/ai-and-mlops/ai-field-guide.html']
+baseline='066e50e64da38e67cda7cde0576b68ad54c6546d'
 out=Path('performance-results')
 out.mkdir(exist_ok=True)
 
@@ -24,29 +24,31 @@ class Static(SimpleHTTPRequestHandler):
             return io.BytesIO(payload)
         return super().send_head()
     def end_headers(self):
-        self.send_header('Content-Security-Policy',"default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'")
+        self.send_header('Content-Security-Policy',"default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com")
         super().end_headers()
 
-with tempfile.TemporaryDirectory() as folder:
+for rev,label in [(baseline,'before'),('HEAD','after')]:
+  with tempfile.TemporaryDirectory() as folder:
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Static,directory=folder))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     origin=f'http://127.0.0.1:{server.server_port}'
-    for rev,label in [(baseline,'before'),('HEAD','after')]:
-        subprocess.run(['git','archive','--format=tar','-o',folder+'/snapshot.tar',rev,'--',
-                        *pages,'assets','nav.js','sw.js','sitemap.xml','404.html'],check=True)
-        subprocess.run(['tar','xf','snapshot.tar'],cwd=folder,check=True)
-        for name in [*pages,'nav.js']:
-            p=Path(folder,name)
-            p.write_text(p.read_text().replace('https://yasirbilgin.com',origin))
-        for name in pages:
-            report=out/(label+'-'+Path(name).stem+'.json')
-            subprocess.run(['lighthouse',origin+'/'+name,'--quiet','--only-categories=performance',
-                            '--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage',
-                            '--output=json','--output-path='+str(report)],check=True,timeout=120)
-            data=json.loads(report.read_text())
-            print('BENCH',label,name,round(100*data['categories']['performance']['score']),
-                  {k:round(data['audits'][k]['numericValue'],3) for k in
-                   ['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','dom-size']
-                   if data['audits'].get(k,{}).get('numericValue') is not None},
-                  'gzip',len(gzip.compress(Path(folder,name).read_bytes(),compresslevel=6)),flush=True)
+    subprocess.run(['git','archive','--format=tar','-o',folder+'/snapshot.tar',rev,'--',
+                    *pages,'assets','nav.js','sw.js','sitemap.xml','404.html'],check=True)
+    subprocess.run(['tar','xf','snapshot.tar'],cwd=folder,check=True)
+    for name in [*pages,'nav.js']:
+        p=Path(folder,name)
+        p.write_text(p.read_text().replace('https://yasirbilgin.com',origin))
+    for name in pages:
+        report=out/(label+'-'+Path(name).stem+'.json')
+        subprocess.run(['lighthouse',origin+'/'+name,'--quiet','--only-categories=performance,accessibility',
+                        '--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage',
+                        '--output=json','--output-path='+str(report)],check=True,timeout=120)
+        data=json.loads(report.read_text())
+        print('BENCH',label,name,round(100*data['categories']['performance']['score']),
+              'accessibility',round(100*data['categories']['accessibility']['score']),
+              {k:round(data['audits'][k]['numericValue'],3) for k in
+               ['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','dom-size']
+               if data['audits'].get(k,{}).get('numericValue') is not None},
+              'gzip',len(gzip.compress(Path(folder,name).read_bytes(),compresslevel=6)),flush=True)
     server.shutdown()
+    server.server_close()

@@ -320,6 +320,7 @@
       if(!item.panel)continue;
       for(const b of item.panel.querySelectorAll('[data-start]')){
         b.dataset.mapAction='article_branch';b.dataset.mapPath=b.dataset.start;b.dataset.mapConcept=item.name;
+        b.setAttribute('aria-label',b.textContent.trim()+' from '+(byPath.get(b.dataset.start)?.title||'article'));
       }
     }
     const select=el('select');
@@ -354,7 +355,7 @@
           const start=el('button','Map connections ↓');
           start.dataset.start=path;
           start.dataset.mapAction='article_branch';start.dataset.mapPath=path;start.dataset.mapConcept=item.name;
-          start.setAttribute('aria-label','Map connections from '+page.title);
+          start.setAttribute('aria-label',start.textContent+' from '+page.title);
           box.append(el('small',page.section),el('p',angle),anchor,start);
           lenses.append(box);
         }
@@ -374,7 +375,7 @@
         branch.append(el('small',card.querySelector('small').textContent),el('span',title));
         branch.dataset.start=path;
         branch.dataset.mapAction='article_branch';branch.dataset.mapPath=path;branch.dataset.mapConcept=item.name;
-        branch.setAttribute('aria-label','Map connections from '+title);
+        branch.setAttribute('aria-label',card.querySelector('small').textContent+' '+title+' — Map connections');
         visual.append(branch);
         for(const other of items){
           if(other===item||added.has(other)||!other.paths.includes(path))continue;
@@ -921,7 +922,9 @@
     if(!Array.isArray(data)) return;
     const pages=data.filter(p=>p.url.startsWith('https://yasirbilgin.com/'))
       .map(p=>({...p,path:new URL(p.url).pathname})).filter(p=>!p.path.startsWith('//'));
-    const find=path=>pages.find(p=>p.path===path);
+    // Browsers and incoming links can encode the same pathname differently.
+    const decoded=path=>{try{return decodeURIComponent(path)}catch{return path}};
+    const find=path=>pages.find(p=>decoded(p.path)===decoded(path));
     if(home) installMap(pages);
     const sectionPage=/^\/(arts|atlas|civilization|faith|hizmet|learning|life|spirit|tech)\/(index\.html)?$/.test(location.pathname);
     if(home || sectionPage || find(location.pathname)){
@@ -1023,7 +1026,7 @@
       };
       block.append(share,status);
       const style=document.createElement('style');
-      style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}.yb-reading .yb-connection-reason{display:block;font:400 .78rem/1.45 system-ui;opacity:.86;text-decoration:none;margin-top:.2rem}@media print{.yb-reading{display:none}}';
+      style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{color:inherit;font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}.yb-reading .yb-connection-reason{display:block;font:400 .78rem/1.45 system-ui;opacity:.86;text-decoration:none;margin-top:.2rem}@media print{.yb-reading{display:none}}';
       document.head.append(style);
       const footer=main.querySelector('footer');
       if(footer && footer.parentElement===main) footer.before(block);

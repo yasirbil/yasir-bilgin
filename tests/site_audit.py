@@ -163,7 +163,7 @@ with sync_playwright() as pw:
                     page.locator('footer.footer').screenshot(path=out/f'footer-{width}.png',animations='disabled')
                     for link in page.locator('footer.footer a[href^="#"]').all():
                         assert page.locator(link.get_attribute('href')).count()==1
-                selectors=['details:not([open]) > summary','.section-toggle','.sec-heading[role=button]']
+                selectors=['details:not([open]) > summary','.section-toggle','.sec-toggle']
                 if path=='index.html':
                     selectors[:1]=['details > summary:has-text("more questions")','details > summary:has-text("more reading paths")']
                 for selector in selectors:

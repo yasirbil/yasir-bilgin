@@ -31,11 +31,11 @@
     --ink: #0e0e0e;
     --paper: #f5f0e8;
     --cream: #ede8da;
-    --rust: #c44b2b;
+    --rust: #a0351d;
     --gold: #c8923a;
     --teal: #1a6b6b;
     --slate: #3d4a5c;
-    --muted: #7a7060;
+    --muted: #625747;
     --rule: #c8b89a;
     --highlight: #fff3cd;
     --code-bg: #1e1e2e;
@@ -813,7 +813,14 @@
       transition-duration: 0.01ms !important;
     }
   }
-  </style>
+  
+/* Readable text contrast on the existing palette. */
+.hero-stat-label{color:#aaa}
+.c-muted{color:#abb1c7}
+.section-label,.card-tag,.tag.rust{color:#a0351d}
+.card.gold .card-tag,.tag.gold{color:#765019}
+.section-intro,.divider{color:#625747}
+</style>
   <meta name="description" content="Covers prompt engineering, RAG, tool use, memory systems, agentic pipelines, safety guardrails, and production deployment patterns for modern AI systems." />
   <script type="application/ld+json">
 {

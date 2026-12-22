@@ -25,6 +25,7 @@ jobs:
             https://yasirbilgin.com/life/family/family-therapy.html
             https://yasirbilgin.com/spirit/ahlak-and-virtue/moral-distortion-framework.html
             https://yasirbilgin.com/tech/ai-and-mlops/ai-field-guide.html
-          budgetPath: .github/lighthouse-budget.json
+          configPath: .github/lighthouserc.json
+          runs: 3
           uploadArtifacts: true
           temporaryPublicStorage: true

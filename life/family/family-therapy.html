@@ -103,7 +103,7 @@ body {
 }
 .top-menu-sub {
   font-size: .6rem;
-  color: #8faab5;
+  color: #c0d3dc;
   display: block;
   margin-top: 1px;
 }
@@ -124,7 +124,7 @@ body {
   height: var(--searchbar-h);
 }
 #searchbar label {
-  color: #8faab5;
+  color: #c0d3dc;
   font-size: .78rem;
   white-space: nowrap;
 }
@@ -144,13 +144,13 @@ body {
 #search-input::placeholder { color: #4a7080; }
 #search-results-count {
   font-size: .75rem;
-  color: #8faab5;
+  color: #c0d3dc;
   white-space: nowrap;
 }
 #clear-search {
   background: none;
   border: none;
-  color: #8faab5;
+  color: #c0d3dc;
   cursor: pointer;
   font-size: 1rem;
   padding: 2px 6px;
@@ -217,7 +217,7 @@ body {
 }
 #sidebar-header p {
   font-size: .68rem;
-  color: #8faab5;
+  color: #c0d3dc;
   font-style: italic;
 }
 #filter-actions {
@@ -233,7 +233,7 @@ body {
 #part-switcher-wrap label {
   display: block;
   font-size: .65rem;
-  color: #8faab5;
+  color: #c0d3dc;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -256,7 +256,7 @@ body {
   border-radius: 10px;
   border: 1px solid #4a8090;
   background: none;
-  color: #8faab5;
+  color: #c0d3dc;
   cursor: pointer;
   transition: all .15s;
 }
@@ -348,8 +348,8 @@ body.show-all-mode .part-section {
   gap: 6px;
   user-select: none;
 }
-.sec-heading:focus { outline: 2px solid #4a9090; outline-offset: 2px; border-radius: 2px; }
-.sec-heading[role=button]::before {
+.sec-toggle:focus-visible { outline: 2px solid #4a9090; outline-offset: 2px; border-radius: 2px; }
+.sec-toggle::before {
   content: "▶";
   flex-shrink: 0;
   font-size: .6em;
@@ -358,7 +358,7 @@ body.show-all-mode .part-section {
   display: inline-block;
   width: 1em;
 }
-.section[data-expanded="true"] > .sec-heading[role=button]::before { transform: rotate(90deg); }
+.section[data-expanded="true"] > .sec-heading > .sec-toggle::before { transform: rotate(90deg); }
 .level-1 { margin-top: 48px; }
 .level-1 .sec-heading {
   font-size: 1.7rem;
@@ -666,7 +666,7 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
 .active-tag-chip button {
   background: none;
   border: none;
-  color: #8faab5;
+  color: #c0d3dc;
   cursor: pointer;
   padding: 0 2px;
   font-size: .75rem;
@@ -713,7 +713,10 @@ mark { background: #ffe88a; border-radius: 2px; padding: 0 1px; }
 }
 #content-area { background: #f8f7f4; }
 #content-area > main { margin: 0; padding: 0; max-width: none; }
-.sec-heading:not([role]) { cursor: default; user-select: text; }
+.sec-heading { cursor: default; user-select: text; }
+.sec-toggle{display:flex;align-items:baseline;gap:6px;flex:1;text-align:left;color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.sec-heading:focus-within .anchor-link,.anchor-link:focus-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.sec-body{animation:none}.sec-toggle::before,.anchor-link{transition:none}}
 .anchor-link:focus-visible {opacity:1}
 </style>
   <meta name="description" content="Explore family therapy through systems theory, major clinical models, relational patterns, family assessment, and practical case examples." />
@@ -2984,6 +2987,30 @@ What strengths can support change?</p>
 
 <script>
 // Load only the requested group. Keep failed requests retryable.
+// Keep document headings semantic; inner native buttons handle disclosure.
+function upgradeGuideHeadings(root) {
+  for (const heading of root.querySelectorAll('.sec-heading')) {
+    const anchor=heading.querySelector('.anchor-link');
+    const label=heading.querySelector('.sec-heading-text');
+    if(anchor && label) anchor.setAttribute('aria-label','Copy link to '+label.textContent.trim());
+    if(!heading.matches('[role="button"]') || !label) continue;
+    const section=heading.closest('.section');
+    const body=section?.querySelector(':scope > .sec-body');
+    // Packed heading upgrades run before template insertion; section/body already share the fragment.
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='sec-heading-text sec-toggle';
+    toggle.setAttribute('aria-expanded',heading.getAttribute('aria-expanded')||'true');
+    if(body && section.id){
+      body.id=body.id||section.id+'-body';
+      toggle.setAttribute('aria-controls',body.id);
+    }
+    toggle.append(...label.childNodes);
+    label.replaceWith(toggle);
+    for(const attr of ['role','tabindex','aria-expanded']) heading.removeAttribute(attr);
+  }
+}
+upgradeGuideHeadings(document);
 const guidePacks = (() => {
   const pending = new Map();
   let revision=0;
@@ -3001,6 +3028,7 @@ const guidePacks = (() => {
       if(!slots.every(t=>typeof rows[t.id]==='string')) throw Error('Incomplete data');
       for(const slot of slots){
         slot.innerHTML=rows[slot.id];
+        upgradeGuideHeadings(slot.content);
         if(slot.id.startsWith('store-')) slot.removeAttribute('data-pack');
         else slot.replaceWith(slot.content);
       }
@@ -3234,7 +3262,7 @@ function expandSection(sec) {
   const body = sec.querySelector('.sec-body');
   const heading = sec.querySelector('.sec-heading');
   if (body) body.removeAttribute('hidden');
-  if (heading?.hasAttribute('role')) heading.setAttribute('aria-expanded', 'true');
+  heading?.querySelector('.sec-toggle')?.setAttribute('aria-expanded', 'true');
   sec.dataset.expanded = 'true';
 }
 
@@ -3242,17 +3270,11 @@ function collapseSection(sec) {
   const body = sec.querySelector('.sec-body');
   const heading = sec.querySelector('.sec-heading');
   if (body) body.setAttribute('hidden', '');
-  if (heading?.hasAttribute('role')) heading.setAttribute('aria-expanded', 'false');
+  heading?.querySelector('.sec-toggle')?.setAttribute('aria-expanded', 'false');
   sec.dataset.expanded = 'false';
 }
 
-// Keyboard support: Enter/Space on heading triggers toggle
-document.addEventListener('keydown', (e) => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.sec-heading[role=button]')) {
-    e.preventDefault();
-    toggleSection(e.target.parentElement);
-  }
-});
+// Native buttons implement Enter and Space without custom key handlers.
 
 function clearSearch() {
   document.getElementById('search-input').value = '';
@@ -3371,7 +3393,7 @@ contentArea.addEventListener('click', event => {
   const heading = event.target.closest('.sec-heading');
   if (!heading) return;
   if (event.target.closest('.anchor-link')) copyAnchor(heading.closest('.section').id);
-  else if (heading.matches('[role=button]')) toggleSection(heading.parentElement);
+  else if (event.target.closest('.sec-toggle')) toggleSection(heading.parentElement);
 });
 let scrollSections;
 new MutationObserver(()=>{scrollSections=null}).observe(contentArea,{subtree:true,attributes:true,attributeFilter:['class']});

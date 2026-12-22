@@ -113,6 +113,10 @@ def run():
             assert page.locator('#km-graph .km-root a').get_attribute('href')!=old
             page.click('#km-back')
             assert page.locator('#km-graph .km-root a').get_attribute('href')==old
+            # The catalog uses an apostrophe; external links may percent-encode it.
+            page.goto(BASE+'faith/islamic-intellectual-history/mujtahid%27s-path.html')
+            page.locator('.yb-reading a').first.wait_for()
+            assert_links(page.locator('.yb-reading a').evaluate_all('links=>links.map(a=>a.href)'))
             # Real concept deep link after navigation and reload.
             page.goto(BASE+'#concept-guidance')
             page.locator('#concept-guidance').wait_for()

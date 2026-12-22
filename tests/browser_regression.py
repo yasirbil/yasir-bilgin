@@ -51,12 +51,24 @@ with sync_playwright() as pw:
         print(guide,page.url,page.title(),page.locator('article.part-section').count(),page.locator('template[data-pack]').count())
         assert page.locator('article.part-section').count()==1
         assert page.locator('template[data-pack]').count()==last-1
+        toggle=page.locator('.part-section.visible .sec-toggle').first
+        toggle.wait_for()
+        assert toggle.evaluate('b=>b.tagName===\"BUTTON\" && /^H[1-6]$/.test(b.parentElement.tagName)')
+        target=toggle.get_attribute('aria-controls')
+        assert target and page.evaluate('(id)=>!!document.getElementById(id)',target)
+        original=toggle.get_attribute('aria-expanded')
+        toggle.press('Space')
+        assert toggle.get_attribute('aria-expanded')!=original
+        toggle.press('Enter')
+        assert toggle.get_attribute('aria-expanded')==original
         page.goto(base+guide+'#part-'+str(last))
         page.locator('#part-'+str(last)).wait_for()
         assert 1 < page.locator('article.part-section').count() < last
         page.fill('#search-input','therapy')
         page.wait_for_function("document.querySelectorAll('template[data-pack]').length===0")
         assert page.locator('article.part-section').count()==last
+        assert not page.locator('.sec-heading[role=button]').count()
+        assert page.locator('.sec-toggle').evaluate_all('buttons=>buttons.every(b=>!!document.getElementById(b.getAttribute(\"aria-controls\")))')
         page.fill('#search-input','')
         page.wait_for_function("document.getElementById('search-input').value===''")
         page.goto(base+guide)
