@@ -97,11 +97,13 @@ with sync_playwright() as pw:
     assert not page.evaluate('!!document.fullscreenElement')
     assert page.locator('#yb-shelf').locator('#quickFocus').get_attribute('aria-pressed')=='false'
 
+    print('Native fullscreen navigation: two article transitions and explicit exit passed')
+
     # If native fullscreen is denied, reading focus still persists across a normal
     # navigation and is explicitly cleared by the exit button.
     page.goto(base+'tech/observability/datadog.html')
     page.locator('#yb-shelf').wait_for()
-    page.evaluate("document.documentElement.requestFullscreen=()=>Promise.reject(new Error('not allowed'))")
+    page.evaluate("() => { document.documentElement.requestFullscreen=()=>Promise.reject(new Error('not allowed')); }")
     page.locator('#yb-shelf').locator('#quickFocus').click()
     page.locator('.ynb-trigger[aria-haspopup=true]').first.click()
     first=page.locator('.ynb-dropdown.ynb-visible a.ynb-link[href$=".html"]').first
@@ -113,6 +115,7 @@ with sync_playwright() as pw:
     assert page.locator('.ynb-nav').is_visible()
     page.locator('#yb-shelf').locator('#quickFocus').click()
     assert page.locator('#yb-shelf').locator('#quickFocus').get_attribute('aria-pressed')=='false'
+    print('Focus preference persists when native fullscreen is denied')
     browser.close()
 
 # The studio must work with third party requests blocked.
