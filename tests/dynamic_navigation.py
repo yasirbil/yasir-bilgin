@@ -1,5 +1,5 @@
 """Exercise real generated navigation, including failures and full-text search."""
-import gzip, json
+import gzip, json, time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
@@ -36,6 +36,8 @@ def run():
                 path=(ROOT/unquote(u.path).lstrip('/')).resolve()
                 if path.is_dir():path=path/'index.html'
                 if u.hostname=='yasirbilgin.com' and path.is_relative_to(ROOT) and path.is_file() and u.path not in fail:
+                    if width==1440 and path.name in {'playfair-display-latin-wght-normal.woff2','cinzel-latin-wght-normal.woff2'}:
+                        time.sleep(0.35) # Deliberately miss the optional-font swap deadline.
                     route.fulfill(path=path)
                 else:route.abort()
             page.route('**/*',local)
@@ -43,6 +45,26 @@ def run():
             page.locator('#recentStrip a').first.wait_for()
             page.locator('.kg-picker select').wait_for()
             page.locator('.ynb-dropdown a').first.wait_for(state='attached')
+            # Check fonts actually used for rendered glyphs, not just fonts.load(),
+            # which can make optional fonts appear loaded even if fallback is painted.
+            if width==1440:
+                cdp=page.context.new_cdp_session(page)
+                cdp.send('DOM.enable')
+                cdp.send('CSS.enable')
+                for attempt in range(2):
+                    if attempt: page.reload()
+                    page.locator('.ynb-brand').wait_for()
+                    page.evaluate("""async () => {
+                      await document.fonts.ready;
+                      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                    }""")
+                    root=cdp.send('DOM.getDocument')['root']['nodeId']
+                    for selector,family in [('h1','playfairdisplay'),('.ynb-brand','cinzel')]:
+                        node=cdp.send('DOM.querySelector',{'nodeId':root,'selector':selector})['nodeId']
+                        fonts=cdp.send('CSS.getPlatformFontsForNode',{'nodeId':node})['fonts']
+                        assert any(x['isCustomFont'] and family in x['familyName'].lower().replace(' ','') and x['glyphCount']>0 for x in fonts),(attempt,selector,fonts)
+                        print('Actual rendered font',attempt,selector,fonts)
+                cdp.detach()
             # Force actual font loading while third-party requests are blocked.
             # Cover both basic Latin and Turkish Latin Extended glyphs.
             loaded=page.evaluate("""async () => {
