@@ -58,6 +58,8 @@
   }
   const host=document.createElement('div');
   host.id='yb-metrics';
+  host.setAttribute('role','region');
+  host.setAttribute('aria-label',t('Analytics preferences','Analiz tercihleri'));
   const ui=host.attachShadow({mode:'open'});
   ui.innerHTML=`<style>
   :host{display:block;clear:both;text-align:center;font:14px/1.5 system-ui;color:inherit}

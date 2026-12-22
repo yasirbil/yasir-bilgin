@@ -2,7 +2,7 @@ const vm=require('node:vm'),assert=require('node:assert/strict'),fs=require('nod
 function visit(choice,hash='',privacy=false,nested=false,oldChoice=null){
  const storage=new Map([['yb.analytics.v2',choice],['yb.analytics.v1',oldChoice]]),listeners={},scripts=[],intervals=[];
  let clock=100000; class TestDate extends Date{static now(){return clock}}
- const element=()=>({children:[],append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items},attachShadow(){return ui}});
+ const element=()=>({children:[],setAttribute(k,v){this[k]=v},append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items},attachShadow(){return ui}});
  const panel={...element(),hidden:true},settings=element(),msg=element(),ui={querySelector:k=>k==='aside'?panel:k==='p'?msg:settings};
  const ctx={document:{documentElement:{lang:'en'},head:{append:s=>scripts.push(s)},body:element(),referrer:'https://example.com/?q=PRIVATE',createElement:element,getElementById:k=>k==='main-content'?{getBoundingClientRect:()=>({top:-750,height:1000,bottom:250})}:null,querySelector:()=>null},
    location:{origin:'https://yasirbilgin.com',pathname:'/life/a.html',hash,search:'?q=PRIVATE'},history:{replaceState(){}},navigator:{globalPrivacyControl:privacy},
@@ -23,6 +23,9 @@ for(const v of [visit('no'),visit('yes','#yb-internal'),visit('yes','',true),vis
  assert.equal(v.scripts.length,0);assert.equal(v.events().length,0)
 }
 const v=visit(null);
+const analyticsRegion=v.ctx.document.body.children.find(el=>el.id==='yb-metrics');
+assert.equal(analyticsRegion.role,'region');
+assert.equal(analyticsRegion['aria-label'],'Analytics preferences');
 const choose=name=>v.panel.children.find(b=>b.textContent===name).onclick();
 choose('Allow');
 assert.equal(v.scripts.length,1);
