@@ -7,12 +7,13 @@ import json, re
 root = Path(__file__).resolve().parents[1]
 entries = json.loads((root/'assets/search-index.json').read_text())
 titles = {urlsplit(e['url']).path: escape(unescape(e['title'])) for e in entries}
-home = (root/'index.html').read_text()
 reader = (root/'assets/reader.js').read_text()
-topics = json.loads(reader.split('const topics=',1)[1].split(';\n',1)[0])
-for key, panel in re.findall(r'id="concept-([a-z]+)" class="concept-panel"(.*?)(?=\n  </div>)', home, re.S):
-    question = unescape(re.search(r'<h3>(.*?)</h3>', panel)[1])
-    topics.append([key.title(), question, *[[unescape(p), ''] for p in re.findall(r'data-start="([^"]+)"',panel)]])
+# The reader's canonical catalog contains all 50 concepts, including the five
+# previously embedded in the homepage. Do not append those a second time.
+catalog = re.search(r'\bconst\s+topicCatalog\s*=\s*(\[.*?\]);', reader, re.S)
+if not catalog:
+    raise ValueError('Missing reader topicCatalog')
+topics = json.loads(catalog[1])
 if len(topics)!=50 or len(titles)!=len(entries):
     raise ValueError('Check graph and catalog counts')
 sections = sorted(set(e['section'] for e in entries))
