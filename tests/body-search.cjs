@@ -7,6 +7,8 @@ ctx.loadBodies().then(()=>{
   assert(ctx.searchResults.innerHTML.includes('noble-character'))
   assert(ctx.searchResults.innerHTML.includes('as a <mark>caretaker</mark>'))
   assert(!vm.runInNewContext('[...bodies.keys()].some(k=>k.includes("kalbin-zumrut-tepeleri-arama"))',ctx))
+  ctx.runSearch('Gasprinsky')
+  assert(ctx.searchResults.innerHTML.includes('global-awakening-enlightenment-movements.html'))
   console.time('common query')
   ctx.runSearch('the')
   console.timeEnd('common query')

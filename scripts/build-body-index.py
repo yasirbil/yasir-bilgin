@@ -1,5 +1,5 @@
 from html.parser import HTMLParser
-import json, pathlib, re, urllib.parse
+import json, pathlib, re, urllib.parse, sys
 class Body(HTMLParser):
  def __init__(self):
   super().__init__()
@@ -38,6 +38,20 @@ for item in json.loads(pathlib.Path('assets/search-index.json').read_text()):
   if body:docs[url]=body
 
 import gzip
+if '--check' in sys.argv:
+ stored={}
+ for i in range(4):
+  group=json.loads(gzip.decompress(pathlib.Path(f'assets/body-{i}.json.gz').read_bytes()))
+  if stored.keys() & group.keys():
+   raise SystemExit('Duplicate URLs in full-text index')
+  stored.update(group)
+ changed=sum(docs[k]!=stored[k] for k in docs.keys()&stored.keys())
+ added=len(docs.keys()-stored.keys())
+ removed=len(stored.keys()-docs.keys())
+ print(f'Full-text index: {len(docs)} documents; {added} missing, {removed} stale URLs, {changed} changed texts')
+ if docs!=stored:
+  raise SystemExit('Regenerate via python3 .github/scripts/update_index.py and commit the full-text shards')
+ sys.exit(0)
 groups=[{} for _ in range(4)]
 for url,body in sorted(docs.items(),key=lambda pair:-len(pair[1])):
  min(groups,key=lambda g:sum(map(len,g.values())))[url]=body

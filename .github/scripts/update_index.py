@@ -141,3 +141,6 @@ import subprocess
 subprocess.run([sys.executable, str(root/'scripts/share_cards.py')], check=True)
 
 subprocess.run([sys.executable, str(root/'scripts/archive.py')], check=True)
+
+# Keep optional full-text search in sync with the same published catalog.
+subprocess.run([sys.executable, str(root/'scripts/build-body-index.py')], cwd=root, check=True)

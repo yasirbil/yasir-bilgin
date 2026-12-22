@@ -32,6 +32,7 @@ jobs:
       - name: Test search and atlas selection
         run: |
           node tests/site-regression.cjs
+          node tests/body-search.cjs
           node tests/metrics.cjs
           python3 tests/seo.py
           python3 tests/fonts.py
