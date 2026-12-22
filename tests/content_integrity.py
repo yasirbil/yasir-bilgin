@@ -8,6 +8,7 @@ from functools import lru_cache
 BASE = 'be7cbe68cfe316d78501d7dd088a7e99250b25ab'
 GUIDES = {'life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html'}
 errors = []
+reviewed_leaves = json.loads(Path('tests/guide_heading_review.json').read_text(encoding='utf8'))
 
 def git(*args):
     return subprocess.check_output(['git',*args]).decode()
@@ -50,7 +51,20 @@ def compare(path,old,new):
     for key in b.keys()-a.keys():
         if not b[key]:
             errors.append(f'{path}#{key}: new empty section')
-    print(path,len(b),'sections;',sum(not v for v in b.values()),'heading-only')
+    outline=re.findall(r'class="section level-(\d+)" id="([^"]+)"',new)
+    structural,unfilled=[],[]
+    for i,(level,key) in enumerate(outline):
+        if b.get(key):
+            continue
+        next_level,next_key=outline[i+1] if i+1<len(outline) else ('0','')
+        # A new part is never a child of the previous part's last heading.
+        if int(next_level)>int(level) and next_key.split('-')[0]==key.split('-')[0]:
+            structural.append(key)
+        else:
+            unfilled.append(key)
+            if key not in reviewed_leaves.get(path,{}):
+                errors.append(f'{path}#{key}: unreviewed empty leaf')
+    print(path,len(b),'sections;',len(structural),'structural headings;',len(unfilled),'unfilled leaves')
 
 def paths(files):
     return {p for p in files.splitlines() if p.endswith('.html') and not p.startswith(('_','.','tests/','node_modules/'))}

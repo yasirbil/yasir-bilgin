@@ -12,6 +12,7 @@ out.mkdir(exist_ok=True)
 files = [p for p in subprocess.check_output(['git','ls-files','*.html'],text=True).splitlines()
          if not p.startswith(('_','.','tests/','node_modules/'))]
 assert files and 'index.html' in files
+reviewed_leaves = json.loads(Path('tests/guide_heading_review.json').read_text(encoding='utf8'))
 
 def local(route):
     url = urlsplit(route.request.url)
@@ -27,6 +28,7 @@ inspect = r"""() => {
  const main = document.querySelector('main') || document.body;
  const visible = el => el && el.getClientRects().length && el.offsetHeight && getComputedStyle(el).visibility !== 'hidden';
  const problems = {};
+ const guide_structure = {structural: [], unfilled: []};
  const add = (key,value) => (problems[key] ||= []).push(value);
  const label = el => (el.id || el.innerText || el.textContent).trim().slice(0,90);
  const frame=main.querySelector('iframe[title][src]');
@@ -36,9 +38,22 @@ inspect = r"""() => {
    if(!h.textContent.trim() && !h.querySelector('img,svg')) add('empty-heading',h.outerHTML.slice(0,100));
  }
  for(const body of main.querySelectorAll('.sec-body,.section-content,details')){
-   if(!body.querySelector('img,video,audio,iframe,canvas,svg') &&
-      !body.textContent.replace(body.querySelector(':scope > summary')?.textContent || '', '').trim())
-     add(body.parentElement.querySelector('.sec-heading:not([role])') ? 'heading-only' : 'empty-body',label(body.parentElement));
+   if(body.querySelector('img,video,audio,iframe,canvas,svg') ||
+      body.textContent.replace(body.querySelector(':scope > summary')?.textContent || '', '').trim()) continue;
+   const section = body.parentElement;
+   const level = el => Number([...el.classList].find(c=>/^level-\d+$/.test(c))?.slice(6));
+   if(body.matches('.sec-body') && section.matches('.section') && section.closest('article.part-section') &&
+      section.querySelector(':scope > .sec-heading') && level(section)){
+     // Guides use a flat outline: the next sibling at a deeper level starts a subsection.
+     const next = section.nextElementSibling;
+     if(next && next.matches('.section') && level(next)>level(section)){
+       guide_structure.structural.push(section.id);
+     } else {
+       guide_structure.unfilled.push(section.id);
+     }
+   } else {
+     add(section.querySelector('.sec-heading:not([role])') ? 'heading-only' : 'empty-body',label(section));
+   }
  }
  for(const el of main.querySelectorAll('[aria-controls]')){
    for(const id of el.getAttribute('aria-controls').split(/\s+/))
@@ -84,12 +99,26 @@ inspect = r"""() => {
    const top=document.elementFromPoint(x,y);
    if(top && !el.contains(top) && !top.contains(el)) add('possible-obstruction',[label(el),top.tagName,top.id,top.className?.toString()]);
  }
- return problems;
+ return {issues: problems, guide_structure};
 }"""
 
 reports=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome')
+    # Exercise the exact browser classifier independently of the site's current content.
+    fixture=browser.new_page()
+    fixture.set_content("""
+        <main><article class="part-section">
+          <div class="section level-1" id="parent"><h1 class="sec-heading">Parent</h1><div class="sec-body"></div></div>
+          <div class="section level-2" id="leaf"><h2 class="sec-heading">Leaf</h2><div class="sec-body"></div></div>
+          <div class="section level-2" id="body"><h2 class="sec-heading">Body</h2><div class="sec-body"><p>Text</p></div></div>
+          <div class="section level-1" id="last"><h1 class="sec-heading">Last</h1><div class="sec-body"></div></div>
+        </article><article class="part-section">
+          <div class="section level-2" id="other"><h2 class="sec-heading">Other</h2><div class="sec-body"><p>Text</p></div></div>
+        </article></main>
+    """)
+    assert fixture.evaluate(inspect)['guide_structure'] == {'structural':['parent'],'unfilled':['leaf','last']}
+    fixture.close()
     for width,height in [(1440,900),(390,844)]:
         context=browser.new_context(viewport=dict(width=width,height=height),service_workers='block',
                                     is_mobile=width<500,has_touch=width<500)
@@ -100,6 +129,7 @@ with sync_playwright() as pw:
             errors=[]
             page.on('pageerror',lambda e: errors.append(str(e)[:180]))
             issues={}
+            structure={'structural': [], 'unfilled': []}
             try:
                 page.goto(site+quote(path),wait_until='load')
                 # Wait for layout and deferred header measurements.
@@ -108,7 +138,15 @@ with sync_playwright() as pw:
                     page.locator('.yb-reading').first.wait_for(state='attached',timeout=3000)
                 if page.locator('template[data-pack]').count():
                     page.evaluate("() => guidePacks.all()")
-                issues=page.evaluate(inspect)
+                result=page.evaluate(inspect)
+                issues=result['issues']
+                structure=result['guide_structure']
+                known=reviewed_leaves.get(path,{})
+                for anchor in structure['unfilled']:
+                    issues.setdefault('unfilled-leaf' if anchor in known else 'new-unfilled-leaf',[]).append(anchor)
+                if structure['structural'] or structure['unfilled']:
+                    print(width,path,'structural headings:',len(structure['structural']),
+                          'unfilled leaves:',len(structure['unfilled']),flush=True)
                 if path=='index.html':
                     page.evaluate("document.fonts.ready")
                     page.locator('.hero').screenshot(path=out/f'hero-{width}.png',animations='disabled')
@@ -142,12 +180,12 @@ with sync_playwright() as pw:
             except Exception as e:
                 issues['load-error']=[str(e)[:250]]
             if issues:
-                print(width,path,{k:len(v) if k in ('empty-body','heading-only') else str(v)[:350] for k,v in issues.items()},flush=True)
+                print(width,path,{k:len(v) if k in ('empty-body','heading-only','unfilled-leaf','new-unfilled-leaf') else str(v)[:350] for k,v in issues.items()},flush=True)
                 try:
                     page.screenshot(path=out/f'{width}-{i}.png',timeout=3500)
                 except Exception:
                     pass
-            reports.append(dict(path=path,width=width,issues=issues))
+            reports.append(dict(path=path,width=width,issues=issues,guide_structure=structure))
             page.close()
         context.close()
     browser.close()
@@ -157,5 +195,5 @@ print('AUDIT',len(files),len(reports),dict(counts))
 for r in reports:
     for k in ('script-error','load-error','guide-layout'):
         if k in r['issues']: print(r['path'],k,r['issues'][k][:2])
-if any(counts[k] for k in ('script-error','guide-layout','load-error','empty-body','short-or-hidden','possible-overlap','missing-target')):
+if any(counts[k] for k in ('script-error','guide-layout','load-error','empty-body','short-or-hidden','possible-overlap','missing-target','new-unfilled-leaf')):
     sys.exit(1)
