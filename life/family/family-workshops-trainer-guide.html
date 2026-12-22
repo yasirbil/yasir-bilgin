@@ -7,7 +7,7 @@
   <title>Family Workshops — Trainer Guide | Yasir Bilgin</title>
 
   <!-- Unique 150–160 char description -->
-  <meta name="description" content="A complete trainer guide for Hizmet family workshops covering nine sessions: ground rules, family life cycle, MBTI, expectations, family of origin, communication, and spiritual foundations.">
+  <meta name="description" content="A nine-session family workshop trainer guide covering ground rules, the family life cycle, MBTI, marriage expectations, communication and spirituality.">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://yasirbilgin.com/life/family/family-workshops-trainer-guide.html">
@@ -15,16 +15,16 @@
   <!-- Open Graph -->
   <meta property="og:type"        content="article">
   <meta property="og:title"       content="Family Workshops — Trainer Guide">
-  <meta property="og:description" content="A complete trainer guide for Hizmet family workshops covering nine sessions: ground rules, family life cycle, MBTI, expectations, family of origin, communication, and spiritual foundations.">
+  <meta property="og:description" content="A nine-session family workshop trainer guide covering ground rules, the family life cycle, MBTI, marriage expectations, communication and spirituality.">
   <meta property="og:url"         content="https://yasirbilgin.com/life/family/family-workshops-trainer-guide.html">
-  <meta property="og:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg">
+  <meta property="og:image"       content="https://yasirbilgin.com/assets/cards/99b7516a533d9b03.png">
   <meta property="og:image:alt"   content="Family Workshops — Trainer Guide">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Family Workshops — Trainer Guide">
-  <meta name="twitter:description" content="A complete trainer guide for Hizmet family workshops covering nine sessions: ground rules, family life cycle, MBTI, expectations, family of origin, communication, and spiritual foundations.">
-  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg">
+  <meta name="twitter:description" content="A nine-session family workshop trainer guide covering ground rules, the family life cycle, MBTI, marriage expectations, communication and spirituality.">
+  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/cards/99b7516a533d9b03.png">
 
   <!-- Global nav — always first script -->
   <script src="https://yasirbilgin.com/nav.js"></script>
@@ -46,7 +46,7 @@
     "publisher": { "@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com" },
     "datePublished": "2026-05-30",
     "dateModified": "2026-05-30",
-    "description": "A complete trainer guide for Hizmet family workshops covering nine sessions: ground rules, family life cycle, MBTI, expectations, family of origin, communication, and spiritual foundations.",
+    "description": "A nine-session family workshop trainer guide covering ground rules, the family life cycle, MBTI, marriage expectations, communication and spirituality.",
     "url": "https://yasirbilgin.com/life/family/family-workshops-trainer-guide.html"
   }
   </script>
@@ -625,16 +625,39 @@ body.show-all-mode .part-section { display: block; }
 }
 #session-select:focus { outline: 2px solid #4a9090; }
 #session-select option { background: #1a3a4a; color: #e8d5a0; }
+
+#content-area, #sidebar, #search-input, #scb-section-label { min-width: 0; min-height: 0; }
+#content-area { padding-bottom: 96px; overflow-wrap: anywhere; }
+#scroll-context-bar .scb-top-btn { flex: none; white-space: nowrap; }
+#filter-actions { flex-wrap: wrap; }
+#sidebar select { max-width: 100%; }
+@media (max-width: 850px) {
+  #scroll-context-bar { padding: 6px 8px; gap: 5px; flex-wrap: wrap; }
+  #scb-section-label, #search-mode-label { display: none; }
+  #scb-part-label { margin-right: auto; }
+}
+@media (max-width: 540px), (max-height: 500px) {
+  #sidebar-header { position: static; }
+  #sidebar-header p { display: none; }
+}
+@media (max-width: 540px) {
+  #sidebar { max-height: min(150px, 32dvh); }
+  #sidebar-header { display: flex; flex-direction: column; padding: 6px 10px; }
+  #sidebar-header > [id$="-switcher-wrap"] { order: -1; }
+  #searchbar { padding-inline: 8px; gap: 5px; }
+}
+#content-area { background: #f8f7f4; }
+#content-area > main { margin: 0; padding: 0; max-width: none; }
 </style>
   <meta name="author" content="Yasir Bilgin" />
 </head>
 <body>
 
 <!-- ⚠ main#main-content is required — it is the skip-link target injected by nav.js -->
-<main id="main-content">
+
 
 <div id="topbar">
-  <div id="logo">🏠 Workshop<br>Trainer Guide</div>
+  <h1 id="logo" style="margin:0" aria-label="Family Workshops — Trainer Guide">🏠 Workshop<br>Trainer Guide</h1>
   <nav id="top-menu" aria-label="Workshop sessions">
     <button class="top-menu-item" onclick="showPart(1)" data-part="1">Session 1<span class="top-menu-sub">Opening &amp; Ground Rules</span></button>
     <button class="top-menu-item" onclick="showPart(2)" data-part="2">Session 2<span class="top-menu-sub">Family Life Cycle</span></button>
@@ -677,12 +700,12 @@ body.show-all-mode .part-section { display: block; }
       <p>Select filters to find relevant modules</p>
       <div id="filter-actions">
         <button class="filter-action-btn" onclick="clearAllFilters()">Clear all</button>
-        <button class="filter-action-btn" onclick="expandAllGroups()">Expand all</button>
-        <button class="filter-action-btn" onclick="collapseAllGroups()">Collapse all</button>
+        <button class="filter-action-btn" onclick="expandAllGroups()">Expand filters</button>
+        <button class="filter-action-btn" onclick="collapseAllGroups()">Collapse filters</button>
       </div>
       <div id="session-switcher-wrap">
         <label for="session-select">Jump to session:</label>
-        <select id="session-select" onchange="showPart(parseInt(this.value))">
+        <select id="session-select" onchange="chooseGuidePart(Number(this.value))">
           <option value="1">Session 1 — Opening &amp; Ground Rules</option>
           <option value="2">Session 2 — Family Life Cycle</option>
           <option value="3">Session 3 — The Mature Person</option>
@@ -757,12 +780,15 @@ body.show-all-mode .part-section { display: block; }
     <div id="scroll-context-bar">
       <span class="scb-part" id="scb-part-label">Session 1</span>
       <span class="scb-section" id="scb-section-label">Opening &amp; Ground Rules</span>
+      <button class="scb-top-btn" onclick="setGuideSections(true)">Expand all</button>
+      <button class="scb-top-btn" onclick="setGuideSections(false)">Collapse all</button>
       <button class="scb-top-btn" onclick="scrollToTop()">↑ Top</button>
     </div>
 
     <!-- ═══════════════════════════════════════════════════════
          SESSION 1 — Opening & Ground Rules
     ════════════════════════════════════════════════════════════ -->
+    <main id="main-content">
     <article class="part-section visible" id="part-1" data-part="1">
       <div class="part-band"><h2>Session 1</h2><div class="part-title">Opening &amp; Ground Rules</div></div>
 
@@ -1710,19 +1736,21 @@ body.show-all-mode .part-section { display: block; }
         </div>
       </div>
     </article>
+    <footer style="background:#1a3a4a; color:#8faab5; padding:16px 48px; font-size:.75rem; display:flex; flex-wrap:wrap; align-items:center; gap:1rem;">
+  <span style="color:#e8d5a0; font-weight:bold;">Yasir Bilgin</span>
+  <span>Family Workshops — Trainer Guide</span>
+  <span style="margin-left:auto;">© 2026 Yasir Bilgin Editorial.</span>
+</footer>
+    </main>
 
   </div><!-- end content-area -->
 </div><!-- end main-layout -->
 
 <button id="back-to-top" onclick="scrollToTop()" title="Back to top" aria-label="Back to top">↑</button>
 
-</main><!-- /main#main-content -->
+<!-- /main#main-content -->
 
-<footer style="background:#1a3a4a; color:#8faab5; padding:16px 48px; font-size:.75rem; display:flex; align-items:center; gap:1rem;">
-  <span style="color:#e8d5a0; font-weight:bold;">Yasir Bilgin</span>
-  <span>Family Workshops — Trainer Guide</span>
-  <span style="margin-left:auto;">© 2026 Yasir Bilgin Editorial.</span>
-</footer>
+
 
 <script>
 let activePart = 1;
@@ -1741,18 +1769,30 @@ document.addEventListener('DOMContentLoaded', () => {
   showPart(1);
 });
 
+function chooseGuidePart(n) {
+  clearTimeout(searchTimer);
+  if (activeFilters.size || searchQuery || document.getElementById('search-input').value) clearAllFilters();
+  showPart(n);
+}
+function setGuideSections(open) {
+  document.querySelectorAll('.part-section.visible .section:not(.filter-no-match)')
+    .forEach(open ? expandSection : collapseSection);
+}
 function showPart(n) {
   if (activeFilters.size > 0 || searchQuery) return;
   activePart = n;
   document.querySelectorAll('.part-section').forEach(el => el.classList.remove('visible'));
   const target = document.getElementById('part-' + n);
-  if (target) target.classList.add('visible');
+  if (target) {
+    target.classList.add('visible');
+    target.querySelectorAll('.section').forEach(expandSection);
+  }
   const ca = document.getElementById('content-area');
   ca.scrollTop = 0;
   window.scrollTo(0,0);
   updateMenuActive(n);
   const scbPart = document.getElementById('scb-part-label');
-  const scbSec  = document.getElementById('scb-section-heading');
+  const scbSec  = document.getElementById('scb-section-label');
   if (scbPart) scbPart.textContent = 'Session ' + n;
   if (scbSec)  scbSec.textContent  = '';
 }

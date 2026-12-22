@@ -17,7 +17,7 @@
     "section": "Arts",
     "subsec": "Craft",
     "title": "The Four Arts — A Mastery Guide",
-    "desc": "&quot;You don",
+    "desc": "A practical mastery guide connecting Arabic calligraphy, woodworking, water fountains, Turkish cuisine and bendir through craft and disciplined practice.",
     "date": "2026-05-23",
     "tags": [
       "mastery",
@@ -30,7 +30,7 @@
     "section": "Arts",
     "subsec": "Food",
     "title": "The Mechanics of Cooking",
-    "desc": "// the primary variable in nearly every",
+    "desc": "Explore the science behind everyday cooking through heat, moisture, salt, fat, acid, aromatics and time, with practical principles for better results.",
     "date": "2026-05-23",
     "tags": [
       "cooking",
@@ -43,7 +43,7 @@
     "section": "Arts",
     "subsec": "Islamic Arts",
     "title": "Arabic Calligraphy Generator",
-    "desc": "An interactive Arabic calligraphy generator — explore classical scripts, letter forms, and Islamic typographic art.",
+    "desc": "Design Arabic lettering with nine typefaces, English meanings and optional sources. Create a framed design, download PNG, SVG or PDF, or build a calligraphy prompt.",
     "date": "",
     "tags": [
       "calligraphy",
@@ -108,7 +108,7 @@
     "section": "Atlas",
     "subsec": "Big Questions",
     "title": "The Big Questions — Perspectives from Said Nursi",
-    "desc": "Six fundamental questions of human existence explored through Said Nursi",
+    "desc": "Six fundamental questions of human existence explored through Said Nursi's Islamic thought alongside Plato, Kant, Camus, and other Western philosophers.",
     "date": "2026-05-23",
     "tags": [
       "Said Nursi",
@@ -133,8 +133,8 @@
     "url": "https://yasirbilgin.com/atlas/global-history/european-history-civilization.html",
     "section": "Atlas",
     "subsec": "Global History",
-    "title": "European History &amp; Civilization",
-    "desc": "A comprehensive guide to European history and civilization — from Ancient Greece and Rome through medieval Christendom, Renaissance, Reformation, revolutions, world wars, and the European Union.",
+    "title": "European History and Civilization: Greece to the EU",
+    "desc": "Explore European civilization from ancient Greece and Rome through the Middle Ages, Renaissance, Reformation, revolutions, world wars, and the EU.",
     "date": "2026-06-11",
     "tags": [
       "European history",
@@ -173,7 +173,7 @@
     "section": "Atlas",
     "subsec": "Global History",
     "title": "Islamic History &amp; Civilization",
-    "desc": "A comprehensive guide to Islamic history and civilization — from the Qur",
+    "desc": "Explore Islamic history from Quranic revelation and the early community through caliphates, classical scholarship, Sufism, empires and modern Islam.",
     "date": "2026-06-11",
     "tags": [
       "Islamic civilization",
@@ -329,7 +329,7 @@
     "section": "Atlas",
     "subsec": "Reference Guides",
     "title": "Polity Atlas: Religious Governance Models",
-    "desc": "A searchable reference comparing eleven models of religious governance, from Catholic canon law to Bahá",
+    "desc": "A searchable reference comparing eleven models of religious governance, from Catholic canon law to Bahá'í administration, fact-checked against primary sources.",
     "date": "2026-08-27",
     "tags": [
       "religious governance",
@@ -394,7 +394,7 @@
     "section": "Atlas",
     "subsec": "Science & Mathematics",
     "title": "Mathematics as a Language",
-    "desc": "Most people think math is about numbers. It isn",
+    "desc": "Most people think math is about numbers. It isn't. It's about describing reality so precisely that confusion becomes impossible. This is that",
     "date": "2026-05-23",
     "tags": [
       "mathematics",
@@ -432,8 +432,8 @@
     "url": "https://yasirbilgin.com/atlas/universal-principles/the-enduring-nature-of-tribalism.html",
     "section": "Atlas",
     "subsec": "Universal Principles",
-    "title": "The Enduring Nature of Tribalism",
-    "desc": "Tribalism is the deep architecture of human belonging — its evolutionary roots, its modern forms, and how to build community without demonizing outsiders.",
+    "title": "The Enduring Nature of Tribalism: Why We Form Groups",
+    "desc": "Explore tribalism's evolutionary roots, social and political expressions, and how shared identities can foster belonging without excluding others.",
     "date": "2025-11-30",
     "tags": [
       "tribalism",
@@ -472,7 +472,7 @@
     "section": "Civilization",
     "subsec": "Civilizations",
     "title": "Typologies of Societies",
-    "desc": "A society",
+    "desc": "A society's character is most clearly revealed not by its institutions, but by how it orients itself toward the fundamental dimensions of existence. Each…",
     "date": "2026-05-23",
     "tags": [
       "sociology",
@@ -498,7 +498,7 @@
     "section": "Civilization",
     "subsec": "Geopolitics",
     "title": "Erdoğan ve Güç Konsolidasyonu: 2002–2026",
-    "desc": "2002–2026 Türkiye",
+    "desc": "2002–2026 Türkiye'sinde Erdoğan iktidarının güç konsolidasyonu döngüsü: 13 aşamalı analitik model, zaman çizelgesi ve etkileşimli vaka haritası.",
     "date": "2026-08-15",
     "tags": [
       "Türkiye siyaseti",
@@ -512,7 +512,7 @@
     "subsec": "Geopolitics",
     "title": "Zone X: Frontier Nations — Boundary Zones & Frontier Regions",
     "desc": "A structured profile of nations and regions located where major civilizations, empires, religions, languages, and geopolitical blocs physically meet —…",
-    "date": "2021-08-01",
+    "date": "2026-05-23",
     "tags": [
       "frontier zones",
       "geopolitics",
@@ -537,7 +537,7 @@
     "section": "Civilization",
     "subsec": "Geopolitics",
     "title": "How Global Power Shifts",
-    "desc": "A structured framework for reading global power transitions — ten stages, ten patterns, five forms — illustrated by the Dutch, British, American, and other historical cases, with an interactive filter.",
+    "desc": "Understand global power transitions through ten stages, ten recurring patterns and five forms, illustrated by historical cases and interactive filters.",
     "date": "2026-05-30",
     "tags": [
       "power transition",
@@ -627,8 +627,8 @@
     "url": "https://yasirbilgin.com/civilization/world-cultures/japan/japan-factsheet.html",
     "section": "Civilization",
     "subsec": "World Cultures",
-    "title": "Japan — Fact Sheet",
-    "desc": "Japan is an island nation in East Asia, situated in the Pacific Ocean to the east of the Korean Peninsula and China. An archipelago of over 14,000…",
+    "title": "Japan Fact Sheet: Geography, Population and Economy",
+    "desc": "Explore Japan's geography, population, government, economy, culture, and historical milestones in a compact country fact sheet with dated estimates.",
     "date": "2026-05-23",
     "tags": [
       "Japan",
@@ -653,8 +653,8 @@
     "url": "https://yasirbilgin.com/civilization/world-cultures/japan/japan-japanese-mind.html",
     "section": "Civilization",
     "subsec": "World Cultures",
-    "title": "The Japanese Mind — A Global Map of Concepts",
-    "desc": "A deep map of Japanese concepts that shaped global culture — from philosophy and aesthetics to business, food, and daily",
+    "title": "The Japanese Mind: Philosophy, Aesthetics and Culture",
+    "desc": "Explore wabi-sabi, ikigai, kaizen, and other Japanese concepts connecting philosophy, design, martial arts, business, and daily life.",
     "date": "2026-05-23",
     "tags": [
       "Japanese philosophy",
@@ -666,8 +666,8 @@
     "url": "https://yasirbilgin.com/civilization/world-cultures/japan/japan-philosophy-of-making.html",
     "section": "Civilization",
     "subsec": "World Cultures",
-    "title": "The Japanese Design Mindset — A Guide",
-    "desc": "Japanese product design is widely recognised for its exceptional attention to detail, quiet efficiency, and long-term durability. This guide explores the…",
+    "title": "Japanese Design Mindset: 7 Principles of Making",
+    "desc": "Discover seven Japanese design and manufacturing principles, including kaizen, monozukuri, shokunin, omotenashi, and Toyota systems thinking.",
     "date": "2026-05-23",
     "tags": [
       "Japanese design",
@@ -679,8 +679,8 @@
     "url": "https://yasirbilgin.com/civilization/world-cultures/japan/japan-spiritual-japan.html",
     "section": "Civilization",
     "subsec": "World Cultures",
-    "title": "Spiritual Japan — A Study Guide",
-    "desc": "A Field Study Guide to Shinto · Buddhism ·",
+    "title": "Religion in Japan: Shinto, Buddhism and Confucianism",
+    "desc": "Explore Japanese spiritual traditions, core beliefs, rituals, shrine and temple practices, and what to observe when visiting Japan.",
     "date": "2026-05-23",
     "tags": [
       "Japan",
@@ -719,7 +719,7 @@
     "section": "Faith",
     "subsec": "Comparative Religion",
     "title": "The Ladder of Heaven: Ascension Narratives",
-    "desc": "An interactive guide to heavenly ascension narratives across the Abrahamic tradition — from Enoch and Isaiah to Paul and the Mi",
+    "desc": "Compare twelve heavenly ascension narratives across Jewish, Christian and Islamic traditions in an interactive directory and comparison matrix.",
     "date": "2026-07-11",
     "tags": [
       "ascension",
@@ -732,7 +732,7 @@
     "section": "Faith",
     "subsec": "Comparative Religion",
     "title": "Bridging the Sects — Yasir Bilgin",
-    "desc": "A comparative study of Islamic sectarian traditions — exploring theological differences, shared foundations, and paths toward unity.",
+    "desc": "Explore Islamic sectarian traditions, theological differences and shared spiritual foundations in a vision for a more inclusive Sunni Islam.",
     "date": "2026-02-01",
     "tags": [
       "Islamic unity",
@@ -758,7 +758,7 @@
     "section": "Faith",
     "subsec": "Comparative Religion",
     "title": "The Sacred — Holiness Across Traditions",
-    "desc": "From the Hebrew qadosh to the Sanskrit pavitra — humanity",
+    "desc": "From the Hebrew qadosh to the Sanskrit pavitra — humanity's oldest and most persistent question: what does it mean for something to be",
     "date": "2026-05-23",
     "tags": [
       "holiness",
@@ -770,8 +770,8 @@
     "url": "https://yasirbilgin.com/faith/comparative-religion/religions-timeline.html",
     "section": "Faith",
     "subsec": "Comparative Religion",
-    "title": "World Religions — Historical Timeline",
-    "desc": "A visual historical timeline tracing the origins, developments, and interactions of the world",
+    "title": "World Religions Timeline: Origins and History",
+    "desc": "Trace the origins, historical development, and interactions of major world religions in a visual comparative timeline.",
     "date": "",
     "tags": [
       "world religions",
@@ -784,7 +784,7 @@
     "section": "Faith",
     "subsec": "Comparative Religion",
     "title": "Faiths of the World — Shared Themes, Roles & Rituals Across Religions",
-    "desc": "Shared themes, roles & rituals woven through the world",
+    "desc": "Shared themes, roles & rituals woven through the world's great religious traditions — from ancient ritual to living",
     "date": "2026-05-23",
     "tags": [
       "comparative religion",
@@ -809,8 +809,8 @@
     "url": "https://yasirbilgin.com/faith/islamic-intellectual-history/ibn-arabi.html",
     "section": "Faith",
     "subsec": "Islamic Intellectual History",
-    "title": "Ibn ʿArabī: A Detailed Guide",
-    "desc": "A Detailed Guide to His Life, Thought, Key Concepts, Major Works, and How to Study the Greatest Master of Islamic Mystical",
+    "title": "Ibn Arabi: Life, Philosophy and Major Works",
+    "desc": "Explore Ibn Arabi's life, mystical philosophy, key concepts, and major works, including the Meccan Openings and the Bezels of Wisdom.",
     "date": "2026-05-01",
     "tags": [
       "Ibn Arabi",
@@ -887,8 +887,8 @@
     "url": "https://yasirbilgin.com/faith/islamic-studies/science-of-the-heart.html",
     "section": "Faith",
     "subsec": "Islamic Studies",
-    "title": "The Science of the Heart: A Complete Methodology of Sufism | Religious Sciences",
-    "desc": "Taṣawwuf is Islam",
+    "title": "The Science of the Heart: A Guide to Sufism (Tasawwuf)",
+    "desc": "Explore Sufism as a discipline of spiritual formation: its history, key concepts, methods, canonical texts, thinkers, and contemporary debates.",
     "date": "2026-05-23",
     "tags": [
       "tasawwuf",
@@ -966,8 +966,8 @@
     "section": "Faith",
     "subsec": "Quran & Hadith",
     "title": "Pages — Study Qur'an",
-    "desc": "A curated collection of Qur",
-    "date": "2011-05-13",
+    "desc": "A curated collection of Qur'anic study resources: tafseer references, recitation tools, and scholarly guides for deep engagement with the Qur'an.",
+    "date": "2026-05-23",
     "tags": [
       "Quran",
       "study",
@@ -1044,7 +1044,7 @@
     "section": "Hizmet",
     "subsec": "Hizmet Vision & Resources",
     "title": "Gülen Ders Halkası — Okuttuğu Kitaplar",
-    "desc": "Dr. Ergün Çapan",
+    "desc": "Dr. Ergün Çapan'ın derlediği, Hocaefendi'nin İslâmî ilimlerin değişik sahalarında talebelere okuttuğu eserler. Bağlantılar usul.ai platformuna",
     "date": "2026-05-23",
     "tags": [
       "Gülen",
@@ -1070,7 +1070,7 @@
     "section": "Hizmet",
     "subsec": "Hizmet Vision & Resources",
     "title": "Nerede Duruyoruz? — 100 Soruda Hizmet",
-    "desc": "Nursî ve Gülen külliyatından hareketle kimlik, maneviyat, siyaset ve eğitim üzerine 100 soruda Hizmet",
+    "desc": "Nursî ve Gülen külliyatından hareketle kimlik, maneviyat, siyaset ve eğitim üzerine 100 soruda Hizmet'in duruşu: ilkeler, kaynaklar ve açık meseleler.",
     "date": "2026-11-22",
     "tags": [
       "Hizmet",
@@ -1135,7 +1135,7 @@
     "section": "Hizmet",
     "subsec": "Vision",
     "title": "Gülen'in Gelecek ve Medeniyet Tasavvuru",
-    "desc": "Fethullah Gülen",
+    "desc": "Fethullah Gülen'in gelecek ve medeniyet tasavvuru, kendi eserlerinden: ümit, ideal insan, medeniyet anlayışı, diyalog ve ütopyaya karşı ölçüler.",
     "date": "2026-11-29",
     "tags": [
       "Fethullah Gülen",
@@ -1147,8 +1147,8 @@
     "url": "https://yasirbilgin.com/learning/languages/arabic-balaghah.html",
     "section": "Learning",
     "subsec": "Languages",
-    "title": "Arabic Balāghah: A Complete Guide",
-    "desc": "The science of eloquence — how Arabic achieves precision, beauty, and contextual power across three interlocking disciplines: Maʿānī, Bayān, and",
+    "title": "Arabic Rhetoric (Balaghah): Ma'ani, Bayan and Badi'",
+    "desc": "Learn classical Arabic rhetoric (balaghah) through its three sciences: Maʿānī, Bayān, and Badīʿ, with definitions and examples of eloquence.",
     "date": "2026-05-23",
     "tags": [
       "Arabic rhetoric",
@@ -1160,8 +1160,8 @@
     "url": "https://yasirbilgin.com/learning/languages/japanese-guide.html",
     "section": "Learning",
     "subsec": "Languages",
-    "title": "Learn Japanese — A Complete Guide",
-    "desc": "From zero to conversation — a structured guide covering writing systems, grammar, vocabulary, and the mindset to stay",
+    "title": "Learn Japanese for Beginners: Kana, Kanji and Grammar",
+    "desc": "Start learning Japanese with a step-by-step roadmap covering hiragana, katakana, kanji, basic grammar, essential phrases, and study resources.",
     "date": "2026-05-23",
     "tags": [
       "Japanese",
@@ -1174,7 +1174,7 @@
     "section": "Learning",
     "subsec": "Languages",
     "title": "Japanese Survival Language",
-    "desc": "Essential phrases for travellers",
+    "desc": "Learn essential survival Japanese phrases for travel, including greetings, directions, everyday needs and basic communication.",
     "date": "2026-05-23",
     "tags": [
       "Japanese",
@@ -1200,7 +1200,7 @@
     "section": "Life",
     "subsec": "Family",
     "title": "Family of Origin: The Hidden Operating System",
-    "desc": "Marriage is the merger of two invisible operating systems. 120+ family-of-origin questions to map each family",
+    "desc": "Explore family-of-origin patterns through 120+ questions about unspoken rules, emotional culture, beliefs and expectations that shape marriage.",
     "date": "2026-06-04",
     "tags": [
       "family of origin",
@@ -1212,8 +1212,8 @@
     "url": "https://yasirbilgin.com/life/family/family-therapy.html",
     "section": "Life",
     "subsec": "Family",
-    "title": "Family Therapy — Complete Clinical Guide",
-    "desc": "Family therapy begins with a shift in vision. Instead of seeing human problems only as internal defects within individuals, family therapy asks how…",
+    "title": "Family Therapy: Systems, Models and Assessment",
+    "desc": "Explore family therapy through systems theory, major clinical models, relational patterns, family assessment, and practical case examples.",
     "date": "2026-05-23",
     "tags": [
       "family therapy",
@@ -1226,7 +1226,7 @@
     "section": "Life",
     "subsec": "Family",
     "title": "Family Workshops — Trainer Guide",
-    "desc": "A complete trainer guide for Hizmet family workshops covering nine sessions: ground rules, family life cycle, MBTI, expectations, family of origin, communication, and spiritual foundations.",
+    "desc": "A nine-session family workshop trainer guide covering ground rules, the family life cycle, MBTI, marriage expectations, communication and spirituality.",
     "date": "2026-05-30",
     "tags": [
       "family workshops",
@@ -1239,7 +1239,7 @@
     "section": "Life",
     "subsec": "Self Knowledge",
     "title": "Internal Energy Management",
-    "desc": "A systems-based guide to attention, emotion, and willpower, using thermodynamics, battery engineering, and site-reliability models to explain where personal energy leaks and how to recover it.",
+    "desc": "A systems-based guide to attention, emotions and willpower, using energy and reliability models to identify personal energy leaks and recovery patterns.",
     "date": "2026-07-05",
     "tags": [
       "energy management",
@@ -1252,7 +1252,7 @@
     "section": "Life",
     "subsec": "Wellbeing",
     "title": "DevOps and Psychological Resilience",
-    "desc": "How DevOps ideas like chaos engineering, error budgets and graceful degradation map onto psychological resilience, with the research and the metaphor",
+    "desc": "How DevOps ideas like chaos engineering, error budgets and graceful degradation map onto psychological resilience, with the research and the metaphor's limits.",
     "date": "2026-09-20",
     "tags": [
       "psychological resilience",
@@ -1278,7 +1278,7 @@
     "section": "Life",
     "subsec": "Wellbeing",
     "title": "Minor Health Botherings: A Practical Reference Guide",
-    "desc": "A practical day-to-day reference for mild, temporary symptoms — from headaches and heartburn to muscle soreness and skin irritation — with self-care, OTC guidance, and clear red flags.",
+    "desc": "A day-to-day reference to common temporary symptoms, self-care topics, medicine cabinet basics and warning signs that call for professional attention.",
     "date": "2026-05-29",
     "tags": [
       "health",
@@ -1304,7 +1304,7 @@
     "section": "Spirit",
     "subsec": "Ahlak & Virtue",
     "title": "Hâne-i Saadette İhlâs",
-    "desc": "İhlâs Risalesi",
+    "desc": "İhlâs Risalesi'nden mülhem on bir aile düsturu: hâneyi rekabet meydanı değil, birbirinin kemâline ihlâsla hizmet edilen bir muhabbet mektebi kılmak.",
     "date": "2026-09-12",
     "tags": [
       "aile ahlakı",
@@ -1381,8 +1381,8 @@
     "url": "https://yasirbilgin.com/spirit/moral-psychology/spiritual-digestion-divine-presence.html",
     "section": "Spirit",
     "subsec": "Moral Psychology",
-    "title": "Spiritual Digestion",
-    "desc": "An article exploring spiritual digestion: how inner imbalance can prevent the soul from absorbing divine presence, peace, meaning, mercy, and guidance.",
+    "title": "Spiritual Digestion: Receiving Divine Presence",
+    "desc": "Explore how inner imbalance can hinder the reception of spiritual meaning, peace, and divine guidance, and how the inner life can be restored.",
     "date": "2026-05-24",
     "tags": [
       "spiritual growth",
@@ -1395,7 +1395,7 @@
     "section": "Spirit",
     "subsec": "Moral Psychology",
     "title": "The Theology of Vulnerability",
-    "desc": "Said Nursi",
+    "desc": "Said Nursi's phenomenology of vulnerability: an atlas mapping 36 human states of weakness and need to the Divine Names each one can make newly intelligible.",
     "date": "2026-09-12",
     "tags": [
       "Said Nursi",
@@ -1421,7 +1421,7 @@
     "section": "Spirit",
     "subsec": "Moral Psychology",
     "title": "Why Do You Matter?",
-    "desc": "Said Nursi",
+    "desc": "Said Nursi's answer to why a human being matters: not through recognition or achievement, but as a created, addressed, entrusted mirror of the Divine Names.",
     "date": "2026-09-12",
     "tags": [
       "Said Nursi",
@@ -1564,7 +1564,7 @@
     "section": "Spirit",
     "subsec": "Ramadan & Practice",
     "title": "The INFJ Ramadan Guide",
-    "desc": "A Ramadan guide for the INFJ — on fasting from the certainty of insight, the weight of others",
+    "desc": "A Ramadan guide for the INFJ — on fasting from the certainty of insight, the weight of others' feelings, and the quiet belief that understanding someone…",
     "date": "2026-05-23",
     "tags": [
       "INFJ",
@@ -1810,8 +1810,8 @@
     "url": "https://yasirbilgin.com/spirit/spiritual-growth/stages-of-spiritual-journey.html",
     "section": "Spirit",
     "subsec": "Spiritual Growth",
-    "title": "Stages of the Spiritual Journey",
-    "desc": "How mystics across seven traditions have mapped the path from ordinary consciousness to liberation, union, or enlightenment — and where these maps",
+    "title": "Stages of the Spiritual Journey Across Seven Traditions",
+    "desc": "Compare mystical paths in seven traditions, including Christianity, Sufism, Buddhism, Hinduism, Kabbalah, Taoism, and initiatory traditions.",
     "date": "2026-05-23",
     "tags": [
       "maqamat",
@@ -1849,8 +1849,8 @@
     "url": "https://yasirbilgin.com/spirit/sufism/sufi-path-to-spirituality.html",
     "section": "Spirit",
     "subsec": "Sufism",
-    "title": "Maqāmāt — Stages of the Sufi Path",
-    "desc": "How the great Sufi masters — from Khorasan to Andalusia — mapped the inner journey from repentance to annihilation, and where their maps converge and…",
+    "title": "Maqāmāt: Spiritual Stations of the Sufi Path",
+    "desc": "Compare the spiritual stations (maqamat) of the Sufi path across al-Ghazali, al-Qushayri, Ansari, Ibn Arabi, and other classical Sufi masters.",
     "date": "2026-05-23",
     "tags": [
       "maqamat",
@@ -1888,8 +1888,8 @@
     "url": "https://yasirbilgin.com/tech/devops/ansible.html",
     "section": "Tech",
     "subsec": "Devops",
-    "title": "Ansible Cheat Sheet",
-    "desc": "A concise Ansible cheat sheet covering playbooks, roles, inventory, modules, and automation patterns for infrastructure configuration and deployment.",
+    "title": "Ansible Cheat Sheet: Playbooks, Inventory and Roles",
+    "desc": "A practical Ansible reference with command and YAML examples for inventory, playbooks, modules, roles, Vault, Jinja2, and infrastructure automation.",
     "date": "2026-05-23",
     "tags": [
       "Ansible",
@@ -1901,8 +1901,8 @@
     "url": "https://yasirbilgin.com/tech/devops/datacenter.html",
     "section": "Tech",
     "subsec": "Devops",
-    "title": "Datacenter Cage Engineering Guide",
-    "desc": "A datacenter cage is a locked, dedicated enclosure within a larger multi-tenant colocation facility. Colocation (colo) providers sell space, power, and…",
+    "title": "Data Center Cage Engineering: Colocation and Racks",
+    "desc": "A practical guide to colocation cage design, rack layout, power, cooling, cabling, and the infrastructure responsibilities of SRE teams.",
     "date": "2026-05-23",
     "tags": [
       "datacenter",
@@ -1927,9 +1927,9 @@
     "url": "https://yasirbilgin.com/tech/devops/ocient.html",
     "section": "Tech",
     "subsec": "Devops",
-    "title": "Ocient Hyperscale Data Warehouse — Complete Guide",
-    "desc": "A comprehensive guide to Ocient",
-    "date": "2024-01-01",
+    "title": "Ocient Data Warehouse: Architecture and SQL Guide",
+    "desc": "Explore Ocient's hyperscale data warehouse architecture, storage, ingestion, SQL query engine, machine learning, geospatial features, and administration.",
+    "date": "2026-05-23",
     "tags": [
       "Ocient",
       "data warehouse",
@@ -1953,13 +1953,16 @@
     "url": "https://yasirbilgin.com/tech/observability/datadog.html",
     "section": "Tech",
     "subsec": "Observability",
-    "title": "Datadog — Complete Reference Guide",
-    "desc": "A comprehensive guide to Datadog",
+    "title": "How to Use Datadog: Monitoring Best Practices",
+    "desc": "Investigate a slow checkout with Datadog metrics, traces and logs. Learn how to tag services, compare releases and set alerts that point to the next action.",
     "date": "2026-05-23",
     "tags": [
       "Datadog",
       "observability",
-      "monitoring"
+      "monitoring",
+      "APM",
+      "tracing",
+      "SRE"
     ]
   }
 ]

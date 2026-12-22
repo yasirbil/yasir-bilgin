@@ -1,0 +1,1148 @@
+(() => {
+  'use strict';
+  const paths = [
+  {
+    "name": "From knowledge to wisdom",
+    "links": [
+      "/atlas/universal-principles/universal-principles.html",
+      "/atlas/mental-models/reality-wisdom-loop.html",
+      "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html"
+    ]
+  },
+  {
+    "name": "From intention to character",
+    "links": [
+      "/spirit/moral-psychology/worship-ego-nearness.html",
+      "/spirit/ahlak-and-virtue/noble-character.html",
+      "/spirit/moral-psychology/muhasebe.html"
+    ]
+  },
+  {
+    "name": "Reading a civilization",
+    "links": [
+      "/atlas/global-history/historical-pattern-atlas.html",
+      "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+      "/civilization/geopolitics/how-global-power-shifts.html"
+    ]
+  },
+  {
+    "name": "A closer reading of the Qur’an",
+    "links": [
+      "/learning/languages/arabic-balaghah.html",
+      "/faith/islamic-studies/tafseer.html",
+      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"
+    ]
+  },
+  {
+    "name": "The home we inherit",
+    "links": [
+      "/life/family/family-of-origin-guide.html",
+      "/life/family/family-therapy.html",
+      "/spirit/spiritual-growth/heavenly-home.html"
+    ]
+  },
+  {
+    "name": "From curiosity to invention",
+    "links": [
+      "/atlas/mental-models/universal-problem-taxonomy.html",
+      "/atlas/mental-models/from-problem-to-value.html",
+      "/atlas/reference-guides/atlas-of-potential-breakthroughs.html"
+    ]
+  },
+  {
+    "name": "Learning to listen across faiths",
+    "links": [
+      "/faith/comparative-religion/shared-themes-of-religions.html",
+      "/faith/comparative-religion/holiness-across-traditions.html",
+      "/faith/comparative-religion/chaplaincy.html"
+    ]
+  },
+  {
+    "name": "Seeing through Japanese eyes",
+    "links": [
+      "/civilization/world-cultures/japan/japan-cultural-guide.html",
+      "/civilization/world-cultures/japan/japan-japanese-mind.html",
+      "/civilization/world-cultures/japan/japan-philosophy-of-making.html"
+    ]
+  },
+  {
+    "name": "When systems fail",
+    "links": [
+      "/tech/devops/responsibilities.html",
+      "/tech/observability/datadog.html",
+      "/life/wellbeing/devops-psychological-resilience.html"
+    ]
+  },
+  {
+    "name": "Training the heart",
+    "links": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/sufi-path-to-spirituality.html",
+      "/spirit/sufism/insan-kamil.html"
+    ]
+  },
+  {
+    "name": "Nature at different scales",
+    "links": [
+      "/atlas/reference-guides/reading-spring.html",
+      "/atlas/science-and-mathematics/math-as-a-language.html",
+      "/atlas/science-and-mathematics/physics-map-scales-questions.html"
+    ]
+  },
+  {
+    "name": "Beyond our own group",
+    "links": [
+      "/atlas/universal-principles/the-enduring-nature-of-tribalism.html",
+      "/civilization/geopolitics/cultural-and-religious-conflict-zones.html",
+      "/faith/comparative-religion/bridging-the-sects.html"
+    ]
+  },
+  {
+    "name": "How a legal judgment takes shape",
+    "links": [
+      "/faith/islamic-studies/usul-hadith.html",
+      "/faith/islamic-studies/usul-fiqh.html",
+      "/faith/islamic-intellectual-history/mujtahid's-path.html"
+    ]
+  },
+  {
+    "name": "A community takes stock",
+    "links": [
+      "/civilization/social-movements/lifecycle-of-movements.html",
+      "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html",
+      "/hizmet/community/social-issues-and-hizmet.html"
+    ]
+  },
+  {
+    "name": "Choosing a meaning",
+    "links": [
+      "/spirit/spiritual-growth/meaning-patterns.html",
+      "/spirit/spiritual-growth/meaning-we-choose.html",
+      "/spirit/moral-psychology/why-do-you-matter.html"
+    ]
+  },
+  {
+    "name": "Faith on the move",
+    "links": [
+      "/faith/comparative-religion/religions-timeline.html",
+      "/atlas/global-history/islamic-history-civilization.html",
+      "/faith/islamic-studies/islam-in-china.html"
+    ]
+  },
+  {
+    "name": "Attention during Ramadan",
+    "links": [
+      "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
+      "/spirit/ramadan-and-practice/fasting-the-mind.html",
+      "/spirit/moral-psychology/spiritual-digestion-divine-presence.html"
+    ]
+  },
+  {
+    "name": "Language under pressure",
+    "links": [
+      "/learning/languages/world-languages.html",
+      "/atlas/mental-models/global-communication-styles.html",
+      "/atlas/mental-models/language-under-surveillance.html"
+    ]
+  },
+  {
+    "name": "Building with AI",
+    "links": [
+      "/tech/ai-and-mlops/ai-field-guide.html",
+      "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
+      "/tech/devops/ocient.html"
+    ]
+  },
+  {
+    "name": "Examining a difficult decision",
+    "links": [
+      "/atlas/mental-models/why-humans-make-bad-decisions.html",
+      "/spirit/ahlak-and-virtue/moral-distortion-framework.html",
+      "/spirit/spiritual-growth/prophetic-cognitive-balance.html"
+    ]
+  }
+];
+  const pref = 'yb.reading.enabled', bookmark = 'yb.reading.last';
+  // One curated catalog serves the homepage graph and article recommendations.
+  const topicCatalog = [
+    ["Balance","When does a useful practice become too much of a good thing?",["/spirit/ahlak-and-virtue/moral-distortion-framework.html","Character"],["/life/self-knowledge/internal-energy-management.html","Psychology"],["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Spiritual practice"],["/life/wellbeing/devops-psychological-resilience.html","Engineering"]],
+    ["Resilience","What makes recovery possible after a disruption?",["/life/wellbeing/how-body-repairs-itself.html","Biology"],["/life/wellbeing/devops-psychological-resilience.html","Engineering"],["/life/family/family-therapy.html","Family therapy"],["/civilization/social-movements/lifecycle-of-movements.html","Sociology"]],
+    ["Discernment","How do we know when to trust our own judgment?",["/atlas/mental-models/why-humans-make-bad-decisions.html","Decision science"],["/atlas/mental-models/reality-wisdom-loop.html","Philosophy"],["/spirit/moral-psychology/muhasebe.html","Spiritual practice"],["/spirit/ahlak-and-virtue/moral-distortion-framework.html","Ethics"]],
+    ["Listening","What changes when we listen for context as well as words?",["/atlas/mental-models/global-communication-styles.html","Communication"],["/life/family/family-of-origin-guide.html","Family life"],["/faith/comparative-religion/chaplaincy.html","Pastoral care"],["/faith/islamic-studies/tafseer.html","Qur’anic studies"]],
+    ["Feedback","Which signals tell us that something needs to change?",["/tech/observability/datadog.html","Observability"],["/spirit/moral-psychology/inner-observability-dashboard.html","Self-awareness"],["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html","Community"],["/spirit/moral-psychology/muhasebe.html","Self-examination"]],
+    ["Attention","What becomes visible when we stop reacting?",["/spirit/ramadan-and-practice/fasting-the-mind.html","Mental fasting"],["/life/self-knowledge/internal-energy-management.html","Energy limits"],["/tech/observability/datadog.html","Signal and noise"],["/faith/comparative-religion/chaplaincy.html","Presence"]],
+    ["Judgment","When should a first impression be revised?",["/atlas/mental-models/why-humans-make-bad-decisions.html","Cognitive bias"],["/faith/islamic-studies/usul-fiqh.html","Legal reasoning"],["/spirit/moral-psychology/muhasebe.html","Self-review"],["/atlas/mental-models/reality-wisdom-loop.html","Evidence"]],
+    ["Trust","What makes testimony worth relying on?",["/faith/islamic-studies/usul-hadith.html","Transmission"],["/life/family/family-therapy.html","Repairing relationships"],["/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html","Checking sources"],["/civilization/geopolitics/international-governance.html","Institutions"]],
+    ["Belonging","How can a group welcome difference?",["/atlas/universal-principles/the-enduring-nature-of-tribalism.html","Tribal loyalties"],["/civilization/social-movements/refugee-integration-guide.html","Integration"],["/hizmet/community/turkish-identity-guide.html","Identity"],["/life/family/family-of-origin-guide.html","Family roles"]],
+    ["Recovery","What should be restored after a crisis?",["/life/wellbeing/how-body-repairs-itself.html","Tissue repair"],["/life/wellbeing/devops-psychological-resilience.html","On-call stress"],["/civilization/social-movements/lifecycle-of-movements.html","Renewal"],["/life/family/family-therapy.html","Family patterns"]],
+    ["Power","Who gets to decide which voices count?",["/faith/comparative-religion/truth-and-power.html","Truth claims"],["/atlas/mental-models/language-under-surveillance.html","Speech"],["/civilization/geopolitics/how-global-power-shifts.html","Global shifts"],["/life/family/family-of-origin-guide.html","Inherited roles"]],
+    ["Meaning","How does experience become a story we live by?",["/atlas/mental-models/architecture-of-experience.html","Perception"],["/spirit/spiritual-growth/meaning-we-choose.html","Choice"],["/faith/comparative-religion/chaplaincy.html","Suffering"],["/learning/languages/arabic-balaghah.html","Rhetoric"]],
+    ["Patterns","Which repetitions reveal a deeper structure?",["/atlas/global-history/historical-pattern-atlas.html","Historical cycles"],["/atlas/science-and-mathematics/doganin-sudokusu.html","Nature"],["/arts/music/bendir-usuller.html","Rhythm"],["/life/family/family-therapy.html","Recurring conflict"]],
+    ["Limits","When is a constraint productive?",["/atlas/science-and-mathematics/thermodynamics.html","Energy costs"],["/life/self-knowledge/internal-energy-management.html","Capacity"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Craft"],["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Fasting"]],
+    ["Change","What must stay stable for change to last?",["/spirit/spiritual-growth/foci-of-transformation.html","Inner growth"],["/civilization/social-movements/lifecycle-of-movements.html","Movements"],["/tech/devops/ansible.html","Configuration"],["/life/family/family-workshops-trainer-guide.html","Family practice"]],
+    ["Language","What can a language express that another cannot?",["/learning/languages/world-languages.html","Translation"],["/atlas/science-and-mathematics/math-as-a-language.html","Mathematics"],["/learning/languages/arabic-balaghah.html","Eloquence"],["/civilization/world-cultures/japan/japan-japanese-mind.html","Culture"]],
+    ["Beauty","How does form shape what we feel?",["/arts/aesthetics/home-design-philosophies.html","Homes"],["/arts/islamic-arts/calligraphy-generator.html","Letterforms"],["/civilization/civilizations/atlas-of-melody-muslim-world.html","Melody"],["/faith/comparative-religion/holiness-across-traditions.html","Sacred space"]],
+    ["Rhythm","How do repeated intervals organize a life?",["/arts/music/bendir-usuller.html","Percussion"],["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Ramadan"],["/arts/music/suno-structure-extractor.html","Song structure"],["/life/self-knowledge/internal-energy-management.html","Work and rest"]],
+    ["Craft","What is learned through patient repetition?",["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Making"],["/arts/food/mechanics-of-cooking.html","Cooking"],["/arts/islamic-arts/calligraphy-generator.html","Calligraphy"],["/spirit/ahlak-and-virtue/noble-character.html","Character"]],
+    ["Silence","When does saying less communicate more?",["/atlas/mental-models/global-communication-styles.html","Social cues"],["/faith/comparative-religion/chaplaincy.html","Accompaniment"],["/spirit/ramadan-and-practice/fasting-the-mind.html","Attention"],["/civilization/world-cultures/japan/japan-japanese-mind.html","Restraint"]],
+    ["Memory","How do communities choose what survives?",["/faith/islamic-studies/usul-hadith.html","Narration"],["/atlas/global-history/global-history.html","Chronology"],["/hizmet/community/turkish-identity-guide.html","Heritage"],["/life/family/family-of-origin-guide.html","Family stories"]],
+    ["Evidence","How do we test what we think we know?",["/tech/observability/datadog.html","Tracing"],["/faith/islamic-studies/usul-hadith.html","Reliability"],["/atlas/mental-models/reality-wisdom-loop.html","Observation"],["/atlas/science-and-mathematics/physics-map-scales-questions.html","Measurement"]],
+    ["Scale","What changes when we zoom out?",["/atlas/science-and-mathematics/physics-map-scales-questions.html","Physics"],["/tech/devops/datacenter.html","Infrastructure"],["/civilization/geopolitics/how-global-power-shifts.html","Nations"],["/faith/comparative-religion/anthropocentrism.html","Human perspective"]],
+    ["Order","How do simple rules produce complex outcomes?",["/atlas/science-and-mathematics/doganin-sudokusu.html","Natural patterns"],["/atlas/science-and-mathematics/math-as-a-language.html","Symbols"],["/tech/devops/ansible.html","Automation"],["/civilization/civilizations/typologies-of-societies.html","Social structure"]],
+    ["Uncertainty","How do we act before we know enough?",["/atlas/mental-models/why-humans-make-bad-decisions.html","Decisions"],["/faith/islamic-intellectual-history/mujtahid's-path.html","Interpretation"],["/life/wellbeing/devops-psychological-resilience.html","Incidents"],["/spirit/moral-psychology/theology-of-vulnerability.html","Vulnerability"]],
+    ["Purpose","How do we decide what deserves our effort?",["/spirit/moral-psychology/why-do-you-matter.html","Worth"],["/atlas/mental-models/from-problem-to-value.html","Value"],["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html","Service"],["/spirit/moral-psychology/worship-ego-nearness.html","Intention"]],
+    ["Responsibility","Where does personal duty meet collective duty?",["/tech/devops/responsibilities.html","Operations"],["/spirit/ahlak-and-virtue/noble-character.html","Conduct"],["/civilization/geopolitics/international-governance.html","Governance"],["/hizmet/community/social-issues-and-hizmet.html","Community"]],
+    ["Learning","How does information turn into skill?",["/faith/islamic-studies/madrasa-books.html","Curriculum"],["/learning/languages/japanese-guide.html","Language"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Apprenticeship"],["/hizmet/hizmet-vision-and-resources/gulen-study-circle.html","Study circles"]],
+    ["Wisdom","How does reflection change a decision?",["/atlas/mental-models/reality-wisdom-loop.html","Action"],["/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html","Outer and inner"],["/atlas/big-questions/philosophy-big-questions.html","Philosophy"],["/spirit/spiritual-growth/prophetic-cognitive-balance.html","Balance"]],
+    ["Perspective","How much of reality depends on the observer?",["/atlas/science-and-mathematics/consciousness-first-physics.html","Consciousness"],["/faith/comparative-religion/anthropocentrism.html","Human bias"],["/atlas/mental-models/global-communication-styles.html","Culture"],["/spirit/ahlak-and-virtue/moral-distortion-framework.html","Distortion"]],
+    ["Conflict","What keeps disagreement from becoming division?",["/faith/comparative-religion/bridging-the-sects.html","Dialogue"],["/civilization/geopolitics/cultural-and-religious-conflict-zones.html","Fault lines"],["/life/family/family-therapy.html","Family systems"],["/atlas/universal-principles/the-enduring-nature-of-tribalism.html","Group loyalty"]],
+    ["Hospitality","What makes a stranger feel at home?",["/civilization/social-movements/refugee-integration-guide.html","Arrival"],["/civilization/world-cultures/japan/japan-cultural-guide.html","Customs"],["/spirit/spiritual-growth/heavenly-home.html","Home life"],["/arts/aesthetics/home-design-philosophies.html","Living spaces"]],
+    ["Identity","Which parts of ourselves do we inherit?",["/hizmet/community/turkish-identity-guide.html","Turkish identity"],["/life/family/family-of-origin-guide.html","Family scripts"],["/faith/islamic-studies/islam-in-china.html","Religious minorities"],["/civilization/world-cultures/japan/japan-japanese-mind.html","Cultural habits"]],
+    ["Tradition","How can a practice travel without losing its meaning?",["/faith/islamic-studies/islam-in-china.html","China"],["/civilization/civilizations/atlas-of-melody-muslim-world.html","Musical lineages"],["/faith/quran-and-hadith/sunnet-okumalar.html","Prophetic example"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Craft lineages"]],
+    ["Interpretation","How does context change what a text means?",["/faith/islamic-studies/tafseer.html","Commentary"],["/learning/languages/arabic-balaghah.html","Figurative speech"],["/atlas/mental-models/language-under-surveillance.html","Political pressure"],["/faith/islamic-studies/usul-fiqh.html","Method"]],
+    ["Inquiry","Which question should come first?",["/atlas/big-questions/philosophy-big-questions.html","Philosophy"],["/atlas/mental-models/universal-problem-taxonomy.html","Problem types"],["/faith/quran-and-hadith/kuran-ilimleri-atlasi.html","Qur’anic studies"],["/tech/ai-and-mlops/ai-field-guide.html","Artificial intelligence"]],
+    ["Discovery","Where do new ideas come from?",["/atlas/reference-guides/atlas-of-potential-breakthroughs.html","Invention"],["/civilization/world-cultures/jewish-intellectual-artistic-achievement.html","Creative communities"],["/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html","Retrieval"],["/atlas/mental-models/reality-wisdom-loop.html","Reflection"]],
+    ["Repair","How can we address causes rather than symptoms?",["/life/wellbeing/how-body-repairs-itself.html","Healing"],["/life/family/family-therapy.html","Relationships"],["/tech/observability/datadog.html","Diagnostics"],["/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html","Community assessment"]],
+    ["Systems","Where does a local change affect the whole?",["/life/family/family-therapy.html","Families"],["/tech/devops/datacenter.html","Data centers"],["/civilization/civilizations/typologies-of-societies.html","Societies"],["/atlas/science-and-mathematics/thermodynamics.html","Energy flows"]],
+    ["Adaptation","How do we adjust without losing direction?",["/civilization/social-movements/refugee-integration-guide.html","Migration"],["/life/wellbeing/devops-psychological-resilience.html","Resilience"],["/spirit/spiritual-growth/foci-of-transformation.html","Transformation"],["/civilization/social-movements/lifecycle-of-movements.html","Institutions"]],
+    ["Freedom","What can a person choose under pressure?",["/atlas/mental-models/language-under-surveillance.html","Expression"],["/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html","Civic action"],["/spirit/spiritual-growth/meaning-we-choose.html","Meaning"],["/life/wellbeing/to-tame-or-to-tend.html","Self-control"]],
+    ["Care","How can help preserve another person’s agency?",["/faith/comparative-religion/chaplaincy.html","Chaplaincy"],["/life/family/family-workshops-trainer-guide.html","Parenting"],["/civilization/social-movements/refugee-integration-guide.html","Support"],["/spirit/moral-psychology/theology-of-vulnerability.html","Vulnerability"]],
+    ["Character","How does a repeated choice become a virtue?",["/spirit/ahlak-and-virtue/noble-character.html","Conduct"],["/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html","Sincerity"],["/hizmet/hizmet-vision-and-resources/personal-development-wheel.html","Development"],["/civilization/world-cultures/japan/japan-philosophy-of-making.html","Standards"]],
+    ["Discipline","How can routine make space for growth?",["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Fasting"],["/arts/music/bendir-usuller.html","Musical practice"],["/tech/devops/ansible.html","Repeatability"],["/hizmet/hizmet-vision-and-resources/personal-development-wheel.html","Self-assessment"]],
+    ["Presence","What brings our attention back to this moment?",["/spirit/moral-psychology/spiritual-digestion-divine-presence.html","Awareness"],["/faith/comparative-religion/chaplaincy.html","Listening"],["/civilization/world-cultures/japan/japan-spiritual-japan.html","Sacred places"],["/atlas/mental-models/architecture-of-experience.html","Experience"]],
+    ["Humility","What helps us recognize our blind spots?",["/spirit/moral-psychology/veils-that-block-divine-guidance.html","Veils"],["/atlas/mental-models/why-humans-make-bad-decisions.html","Bias"],["/faith/comparative-religion/anthropocentrism.html","Perspective"],["/spirit/moral-psychology/inner-observability-dashboard.html","Inner signals"]],
+    ["Guidance","When does advice help someone grow?",["/spirit/spiritual-therapy/spiritual-guidance.html","Mentorship"],["/faith/comparative-religion/chaplaincy.html","Pastoral care"],["/hizmet/hizmet-vision-and-resources/gulen-study-circle.html","Shared study"],["/life/family/family-workshops-trainer-guide.html","Facilitation"]],
+    ["Connection","What bridges distance between people?",["/atlas/mental-models/global-communication-styles.html","Conversation"],["/faith/comparative-religion/shared-themes-of-religions.html","Shared themes"],["/civilization/social-movements/refugee-integration-guide.html","Integration"],["/spirit/spiritual-growth/heavenly-home.html","Family life"]],
+    ["Renewal","How does a fresh start become a lasting change?",["/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html","Ritual"],["/civilization/social-movements/lifecycle-of-movements.html","Organizations"],["/life/wellbeing/how-body-repairs-itself.html","Regeneration"],["/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html","Community review"]],
+    ["Time","How does the timescale change our explanation?",["/atlas/global-history/global-history.html","History"],["/atlas/science-and-mathematics/thermodynamics.html","Irreversibility"],["/arts/music/bendir-usuller.html","Tempo"],["/spirit/spiritual-growth/stages-of-spiritual-journey.html","Spiritual stages"]]
+  ];
+  const readingThemes = [
+    ["Sufi thought and practice","/faith/islamic-intellectual-history/ibn-arabi.html","/faith/islamic-studies/science-of-the-heart.html","/spirit/sufism/sufi-path-to-spirituality.html","/spirit/sufism/insan-kamil.html","/spirit/spiritual-growth/from-survival-to-baqa.html","/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html"],
+    ["Comparative spiritual journeys","/spirit/spiritual-growth/stages-of-spiritual-journey.html","/spirit/sufism/sufi-path-to-spirituality.html","/faith/comparative-religion/ascension-narratives-abrahamic.html","/spirit/spiritual-growth/harmony-with-reality.html","/spirit/ahlak-and-virtue/signs-of-spiritual-health.html","/faith/comparative-religion/shared-themes-of-religions.html"],
+    ["Studying religious traditions","/faith/comparative-religion/religions-timeline.html","/atlas/global-history/islamic-history-civilization.html","/atlas/global-history/european-history-civilization.html","/civilization/world-cultures/japan/japan-spiritual-japan.html","/atlas/reference-guides/polity-atlas.html"],
+    ["History and social structures","/atlas/global-history/european-history-civilization.html","/atlas/global-history/modern-turkish-history-global-context.html","/atlas/global-history/historical-pattern-atlas.html","/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html","/atlas/global-history/islamic-history-civilization.html"],
+    ["Languages and cultural encounters","/civilization/world-cultures/japan/japan-factsheet.html","/civilization/world-cultures/japan/japan-cultural-guide.html","/civilization/world-cultures/japan/japan-itinerary.html","/learning/languages/japanese-guide.html","/learning/languages/survival-japanese.html"],
+    ["Japanese ideas in practice","/civilization/world-cultures/japan/japan-japanese-mind.html","/civilization/world-cultures/japan/japan-philosophy-of-making.html","/civilization/world-cultures/japan/japan-cultural-guide.html","/arts/craft/the-five-arts.html"],
+    ["Reliable data infrastructure","/tech/devops/ocient.html","/tech/devops/datacenter.html","/tech/observability/datadog.html","/tech/devops/ansible.html","/tech/devops/devops-reference.html"],
+    ["Reasoning about reality","/atlas/big-questions/metaphysics-structured-guide.html","/atlas/big-questions/nursi-big-questions.html","/faith/islamic-studies/the-grammar-of-belief-kalam.html","/atlas/big-questions/philosophy-big-questions.html","/spirit/spiritual-growth/sovereignty-of-absent.html"],
+    ["Methods of inquiry","/atlas/big-questions/map-of-the-disciplines.html","/atlas/reference-guides/reference-works-field-guide.html","/atlas/reference-guides/essential-books.html","/atlas/reference-guides/500-facts.html","/atlas/universal-principles/universal-principles.html"],
+    ["Classical Islamic study","/learning/languages/arabic-balaghah.html","/faith/islamic-studies/essential-books--islam.html","/faith/islamic-studies/madrasa-books.html","/faith/quran-and-hadith/resources.html","/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"],
+    ["Cultural and political boundaries","/civilization/geopolitics/frontier-nations.html","/civilization/world-cultures/guide-to-the-turkic-world.html","/civilization/world-cultures/influential-cultures.html","/atlas/universal-principles/the-enduring-nature-of-tribalism.html","/civilization/social-movements/refugee-integration-guide.html"],
+    ["Power and accountability","/civilization/geopolitics/erdogan-guc-konsolidasyonu.html","/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html","/faith/comparative-religion/truth-and-power.html","/civilization/geopolitics/international-governance.html"],
+    ["Community reflection and renewal","/hizmet/hizmet-vision-and-resources/nerede-duruyoruz-100-soruda-hizmet.html","/hizmet/hizmet-vision-and-resources/research-library.html","/hizmet/hizmet-vision-and-resources/resources-and-toolbox.html","/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html","/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html"],
+    ["Spiritual preparation and renewal","/spirit/spiritual-growth/preparing-the-vessel.html","/spirit/moral-psychology/spiritual-digestion-divine-presence.html","/faith/quran-and-hadith/which-surah-for-which-condition.html","/spirit/spiritual-growth/foci-of-transformation.html","/spirit/ahlak-and-virtue/signs-of-spiritual-health.html"],
+    ["Meaning and vulnerability","/spirit/spiritual-growth/meaning-patterns.html","/spirit/spiritual-growth/meaning-we-choose.html","/spirit/moral-psychology/theology-of-vulnerability.html","/faith/comparative-religion/chaplaincy.html"],
+    ["Observation and natural processes","/atlas/reference-guides/reading-spring.html","/atlas/science-and-mathematics/doganin-sudokusu.html","/life/wellbeing/how-body-repairs-itself.html","/life/wellbeing/minor-health-botherings.html"],
+    ["Family relationships and clinical practice","/life/family/family-therapy.html","/life/family/family-of-origin-guide.html","/life/family/family-workshops-trainer-guide.html","/faith/comparative-religion/chaplaincy.html"],
+    ["Arabic language, art and interpretation","/arts/islamic-arts/calligraphy-generator.html","/learning/languages/arabic-balaghah.html","/faith/islamic-studies/tafseer.html","/arts/craft/the-five-arts.html"]
+  ];
+  const keywordGroups = [
+    ['wisdom','hikmet','knowledge','marifet','dikw'],
+    ['character','virtue','ahlak','ahlâk','muhasebe','ego'],
+    ['worship','prayer','ibadet','namaz','dua'],
+    ['quran','kuran','tefsir','tafsir','surah'],
+    ['civilization','medeniyet','history','tarih'],
+    ['sufism','tasavvuf','spiritual','maneviyat'],
+    ['kubernetes','devops','sre','observability']
+  ];
+  const groupNames=['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'];
+  const themeMembership = new Map();
+  function addMembership(path,group){
+    if(!themeMembership.has(path))themeMembership.set(path,[]);
+    themeMembership.get(path).push(group);
+  }
+  for(const [name,question,...links] of topicCatalog)
+    for(const [path,lens] of links)addMembership(path,{name,lens,concept:true});
+  for(const [name,...links] of readingThemes)
+    for(const path of links)addMembership(path,{name,concept:false});
+  const fold=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  function connections(current,pages,skip){
+    const sourceTopics=themeMembership.get(current.path)||[];
+    const tags=new Set((current.tags||[]).map(fold));
+    function features(p) {
+      const tokens=new Set([p.title,...(p.tags||[])].join(' ').toLowerCase().replace(/[’']/g,'').split(/[^\p{L}]+/u));
+      return keywordGroups.map(group=>group.some(t=>tokens.has(t)));
+    }
+    const source=features(current);
+    const candidates=pages.filter(p=>p.path!==current.path && p.path!==skip).map(p=>{
+      const shared=(themeMembership.get(p.path)||[]).filter(t=>sourceTopics.some(s=>s.name===t.name));
+      const curated=shared.filter(t=>t.concept);
+      const themed=shared.filter(t=>!t.concept);
+      const groups=features(p).flatMap((active,k)=>active && source[k]?[groupNames[k]]:[]);
+      const exact=(p.tags||[]).filter(t=>tags.has(fold(t)));
+      const same=p.section===current.section;
+      const sameCollection=same && p.subsec && p.subsec===current.subsec;
+      const score=curated.length*13+themed.length*12+exact.length*7+groups.length*3+(sameCollection?3:0);
+      const bridge=curated[0], reading=themed[0];
+      const reason=bridge?'Concept · '+bridge.name+' · '+bridge.lens:reading?'Reading theme · '+reading.name:exact.length?'Shared tag · '+exact[0]:groups.length?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
+      return {p,score,reason,concept:bridge?.name,curated:shared.length>0,direct:!!(themed.length||exact.length||sameCollection),same};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.path.localeCompare(b.p.path));
+    // Preserve a close subject match, then offer a genuinely supported cross-disciplinary bridge.
+    const chosen=[];
+    const add=hit=>{if(hit && !chosen.includes(hit))chosen.push(hit)};
+    add(candidates.find(x=>x.same && x.direct)||candidates.find(x=>x.same && x.curated)||candidates[0]);
+    add(candidates.find(x=>!x.same && x.curated && !chosen.includes(x)));
+    add(candidates.find(x=>x.same && x.direct && !chosen.includes(x)));
+    for(const hit of candidates){if(chosen.length>=3)break;add(hit)}
+    return chosen;
+  }
+  function related(current,pages,skip){
+    return connections(current,pages,skip).map(x=>x.p);
+  }
+  function link(p, label) {
+    const a=document.createElement('a');
+    a.href=p.path;
+    a.textContent=label + p.title.replace(/&amp;/g,'&');
+    return a;
+  }
+  function conceptGraph(pages) {
+    const host=document.getElementById('concepts');
+    if(!host)return;
+    const list=host.querySelector('.concept-list');
+    const topics=topicCatalog.slice(5);
+    const el=(tag,text,cls)=>{
+      const n=document.createElement(tag);
+      if(text)n.textContent=text;
+      if(cls)n.className=cls;
+      return n;
+    };
+    const byPath=new Map(pages.map(p=>[p.path,p]));
+    const items=[...list.children].map(b=>{
+      const panel=document.getElementById(b.getAttribute('aria-controls'));
+      return {name:b.textContent,panel,paths:[...panel.querySelectorAll('a')].map(a=>a.pathname)};
+    });
+    for(const [name,question,...links] of topics){
+      if(!links.every(([path])=>byPath.has(path)))continue;
+      items.push({name,question,links,paths:links.map(([path])=>path)});
+    }
+    const id=item=>'concept-'+item.name.toLowerCase();
+    for(const item of items){
+      if(!item.panel)continue;
+      for(const b of item.panel.querySelectorAll('[data-start]')){
+        b.dataset.mapAction='article_branch';b.dataset.mapPath=b.dataset.start;b.dataset.mapConcept=item.name;
+        b.setAttribute('aria-label',b.textContent.trim()+' from '+(byPath.get(b.dataset.start)?.title||'article'));
+      }
+    }
+    const select=el('select');
+    select.setAttribute('aria-label','All concepts');
+    for(const item of [...items].sort((a,b)=>a.name.localeCompare(b.name)))
+      select.add(new Option(item.name,id(item)));
+    const picker=el('div',null,'kg-picker');
+    const prev=el('button','←'),next=el('button','→');
+    prev.setAttribute('aria-label','Previous concept');
+    next.setAttribute('aria-label','Next concept');
+    picker.append(prev,select,next);
+    const visual=el('div',null,'kg-network');
+    const related=el('div',null,'kg-related');
+    const heading=el('h3','Knowledge Graph');
+    heading.tabIndex=-1;
+    const intro=el('p',items.length+' concepts · '+items.length*4+' article links. Select a branch to explore an article or follow a shared idea.');
+    host.prepend(heading,intro,picker,visual,related);
+    list.remove();
+    let active;
+    function show(item){
+      active=item;
+      select.value=id(item);
+      for(const other of items)if(other.panel)other.panel.hidden=other!==item;
+      if(!item.panel){
+        const panel=el('div',null,'concept-panel');
+        panel.id=id(item);
+        const lenses=el('div',null,'lenses');
+        for(const [path,angle] of item.links){
+          const page=byPath.get(path),box=el('div',null,'lens');
+          const anchor=link(page,'');
+          anchor.dataset.concept=item.name;
+          const start=el('button','Map connections ↓');
+          start.dataset.start=path;
+          start.dataset.mapAction='article_branch';start.dataset.mapPath=path;start.dataset.mapConcept=item.name;
+          start.setAttribute('aria-label',start.textContent+' from '+page.title);
+          box.append(el('small',page.section),el('p',angle),anchor,start);
+          lenses.append(box);
+        }
+        panel.append(el('h3',item.question),lenses);
+        host.append(panel);
+        item.panel=panel;
+      }
+      visual.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 21 Q50 21 50 50 T82 79 M82 21 Q50 21 50 50 T18 79" fill="none" stroke="#ba9654" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+      const hub=el('strong',item.name);
+      visual.append(hub);
+      related.replaceChildren();
+      const added=new Set();
+      item.paths.forEach((path,i)=>{
+        const card=item.panel.querySelectorAll('.lens')[i];
+        const title=card.querySelector('a').textContent.replace(/ ↗$/,'');
+        const branch=el('button',null,'kg-node');
+        branch.append(el('small',card.querySelector('small').textContent),document.createTextNode(' '),el('span',title));
+        branch.dataset.start=path;
+        branch.dataset.mapAction='article_branch';branch.dataset.mapPath=path;branch.dataset.mapConcept=item.name;
+        branch.title='Map connections from '+title;
+        visual.append(branch);
+        for(const other of items){
+          if(other===item||added.has(other)||!other.paths.includes(path))continue;
+          added.add(other);
+          const bridge=el('button',other.name+' ↗');
+          bridge.title='Shared article: '+title;
+          bridge.dataset.mapAction='concept_bridge';bridge.dataset.mapConcept=other.name;
+          bridge.onclick=()=>{go(other);heading.focus()};
+          related.append(bridge);
+        }
+      });
+      related.prepend(el('small','Connected concepts'));
+    }
+    function go(item){
+      show(item);
+      if(location.hash!=='#'+id(item))history.pushState(history.state,'','#'+id(item));
+    }
+    function restore(){
+      const item=items.find(v=>'#'+id(v)===location.hash);
+      show(item||items[0]);
+      if(item)host.scrollIntoView({block:'start'});
+    }
+    select.onchange=()=>{
+      const item=items.find(v=>id(v)===select.value);
+      if(!item)return;
+      go(item);
+      document.dispatchEvent(new CustomEvent('yb-map-select',{detail:item.name}));
+    };
+    for(const [btn,step] of [[prev,-1],[next,1]])btn.onclick=()=>{
+      select.selectedIndex=(select.selectedIndex+step+items.length)%items.length;
+      select.onchange();
+    };
+    host.addEventListener('click',e=>{
+      const start=e.target.closest('[data-start]');
+      if(!start)return;
+      const section=document.getElementById('km-section'),article=document.getElementById('km-article');
+      section.value='';
+      section.dispatchEvent(new Event('change'));
+      article.value=start.dataset.start;
+      article.dispatchEvent(new Event('change'));
+      const graph=document.getElementById('km-graph');
+      graph.scrollIntoView({block:'center'});
+      graph.querySelector('a')?.focus({preventScroll:true});
+    });
+    restore();
+    window.addEventListener('hashchange',restore);
+  }
+  function installMap(pages){
+    const byId=id=>document.getElementById(id);
+    const map=byId('knowledge-map');
+    if(!map || !pages.length)return;
+    const category=byId('km-section'),article=byId('km-article'),back=byId('km-back'),graph=byId('km-graph');
+    const trail=[];
+    const title=p=>p.title.replace(/&amp;/g,'&');
+    const group=p=>p.section || 'Other';
+    for(const section of [...new Set(pages.map(group))].sort())category.add(new Option(section,section));
+    let current;
+    function draw(p,remember=true,filter=category.value){
+      if(current && p!==current && remember)trail.push({p:current,filter:currentFilter});
+      if(filter && group(p)!==filter)filter=group(p);
+      currentFilter=category.value=filter;
+      current=p;
+      back.disabled=!trail.length;
+      article.replaceChildren();
+      for(const item of pages.filter(a=>!filter || group(a)===filter).sort((a,b)=>title(a).localeCompare(title(b)))){
+        article.add(new Option(title(item),item.path));
+      }
+      article.value=p.path;
+      const root=document.createElement('div'),branches=document.createElement('div');
+      root.className='km-root';branches.className='km-branches';
+      const section=document.createElement('small');
+      section.textContent=group(p)+' · Open article ↗';
+      const rootLink=link(p,'');
+      rootLink.dataset.mapAction='open_article';rootLink.dataset.mapPath=p.path;
+      root.append(section,rootLink);
+      let hits=connections(p,pages);
+      if(!hits.length) hits=pages.filter(a=>a!==p && group(a)===group(p)).slice(0,3).map(a=>({p:a,reason:'Same section · '+group(a)}));
+      for(const hit of hits){
+        const leaf=document.createElement('div'),button=document.createElement('button'),reason=document.createElement('small');
+        leaf.className='km-leaf';
+        reason.textContent=hit.reason;
+        button.type='button';
+        button.dataset.mapAction='follow_connection';button.dataset.mapPath=hit.p.path;
+        if(hit.concept)button.dataset.mapConcept=hit.concept;
+        button.append(reason,title(hit.p)+' →');
+        button.onclick=()=>{draw(hit.p);rootFocus()};
+        leaf.append(button);branches.append(leaf);
+      }
+      graph.replaceChildren(root,branches);
+    }
+    function rootFocus(){graph.querySelector('a').focus({preventScroll:true})}
+    let currentFilter='';
+    category.onchange=()=>draw(pages.find(p=>!category.value || group(p)===category.value));
+    article.onchange=()=>draw(pages.find(p=>p.path===article.value));
+    back.onclick=()=>{const last=trail.pop();if(last)draw(last.p,false,last.filter)};
+    draw(pages.find(p=>p.path===paths[1].links[0])||pages[0]);
+    map.hidden=false;
+    conceptGraph(pages);
+    if(location.hash==='#knowledge-map')map.scrollIntoView({block:'start'});
+  }
+  function installShelf(pages,current,home) {
+    const tr=document.documentElement.lang.startsWith('tr');
+    const t=(en,tu)=>tr?tu:en;
+    const key='yb.library.v1', prefKey='yb.display.v1';
+    const root=document.documentElement;
+    const host=document.createElement('div');
+    host.id='yb-shelf';
+    const ui=host.attachShadow({mode:'open'});
+    ui.innerHTML=`
+      <style>
+        :host{all:initial;position:fixed;right:clamp(12px,2vw,28px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483644;font:15px/1.45 system-ui;color:#183d35}
+        *{box-sizing:border-box}
+        button,input{font:inherit;color:inherit}
+        button{cursor:pointer;min-height:42px;padding:8px 12px;border:1px solid #a5bcb0;background:transparent;border-radius:10px}
+        button:hover{border-color:currentColor}
+        button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c48d37;outline-offset:2px}
+        #launch,button[aria-pressed=true]{background:#17483d;color:white;border-color:#386257}
+        #quickFocus{border-radius:24px;margin-right:4px;min-height:44px;background:#17483d;color:white}
+        #quickFocus svg,#launch svg{display:none}
+        @media(max-width:600px){
+          :host{white-space:nowrap}
+          dialog{white-space:normal}
+          button#quickFocus,button#launch{width:44px;height:44px;padding:10px;border-radius:50%;vertical-align:middle;box-shadow:0 2px 8px #0002}
+          #quickFocus span,#launch span{display:none}
+          #quickFocus svg,#launch svg{display:block;width:22px;height:22px}
+        }
+        #launch{box-shadow:0 3px 16px #0002;border-radius:24px;font-weight:600;padding:10px 17px}
+        dialog{position:fixed;inset:auto clamp(10px,2vw,28px) calc(12px + env(safe-area-inset-bottom)) auto;margin:0;width:min(390px,calc(100vw - 20px));max-width:none;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #a5bcb0;border-radius:18px;background:#fffdf7;color:#173e35;padding:18px;box-shadow:0 10px 40px #0003}
+        dialog::backdrop{background:#091c1938}
+        dialog[data-color=night]{background:#15241f;color:#f4ecda;color-scheme:dark}
+        dialog[data-color=sepia]{background:#f8ebce;color:#483421}
+        h2{font:600 23px Georgia,serif;margin:0}
+        h3{font-size:16px;margin:16px 0 6px}
+        .row,li{display:flex;align-items:center;gap:7px;justify-content:space-between}
+        .group{display:flex;gap:6px;flex-wrap:wrap}
+        .group button{flex:1;padding-inline:6px}
+        #save,#focus,input{width:100%;margin-top:10px}
+        input{background:transparent;padding:9px;border:1px solid #a5bcb0;border-radius:8px}
+        small{display:block;margin:7px 0;font-size:13px}
+        ul{list-style:none;margin:0;padding:0}
+        li{border-top:1px solid #81988966;padding:8px 0;font-size:14px}
+        li a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+        li button{min-width:40px}
+        #status:empty{display:none}
+        #annotate{display:block;margin:0 0 8px auto;background:#ffe094;color:#302711;box-shadow:0 2px 12px #0002;font-weight:600}
+        #annotate[hidden],[hidden]{display:none!important}
+        #notebook{width:100%;margin-top:10px}
+        #editor textarea{display:block;width:100%;min-height:100px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid #94aa9d;border-radius:8px;padding:10px;margin:.6rem 0}
+        .excerpt{padding:.6rem .8rem;border-left:3px solid #c59432;margin:.55rem 0;background:#c5943214;overflow-wrap:anywhere;white-space:pre-wrap;max-height:10rem;overflow:auto}
+        #entries section{border-top:1px solid #879e9544;padding:12px 0}
+        #entries a{color:inherit;font-weight:600}
+        #entries p{white-space:pre-wrap;overflow-wrap:anywhere}
+        #entries button{font-size:13px}
+        #commitNote{background:#17483d;color:white}
+        #noteInfo{font-size:14px}
+        @media print{:host{display:none!important}}
+      </style>
+      <button id="quickFocus" type="button"></button>
+      <button id="launch" aria-haspopup="dialog"></button>
+      <dialog aria-labelledby="title">
+        <div class="row"><h2 id="title">${t('My Library','Kütüphanem')}</h2><button id="close" aria-label="${t('Close','Kapat')}">✕</button></div>
+        <div id="options">
+          <button id="save"></button>
+          <h3>${t('Text size','Yazı boyutu')}</h3>
+          <div class="group" id="sizes"></div>
+          <h3>${t('Page theme','Sayfa teması')}</h3>
+          <div class="group" id="themes"></div>
+          <button id="focus"></button>
+        </div>
+        <button id="notebook"></button>
+        <h3 id="total"></h3>
+        <small>${t('Saved only in this browser.','Yalnızca bu tarayıcıya kaydedilir.')}</small>
+        <input type="search" aria-label="${t('Search favorites','Favorilerde ara')}" placeholder="${t('Search favorites…','Favorilerde ara…')}">
+        <p id="status" role="status"></p>
+        <ul></ul>
+      </dialog>
+      <button id="annotate" hidden>${t('Highlight + note','İşaretle ve not al')}</button>
+      <dialog id="notes" aria-labelledby="notesHeading">
+        <div class="row"><h2 id="notesHeading">${t('My notes','Notlarım')}</h2><button id="done" aria-label="${t('Close notes','Notları kapat')}">✕</button></div>
+        <small>${t('Stored only in this browser. Select article text to save a passage.','Yalnızca bu tarayıcıya kaydedilir. Alıntı için yazıdan metin seçin.')}</small>
+        <div id="editor" hidden>
+          <div class="excerpt" dir="auto"></div>
+          <label>${t('Personal note','Kişisel not')}<textarea maxlength="5000" dir="auto"></textarea></label>
+          <div class="group"><button id="commitNote">${t('Save','Kaydet')}</button><button id="cancelNote">${t('Cancel','Vazgeç')}</button></div>
+        </div>
+        <p id="noteInfo" role="status"></p>
+        <div id="noteList">
+          <button id="newNote">${t('Add an article note','Yazıya not ekle')}</button>
+          <input id="noteQuery" type="search" placeholder="${t('Search notes and passages…','Not ve alıntılarda ara…')}" aria-label="${t('Search notes','Notlarda ara')}">
+          <div id="entries"></div>
+        </div>
+      </dialog>`;
+    document.body.append(host);
+    const $=s=>ui.querySelector(s);
+    const modal=$('dialog'), launch=$('#launch'), search=$('input');
+    $('#options').hidden=!!home;
+    const style=document.createElement('style');
+    style.textContent=`
+      @media screen {
+        ::highlight(yb-passage){background-color:#ffdf85;color:#2c2315}
+        html.yb-focus .ynb-breadcrumb,html.yb-focus .yb-reading{display:none!important}
+        html[data-yb-size] #main-content :is(p,li,blockquote,.card-core,.section-inner,.collector-prompt,.nuance-box):not(nav *,button *,footer *,svg *){font-size:var(--yb-size)!important;line-height:1.7!important}
+        html[data-yb-color="night"]{--yb-paper:#15201e;--yb-ink:#eeeade;--yb-link:#a4dbc8;--yb-rule:#50615a;color-scheme:dark}
+        html[data-yb-color="sepia"]{--yb-paper:#f5e8ca;--yb-ink:#473422;--yb-link:#6a4118;--yb-rule:#bba780;color-scheme:light}
+        html[data-yb-color],html[data-yb-color] body,html[data-yb-color] #main-content,
+        html[data-yb-color] #main-content :is(article,section,header,footer,aside,main,.virtue-card,.card-core,.section-content,.section-inner,.view,.panel,.intro,.mushaf,.switch,.article-body,.card,.note,.content,.collector-prompt,.nuance-box,.card-header,.toolbar,.hero,.wrap,.container,.pref-body,.major-section,.yb-reading,p,blockquote,table,tr,th,td,ul,ol,li,details,summary,pre,code,button,select,input,textarea,h1,h2,h3,h4,h5,h6):not(svg *,figure *,[role="img"] *) {
+          background-color:var(--yb-paper)!important;color:var(--yb-ink)!important;border-color:var(--yb-rule)!important
+        }
+        html[data-yb-color] #main-content :is(h1,h2,h3,header,.hero,.card-header){background-image:none!important;-webkit-text-fill-color:currentColor!important}
+        html[data-yb-color] #main-content :is(p,li,h1,h2,h3,h4,.card-header,.mushaf,.panel,.section-inner,.switch,.hero) :is(span,strong,em,small,label,b,i):not(svg *,figure *){color:inherit!important;background-color:transparent!important}
+        html[data-yb-color] #main-content :is(.card-title,.card-arabic,.card-number,.card-body,.section-toggle,.pref-tagline,.intro,.hero-sub){color:var(--yb-ink)!important;background:var(--yb-paper)!important}
+        html[data-yb-color] #main-content a{color:var(--yb-link)!important;text-decoration:underline}
+        html[data-yb-color] #main-content :is(.active,[aria-current="true"],button:hover){color:var(--yb-paper)!important;background:var(--yb-ink)!important}
+      }
+      @media print{#yb-shelf{display:none!important}}
+    `;
+    if(current) document.head.append(style);
+    const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+    function write(k,data){
+      try{localStorage.setItem(k,JSON.stringify(data));$('#status').textContent='';return true}
+      catch{$('#status').textContent=t('Could not save. Check browser storage.','Kaydedilemedi. Tarayıcı depolamasını kontrol edin.');return false}
+    }
+    const sizes=['16','100','21','24'];
+    const themes=['original','sepia','night'];
+    let size='100',color='original',focused=false;
+    function choices(id,values,names,select){
+      values.forEach((value,k)=>{
+        const btn=document.createElement('button');
+        btn.textContent=names[k];
+        btn.dataset.value=value;
+        btn.onclick=()=>{select(value);write(prefKey,{size,color});apply()};
+        $(id).append(btn);
+      });
+    }
+    choices('#sizes',sizes,['16 px',t('Default','Normal'),'21 px','24 px'],v=>size=v);
+    choices('#themes',themes,[t('Original','Özgün'),t('Sepia','Sepya'),t('Night','Gece')],v=>color=v);
+    function apply(){
+      if(!current) return;
+      if(size==='100'){delete root.dataset.ybSize;root.style.removeProperty('--yb-size')}
+      else{
+        root.dataset.ybSize=size;
+        root.style.setProperty('--yb-size',size+'px');
+      }
+      if(color==='original') delete root.dataset.ybColor;
+      else root.dataset.ybColor=color;
+      modal.dataset.color=color;
+      for(const b of ui.querySelectorAll('button[data-value]')){
+        b.setAttribute('aria-pressed',String([size,color].includes(b.dataset.value)));
+      }
+    }
+    function syncDisplay(){
+      const prefs=read(prefKey,{});
+      size=sizes.includes(prefs.size)?prefs.size:'100';
+      color=themes.includes(prefs.color)?prefs.color:'original';
+      apply();
+    }
+    function readerButton(button,label,path){
+      button.setAttribute('aria-label',label.replace(/^[☆⛶] /,''));
+      button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span></span>';
+      button.querySelector('span').textContent=label;
+    }
+    function focusMode(on){
+      focused=on;
+      readerButton(quick,on?t('Exit focus','Çık'):t('⛶ Focus','⛶ Odak'),
+        on?'M3 8h5V3M16 3v5h5M3 16h5v5M16 21v-5h5':'M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5');
+      quick.setAttribute('aria-pressed',String(on));
+      quick.title=on?t('Exit focus (Esc)','Odaktan çık (Esc)'):t('Full screen','Tam ekran');
+      root.classList.toggle('yb-focus',on);
+      $('#focus').textContent=on?t('Exit focus mode','Odaktan çık'):t('Focus mode','Odak modu');
+      $('#focus').setAttribute('aria-pressed',String(on));
+      readerButton(launch,home?t('☆ My Library','☆ Kütüphanem'):t('Aa · Library','Aa · Kitaplık'),
+        'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20');
+      launch.title=launch.getAttribute('aria-label');
+    }
+    const quick=$('#quickFocus');
+    const fullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
+    const focusKey='yb.focus.v1';
+    const remembered=()=>{try{return sessionStorage.getItem(focusKey)==='yes'}catch{return false}};
+    function remember(on){try{if(on)sessionStorage.setItem(focusKey,'yes');else sessionStorage.removeItem(focusKey)}catch{}}
+    // A same-origin child is hosted by the already-fullscreen document. Normal page
+    // navigation inside it does not terminate the browser's fullscreen session.
+    const inFocusFrame=()=>{try{return window.frameElement?.id==='yb-focus-frame' && parent.location.origin===location.origin}catch{return false}};
+    let ownsScreen=false, focusFrame=null, frameUrl='', leaving=false, suspended=[];
+    const articlePaths=new Set(pages.map(p=>{try{return decodeURIComponent(p.path)}catch{return p.path}}));
+    function internalPage(url){
+      if(url.origin!==location.origin)return false;
+      let path;try{path=decodeURIComponent(url.pathname)}catch{return false}
+      return articlePaths.has(path)||path==='/'||path==='/index.html'||/^\/(arts|atlas|civilization|faith|hizmet|learning|life|spirit|tech)(\/(index\.html)?)?$/.test(path);
+    }
+    function frameDestination(){
+      if(focusFrame){try{
+        const href=focusFrame.contentWindow.location.href;
+        if(new URL(href).origin===location.origin)return href;
+      }catch{}}
+      return frameUrl;
+    }
+    function endFocus(keep=false){
+      const destination=frameDestination();
+      const hadFrame=!!focusFrame;
+      if(focusFrame){focusFrame.remove();focusFrame=null}
+      for(const node of suspended)node.inert=false;
+      suspended=[];
+      frameUrl='';
+      focusMode(false);
+      remember(keep);
+      if(ownsScreen&&fullscreen()===root){
+        ownsScreen=false;
+        const exit=document.exitFullscreen||document.webkitExitFullscreen;
+        if(exit)try{Promise.resolve(exit.call(document)).catch(()=>{})}catch{}
+      }
+      ownsScreen=false;
+      if(hadFrame && destination && destination!==location.href){
+        leaving=true;
+        // Return to the selected document as a normal top-level page.
+        location.assign(destination);
+      }
+    }
+    function syncScreen(){
+      if(ownsScreen&&!fullscreen()){
+        ownsScreen=false;
+        endFocus(leaving);
+      }
+    }
+    document.addEventListener('fullscreenchange',syncScreen);
+    document.addEventListener('webkitfullscreenchange',syncScreen);
+    window.addEventListener('yb-focus-exit',()=>{if(focusFrame)endFocus()});
+    window.addEventListener('pagehide',()=>{leaving=true});
+    window.addEventListener('pageshow',()=>{leaving=false;if(!focusFrame)focusMode(inFocusFrame()||remembered())});
+    function openFocusPage(url){
+      frameUrl=url.href;
+      const frame=document.createElement('iframe');
+      frame.id='yb-focus-frame';
+      frame.title=t('Article in focus mode','Odak modunda makale');
+      frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#f7f3ec;z-index:2147483647';
+      frame.src=url.href;
+      focusFrame=frame;
+      frame.addEventListener('load',()=>{
+        if(focusFrame!==frame)return;
+        try{
+          const next=new URL(frame.contentWindow.location.href);
+          if(next.origin!==location.origin)throw Error('External page');
+          frameUrl=next.href;
+          if(!frame.contentDocument?.getElementById('main-content'))throw Error('Page unavailable');
+          frame.contentWindow.focus();
+        }catch{
+          // If framing is blocked or a page cannot load, keep the reading preference
+          // and use ordinary navigation rather than trapping the visitor.
+          endFocus(true);
+        }
+      });
+      document.querySelector('.ynb-hamburger[aria-expanded="true"]')?.click();
+      suspended=[...document.body.children,...document.querySelectorAll('.ynb-dropdown,.ynb-drawer')].filter(node=>!node.inert);
+      for(const node of suspended)node.inert=true;
+      document.body.append(frame);
+    }
+    // Only intercept ordinary, same-tab site-navigation clicks. Modified clicks,
+    // downloads, hashes, and external destinations keep normal browser behavior.
+    document.addEventListener('click',e=>{
+      if(!focused||inFocusFrame()||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const a=e.target.closest?.('a[href]');
+      if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+      let url;try{url=new URL(a.href,location.href)}catch{return}
+      if(!internalPage(url)||(url.pathname===location.pathname&&url.search===location.search))return;
+      if(ownsScreen&&fullscreen()===root&&a.closest('.ynb-nav,.ynb-dropdown,.ynb-drawer')){
+        e.preventDefault();
+        openFocusPage(url);
+      }else leaving=true;
+    });
+    function toggleFocus(){
+      if(modal.open)modal.close();
+      if(inFocusFrame()){
+        parent.dispatchEvent(new Event('yb-focus-exit'));
+        return;
+      }
+      if(focused){endFocus();return}
+      focusMode(true);
+      remember(true);
+      const enter=root.requestFullscreen||root.webkitRequestFullscreen;
+      if(!enter||fullscreen())return;
+      ownsScreen=true;
+      try{
+        Promise.resolve(enter.call(root)).catch(()=>{ownsScreen=false});
+      }catch{ownsScreen=false}
+    }
+    quick.onclick=$('#focus').onclick=toggleFocus;
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && focused && !modal.open && !$('#notes').open)toggleFocus();
+    });
+    const catalog=new Map(pages.map(p=>[p.path,p]));
+    function saved(){
+      const data=read(key,[]);
+      return Array.isArray(data)?[...new Set(data.filter(path=>typeof path==='string'))]:[];
+    }
+    function toggle(path){
+      const items=saved();
+      if(write(key,items.includes(path)?items.filter(v=>v!==path):[path,...items])) render();
+    }
+    function render(){
+      const items=saved().map(path=>catalog.get(path)).filter(Boolean);
+      if(current){
+        const on=items.includes(current);
+        $('#save').textContent=on?t('★ Saved · Remove','★ Kaydedildi · Kaldır'):t('☆ Add to favorites','☆ Favorilere ekle');
+        $('#save').setAttribute('aria-pressed',String(on));
+      }
+      const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'i').replace(/['’]/g,'');
+      const q=fold(search.value.trim());
+      const matches=items.filter(p=>fold([p.title,p.section,...(p.tags||[])].join(' ')).includes(q));
+      $('#total').textContent=t('Favorites','Favoriler')+' ('+items.length+')';
+      search.hidden=!items.length;
+      const list=$('ul');
+      list.replaceChildren();
+      if(!matches.length){
+        list.textContent=items.length?t('No matches.','Eşleşme bulunamadı.'):t('Open an article and choose Aa · Library to save it here.','Bir yazıda Aa · Kitaplık menüsünden favorilere ekleyin.');
+      }
+      for(const p of matches){
+        const row=document.createElement('li');
+        const remove=document.createElement('button');
+        remove.textContent='×';
+        remove.setAttribute('aria-label',t('Remove ','Kaldır ')+p.title);
+        remove.onclick=()=>{toggle(p.path);(search.hidden?$('#close'):search).focus()};
+        row.append(link(p,''),remove);
+        list.append(row);
+      }
+    }
+    $('#save').onclick=()=>toggle(current.path);
+    search.oninput=render;
+    launch.onclick=()=>{search.value='';render();modal.showModal()};
+    $('#close').onclick=()=>modal.close();
+    modal.onclick=e=>{if(e.target===modal){
+      const r=modal.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) modal.close();
+    }};
+    window.addEventListener('storage',()=>{syncDisplay();render()});
+    window.addEventListener('pageshow',()=>{syncDisplay();render()});
+    // Use CSS ranges so highlighting cannot change the article's DOM or break its controls.
+    function initNotes(){
+      const notes=$('#notes'), editor=$('#editor'), list=$('#noteList'), info=$('#noteInfo');
+      const annotate=$('#annotate'), input=$('#noteQuery'), field=$('textarea');
+      const main=document.getElementById('main-content'), storageKey='yb.notes.v1';
+      const atlas=current?.path.endsWith('/kuran-ilimleri-atlasi.html');
+      const items=()=>{const a=read(storageKey,[]);return Array.isArray(a)?a.filter(n=>n && catalog.has(n.path) && typeof n.text==='string' && typeof n.quote==='string'):[]};
+      const supports=!!(window.CSS?.highlights && window.Highlight);
+      const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'');
+      const excluded='script,style,nav,button,input,textarea,select,form,footer,.yb-reading,#saved-entries,#atlas-search,[contenteditable]';
+      let selected=null, draft=null;
+      function source(){
+        const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+        const nodes=[];
+        let text='', node;
+        while((node=walker.nextNode())){
+          if(!node.length || node.parentElement.closest(excluded)) continue;
+          nodes.push({node,start:text.length});
+          text+=node.data;
+        }
+        return {nodes,text};
+      }
+      function locate(n,src){
+        if(!n.quote) return;
+        let at=src.text.indexOf(n.quote);
+        if(at<0) return;
+        if(src.text.indexOf(n.quote,at+1)!==-1){
+          const key=n.before+n.quote+n.after;
+          const pos=src.text.indexOf(key);
+          if(pos<0 || src.text.indexOf(key,pos+1)!==-1) return;
+          at=pos+n.before.length;
+        }
+        const end=at+n.quote.length;
+        const a=src.nodes.find(x=>x.start+x.node.length>at);
+        const b=src.nodes.find(x=>x.start+x.node.length>=end);
+        if(!a || !b) return;
+        const r=new Range();
+        r.setStart(a.node,at-a.start);
+        r.setEnd(b.node,end-b.start);
+        return r;
+      }
+      function redraw(){
+        const all=items();
+        $('#notebook').textContent=t('My notes','Notlarım')+' ('+all.length+')';
+        if(!current || !supports) return;
+        const mine=all.filter(n=>n.path===current.path && n.quote);
+        CSS.highlights.delete('yb-passage');
+        if(!mine.length) return;
+        const src=source();
+        const ranges=mine.map(n=>locate(n,src)).filter(Boolean);
+        CSS.highlights.set('yb-passage',new Highlight(...ranges));
+      }
+      function save(rows){
+        try{localStorage.setItem(storageKey,JSON.stringify(rows));}
+        catch{info.textContent=t('Unable to save. Check browser storage.','Kaydedilemedi. Tarayıcı depolamasını kontrol edin.');return false}
+        redraw();
+        return true;
+      }
+      function jump(n){
+        if(!n.quote){notes.close();window.scrollTo(0,0);return}
+        const r=locate(n,source());
+        if(!r){info.textContent=t('Passage not found in this view. Your copy is still here.','Alıntı bu görünümde bulunamadı. Kopyanız korunuyor.');return}
+        const el=r.startContainer.parentElement;
+        for(let e=el;e && e!==main;e=e.parentElement){
+          if(e.tagName==='DETAILS') e.open=true;
+          if(e.matches('.section-content:not(.open)') && e.previousElementSibling?.matches('.section-toggle')) e.previousElementSibling.click();
+        }
+        if(!r.getClientRects().length){info.textContent=t('Clear article filters to see this passage.','Alıntıyı görmek için filtreleri temizleyin.');return}
+        notes.close();
+        window.scrollTo({top:scrollY+r.getBoundingClientRect().top-innerHeight*.32,behavior:'instant'});
+        if(!supports){const s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+      }
+      function edit(row){
+        draft=row;
+        list.hidden=true;
+        editor.hidden=false;
+        info.textContent='';
+        $('.excerpt').textContent=row.quote;
+        $('.excerpt').hidden=!row.quote;
+        field.value=row.text;
+        field.focus();
+      }
+      function renderNotes(){
+        const q=fold(input.value.trim()), box=$('#entries');
+        box.replaceChildren();
+        const filtered=items().filter(n=>fold([n.text,n.quote,catalog.get(n.path).title].join(' ')).includes(q));
+        if(!filtered.length) box.textContent=t('No notes to display.','Gösterilecek not yok.');
+        for(const n of filtered){
+          const article=catalog.get(n.path);
+          const row=document.createElement('section');
+          const title=link(article,'');
+          if(n.panel && /^#(?:s\d+-|[fi])\d+$/.test(n.panel)) title.hash=n.panel;
+          else if(n.quote) title.hash='yb-note-'+n.id;
+          if(current===article && !n.panel) title.onclick=e=>{e.preventDefault();jump(n)};
+          row.append(title);
+          for(const text of [n.quote,n.text]){
+            if(!text) continue;
+            const p=document.createElement('p');
+            if(text===n.quote)p.className='excerpt';
+            p.dir='auto';p.textContent=text;row.append(p);
+          }
+          const buttons=document.createElement('div');buttons.className='group';
+          const change=document.createElement('button'),del=document.createElement('button');
+          change.textContent=t('Edit','Düzenle');
+          change.onclick=()=>edit(n);
+          del.textContent=t('Delete','Sil');
+          del.onclick=()=>{
+            if(!del.dataset.confirm){del.dataset.confirm='yes';del.textContent=t('Confirm deletion','Silmeyi onayla');return}
+            if(save(items().filter(x=>x.id!==n.id)))renderNotes();
+          };
+          buttons.append(change,del);row.append(buttons);box.append(row);
+        }
+      }
+      function showNotes(){
+        modal.close();
+        notes.dataset.color=color;
+        input.value='';info.textContent='';
+        editor.hidden=true;list.hidden=false;
+        $('#newNote').hidden=!current;
+        renderNotes();notes.showModal();
+      }
+      function blank(){
+        return {id:crypto.randomUUID(),path:current.path,panel:atlas?location.hash:'',text:'',quote:'',before:'',after:''};
+      }
+      $('#notebook').onclick=showNotes;
+      $('#newNote').onclick=()=>edit(blank());
+      $('#done').onclick=()=>notes.close();
+      $('#cancelNote').onclick=()=>{editor.hidden=true;list.hidden=false;info.textContent='';renderNotes()};
+      input.oninput=renderNotes;
+      $('#commitNote').onclick=()=>{
+        const text=field.value.trim();
+        if(!text && !draft.quote){info.textContent=t('Write a note first.','Önce bir not yazın.');return}
+        if(!save([{...draft,text},...items().filter(n=>n.id!==draft.id)]))return;
+        input.value='';editor.hidden=true;list.hidden=false;
+        info.textContent=t('Saved in this browser.','Bu tarayıcıya kaydedildi.');
+        renderNotes();
+      };
+      if(current){
+        document.addEventListener('selectionchange',()=>{
+          if(notes.open || modal.open)return;
+          const selection=window.getSelection();
+          selected=null;annotate.hidden=true;
+          if(!selection?.rangeCount || selection.isCollapsed)return;
+          const range=selection.getRangeAt(0);
+          if(!main.contains(range.commonAncestorContainer))return;
+          if(range.startContainer.parentElement?.closest(excluded) || range.endContainer.parentElement?.closest(excluded))return;
+          if(!range.toString().trim())return;
+          selected=range.cloneRange();annotate.hidden=false;
+        });
+        annotate.onpointerdown=e=>e.preventDefault();
+        annotate.onclick=()=>{
+          const range=selected;
+          if(!range)return;
+          annotate.hidden=true;selected=null;
+          const quote=range.toString();
+          const src=source();
+          const first=src.nodes.find(x=>x.node===range.startContainer);
+          const pos=first ? first.start+range.startOffset : src.text.indexOf(quote);
+          window.getSelection().removeAllRanges();
+          showNotes();
+          if(quote.length>3000 || pos<0 || src.text.slice(pos,pos+quote.length)!==quote){
+            info.textContent=t('Select up to 3,000 characters of uninterrupted article text.','Yazıdan en fazla 3.000 karakterlik kesintisiz metin seçin.');return;
+          }
+          const n={...blank(),quote,before:src.text.slice(Math.max(0,pos-40),pos),after:src.text.slice(pos+quote.length,pos+quote.length+40)};
+          if(!locate(n,src)){info.textContent=t('Select a longer, distinct passage.','Daha uzun ve ayırt edici bir bölüm seçin.');return}
+          edit(n);
+        };
+        const openSaved=()=>{
+          const n=items().find(x=>x.path===current.path && location.hash==='#yb-note-'+x.id);
+          if(n) {showNotes();jump(n)}
+        };
+        window.addEventListener('hashchange',openSaved);
+        if(location.hash.startsWith('#yb-note-'))document.fonts.ready.then(openSaved);
+        if(atlas) new MutationObserver(redraw).observe(main,{childList:true});
+      }
+      window.addEventListener('storage',e=>{if(e.key===storageKey){redraw();renderNotes()}});
+      window.addEventListener('pageshow',redraw);
+      redraw();
+    }
+    initNotes();
+    focusMode(inFocusFrame()||remembered());
+    syncDisplay();
+    render();
+  }
+  async function init() {
+    const main=document.getElementById('main-content');
+    if(!main) return;
+    const home=document.getElementById('reader-settings');
+    const data=home && typeof readIndex==='function' ? await readIndex() :
+      await fetch('/assets/search-index.json').then(r=>r.ok?r.json():null);
+    if(!Array.isArray(data)) return;
+    const pages=data.filter(p=>p.url.startsWith('https://yasirbilgin.com/'))
+      .map(p=>({...p,path:new URL(p.url).pathname})).filter(p=>!p.path.startsWith('//'));
+    // Browsers and incoming links can encode the same pathname differently.
+    const decoded=path=>{try{return decodeURIComponent(path)}catch{return path}};
+    const find=path=>pages.find(p=>decoded(p.path)===decoded(path));
+    if(home) installMap(pages);
+    const sectionPage=/^\/(arts|atlas|civilization|faith|hizmet|learning|life|spirit|tech)\/(index\.html)?$/.test(location.pathname);
+    if(home || sectionPage || find(location.pathname)){
+      try{installShelf(pages,find(location.pathname),home||sectionPage)}
+      catch(error){console.warn('Library unavailable', error.message)}
+    }
+    if(home) {
+      const box=document.getElementById('remember-reading');
+      const resume=document.getElementById('resume-reading');
+      function refresh(){
+        resume.hidden=true;
+        resume.replaceChildren();
+        box.checked=localStorage.getItem(pref)==='yes';
+        if(!box.checked) return;
+        const saved=JSON.parse(localStorage.getItem(bookmark)||'null');
+        const article=find(saved?.path);
+        if(!article || !Number.isFinite(saved.ratio) || saved.ratio>=1) return;
+        const a=link(article,'Continue reading · ');
+        a.hash='yb-read-'+Math.round(saved.ratio*10000);
+        a.append(' · '+Math.round(saved.ratio*100)+'%');
+        resume.append(a);
+        resume.hidden=false;
+      }
+      refresh();
+      home.hidden=false;
+      box.addEventListener('change',()=>{
+        try{
+          if(box.checked) localStorage.setItem(pref,'yes');
+          else {localStorage.removeItem(pref);localStorage.removeItem(bookmark);}
+          refresh();
+        }catch{box.checked=false;document.getElementById('reading-notice').textContent=' Browser storage unavailable.'}
+      });
+      window.addEventListener('pageshow',refresh);
+      window.addEventListener('focus',refresh);
+      window.addEventListener('storage',refresh);
+      return;
+    }
+    const current=find(location.pathname);
+    if(!current) return;
+    const path=paths.find(p=>p.links.includes(current.path));
+    const step=path?.links.indexOf(current.path);
+    const next=path && find(path.links[step+1]);
+    const tr=document.documentElement.lang.startsWith('tr');
+    const picks=connections(current,pages,next?.path);
+    if(path || picks.length){
+      const block=document.createElement('div');
+      block.setAttribute('role','complementary');
+      block.setAttribute('aria-label',tr?'Okuma önerileri':'Reading suggestions');
+      block.className='yb-reading';
+      const heading=document.createElement('h2');
+      heading.textContent=tr?'İlgili yazılar':'Related articles';
+      if(path){
+        const title=document.createElement('strong');
+        title.textContent=path.name+' · '+(step+1)+' / '+path.links.length;
+        block.append(title);
+        if(next) {
+          const onward=link(next,'Next → ');
+          onward.dataset.route=path.name;
+          onward.dataset.step=String(step+2);
+          block.append(onward);
+        }
+        else block.append(link({path:'/#reading-paths',title:'All reading paths'},'↩ '));
+      }
+      if(picks.length){
+        block.append(heading);
+        for(const hit of picks){
+          const a=link(hit.p,'');
+          a.dataset.relatedKind=hit.concept?'concept':hit.curated?'reading_theme':'metadata';
+          if(hit.concept)a.dataset.relatedConcept=hit.concept;
+          const reason=document.createElement('small');
+          reason.className='yb-connection-reason';
+          reason.textContent=hit.reason;
+          a.append(reason);
+          block.append(a);
+        }
+        const topic=(themeMembership.get(current.path)||[]).find(t=>t.concept);
+        if(topic){
+          const graphLink=document.createElement('a');
+          graphLink.href='/#concept-'+topic.name.toLowerCase();
+          graphLink.dataset.mapAction='from_article';graphLink.dataset.mapConcept=topic.name;
+          graphLink.textContent=tr?'Bilgi haritasında keşfet →':'Explore in the Knowledge Map →';
+          block.append(graphLink);
+        }
+      }
+      const share=document.createElement('button');
+      share.type='button';
+      share.style.cssText='font:inherit;background:transparent;color:inherit;padding:.45em .9em;border:1px solid currentColor;border-radius:8px;cursor:pointer';
+      const native=typeof navigator.share==='function';
+      share.textContent=native?(tr?'Yazıyı paylaş':'Share article'):(tr?'Bağlantıyı kopyala':'Copy article link');
+      const status=document.createElement('span');
+      status.setAttribute('role','status');
+      share.onclick=async()=>{
+        const url=location.origin+location.pathname;
+        try{
+          if(native)await navigator.share({title:current.title,url});
+          else {await navigator.clipboard.writeText(url);status.textContent=tr?' Kopyalandı':' Copied'}
+          document.dispatchEvent(new CustomEvent('yb-share',{detail:native?'link':'copy'}));
+        }catch(err){if(err.name!=='AbortError')status.textContent=' '+url}
+      };
+      block.append(share,status);
+      const style=document.createElement('style');
+      style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{color:inherit;font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}.yb-reading .yb-connection-reason{display:block;font:400 .78rem/1.45 system-ui;opacity:.86;text-decoration:none;margin-top:.2rem}@media print{.yb-reading{display:none}}';
+      document.head.append(style);
+      const footer=main.querySelector('footer');
+      if(footer && footer.parentElement===main) footer.before(block);
+      else main.append(block);
+    }
+    // Panel state is already addressed by the atlas URL.
+    if(current.path.endsWith('/kuran-ilimleri-atlasi.html')) return;
+    const range=()=>document.documentElement.scrollHeight-innerHeight;
+    const target=location.hash.match(/^#yb-read-(\d{1,5})$/);
+    if(target && Number(target[1])===10000){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      window.scrollTo(0,0);
+    }
+    if(target && Number(target[1])<10000){
+      await document.fonts.ready;
+      requestAnimationFrame(()=>window.scrollTo(0,Math.max(0,range())*Number(target[1])/10000));
+    }
+    let timer, moved=false;
+    function save(){
+      if(!moved || range()<300) return;
+      moved=false;
+      try{
+        if(localStorage.getItem(pref)!=='yes') return;
+        const ratio=Math.min(1,Math.max(0,scrollY/range()));
+        if(ratio===1){
+          if(JSON.parse(localStorage.getItem(bookmark)||'null')?.path===current.path) localStorage.removeItem(bookmark);
+          return;
+        }
+        if(ratio>=.02) localStorage.setItem(bookmark,JSON.stringify({path:current.path,ratio}));
+      }catch{}
+    }
+    window.addEventListener('scroll',()=>{moved=true;clearTimeout(timer);timer=setTimeout(save,400)},{passive:true});
+    window.addEventListener('pagehide',()=>{clearTimeout(timer);save()});
+  }
+  function start(){init().catch(e=>console.warn('Reading tools unavailable',e.message))}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+})();

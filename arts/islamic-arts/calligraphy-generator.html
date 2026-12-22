@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
   <meta name="keywords" content="calligraphy, Islamic art, Arabic script">
-  <meta name="description" content="An interactive Arabic calligraphy generator — explore classical scripts, letter forms, and Islamic typographic art." />
+  <meta name="description" content="Design Arabic lettering with nine typefaces, English meanings and optional sources. Create a framed design, download PNG, SVG or PDF, or build a calligraphy prompt." />
   <meta property="og:title"       content="Arabic Calligraphy Generator" />
-  <meta property="og:description" content="An interactive Arabic calligraphy generator — explore classical scripts, letter forms, and Islamic typographic art." />
+  <meta property="og:description" content="Design Arabic lettering with nine typefaces, English meanings and optional sources. Create a framed design, download PNG, SVG or PDF, or build a calligraphy prompt." />
   <meta property="og:type"        content="article" />
   <meta property="og:url"         content="https://yasirbilgin.com/arts/islamic-arts/calligraphy-generator.html" />
-  <meta property="og:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
+  <meta property="og:image"       content="https://yasirbilgin.com/assets/cards/1dd2c70ba9194c54.png" />
   <meta property="og:image:alt" content="Arabic Calligraphy Generator" />
   <meta name="twitter:card"       content="summary_large_image" />
   <meta name="twitter:title" content="Arabic Calligraphy Generator">
-  <meta name="twitter:description" content="An interactive Arabic calligraphy generator — explore classical scripts, letter forms, and Islamic typographic art.">
-  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
+  <meta name="twitter:description" content="Design Arabic lettering with nine typefaces, English meanings and optional sources. Create a framed design, download PNG, SVG or PDF, or build a calligraphy prompt.">
+  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/cards/1dd2c70ba9194c54.png" />
   <link rel="canonical"           href="https://yasirbilgin.com/arts/islamic-arts/calligraphy-generator.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arabic Calligraphy Generator | Yasir Bilgin</title>
@@ -600,11 +600,14 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Arabic Calligraphy Generator",
+  "@type": "WebApplication",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "dateModified": "2026-12-20T20:43:25Z",
+  "name": "Arabic Calligraphy Generator",
   "author": { "@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com" },
   "publisher": { "@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com" },
-  "description": "An interactive Arabic calligraphy generator — explore classical scripts, letter forms, and Islamic typographic art.",
+  "description": "Design Arabic lettering with nine typefaces, English meanings and optional sources. Create a framed design, download PNG, SVG or PDF, or build a calligraphy prompt.",
   "url": "https://yasirbilgin.com/arts/islamic-arts/calligraphy-generator.html"
 }
 </script>
@@ -634,6 +637,8 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/levha/studio.css?v=14b">
+<script defer src="/assets/levha/studio.js?v=14b"></script>
 </head>
 <body>
 <main id="main-content">
@@ -647,7 +652,7 @@
     <span class="header-ornament"></span>
     <div class="arabic-title"><span lang="ar" dir="rtl">مولّد الخط العربي</span></div>
     <h1 class="latin-title">Arabic Calligraphy Generator</h1>
-    <p class="subtitle">Craft a refined levha (art panel) with the precision of a master hattat</p>
+    <p class="subtitle">Compose a levha, preview Arabic lettering and download your design.</p>
     <span class="header-ornament-bottom"></span>
   </header>
 
@@ -661,14 +666,47 @@
         <span class="section-label">Text / Verse</span>
         <span class="section-hint">Required</span>
       </div>
+      <details id="texts">
+        <summary>Text library · Choose Arabic text</summary>
+        <input id="text-search" type="search" dir="auto" aria-label="Search all texts" placeholder="Search all texts · رحمن, Rahman, 94:6…">
+        <p>English meanings are brief interpretations. Choose a text to add its meaning or source to your design.</p>
+        <div id="text-groups" role="group" aria-label="Text categories"></div>
+        <div id="text-options"></div>
+      </details>
+      <button type="button" hidden id="text-undo">Restore previous text</button>
       <div class="text-area-wrap">
-        <textarea id="text-input" rows="2" placeholder="أدخل النص العربي — Qur'an verse, hadith, name, or phrase…" dir="rtl"></textarea>
+        <textarea aria-label="Text or verse" id="text-input" rows="2" placeholder="أدخل النص العربي — Qur'an verse, hadith, name, or phrase…" dir="rtl"></textarea>
       </div>
       <p class="char-hint">Arabic script or transliteration accepted. Examples: <span lang="ar" dir="rtl">بسم الله الرحمن الرحيم</span> — Alhamdulillah — a name or poetic phrase.</p>
     </div>
 
     <hr class="divider">
 
+    <section id="levha" aria-label="Print studio">
+      <div class="lv-head"><strong>Live preview</strong><a href="#texts" id="open-texts">Text library ↑</a><a href="#levha-designs">Browse 12 designs ↓</a><a href="#prompt-builder">AI prompt builder ↓</a></div>
+      <div id="lv-note">
+        <p id="lv-translation" aria-live="polite"></p>
+        <label><input type="checkbox" id="lv-english"> English meaning on artwork</label>
+        <label><input type="checkbox" id="lv-source"> Source on artwork</label>
+      </div>
+      <div id="lv-art" role="img" aria-label="Arabic lettering preview"></div>
+      <div id="levha-designs"><strong>12 designs</strong><p>Select a frame to apply it to your text.</p></div>
+      <div class="lv-bar">
+        <label>Design<select id="lv-theme"><option value="jade">Jade · Rosette</option><option value="ivory">Ivory · Manuscript</option><option value="blue">Lapis · Tilework</option><option value="wine">Garnet · Cartouche</option></select></label>
+        <label>Typeface<select id="lv-font"><option value="amiri">Amiri</option><option value="arefruqaa">Aref Ruqaa</option><option value="reemkufi">Reem Kufi</option><option value="lateef">Lateef</option><option value="scheherazade">Scheherazade New</option><option value="mirza">Mirza</option><option value="lalezar">Lalezar</option><option value="changa">Changa</option><option value="katibeh">Katibeh</option></select></label>
+        <label>Format<select id="lv-format"><option value="1500">Landscape</option><option value="1000">Square</option><option value="800">Portrait</option></select></label>
+      </div>
+      <div class="lv-tools">
+        <label>Ink <input type="color" id="lv-ink" value="#ffe8ac"></label>
+        <label>Paper <input type="color" id="lv-paper" value="#103d35"></label>
+        <label>Scale <input type="range" id="lv-scale" min="45" max="100" value="92"></label>
+      </div>
+      <div class="lv-save"><strong>Download</strong><button type="button" data-kind="png">PNG</button><button type="button" data-kind="svg">SVG</button><button type="button" data-kind="pdf">PDF</button></div>
+      <p id="lv-status" role="status">Loading the typeface…</p>
+      <p>Enter up to six lines. Check spelling and vowel marks before printing. Your text stays in this browser.</p>
+    </section>
+    <hr class="divider">
+    <div id="prompt-builder"><strong>AI prompt builder</strong><p>Use the same text to write a design brief. The styles below apply only to the prompt.</p></div>
     <!-- 2. Script Style -->
     <div class="section">
       <div class="section-header">

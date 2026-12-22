@@ -55,12 +55,20 @@
   <div class="articles-section">
     <div class="articles-header">
       <h2>Articles</h2>
-      <span class="article-count" id="countLabel">Loading…</span>
+      <span class="article-count" id="countLabel">11 articles</span>
     </div>
     <div class="articles-grid" id="articleGrid">
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+      <a class="article-card" href="/hizmet/community/social-issues-and-hizmet.html"><div class="card-category">Community</div><div class="card-title">Hizmet × Western Social Issues</div></a>
+      <a class="article-card" href="/hizmet/community/turkish-identity-guide.html"><div class="card-category">Community</div><div class="card-title">Turkish Muslim Identity Through Historical Figures</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Community Assessment Wheel</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/gulen-study-circle.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Gülen Ders Halkası — Okuttuğu Kitaplar</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Kalbin Zümrüt Tepeleri — Arama</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/nerede-duruyoruz-100-soruda-hizmet.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Nerede Duruyoruz? — 100 Soruda Hizmet</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/personal-development-wheel.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Personal Development Wheel</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/research-library.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Hizmet Movement Research Library</div></a>
+      <a class="article-card" href="/hizmet/hizmet-vision-and-resources/resources-and-toolbox.html"><div class="card-category">Hizmet Vision &amp; Resources</div><div class="card-title">Hizmet Community — Resources &amp; Toolbox Guide</div></a>
+      <a class="article-card" href="/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html"><div class="card-category">Institutions</div><div class="card-title">Hizmet Toplumu Stratejik Değerlendirme</div></a>
+      <a class="article-card" href="/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html"><div class="card-category">Vision</div><div class="card-title">Gülen&#x27;in Gelecek ve Medeniyet Tasavvuru</div></a>
     </div>
   </div>
 
@@ -71,39 +79,6 @@
     <span>© 2026 Yasir Bilgin Editorial</span>
   </footer>
 
-  <script>
-  (async function() {
-    const SECTION = 'hizmet';
-    const grid = document.getElementById('articleGrid');
-    const countLabel = document.getElementById('countLabel');
-    let metaMap = {};
-    try { const mRes = await fetch('/assets/meta.json'); if (mRes.ok) metaMap = await mRes.json(); } catch(e) {}
-    try {
-      const res = await fetch('https://yasirbilgin.com/sitemap.xml');
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, 'application/xml');
-      const urls = Array.from(xml.querySelectorAll('url > loc'))
-        .map(el => el.textContent.trim())
-        .filter(u => { const p = new URL(u).pathname.toLowerCase().split('/').filter(Boolean); return p[0] === SECTION && p.length >= 2; });
-      grid.innerHTML = '';
-      if (urls.length === 0) { grid.innerHTML = '<p class="empty-msg">No articles published yet in this section.</p>'; countLabel.textContent = '0 articles'; return; }
-      countLabel.textContent = urls.length + ' article' + (urls.length !== 1 ? 's' : '');
-      urls.forEach(url => {
-        const parts = new URL(url).pathname.split('/').filter(Boolean);
-        const slug = parts[parts.length - 1].replace(/\.html$/i, '');
-        const category = parts.length > 2 ? parts[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) : '';
-        const meta = metaMap[url] || metaMap[new URL(url).pathname] || {};
-        const title = meta.title || slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-        const desc  = meta.desc  || '';
-        const a = document.createElement('a');
-        a.className = 'article-card';
-        a.href = url;
-        a.innerHTML = `${category ? `<div class="card-category">${category}</div>` : ''}<div class="card-title">${title}</div>${desc ? `<div class="card-desc">${desc}</div>` : ''}`;
-        grid.appendChild(a);
-      });
-    } catch(err) { grid.innerHTML = '<p class="empty-msg">Could not load articles at this time.</p>'; countLabel.textContent = ''; }
-  })();
-  </script>
+
 </body>
 </html>

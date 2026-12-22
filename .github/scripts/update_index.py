@@ -7,7 +7,7 @@ Run from the repo root before committing:
 """
 
 import json, re, sys
-from datetime import date as _date
+from article_dates import article_dates, sitemap_day
 from pathlib import Path
 
 SECTION_NAMES = {
@@ -24,23 +24,28 @@ def extract_meta(html):
     title = title_m.group(1).strip() if title_m else ''
     title = re.sub(r'\s*\|\s*Yasir Bilgin\s*$', '', title).strip()
 
-    desc_m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', html, re.I)
-    if not desc_m:
-        desc_m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']description["\']', html, re.I)
-    desc = desc_m.group(1).strip() if desc_m else ''
+    # Match the closing quote to the opening quote: apostrophes inside
+    # double-quoted descriptions (and vice versa) are ordinary content.
+    desc = ''
+    for tag in re.findall(r'<meta\b[^>]*>', html, re.I):
+        if re.search(r'\bname\s*=\s*(["\'])description\1', tag, re.I):
+            value = re.search(r'\bcontent\s*=\s*(["\'])(.*?)\1', tag, re.I | re.S)
+            if value:
+                desc = value.group(2).strip()
+                break
 
-    date_m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html)
-    date = date_m.group(1) if date_m else ''
+    date, modified = article_dates(html)
 
     kw_m = re.search(r'<meta[^>]+name=["\']keywords["\'][^>]+content=["\']([^"\']+)', html, re.I)
     if not kw_m:
         kw_m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']keywords["\']', html, re.I)
     tags = [t.strip() for t in kw_m.group(1).split(',')] if kw_m else []
 
-    return title, desc, date, tags
+    return title, desc, date, modified, tags
 
 root = Path(__file__).resolve().parent.parent.parent  # repo root
 entries = []
+revision_dates = {}
 
 for section_dir in sorted(root.iterdir()):
     if not section_dir.is_dir() or section_dir.name not in SECTION_NAMES:
@@ -56,7 +61,8 @@ for section_dir in sorted(root.iterdir()):
             rel = html_file.relative_to(root)
             url = 'https://yasirbilgin.com/' + str(rel).replace('\\', '/').lower()
             html = html_file.read_text(errors='ignore')
-            title, desc, date, tags = extract_meta(html)
+            title, desc, date, modified, tags = extract_meta(html)
+            revision_dates[url] = sitemap_day(date, modified)
             if not title:
                 continue
             entries.append({
@@ -71,24 +77,54 @@ out = root / 'assets' / 'search-index.json'
 out.write_text(json.dumps(entries, ensure_ascii=False, indent=2))
 print(f'search-index.json: {len(entries)} entries ({out.stat().st_size // 1024} KB)')
 
+# Render article links into HTML so sections also work without JavaScript.
+from html import escape, unescape
+def render_sections(root, entries):
+    metadata=json.loads((root/'assets/meta.json').read_text())
+    for section in SECTION_NAMES:
+        page=root/section/'index.html'
+        cards=[]
+        for item in entries:
+            path=item['url'].removeprefix('https://yasirbilgin.com')
+            if not path.startswith('/'+section+'/'):
+                continue
+            label=escape(unescape(item['subsec']))
+            title=escape(unescape(item['title']))
+            desc=escape(unescape(metadata.get(path,{}).get('desc') or ''))
+            extra=f'<div class="card-desc">{desc}</div>' if desc else ''
+            cards.append(f'      <a class="article-card" href="{escape(path)}"><div class="card-category">{label}</div><div class="card-title">{title}</div>{extra}</a>')
+        if not cards:
+            raise ValueError(section)
+        html=page.read_text()
+        html=re.sub(r'(<span class="article-count" id="countLabel">).*?</span>',lambda m:m[1]+str(len(cards))+' articles</span>',html)
+        start=html.index('<div class="articles-grid" id="articleGrid">')+len('<div class="articles-grid" id="articleGrid">')
+        end=html.index('\n    </div>',start)
+        page.write_text(html[:start]+'\n'+'\n'.join(cards)+html[end:])
+
+render_sections(root,entries)
+
 # Regenerate sitemap.xml from the same entries
-today = _date.today().isoformat()
 sitemap_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     '  <url><loc>https://yasirbilgin.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>',
 ]
 for e in entries:
-    d = e.get('date') or ''
-    # Only include lastmod if date looks valid (2020 or later)
-    lastmod_tag = f'<lastmod>{d}</lastmod>' if d >= '2020' else ''
+    d = revision_dates[e['url']]
+    if e['url'].endswith('/tech/observability/datadog.html'):
+        d = max(d, '2026-12-19')
+    # Omit unknown dates; preserve verified historical dates.
+    lastmod_tag = f'<lastmod>{d}</lastmod>' if d else ''
     sitemap_lines.append(
         f'  <url><loc>{e["url"]}</loc>{lastmod_tag}'
         f'<changefreq>monthly</changefreq><priority>0.8</priority></url>'
     )
+for section in SECTION_NAMES:
+    sitemap_lines.append(f'  <url><loc>https://yasirbilgin.com/{section}/</loc></url>')
+sitemap_lines.append('  <url><loc>https://yasirbilgin.com/articles/</loc></url>')
 sitemap_lines.append('</urlset>')
 (root / 'sitemap.xml').write_text('\n'.join(sitemap_lines) + '\n')
-print(f'sitemap.xml: {len(entries)+1} URLs')
+print(f'sitemap.xml: {len(entries)+2+len(SECTION_NAMES)} URLs')
 
 # Bump service worker cache version so browsers discard the old cached search-index.json
 sw = root / 'sw.js'
@@ -99,3 +135,9 @@ if m:
     new_v = old_v + 1
     sw.write_text(sw_text.replace(f"ynb-v{old_v}", f"ynb-v{new_v}"))
     print(f'sw.js: cache bumped ynb-v{old_v} → ynb-v{new_v}')
+
+# Keep social metadata ready for crawlers on every catalog rebuild.
+import subprocess
+subprocess.run([sys.executable, str(root/'scripts/share_cards.py')], check=True)
+
+subprocess.run([sys.executable, str(root/'scripts/archive.py')], check=True)

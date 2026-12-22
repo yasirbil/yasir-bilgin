@@ -4,15 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Yasir Bilgin | Knowledge, Faith &amp; Civilization</title>
-<meta name="description" content="Writings, reflections, and community resources on faith, civilization, spirituality, learning, and technology." />
-<meta property="og:title"       content="Yasir Bilgin | Knowledge, Faith &amp; Civilization" />
-<meta property="og:description" content="Writings, reflections, and community resources on faith, civilization, spirituality, learning, and technology." />
+<meta name="description" content="Explore Yasir Bilgin’s essays and interactive atlases on faith, human nature, civilization and technology, in English and Turkish." />
+<meta property="og:title"       content="Faith, Human Nature, Civilization &amp; Technology" />
+<meta property="og:description" content="I follow that question from the study of faith and human nature to the design of complex systems." />
 <meta property="og:type"        content="website" />
 <meta property="og:url"         content="https://yasirbilgin.com/" />
-<meta property="og:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
-  <meta property="og:image:alt" content="Yasir Bilgin | Knowledge, Faith &amp; Civilization" />
+<meta property="og:image"       content="https://yasirbilgin.com/assets/images/inquiry.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="What changes in how we live when we understand something more deeply?" />
 <meta name="twitter:card"       content="summary_large_image" />
-  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/social-preview.jpg" />
+  <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/inquiry.jpg" />
 <link rel="canonical"           href="https://yasirbilgin.com/" />
 
 <script type="application/ld+json">
@@ -35,17 +37,19 @@
 }
 </script>
 
-<script src="https://yasirbilgin.com/nav.js"></script>
+<script defer src="/nav.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
 </script>
-<link rel="icon" type="image/x-icon"   href="/favicon/favicon.ico">
-<link rel="icon" type="image/svg+xml"  href="/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180"    href="/favicon/apple-touch-icon.png">
-<link rel="manifest" href="/favicon/site.webmanifest">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon/icon-192x192.png?v=infinity">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon/favicon.svg?v=infinity">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/favicon/site.webmanifest?v=infinity">
 
 <link rel="stylesheet" href="/assets/fonts.css">
 
@@ -74,7 +78,7 @@
     --border-strong: rgba(255,255,255,0.26);
     --text: #f0ede5;
     --text-muted: #a8a4a0;
-    --text-faint: #6b6864;
+    --text-faint: #a8a4a0;
     --accent: #7fbf9e;
     --accent-light: rgba(127,191,158,0.10);
   }
@@ -247,6 +251,7 @@ body {
   font-weight: 600;
 }
 
+.result-summary { font-size: .89rem; line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; }
 .result-path {
   font-size: 11.5px;
   color: var(--text-faint);
@@ -321,7 +326,7 @@ body {
 /* GRID */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
@@ -352,7 +357,28 @@ body {
 .card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card:hover::before { opacity: 1; }
 
-.card-icon { font-size: 26px; margin-bottom: 4px; position: relative; }
+.card-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  color: var(--accent);
+  background: var(--accent-light);
+  border-radius: 14px;
+}
+.card-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card:is(:hover,:focus-visible) .card-icon {
+  background: var(--accent);
+  color: var(--surface);
+}
 
 .card-name {
   font-size: 17px;
@@ -459,13 +485,34 @@ body {
 }
 
 /* FOOTER */
-.footer {
-  text-align: center;
-  padding: 2rem 1.5rem;
-  border-top: 0.5px solid var(--border);
-  font-size: 12px;
-  color: var(--text-faint);
+.hero .hero-eyebrow {line-height:1.65;text-wrap:balance}
+.hero .hero-rule{display:flex;align-items:center;gap:10px;color:#a17a3b;margin:.2rem auto 1rem}
+.hero-rule::before,.hero-rule::after{content:"";height:1px;width:54px;background:currentColor;opacity:.55}
+.hero-rule span{width:7px;height:7px;border:1px solid;transform:rotate(45deg)}
+.hero .hero-question{color:var(--accent);font:italic 400 clamp(1.38rem,2.6vw,1.85rem)/1.34 Georgia,serif;letter-spacing:-.015em;max-width:35ch;text-wrap:balance;margin:0}
+.hero .hero-sub{font-size:clamp(.98rem,1.45vw,1.08rem);line-height:1.62;max-width:56ch;text-wrap:balance;margin:.88rem 0 0;font-weight:400}
+#signature,#inquiries,#reading-paths,#sections,#top{scroll-margin-top:82px}
+.footer{background:#103b35;color:#f7f1df;border-top:3px solid #bf9d62;padding:2.4rem max(1.4rem,calc((100% - 1120px)/2)) 1.25rem}
+.footer-row,.footer-base,.footer-links,.footer-brand{display:flex;align-items:center;flex-wrap:wrap}
+.footer-row,.footer-base{justify-content:space-between;gap:1.3rem}
+.footer-brand{gap:.7rem;font:1.6rem Georgia,serif}
+.footer-brand svg{color:#e3bd7c}
+.footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-underline-offset:.32em}
+.footer a:hover,.footer a:focus-visible{text-decoration:underline;color:#f6d395}
+.footer-links{gap:0 1.6rem;font-size:.93rem}
+.footer-base{justify-content:flex-start;gap:2rem;padding-right:10rem;border-top:1px solid #ffffff35;margin-top:1.4rem;padding-top:.75rem;font-size:.83rem;color:#c6dbce}
+.footer-base a{gap:.55rem;color:#f4d093}
+.footer ~ #yb-metrics{background:#103b35;color:#e3eade}
+@media(max-width:760px){
+  .footer{padding:1.6rem 1.35rem 1rem}
+  .footer-links{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 1rem;font-size:.89rem}
+  .footer-row{gap:.8rem}
+  .footer-base{gap:0 1rem;margin-top:.8rem;flex-direction:column;align-items:flex-start;padding-right:0}
+  .footer-base a{min-height:44px}
+  .hero .hero-question{max-width:26ch}
 }
+@media(prefers-color-scheme:dark){.hero .hero-rule{color:#d0ac6b}.hero .hero-question{color:#acd7bc}}
+
 
 /* ANIMATION */
 @keyframes fadeUp {
@@ -499,6 +546,98 @@ body {
   .search-row { flex-wrap: wrap; }
   .search-btn { width: 100%; justify-content: center; }
 }
+
+
+.selected{padding-block:2rem 0}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.work,.inquiry{color:var(--text);text-decoration:none;display:flex}
+.work{flex-direction:column;gap:.9rem;padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--border);border-top:3px solid #ad8744;border-radius:6px;background:var(--accent-light)}
+.work:first-child{background:#173e35;color:#fffaf0}
+.work small{font-size:.8rem;font-weight:500;letter-spacing:.04em}
+.work:first-child small{color:#f4d79e}
+.work h3,.inquiry{font-family:'Playfair Display',Georgia,serif;line-height:1.3}
+.work h3{font-size:clamp(1.25rem,2.1vw,1.65rem)}
+.work p{font-size:.94rem;line-height:1.55}
+.work small:last-child{margin-top:auto}
+.inquiry{justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--border);padding:.85rem 0;font-size:clamp(1.05rem,2vw,1.28rem)}
+.work:hover h3,.inquiry:hover{text-decoration:underline;text-underline-offset:4px}
+.selected a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.shelf{grid-template-columns:1fr}.hero{padding-block:2rem 1.3rem}}
+@media(prefers-reduced-motion:reduce){.hero,.section-wrap,.search-wrap{animation:none}}
+
+.rotation .cadence{font-size:.87rem;color:var(--text-muted);margin:0 0 .75rem}
+.rotation summary{cursor:pointer;color:var(--accent);font-weight:500;padding:1rem 0}
+.rotation details{margin-top:1rem}
+.rotation details[open] summary{position:sticky;top:0;background:var(--bg);z-index:1}
+.reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.reading-grid h3{font:600 1.35rem Georgia,serif}
+.reading-grid p{margin:.6rem 0;line-height:1.55;color:var(--text-muted)}
+.reading-grid ol{padding-left:1.5rem}
+.reading-grid a,#resume-reading a{display:inline-block;color:var(--accent);padding:.55rem 0;text-underline-offset:3px}
+#reader-settings{font-size:.88rem;padding-bottom:1rem}
+#reader-settings input{accent-color:var(--accent);vertical-align:middle;width:1rem;height:1rem}
+#reader-settings label{cursor:pointer}
+#resume-reading{font-size:1rem;font-weight:500;margin-bottom:.45rem}
+
+.concept-list[hidden]{display:none}
+.lens button{font:inherit;font-size:.9rem;cursor:pointer;color:var(--accent);background:transparent;min-height:44px}
+.concept-panel{scroll-margin-top:135px;margin-bottom:2rem}
+.concept-panel h3{font:400 clamp(1.25rem,2.4vw,1.65rem)/1.35 Georgia,serif;text-wrap:balance;text-align:center;padding:1.25rem 1rem;background:#163e36;color:#fff7df;border-radius:12px}
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem}
+.lens{position:relative;display:flex;flex-direction:column;gap:.65rem;background:var(--surface);border:1px solid var(--border);padding:1.1rem 1.1rem .55rem;border-radius:12px;margin-top:1.2rem}
+.lens::before{content:"";position:absolute;bottom:100%;left:50%;height:1.25rem;border-left:2px solid #b59762}
+.lens small{font-size:.77rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.lens p{font:1.13rem/1.45 Georgia,serif;margin:0 0 auto}
+.lens a{font-size:.92rem;color:var(--accent);text-underline-offset:3px;line-height:1.45}
+.lens button{border:none;border-top:1px solid var(--border);text-align:left}
+.lens button:hover{text-decoration:underline}
+@media(max-width:1050px){.lenses{grid-template-columns:1fr 1fr;gap:.75rem}.lens{margin-top:.75rem}.lens::before{height:.8rem}}
+@media(max-width:600px){.lenses{grid-template-columns:1fr;gap:0}.lens{gap:.45rem}}
+#concepts{scroll-margin-top:90px}
+#concepts>h3{font:400 1.75rem Georgia,serif;color:var(--accent)}
+.kg-picker,.kg-related{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.kg-picker select,.kg-picker button,.kg-related button,.kg-node{color:var(--accent);font:inherit;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);padding:.5rem .85rem;min-height:44px;border-radius:12px}
+.kg-picker select{width:min(50%,19rem)}
+.kg-related button{border-radius:2rem;font-size:.9rem}
+.kg-related small{width:100%;text-align:center;text-transform:uppercase;letter-spacing:.12em}
+.kg-network{display:grid;position:relative;isolation:isolate;grid-template-columns:36% 28% 36%;grid-template-rows:1fr auto 1fr;padding:1.2rem;background:linear-gradient(125deg,#b9955012,#28755c12);border-radius:16px}
+.kg-network svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.kg-network strong{grid-area:2/2;place-self:center;background:#16463c;color:#fff8e9;border:2px solid #c9a76d;padding:1.2rem .8rem;border-radius:4rem;font:400 clamp(1rem,2vw,1.45rem) Georgia,serif;overflow-wrap:anywhere;max-width:100%}
+.kg-node{box-shadow:0 5px 14px #1232;overflow-wrap:anywhere;font-size:1rem;line-height:1.35;padding:1rem}
+.kg-node small{display:block;letter-spacing:.08em;text-transform:uppercase;font:600 .74rem system-ui;margin-bottom:.4rem}
+.kg-node:nth-of-type(1){grid-area:1/1}
+.kg-node:nth-of-type(2){grid-area:1/3}
+.kg-node:nth-of-type(3){grid-area:3/1}
+.kg-node:nth-of-type(4){grid-area:3/3}
+#concepts button:hover,#concepts button:focus-visible{outline:2px solid #b7904b;outline-offset:2px}
+@media(max-width:660px){
+.kg-network{grid-template-columns:1fr 1fr;padding:.6rem;gap:.65rem}
+.kg-network strong{grid-area:2/1/3/3;padding:.8rem 1rem}
+.kg-node:nth-of-type(2){grid-area:1/2}
+.kg-node:nth-of-type(4){grid-area:3/2}
+.kg-node{font-size:.9rem;padding:.6rem}
+}
+#knowledge-map{scroll-margin-top:75px}
+.km-controls{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin:1rem 0}
+.km-controls label{font-size:.85rem;flex:1 1 9rem;min-width:0}
+.km-controls label:nth-child(2){flex:3 1 18rem}
+.km-controls select,.km-controls button,.km-leaf button{font:inherit;color:var(--accent);background:var(--bg);border:1px solid var(--border);padding:.7rem;border-radius:8px;min-height:44px;cursor:pointer}
+.km-controls select{display:block;margin-top:.35rem;width:100%;text-overflow:ellipsis}
+.km-controls button:disabled{opacity:.5;cursor:default}
+#km-graph{display:grid;grid-template-columns:2fr 3fr;align-items:center;padding:1.25rem;border:1px solid var(--border);border-radius:14px;background:var(--accent-light)}
+.km-root{padding:1.35rem;border-radius:12px;background:#173e35;color:#fffaf0;overflow-wrap:anywhere}
+.km-root small{color:#f1cc8e}
+.km-root a{display:block;margin-top:.8rem;color:inherit;font:600 1.35rem/1.35 Georgia,serif;text-underline-offset:4px}
+.km-branches{padding-left:2rem;position:relative}
+.km-branches::before,.km-leaf::before{content:"";position:absolute;width:2rem;left:0;top:50%;border-top:2px solid #ac915e}
+.km-leaf{position:relative;padding:.45rem 0 .45rem 2rem;display:block}
+.km-leaf::after{content:"";position:absolute;inset:0 auto 0 0;border-left:2px solid #ac915e}
+.km-leaf:first-child::after{top:50%}
+.km-leaf:last-child::after{bottom:50%}
+.km-leaf button{display:block;width:100%;text-align:left;padding:1rem;overflow-wrap:anywhere}
+.km-leaf button:hover{border-color:var(--accent)}
+.km-leaf small{display:block;color:var(--text-muted);margin-bottom:.35rem}
+@media(max-width:650px){#km-graph{display:block;padding:.7rem}.km-branches{padding-left:1rem}.km-branches::before{display:none}.km-leaf:first-child::after{top:0}.km-leaf{padding-left:1rem}.km-leaf::before{width:1rem}}
 </style>
 </head>
 
@@ -506,12 +645,19 @@ body {
 
 <main id="main-content">
 
-<section class="hero">
-  <p class="hero-eyebrow">Knowledge · Reflection · Community</p>
+<section class="hero" id="top">
+  <p class="hero-eyebrow">Faith · Human Nature · Civilization · Technology</p>
   <h1 style="font-family:'Playfair Display',Georgia,serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:600; letter-spacing:-0.02em; color:var(--text); margin:0.4rem 0 0.8rem; line-height:1.15;">Yasir Bilgin</h1>
-  <p class="hero-sub">Writings, reflections, and community resources in one place.</p>
+  <div class="hero-rule" aria-hidden="true"><span></span></div>
+  <p class="hero-question">What changes in how we live when we understand something more deeply?</p>
+  <p class="hero-sub">I follow that question from the study of faith and human nature to the design of complex systems.</p>
 </section>
 
+<div class="search-wrap" id="reader-settings" hidden>
+<div id="resume-reading" hidden></div>
+<label><input type="checkbox" id="remember-reading"> Remember my last reading position on this browser</label>
+<span id="reading-notice" role="status"></span>
+</div>
 <!-- SEARCH -->
 <div class="search-wrap">
   <div class="search-box-container">
@@ -521,7 +667,7 @@ body {
         class="search-input"
         id="searchInput"
         type="text"
-        placeholder="Search all content on yasirbilgin.com…"
+        placeholder="Search titles, keywords and summaries…"
         autocomplete="off"
         spellcheck="false"
       />
@@ -530,10 +676,134 @@ body {
         Search
       </button>
     </div>
+    <label style="display:block;margin-top:.8rem;font-size:.9rem;cursor:pointer"><input type="checkbox" id="fullText"> Search article text <small>(~2 MB)</small></label>
     <div class="search-results" id="searchResults" role="status" aria-live="polite" aria-atomic="false"></div>
   </div>
 </div>
 
+<section class="section-wrap selected" id="signature">
+<div class="section-header"><h2 class="section-label">Signature Works</h2><div class="section-line"></div></div>
+<div class="shelf">
+<a class="work" href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">
+<small>01 &nbsp; / &nbsp; Qur’anic studies · Türkçe</small>
+<h3 lang="tr">Kur’an İlimleri Atlası</h3>
+<p>Explore 49 surahs through 40 fields of study, from recitation to reflection.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">
+<small>02 &nbsp; / &nbsp; Technology · English</small>
+<h3 lang="en">Atlas of Potential Breakthroughs</h3>
+<p>Which discoveries have put new ideas within reach? Explore 150 possibilities across 15 fields.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/universal-principles/universal-principles.html">
+<small>03 &nbsp; / &nbsp; Learning · English</small>
+<h3 lang="en">100 Universal Principles</h3>
+<p>Trace recurring ideas across disciplines through a collection drawn from over 1,620 book summaries.</p><small>Explore ↗</small></a></div>
+</section>
+<section class="section-wrap selected" id="inquiries">
+<div class="section-header"><h2 class="section-label">Explore by Question</h2><div class="section-line"></div></div>
+<div id="questions" class="rotation">
+<p class="cadence">Three questions each day</p>
+<div class="daily-list"><a class="inquiry" href="/spirit/moral-psychology/worship-ego-nearness.html">When does worship become a performance?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/why-humans-make-bad-decisions.html">Why do smart people repeat the same bad decision?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/arts/aesthetics/home-design-philosophies.html">What does the layout of a home say about a good life?<span aria-hidden="true">→</span></a></div>
+<details><summary>Explore 97 more questions</summary>
+<div class="daily-list"><a class="inquiry" href="/spirit/ahlak-and-virtue/noble-character.html">How can I learn to notice goodness in others?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/geopolitics/how-global-power-shifts.html">How can you tell when power is shifting between nations?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/science-and-mathematics/math-as-a-language.html">What can an equation say that a sentence cannot?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">How does knowledge become wisdom?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/family/family-of-origin-guide.html">Which rules from childhood still govern my home?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/civilizations/atlas-of-melody-muslim-world.html">What makes a melody sound familiar across borders?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/moral-psychology/muhasebe.html">What question should I ask myself before sleep?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/global-history/historical-pattern-atlas.html">Which parts of history really do repeat?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html">When does an AI assistant need tools of its own?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/science-of-the-heart.html">How do you study a change that happens inside the heart?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/universal-principles/the-enduring-nature-of-tribalism.html">Why do we excuse behavior in our own group that we condemn in others?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/arts/food/mechanics-of-cooking.html">What changes when a cook understands heat?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/moral-psychology/theology-of-vulnerability.html">What can vulnerability teach us about dependence on God?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/social-movements/refugee-integration-guide.html">When does a new country begin to feel like home?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/world-cultures/japan/japan-philosophy-of-making.html">Why does an empty space matter in Japanese design?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/which-surah-for-which-condition.html">Which sūrah might speak to what I am going through today?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/universal-problem-taxonomy.html">How can I tell what kind of problem I am facing?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/science-and-mathematics/physics-map-scales-questions.html">What changes when we look at nature on a different scale?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/moral-psychology/veils-that-block-divine-guidance.html">What makes guidance hard to recognize?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/social-movements/lifecycle-of-movements.html">What happens to a movement after its founding generation?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/arts/craft/the-five-arts.html">What did it mean to be accomplished in the four arts?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/ahlak-and-virtue/signs-of-spiritual-health.html">How do different traditions recognize spiritual maturity?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/global-communication-styles.html">What gets lost even when every word is translated correctly?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">Which discoveries could open an entirely new field?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/ramadan-and-practice/fasting-the-mind.html">What would it mean to fast from distraction?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html">What holds a civilization together as it grows?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/wellbeing/devops-psychological-resilience.html">How can an on-call engineer recover after a difficult incident?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/meaning-we-choose.html">How much choice do we have in the meaning we give an event?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/comparative-religion/bridging-the-sects.html">Where can a conversation across sectarian lines begin?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/reference-guides/reading-spring.html">Which signs of spring appear before the first flowers?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html">What does sincerity look like in the privacy of a home?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/from-problem-to-value.html">How does a real problem become something worth building?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/learning/languages/arabic-balaghah.html">How can a change in Arabic word order change the emphasis?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/prophetic-cognitive-balance.html">How did the Prophet balance different ways of thinking?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/geopolitics/international-governance.html">Who can act when a problem crosses national borders?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/architecture-of-experience.html">What makes an ordinary experience memorable?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/sufism/sufi-path-to-spirituality.html">How does one stage of the Sufi path prepare us for another?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/civilizations/typologies-of-societies.html">What patterns distinguish one kind of society from another?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/observability/datadog.html">Which signal should I examine first when a service slows down?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">What kinds of questions do the Qur’anic sciences ask?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/family/family-therapy.html">How can a recurring family argument become a pattern of its own?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/world-cultures/japan/japan-japanese-mind.html">Which Japanese concepts are hardest to capture in English?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/ahlak-and-virtue/moral-distortion-framework.html">How can a good intention become a moral blind spot?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/geopolitics/frontier-nations.html">What happens where two spheres of influence meet?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/arts/islamic-arts/calligraphy-generator.html">How does the shape of a name change across Arabic scripts?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/preparing-the-vessel.html">What prepares a person to receive wisdom?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html">How can a community discover needs its leaders have overlooked?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/science-and-mathematics/thermodynamics.html">Why does the direction of heat flow matter?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/comparative-religion/holiness-across-traditions.html">What makes a place sacred?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/reality-wisdom-loop.html">How can a failed prediction improve my judgment?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/learning/languages/world-languages.html">What can languages share without sharing a common ancestor?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/moral-psychology/why-do-you-matter.html">Where does my worth come from when I am no longer useful?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/comparative-religion/truth-and-power.html">What happens when a theological ideal becomes a rule of government?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/ai-and-mlops/ai-field-guide.html">What should I ask before choosing an AI model?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/moral-psychology/spiritual-digestion-divine-presence.html">Why do some insights stay with us while others disappear?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/global-history/islamic-history-civilization.html">How did Islamic civilization change as its centers moved?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/self-knowledge/internal-energy-management.html">Which parts of my day quietly drain my energy?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/the-grammar-of-belief-kalam.html">What kinds of claims can reason make about belief?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/mental-models/language-under-surveillance.html">How does surveillance change the way people speak?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/world-cultures/japan/japan-cultural-guide.html">Which everyday customs reveal Japan’s social expectations?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html">What does a month of fasting help us recalibrate?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/universal-principles/universal-principles.html">Can one principle explain patterns in very different fields?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/devops/datacenter.html">What must fit together before a datacenter rack can go live?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/comparative-religion/ascension-narratives-abrahamic.html">Why do so many traditions tell stories of ascent?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/family/family-workshops-trainer-guide.html">How can a family workshop make room for quieter voices?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/reference-guides/reference-works-field-guide.html">When should I reach for a reference work instead of a textbook?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/wellbeing/to-tame-or-to-tend.html">Which impulses need discipline and which need care?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/islam-in-china.html">How did Muslims in China express their faith in a new cultural language?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/life/wellbeing/how-body-repairs-itself.html">What happens between an injury and a healed tissue?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/tafseer.html">What should I listen for when interpreting a Qur’anic passage?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/geopolitics/cultural-and-religious-conflict-zones.html">Why do some cultural boundaries become sites of conflict?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/learning/languages/japanese-guide.html">Where should a beginner start with Japanese writing?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/moral-psychology/inner-observability-dashboard.html">What would I notice if I tracked my inner life for a week?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/reference-guides/polity-atlas.html">How differently can societies organize religious authority?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/big-questions/map-of-the-disciplines.html">Which discipline is best equipped to answer my question?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/heavenly-home.html">Which daily habits make a home a place of spiritual rest?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/hizmet/community/social-issues-and-hizmet.html">Where might a service community contribute to problems in Western societies?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/devops/ansible.html">How can I describe a desired system state in Ansible?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/sufism/insan-kamil.html">What does it mean to become fully human?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/global-history/european-history-civilization.html">Which turning points shaped modern Europe?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/science-and-mathematics/consciousness-first-physics.html">What would change if consciousness were fundamental?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/comparative-religion/chaplaincy.html">What can a chaplain offer when there is no easy answer?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/hizmet/hizmet-vision-and-resources/personal-development-wheel.html">Which part of my personal development have I neglected?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/learning/languages/survival-japanese.html">What Japanese phrases will I actually need on arrival?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/usul-hadith.html">How do scholars evaluate a report about the Prophet?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/world-cultures/influential-cultures.html">How far can a country’s influence reach beyond its borders?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/devops/responsibilities.html">Who owns a production problem when several teams are involved?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/stages-of-spiritual-journey.html">How can I recognize a transition in my spiritual life?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/comparative-religion/shared-themes-of-religions.html">What questions do very different faiths have in common?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/big-questions/philosophy-big-questions.html">What makes a question philosophical?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-intellectual-history/mujtahid's-path.html">What must a scholar learn before exercising independent judgment?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/global-history/modern-turkish-history-global-context.html">How does Turkish history look alongside global events?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/devops/ocient.html">What makes a database suitable for analysis at enormous scale?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/usul-fiqh.html">How do jurists move from a source text to a legal judgment?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/civilization/world-cultures/japan/japan-spiritual-japan.html">How do religious traditions coexist in everyday Japanese life?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/big-questions/metaphysics-structured-guide.html">What does it mean to say that something exists?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/spirit/spiritual-growth/meaning-patterns.html">Why do different people find meaning in different things?<span aria-hidden="true">→</span></a></div></details>
+</div>
+</section>
 <!-- RECENTLY PUBLISHED -->
 <div class="section-wrap" style="padding-top: 1.5rem; padding-bottom: 0;">
   <div class="section-header">
@@ -548,13 +818,135 @@ body {
   </div>
 </div>
 
+<section class="section-wrap selected" id="reading-paths">
+<div class="section-header"><h2 class="section-label">Reading Paths</h2><div class="section-line"></div></div>
+<div id="weekly" class="rotation">
+<p class="cadence">Two paths each Monday</p>
+<div class="reading-grid"><div><h3>From knowledge to wisdom</h3><p>Start with a principle, test it in a decision, then reflect on what changed.</p><ol><li><a href="/atlas/universal-principles/universal-principles.html">100 Universal Principles</a></li><li><a href="/atlas/mental-models/reality-wisdom-loop.html">The Reality–Wisdom Loop</a></li><li><a href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">Āfāq–Enfüs Wisdom Formation Model</a></li></ol></div>
+<div><h3>From intention to character</h3><p>Examine your motives, notice virtue in others, then review your day.</p><ol><li><a href="/spirit/moral-psychology/worship-ego-nearness.html">Worship, Ego, and Spiritual Nearness</a></li><li><a href="/spirit/ahlak-and-virtue/noble-character.html">Noble Character</a></li><li><a href="/spirit/moral-psychology/muhasebe.html">Daily Muhasebe / Günlük Muhasebe</a></li></ol></div></div>
+<details><summary>Explore 18 more reading paths</summary>
+<div class="reading-grid"><div><h3>Reading a civilization</h3><p>Compare historical patterns with Ibn Khaldun’s account of social bonds, then trace a shift in global power.</p><ol><li><a href="/atlas/global-history/historical-pattern-atlas.html">Historical Pattern Atlas</a></li><li><a href="/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html">The Hidden Wires of Ibn Khaldun</a></li><li><a href="/civilization/geopolitics/how-global-power-shifts.html">How Global Power Shifts</a></li></ol></div>
+<div><h3>A closer reading of the Qur’an</h3><p>Begin with Arabic expression, explore the tools of tafsīr, then try them on a sūrah in the Turkish atlas.</p><ol><li><a href="/learning/languages/arabic-balaghah.html">Arabic Balāghah</a></li><li><a href="/faith/islamic-studies/tafseer.html">The Science of Listening</a></li><li><a href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">Kur’an İlimleri Atlası</a></li></ol></div>
+<div><h3>The home we inherit</h3><p>Name a family pattern, see how it persists in relationships, and choose a new practice for your home.</p><ol><li><a href="/life/family/family-of-origin-guide.html">Family of Origin</a></li><li><a href="/life/family/family-therapy.html">Family Therapy</a></li><li><a href="/spirit/spiritual-growth/heavenly-home.html">How to Turn Your Home Into a Corner from Heaven</a></li></ol></div>
+<div><h3>From curiosity to invention</h3><p>Classify a problem, identify who would benefit from a solution, then study a possible breakthrough.</p><ol><li><a href="/atlas/mental-models/universal-problem-taxonomy.html">Universal Problem Taxonomy</a></li><li><a href="/atlas/mental-models/from-problem-to-value.html">From Problem to Value</a></li><li><a href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">Atlas of Potential Breakthroughs</a></li></ol></div>
+<div><h3>Learning to listen across faiths</h3><p>Compare shared religious themes, ask what each tradition holds sacred, and bring that curiosity to a bedside conversation.</p><ol><li><a href="/faith/comparative-religion/shared-themes-of-religions.html">Faiths of the World</a></li><li><a href="/faith/comparative-religion/holiness-across-traditions.html">The Sacred</a></li><li><a href="/faith/comparative-religion/chaplaincy.html">The Chaplaincy Guide</a></li></ol></div>
+<div><h3>Seeing through Japanese eyes</h3><p>Start with everyday customs, learn the concepts behind them, then look for those ideas in design.</p><ol><li><a href="/civilization/world-cultures/japan/japan-cultural-guide.html">Japan</a></li><li><a href="/civilization/world-cultures/japan/japan-japanese-mind.html">The Japanese Mind</a></li><li><a href="/civilization/world-cultures/japan/japan-philosophy-of-making.html">The Japanese Design Mindset</a></li></ol></div>
+<div><h3>When systems fail</h3><p>Clarify who responds, learn how to read the signals, then consider the human cost of being on call.</p><ol><li><a href="/tech/devops/responsibilities.html">DevOps Roles & Responsibilities</a></li><li><a href="/tech/observability/datadog.html">How to Use Datadog</a></li><li><a href="/life/wellbeing/devops-psychological-resilience.html">DevOps and Psychological Resilience</a></li></ol></div>
+<div><h3>Training the heart</h3><p>Learn the vocabulary of Sufism, follow its stages, then examine the ideal of the complete human being.</p><ol><li><a href="/faith/islamic-studies/science-of-the-heart.html">The Science of the Heart</a></li><li><a href="/spirit/sufism/sufi-path-to-spirituality.html">Maqāmāt</a></li><li><a href="/spirit/sufism/insan-kamil.html">Insan-ı Kâmil</a></li></ol></div>
+<div><h3>Nature at different scales</h3><p>Look for seasonal clues, translate a pattern into mathematics, then change the scale of observation.</p><ol><li><a href="/atlas/reference-guides/reading-spring.html">Reading Spring</a></li><li><a href="/atlas/science-and-mathematics/math-as-a-language.html">Mathematics as a Language</a></li><li><a href="/atlas/science-and-mathematics/physics-map-scales-questions.html">The Physics Map</a></li></ol></div>
+<div><h3>Beyond our own group</h3><p>Recognize tribal loyalties, explore a contested boundary, then consider what can bridge a sectarian divide.</p><ol><li><a href="/atlas/universal-principles/the-enduring-nature-of-tribalism.html">The Enduring Nature of Tribalism</a></li><li><a href="/civilization/geopolitics/cultural-and-religious-conflict-zones.html">Cultural & Religious Conflict Zones</a></li><li><a href="/faith/comparative-religion/bridging-the-sects.html">Bridging the Sects</a></li></ol></div>
+<div><h3>How a legal judgment takes shape</h3><p>Examine the reliability of a report, study the rules of interpretation, then consider the training of a jurist.</p><ol><li><a href="/faith/islamic-studies/usul-hadith.html">The Custodians of the Word</a></li><li><a href="/faith/islamic-studies/usul-fiqh.html">The Architecture of the Law</a></li><li><a href="/faith/islamic-intellectual-history/mujtahid's-path.html">The Mujtahid's Path</a></li></ol></div>
+<div><h3>A community takes stock</h3><p>Trace how movements mature, assess a community’s needs, then explore ways to serve its neighbors.</p><ol><li><a href="/civilization/social-movements/lifecycle-of-movements.html">Lifecycle of Social & Religious Movements</a></li><li><a href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html">Community Assessment Wheel</a></li><li><a href="/hizmet/community/social-issues-and-hizmet.html">Hizmet × Western Social Issues</a></li></ol></div>
+<div><h3>Choosing a meaning</h3><p>Compare what draws people to different sources of meaning, examine your own choices, then ask what grounds your worth.</p><ol><li><a href="/spirit/spiritual-growth/meaning-patterns.html">Who Chooses What</a></li><li><a href="/spirit/spiritual-growth/meaning-we-choose.html">The Meaning We Choose</a></li><li><a href="/spirit/moral-psychology/why-do-you-matter.html">Why Do You Matter?</a></li></ol></div>
+<div><h3>Faith on the move</h3><p>Place Islam on a historical timeline, trace its changing centers, then study its encounter with China.</p><ol><li><a href="/faith/comparative-religion/religions-timeline.html">World Religions</a></li><li><a href="/atlas/global-history/islamic-history-civilization.html">Islamic History &amp; Civilization</a></li><li><a href="/faith/islamic-studies/islam-in-china.html">Islam in China</a></li></ol></div>
+<div><h3>Attention during Ramadan</h3><p>Start with the purpose of fasting, extend it to mental habits, then decide which insights to carry forward.</p><ol><li><a href="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html">Ramadan as a Universal Calibrator</a></li><li><a href="/spirit/ramadan-and-practice/fasting-the-mind.html">Ramadan for the Mind</a></li><li><a href="/spirit/moral-psychology/spiritual-digestion-divine-presence.html">Spiritual Digestion</a></li></ol></div>
+<div><h3>Language under pressure</h3><p>Explore linguistic diversity, follow a message across cultures, then see how surveillance alters its expression.</p><ol><li><a href="/learning/languages/world-languages.html">World Languages</a></li><li><a href="/atlas/mental-models/global-communication-styles.html">The Grammar of Global Communication</a></li><li><a href="/atlas/mental-models/language-under-surveillance.html">When Language Learns to Hide</a></li></ol></div>
+<div><h3>Building with AI</h3><p>Get oriented in current AI practice, choose between retrieval and action, then examine the data systems behind large-scale analysis.</p><ol><li><a href="/tech/ai-and-mlops/ai-field-guide.html">The AI Practitioner's Field Guide</a></li><li><a href="/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html">LLM vs RAG vs AI Agent vs Agentic AI</a></li><li><a href="/tech/devops/ocient.html">Ocient Hyperscale Data Warehouse</a></li></ol></div>
+<div><h3>Examining a difficult decision</h3><p>Identify a bias, test your moral reasoning, then study the balance of judgment in the Prophetic example.</p><ol><li><a href="/atlas/mental-models/why-humans-make-bad-decisions.html">Why Humans Make Bad Decisions</a></li><li><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html">The Moral Distortion Framework</a></li><li><a href="/spirit/spiritual-growth/prophetic-cognitive-balance.html">The Prophetic Mind</a></li></ol></div></div></details>
+</div>
+</section>
+<script>
+(() => {
+  function showPicks(id, count, period) {
+    const section = document.getElementById(id);
+    const featured = section.children[1];
+    const rest = section.querySelector('details > div');
+    const items = [...featured.children, ...rest.children];
+    const start = (period * count) % items.length;
+    const picks = items.concat(items).slice(start, start + count);
+    featured.replaceChildren(...picks);
+    rest.replaceChildren(...items.filter(item => !picks.includes(item)));
+  }
+  const now = new Date();
+  const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+  showPicks('questions', 3, day);
+  showPicks('weekly', 2, Math.floor((day + 3) / 7));
+})();
+</script>
+<section class="section-wrap selected" id="knowledge-map" hidden>
+  <div class="section-header"><h2 class="section-label">Knowledge Map</h2><div class="section-line"></div></div>
+<div id="concepts">
+  <div class="concept-list" hidden>
+    <button type="button" aria-pressed="true" aria-controls="concept-balance">Balance</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-resilience">Resilience</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-discernment">Discernment</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-listening">Listening</button>
+    <button type="button" aria-pressed="false" aria-controls="concept-feedback">Feedback</button>
+  </div>
+  <div id="concept-balance" class="concept-panel">
+    <h3>When does a useful practice become too much of a good thing?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Character</small><p>How can scarcity and abundance both distort judgment?</p><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html" data-concept="Balance">The Moral Distortion Framework ↗</a><button type="button" data-start="/spirit/ahlak-and-virtue/moral-distortion-framework.html" aria-label="Explore connections from The Moral Distortion Framework">Map connections ↓</button></div>
+      <div class="lens"><small>Psychology</small><p>What happens when attention and energy run out at different times?</p><a href="/life/self-knowledge/internal-energy-management.html" data-concept="Balance">Internal Energy Management ↗</a><button type="button" data-start="/life/self-knowledge/internal-energy-management.html" aria-label="Explore connections from Internal Energy Management">Map connections ↓</button></div>
+      <div class="lens"><small>Spiritual practice</small><p>Which habits become visible when the daily rhythm changes?</p><a href="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html" data-concept="Balance">Ramadan as a Universal Calibrator ↗</a><button type="button" data-start="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html" aria-label="Explore connections from Ramadan as a Universal Calibrator">Map connections ↓</button></div>
+      <div class="lens"><small>Engineering</small><p>How much strain can a system absorb before it needs a pause?</p><a href="/life/wellbeing/devops-psychological-resilience.html" data-concept="Balance">DevOps and Psychological Resilience ↗</a><button type="button" data-start="/life/wellbeing/devops-psychological-resilience.html" aria-label="Explore connections from DevOps and Psychological Resilience">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-resilience" class="concept-panel" hidden>
+    <h3>What makes recovery possible after a disruption?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Biology</small><p>What conditions help damaged tissue repair itself?</p><a href="/life/wellbeing/how-body-repairs-itself.html" data-concept="Resilience">How the Body Repairs Itself ↗</a><button type="button" data-start="/life/wellbeing/how-body-repairs-itself.html" aria-label="Explore connections from How the Body Repairs Itself">Map connections ↓</button></div>
+      <div class="lens"><small>Engineering</small><p>How does a system keep working when one part fails?</p><a href="/life/wellbeing/devops-psychological-resilience.html" data-concept="Resilience">DevOps and Psychological Resilience ↗</a><button type="button" data-start="/life/wellbeing/devops-psychological-resilience.html" aria-label="Explore connections from DevOps and Psychological Resilience">Map connections ↓</button></div>
+      <div class="lens"><small>Family therapy</small><p>How can a family change a pattern that keeps a problem alive?</p><a href="/life/family/family-therapy.html" data-concept="Resilience">Family Therapy — Complete Clinical Guide ↗</a><button type="button" data-start="/life/family/family-therapy.html" aria-label="Explore connections from Family Therapy — Complete Clinical Guide">Map connections ↓</button></div>
+      <div class="lens"><small>Sociology</small><p>What allows a movement to adapt across generations?</p><a href="/civilization/social-movements/lifecycle-of-movements.html" data-concept="Resilience">Lifecycle of Social &amp; Religious Movements ↗</a><button type="button" data-start="/civilization/social-movements/lifecycle-of-movements.html" aria-label="Explore connections from Lifecycle of Social &amp; Religious Movements">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-discernment" class="concept-panel" hidden>
+    <h3>How do we know when to trust our own judgment?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Decision science</small><p>Where can a decision go wrong before the choice is made?</p><a href="/atlas/mental-models/why-humans-make-bad-decisions.html" data-concept="Discernment">Why Humans Make Bad Decisions ↗</a><button type="button" data-start="/atlas/mental-models/why-humans-make-bad-decisions.html" aria-label="Explore connections from Why Humans Make Bad Decisions">Map connections ↓</button></div>
+      <div class="lens"><small>Philosophy</small><p>How does an observation become a reason to act?</p><a href="/atlas/mental-models/reality-wisdom-loop.html" data-concept="Discernment">The Reality–Wisdom Loop ↗</a><button type="button" data-start="/atlas/mental-models/reality-wisdom-loop.html" aria-label="Explore connections from The Reality–Wisdom Loop">Map connections ↓</button></div>
+      <div class="lens"><small>Spiritual practice</small><p>Which of today’s actions would I judge differently tomorrow?</p><a href="/spirit/moral-psychology/muhasebe.html" data-concept="Discernment">Daily Muhasebe / Günlük Muhasebe ↗</a><button type="button" data-start="/spirit/moral-psychology/muhasebe.html" aria-label="Explore connections from Daily Muhasebe / Günlük Muhasebe">Map connections ↓</button></div>
+      <div class="lens"><small>Ethics</small><p>What does having too much or too little do to our perceptions?</p><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html" data-concept="Discernment">The Moral Distortion Framework ↗</a><button type="button" data-start="/spirit/ahlak-and-virtue/moral-distortion-framework.html" aria-label="Explore connections from The Moral Distortion Framework">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-listening" class="concept-panel" hidden>
+    <h3>What changes when we listen for context as well as words?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Communication</small><p>What might the same silence mean in two cultures?</p><a href="/atlas/mental-models/global-communication-styles.html" data-concept="Listening">The Grammar of Global Communication ↗</a><button type="button" data-start="/atlas/mental-models/global-communication-styles.html" aria-label="Explore connections from The Grammar of Global Communication">Map connections ↓</button></div>
+      <div class="lens"><small>Family life</small><p>What unspoken rules do we bring into a conversation?</p><a href="/life/family/family-of-origin-guide.html" data-concept="Listening">Family of Origin: The Hidden Operating System ↗</a><button type="button" data-start="/life/family/family-of-origin-guide.html" aria-label="Explore connections from Family of Origin: The Hidden Operating System">Map connections ↓</button></div>
+      <div class="lens"><small>Pastoral care</small><p>When does listening help more than offering an answer?</p><a href="/faith/comparative-religion/chaplaincy.html" data-concept="Listening">The Chaplaincy Guide ↗</a><button type="button" data-start="/faith/comparative-religion/chaplaincy.html" aria-label="Explore connections from The Chaplaincy Guide">Map connections ↓</button></div>
+      <div class="lens"><small>Qur’anic studies</small><p>How does a listener approach a text received through recitation?</p><a href="/faith/islamic-studies/tafseer.html" data-concept="Listening">The Science of Listening: A Complete Guide to Tafsīr ↗</a><button type="button" data-start="/faith/islamic-studies/tafseer.html" aria-label="Explore connections from The Science of Listening: A Complete Guide to Tafsīr">Map connections ↓</button></div>
+    </div>
+  </div>
+  <div id="concept-feedback" class="concept-panel" hidden>
+    <h3>Which signals tell us that something needs to change?</h3>
+    <div class="lenses">
+      <div class="lens"><small>Observability</small><p>How can a trace reveal where a checkout slowed down?</p><a href="/tech/observability/datadog.html" data-concept="Feedback">How to Use Datadog: Monitoring Best Practices ↗</a><button type="button" data-start="/tech/observability/datadog.html" aria-label="Explore connections from How to Use Datadog: Monitoring Best Practices">Map connections ↓</button></div>
+      <div class="lens"><small>Self-awareness</small><p>What might an internal warning signal feel like?</p><a href="/spirit/moral-psychology/inner-observability-dashboard.html" data-concept="Feedback">Inner Observability Dashboard ↗</a><button type="button" data-start="/spirit/moral-psychology/inner-observability-dashboard.html" aria-label="Explore connections from Inner Observability Dashboard">Map connections ↓</button></div>
+      <div class="lens"><small>Community</small><p>Where do individual experiences point to a shared problem?</p><a href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html" data-concept="Feedback">Community Assessment Wheel ↗</a><button type="button" data-start="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html" aria-label="Explore connections from Community Assessment Wheel">Map connections ↓</button></div>
+      <div class="lens"><small>Self-examination</small><p>How can a daily review change tomorrow’s decisions?</p><a href="/spirit/moral-psychology/muhasebe.html" data-concept="Feedback">Daily Muhasebe / Günlük Muhasebe ↗</a><button type="button" data-start="/spirit/moral-psychology/muhasebe.html" aria-label="Explore connections from Daily Muhasebe / Günlük Muhasebe">Map connections ↓</button></div>
+    </div>
+  </div>
+</div>
+
+  <p><a href="/articles/#concept-index" style="color:var(--accent)">Browse the full concept index →</a></p>
+  <p>Choose a starting point. Follow a connection to see what two articles share.</p>
+  <div class="km-controls">
+    <label>Section<select id="km-section"><option value="">All sections</option></select></label>
+    <label>Starting article<select id="km-article"></select></label>
+    <button id="km-back" type="button" disabled>← Back</button>
+  </div>
+  <div id="km-graph" aria-live="polite"></div>
+</section>
 <!-- BROWSE SECTIONS -->
 <div class="section-wrap" style="padding-top: 1.5rem;">
   <div class="section-header">
-    <h2 class="section-label">Browse all sections</h2>
+    <h2 class="section-label" id="sections">Browse all sections</h2>
+    <a style="color:var(--accent);white-space:nowrap" href="/articles/">All Articles →</a>
     <div class="section-line"></div>
   </div>
-  <div class="grid" id="cardGrid"></div>
+  <div class="grid" id="cardGrid">
+<a class="card" href="/arts/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="m20 3 9 9-4 4-9-9zM17 8 6 11 3 29l18-3 3-11M3 29l9-9"/><circle cx="14" cy="18" r="2.5"/></svg></div><div class="card-name">Arts</div><div class="card-desc">Calligraphy, music, culinary arts, and design</div><div class="card-url">yasirbilgin.com/arts</div></a>
+<a class="card" href="/atlas/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 8q10 5 20 0M6 24q10-5 20 0"/></svg></div><div class="card-name">Atlas</div><div class="card-desc">Universal knowledge, big questions, science and reality</div><div class="card-url">yasirbilgin.com/atlas</div></a>
+<a class="card" href="/civilization/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="M2 11 16 3l14 8H2Zm3 15h22M3 29h26M7 14v9m6-9v9m6-9v9m6-9v9"/></svg></div><div class="card-name">Civilization</div><div class="card-desc">Cultures, geopolitics, travels, and the lifecycle of societies</div><div class="card-url">yasirbilgin.com/civilization</div></a>
+<a class="card" href="/faith/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="M5 29h22M8 29V17q0-6 8-11 8 5 8 11v12M12 29v-9q0-4 4-7 4 3 4 7v9M16 6V2"/></svg></div><div class="card-name">Faith</div><div class="card-desc">Islamic disciplines, Qur’an, comparative religion, and intellectual history</div><div class="card-url">yasirbilgin.com/faith</div></a>
+<a class="card" href="/hizmet/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="M16 15C4 9 11 1 16 7c5-6 12 2 0 8ZM11 29v-3l-7-7V9q4 0 4 5v2l5 5m-5-5q2-2 5 1l3 3 3-3q3-3 5-1m-5 5 5-5v-2q0-5 4-5v10l-7 7v3M16 20v8"/></svg></div><div class="card-name">Hizmet</div><div class="card-desc">Vision, resources, and toolbox for the Hizmet movement</div><div class="card-url">yasirbilgin.com/hizmet</div></a>
+<a class="card" href="/learning/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="M16 9Q10 5 3 6v19q7-1 13 3 6-4 13-3V6Q22 5 16 9v19M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/></svg></div><div class="card-name">Learning</div><div class="card-desc">Languages — Arabic, Japanese, and world language studies</div><div class="card-url">yasirbilgin.com/learning</div></a>
+<a class="card" href="/life/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="M16 29V16M16 25Q4 25 3 13q12 0 13 12Zm0-6Q16 6 29 4q0 13-13 15Z"/></svg></div><div class="card-name">Life</div><div class="card-desc">Personality, wellbeing, MBTI, and Ramadan guides</div><div class="card-url">yasirbilgin.com/life</div></a>
+<a class="card" href="/spirit/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path d="M16 26Q4 16 16 3q12 13 0 23Zm0 0Q4 25 3 12l6 3m7 11q12-1 13-14l-6 3M7 29h18"/></svg></div><div class="card-name">Spirit</div><div class="card-desc">Spirituality, Sufism, virtue, and inner transformation</div><div class="card-url">yasirbilgin.com/spirit</div></a>
+<a class="card" href="/tech/"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><rect x="7" y="7" width="18" height="18" rx="3"/><rect x="12" y="12" width="8" height="8" rx="1"/><path d="M11 3v4m5-4v4m5-4v4M11 25v4m5-4v4m5-4v4M3 11h4m-4 5h4m-4 5h4m18-10h4m-4 5h4m-4 5h4"/></svg></div><div class="card-name">Tech</div><div class="card-desc">DevOps, AI &amp; LLMs, SRE, and platform engineering</div><div class="card-url">yasirbilgin.com/tech</div></a>
+</div>
 </div>
 
 <!-- REFERENCES & TOOLS -->
@@ -563,124 +955,35 @@ body {
     <h2 class="section-label">References &amp; Tools</h2>
     <div class="section-line"></div>
   </div>
-  <div class="ref-grid" id="refGrid"></div>
+  <div class="ref-grid" id="refGrid">
+<a class="ref-btn" href="https://medium.com/@yasirbil" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>📰 Medium Articles ↗</a>
+<a class="ref-btn" href="/atlas/global-history/global-history.html"><span class="ref-btn-dot"></span>🌍 Global History</a>
+<a class="ref-btn" href="/atlas/universal-principles/universal-principles.html"><span class="ref-btn-dot"></span>💡 Universal Principles</a>
+<a class="ref-btn" href="/atlas/reference-guides/essential-books.html"><span class="ref-btn-dot"></span>📚 Essential Books</a>
+<a class="ref-btn" href="/faith/islamic-studies/essential-books--islam.html"><span class="ref-btn-dot"></span>🕌 Essential Books — Islam</a>
+<a class="ref-btn" href="/faith/islamic-studies/madrasa-books.html"><span class="ref-btn-dot"></span>🎓 Madrasa Books</a>
+<a class="ref-btn" href="/atlas/reference-guides/500-facts.html"><span class="ref-btn-dot"></span>🔢 500 Facts</a>
+<a class="ref-btn" href="https://mailchi.mp/939b3b8716af/ktphane" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>📄 CRISD Papers ↗</a>
+<a class="ref-btn" href="https://usul.ai/" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>🔗 Usul.ai ↗</a>
+<a class="ref-btn" href="https://openalex.org/works" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>🔗 OpenAlex Works ↗</a>
+<a class="ref-btn" href="https://signals.yasirbilgin.com/" target="_blank" rel="noopener"><span class="ref-btn-dot"></span>🌐 World Signals ↗</a>
+</div>
 </div>
 
 </main>
 
 <footer class="footer">
-  © Yasir Bilgin · yasirbilgin.com
+  <div class="footer-row">
+    <a class="footer-brand" href="#top"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="7" ry="14" transform="rotate(-25 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(-30 20 20)"/><circle cx="37" cy="10" r="1.6" fill="currentColor"/></svg>Yasir Bilgin</a>
+    <nav class="footer-links" aria-label="Explore the collection">
+      <a href="#signature">Signature Works</a><a href="#inquiries">Explore by Question</a>
+      <a href="#reading-paths">Reading Paths</a><a href="#knowledge-map">Knowledge Map</a><a href="/articles/">All Articles</a><a href="#sections">All Sections</a>
+    </nav>
+  </div>
+  <div class="footer-base"><span>© 2026 Yasir Bilgin</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
 </footer>
 
 <script>
-const BASE = 'https://yasirbilgin.com';
-
-const SECTIONS = [
-  {
-    icon: '🎨',
-    name: 'Arts',
-    desc: 'Calligraphy, music, culinary arts, and design',
-    url: BASE + '/arts/',
-    display: 'yasirbilgin.com/arts'
-  },
-  {
-    icon: '🌐',
-    name: 'Atlas',
-    desc: 'Universal knowledge, big questions, science and reality',
-    url: BASE + '/atlas/',
-    display: 'yasirbilgin.com/atlas'
-  },
-  {
-    icon: '🏛️',
-    name: 'Civilization',
-    desc: 'Cultures, geopolitics, travels, and the lifecycle of societies',
-    url: BASE + '/civilization/',
-    display: 'yasirbilgin.com/civilization'
-  },
-  {
-    icon: '🕌',
-    name: 'Faith',
-    desc: 'Islamic disciplines, Qur\'an, comparative religion, and intellectual history',
-    url: BASE + '/faith/',
-    display: 'yasirbilgin.com/faith'
-  },
-  {
-    icon: '🤝',
-    name: 'Hizmet',
-    desc: 'Vision, resources, and toolbox for the Hizmet movement',
-    url: BASE + '/hizmet/',
-    display: 'yasirbilgin.com/hizmet'
-  },
-  {
-    icon: '📖',
-    name: 'Learning',
-    desc: 'Languages — Arabic, Japanese, and world language studies',
-    url: BASE + '/learning/',
-    display: 'yasirbilgin.com/learning'
-  },
-  {
-    icon: '🧠',
-    name: 'Life',
-    desc: 'Personality, wellbeing, MBTI, and Ramadan guides',
-    url: BASE + '/life/',
-    display: 'yasirbilgin.com/life'
-  },
-  {
-    icon: '🤲',
-    name: 'Spirit',
-    desc: 'Spirituality, Sufism, virtue, and inner transformation',
-    url: BASE + '/spirit/',
-    display: 'yasirbilgin.com/spirit'
-  },
-  {
-    icon: '🖥️',
-    name: 'Tech',
-    desc: 'DevOps, AI & LLMs, SRE, and platform engineering',
-    url: BASE + '/tech/',
-    display: 'yasirbilgin.com/tech'
-  },
-];
-
-const REFERENCES = [
-  { icon: '📰', name: 'Medium Articles',           url: 'https://medium.com/@yasirbil',                                                           external: true  },
-  { icon: '🌍', name: 'Global History',            url: BASE + '/atlas/global-history/global-history.html',                    external: false },
-  { icon: '💡', name: 'Universal Principles',      url: BASE + '/atlas/universal-principles/universal-principles.html',              external: false },
-  { icon: '📚', name: 'Essential Books',           url: BASE + '/atlas/reference-guides/essential-books.html',                   external: false },
-  { icon: '🕌', name: 'Essential Books — Islam',   url: BASE + '/faith/islamic-studies/essential-books--islam.html',                              external: false },
-  { icon: '🎓', name: 'Madrasa Books',             url: BASE + '/faith/islamic-studies/madrasa-books.html',                                       external: false },
-  { icon: '🔢', name: '500 Facts',                 url: BASE + '/atlas/reference-guides/500-facts.html',                         external: false },
-  { icon: '📄', name: 'CRISD Papers',              url: 'https://mailchi.mp/939b3b8716af/ktphane',                                                external: true  },
-  { icon: '🔗', name: 'Usul.ai',                   url: 'https://usul.ai/',                                                                       external: true  },
-  { icon: '🔗', name: 'OpenAlex Works',            url: 'https://openalex.org/works',                                                             external: true  },
-  { icon: '🌐', name: 'World Signals',             url: 'https://signals.yasirbilgin.com/',                                                        external: true  },
-];
-
-// Render section cards
-const grid = document.getElementById('cardGrid');
-SECTIONS.forEach(s => {
-  const a = document.createElement('a');
-  a.className = 'card';
-  a.href = s.url;
-  a.innerHTML = `
-    <div class="card-icon">${s.icon}</div>
-    <div class="card-name">${s.name}</div>
-    <div class="card-desc">${s.desc}</div>
-    <div class="card-url">${s.display}</div>
-  `;
-  grid.appendChild(a);
-});
-
-// Render reference pills
-const refGrid = document.getElementById('refGrid');
-REFERENCES.forEach(r => {
-  const a = document.createElement('a');
-  a.className = 'ref-btn';
-  a.href = r.url;
-  if (r.external) a.target = '_blank';
-  a.innerHTML = `<span class="ref-btn-dot"></span>${r.icon} ${r.name}${r.external ? ' ↗' : ''}`;
-  refGrid.appendChild(a);
-});
-
 // ── Sitemap-powered live search ──────────────────────────────────────────────
 
 const searchInput   = document.getElementById('searchInput');
@@ -713,49 +1016,154 @@ function pathToBreadcrumb(url) {
   }
 }
 
+let indexRequest;
+function readIndex() {
+  if (!indexRequest) indexRequest = fetch('/assets/search-index.json')
+    .then(res => { if (!res.ok) throw Error('Index unavailable'); return res.json(); })
+    .then(data => { if (!Array.isArray(data) || !data.length) throw Error('Invalid index'); return data; })
+    .catch(() => { indexRequest = null; return null; });
+  return indexRequest;
+}
+
 async function loadSitemap() {
   if (sitemapLoaded) return;
   searchResults.classList.add('visible');
   searchResults.innerHTML = '<span class="search-status">Loading pages…</span>';
   try {
     // Load title index
-    const idxRes = await fetch('/assets/search-index.json');
-    if (idxRes.ok) {
-      const idx = await idxRes.json();
+    const idx = await readIndex();
+    if (idx) {
       sitemapPages = idx.map(a => ({
         url:        a.url,
         title:      a.title,
         breadcrumb: [a.section, a.subsec].filter(Boolean).join(' › '),
+        desc:       a.desc || '',
         tags:       a.tags || [],
       }));
     } else {
       // Fallback: sitemap
       const res  = await fetch('https://yasirbilgin.com/sitemap.xml');
+      if (!res.ok) throw Error('Sitemap unavailable');
       const text = await res.text();
       const parser = new DOMParser();
       const xml    = parser.parseFromString(text, 'application/xml');
-      sitemapPages = Array.from(xml.querySelectorAll('url > loc')).map(el => {
+      const locations = Array.from(xml.querySelectorAll('url > loc'));
+      if (xml.querySelector('parsererror') || !locations.length) throw Error('Invalid sitemap');
+      sitemapPages = locations.map(el => {
         const url = el.textContent.trim();
-        return { url, title: pathToTitle(url), breadcrumb: pathToBreadcrumb(url) };
+        return { url, tags: [], title: pathToTitle(url), breadcrumb: pathToBreadcrumb(url) };
       });
     }
     sitemapLoaded = true;
   } catch (e) {
-    searchResults.innerHTML = '<span class="search-status">Could not load pages — check your connection.</span>';
+    searchResults.innerHTML = '<span class="search-status">Could not load pages. Check your connection and press Search to retry.</span>';
     return;
   }
   runSearch(searchInput.value.trim());
 }
 
 function highlight(text, query) {
-  if (!query) return text;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+  const terms = foldSearch(query).split(' ').filter(Boolean);
+  const words = new Set(terms);
+  for (const group of concepts) {
+    if (group.some(t => words.has(t))) group.forEach(t => words.add(t));
+  }
+  return cleanText(text).split(/([\p{L}\p{M}\p{N}’'ʾʿ]+)/gu).map((part,index) => {
+    const safe = escapeText(part);
+    return index%2 && words.has(foldSearch(part)) ? '<mark>'+safe+'</mark>' : safe;
+  }).join('');
 }
 
-function runSearch(q) {
-  if (!q) {
-    searchResults.classList.remove('visible');
+function foldSearch(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/ı/g, 'i').replace(/['’‘`ʿʾ]/g, '').replace(/[-\s]+/g, ' ').trim();
+}
+
+function cleanText(value) {
+  return String(value || '').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+}
+function escapeText(value) {
+  return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+const concepts = [
+  ['quran','kuran','koran'], ['hadis','hadith'], ['sufism','tasavvuf'],
+  ['prayer','namaz'], ['wisdom','hikmet'], ['civilization','medeniyet'],
+  ['spirituality','maneviyat'], ['psychology','psikoloji']
+];
+function rankPages(pages, term) {
+  const words = [...new Set(term.split(' '))];
+  const groups = words.map(word => [word, ...(concepts.find(g => g.includes(word)) || []).filter(w => w !== word)]);
+  return pages.map(page => {
+    const title = foldSearch(cleanText(page.title));
+    const tags = page.tags.map(t => foldSearch(cleanText(t)));
+    const summary = foldSearch(cleanText(page.desc));
+    let score = title === term ? 10000 : title.includes(term) ? 500 : 0;
+    for (const group of groups) {
+      let best = 0;
+      for (const word of group) {
+        const points = title.includes(word) ? 90 : tags.some(t => t.includes(word)) ? 55 :
+          word.length >= 3 && summary.includes(word) ? 20 : 0;
+        best = Math.max(best, word === group[0] ? points : points / 2);
+      }
+      if (!best) return null;
+      score += best;
+    }
+    return {page,score};
+  }).filter(Boolean).sort((a,b) => b.score-a.score).map(hit => hit.page);
+}
+
+let bodies, pendingBodies, searchGeneration = 0;
+function loadBodies() {
+  if (!pendingBodies) pendingBodies = Promise.all([0,1,2,3].map(async n => {
+    const response = await fetch('/assets/body-' + n + '.json.gz?v=2');
+    if (!response.ok) throw Error('Index unavailable');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const stream = new Blob([bytes]).stream();
+    return new Response(bytes[0] === 31 && bytes[1] === 139 ?
+      stream.pipeThrough(new DecompressionStream('gzip')) : stream).json();
+  })).then(parts => {
+    bodies = new Map(Object.entries(Object.assign({}, ...parts)).map(([url, raw]) =>
+      [url, {raw, folded:foldSearch(raw)}]));
+  }).catch(error => { pendingBodies = null; throw error; });
+  return pendingBodies;
+}
+function bodyMatches(pages, term, existing) {
+  const seen = new Set(existing.map(p => p.url));
+  const words = term.split(' ').sort((a,b)=>b.length-a.length);
+  const exact = [], other = [];
+  for (const page of pages) {
+    const body = bodies.get(page.url);
+    if (!body || seen.has(page.url) || !words.every(w => body.folded.includes(w))) continue;
+    const phrase = body.folded.indexOf(term);
+    const pos = phrase >= 0 ? phrase : body.folded.indexOf(words[0]);
+    // Fold only the prefix up to the match to account for removed punctuation.
+    let offset = pos;
+    while (offset < body.raw.length) {
+      const gap = pos - foldSearch(body.raw.slice(0,offset)).length;
+      if (gap < 24) break;
+      offset += gap;
+    }
+    const start=Math.max(0,offset-65);
+    const desc=(start?'…':'') + body.raw.slice(start,start+240) + (start+240<body.raw.length?'…':'');
+    (phrase >= 0 ? exact : other).push({...page,desc});
+  }
+  return exact.concat(other);
+}
+function runSearch(q, failed=false) {
+  const generation = ++searchGeneration;
+  if(typeof document!=='undefined')document.dispatchEvent(new CustomEvent('yb-search',{detail:null}));
+  const full = typeof fullToggle !== 'undefined' && fullToggle.checked;
+  const term = foldSearch(q);
+  const url = new URL(location.href);
+  if (full) url.searchParams.set('full','1');
+  else url.searchParams.delete('full');
+  if (q) url.searchParams.set('q', q);
+  else url.searchParams.delete('q');
+  if (/^https?:$/.test(url.protocol) && url.href !== location.href) {
+    history.replaceState(history.state, '', url);
+  }
+  if (!term) {
+    ++searchGeneration; searchResults.classList.remove('visible');
     searchResults.innerHTML = '';
     return;
   }
@@ -765,49 +1173,62 @@ function runSearch(q) {
     return;
   }
 
-  const lower = q.toLowerCase();
-  const matches = sitemapPages
-    .filter(p =>
-      p.title.toLowerCase().includes(lower) ||
-      p.tags.some(t => t.toLowerCase().includes(lower))
-    )
-    .slice(0, 12);
+  const matches = rankPages(sitemapPages, term);
+  let notice = '';
+  if (full && term.length < 3) notice = ' Enter at least 3 characters to search article text.';
+  else if (full && failed) notice = ' Article text unavailable. Press Search to retry.';
+  else if (full && !bodies) {
+    notice = ' Searching article text…';
+    loadBodies().then(() => {
+      if (generation === searchGeneration) runSearch(q);
+    }, () => {
+      if (generation === searchGeneration) runSearch(q,true);
+    });
+  } else if (full) matches.push(...bodyMatches(sitemapPages,term,matches));
+  searchResults.scrollTop = 0;
 
   searchResults.classList.add('visible');
 
+  if(typeof document!=='undefined' && (!full || term.length<3 || bodies || failed))
+    document.dispatchEvent(new CustomEvent('yb-search',{detail:{count:matches.length,full:!!(full && bodies && term.length>=3)}}));
   if (!matches.length) {
-    searchResults.innerHTML = '<span class="search-status">No pages found.</span>';
+    searchResults.innerHTML = `<span class="search-status">${notice || "No results. Try fewer words or a related term."}</span>`;
     return;
   }
 
   const countMsg = matches.length === 1 ? '1 result found.' : `${matches.length} results found.`;
   searchResults.innerHTML =
-    `<span class="sr-only">${countMsg}</span>` +
+    `<span class="search-status">${countMsg}${notice}</span>` +
     matches.map(p => {
       const tagPills = p.tags.length
         ? `<span class="result-tags">${p.tags.map(t => `<span class="result-tag">${highlight(t, q)}</span>`).join('')}</span>`
         : '';
       return `
-    <a class="search-result-item" href="${p.url}">
+    <a class="search-result-item" href="${escapeText(p.url)}">
       <span class="result-title">${highlight(p.title, q)}</span>
       <span class="result-path">${highlight(p.breadcrumb, q)}</span>
+      ${p.desc ? `<span class="result-summary">${highlight(p.desc, q)}</span>` : ''}
       ${tagPills}
     </a>`;
     }).join('');
 }
 
 let debounceTimer;
+const fullToggle = document.getElementById('fullText');
+fullToggle.checked = new URLSearchParams(location.search).get('full') === '1';
+fullToggle.addEventListener('change',()=>{ clearTimeout(debounceTimer); runSearch(searchInput.value.trim()); });
 searchInput.addEventListener('input', function() {
   clearTimeout(debounceTimer);
+  ++searchGeneration;
   const q = this.value.trim();
-  if (!q) { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; return; }
+  if (!q) return runSearch('');
   debounceTimer = setTimeout(() => runSearch(q), 180);
 });
 
 searchBtn.addEventListener('click', () => runSearch(searchInput.value.trim()));
 searchInput.addEventListener('keydown', function(e) {
   if (e.key === 'Enter')  runSearch(this.value.trim());
-  if (e.key === 'Escape') { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
+  if (e.key === 'Escape') { clearTimeout(debounceTimer); ++searchGeneration; searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
   if (e.key === 'ArrowDown') {
     e.preventDefault();
     const first = searchResults.querySelector('.search-result-item');
@@ -821,16 +1242,18 @@ searchResults.addEventListener('keydown', function(e) {
   const idx   = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown')  { e.preventDefault(); items[Math.min(idx + 1, items.length - 1)]?.focus(); }
   if (e.key === 'ArrowUp')    { e.preventDefault(); idx > 0 ? items[idx - 1].focus() : searchInput.focus(); }
-  if (e.key === 'Escape')     { searchResults.classList.remove('visible'); searchResults.innerHTML = ''; searchInput.focus(); }
+  if (e.key === 'Escape')     { ++searchGeneration; searchResults.classList.remove('visible'); searchResults.innerHTML = ''; searchInput.focus(); }
 });
 
 document.addEventListener('click', function(e) {
   if (!e.target.closest('.search-box-container')) {
-    searchResults.classList.remove('visible');
+    clearTimeout(debounceTimer);
+    ++searchGeneration; searchResults.classList.remove('visible');
   }
 });
 
-setTimeout(loadSitemap, 1000);
+searchInput.value = new URLSearchParams(location.search).get('q') || '';
+loadSitemap();
 
 // ── Recently Published ───────────────────────────────────────────────────────
 // Derived automatically from /assets/search-index.json sorted by datePublished.
@@ -838,9 +1261,8 @@ setTimeout(loadSitemap, 1000);
 (async function loadRecent() {
   const strip = document.getElementById('recentStrip');
   try {
-    const res = await fetch('/assets/search-index.json');
-    if (!res.ok) throw new Error('no search-index.json');
-    const all = await res.json();
+    const all = await readIndex();
+    if (!all) return;
     const recent = all
       .filter(e => e.date)
       .sort((a, b) => b.date.localeCompare(a.date))

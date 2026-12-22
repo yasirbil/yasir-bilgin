@@ -55,12 +55,17 @@
   <div class="articles-section">
     <div class="articles-header">
       <h2>Articles</h2>
-      <span class="article-count" id="countLabel">Loading…</span>
+      <span class="article-count" id="countLabel">8 articles</span>
     </div>
     <div class="articles-grid" id="articleGrid">
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
-      <div class="skeleton-card"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+      <a class="article-card" href="/life/family/family-of-origin-guide.html"><div class="card-category">Family</div><div class="card-title">Family of Origin: The Hidden Operating System</div></a>
+      <a class="article-card" href="/life/family/family-therapy.html"><div class="card-category">Family</div><div class="card-title">Family Therapy — Complete Clinical Guide</div></a>
+      <a class="article-card" href="/life/family/family-workshops-trainer-guide.html"><div class="card-category">Family</div><div class="card-title">Family Workshops — Trainer Guide</div></a>
+      <a class="article-card" href="/life/self-knowledge/internal-energy-management.html"><div class="card-category">Self Knowledge</div><div class="card-title">Internal Energy Management</div></a>
+      <a class="article-card" href="/life/wellbeing/devops-psychological-resilience.html"><div class="card-category">Wellbeing</div><div class="card-title">DevOps and Psychological Resilience</div></a>
+      <a class="article-card" href="/life/wellbeing/how-body-repairs-itself.html"><div class="card-category">Wellbeing</div><div class="card-title">How the Body Repairs Itself</div></a>
+      <a class="article-card" href="/life/wellbeing/minor-health-botherings.html"><div class="card-category">Wellbeing</div><div class="card-title">Minor Health Botherings: A Practical Reference Guide</div></a>
+      <a class="article-card" href="/life/wellbeing/to-tame-or-to-tend.html"><div class="card-category">Wellbeing</div><div class="card-title">To Tame or to Tend</div></a>
     </div>
   </div>
 
@@ -71,39 +76,6 @@
     <span>© 2026 Yasir Bilgin Editorial</span>
   </footer>
 
-  <script>
-  (async function() {
-    const SECTION = 'life';
-    const grid = document.getElementById('articleGrid');
-    const countLabel = document.getElementById('countLabel');
-    let metaMap = {};
-    try { const mRes = await fetch('/assets/meta.json'); if (mRes.ok) metaMap = await mRes.json(); } catch(e) {}
-    try {
-      const res = await fetch('https://yasirbilgin.com/sitemap.xml');
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, 'application/xml');
-      const urls = Array.from(xml.querySelectorAll('url > loc'))
-        .map(el => el.textContent.trim())
-        .filter(u => { const p = new URL(u).pathname.toLowerCase().split('/').filter(Boolean); return p[0] === SECTION && p.length >= 2; });
-      grid.innerHTML = '';
-      if (urls.length === 0) { grid.innerHTML = '<p class="empty-msg">No articles published yet in this section.</p>'; countLabel.textContent = '0 articles'; return; }
-      countLabel.textContent = urls.length + ' article' + (urls.length !== 1 ? 's' : '');
-      urls.forEach(url => {
-        const parts = new URL(url).pathname.split('/').filter(Boolean);
-        const slug = parts[parts.length - 1].replace(/\.html$/i, '');
-        const category = parts.length > 2 ? parts[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) : '';
-        const meta = metaMap[url] || metaMap[new URL(url).pathname] || {};
-        const title = meta.title || slug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-        const desc  = meta.desc  || '';
-        const a = document.createElement('a');
-        a.className = 'article-card';
-        a.href = url;
-        a.innerHTML = `${category ? `<div class="card-category">${category}</div>` : ''}<div class="card-title">${title}</div>${desc ? `<div class="card-desc">${desc}</div>` : ''}`;
-        grid.appendChild(a);
-      });
-    } catch(err) { grid.innerHTML = '<p class="empty-msg">Could not load articles at this time.</p>'; countLabel.textContent = ''; }
-  })();
-  </script>
+
 </body>
 </html>

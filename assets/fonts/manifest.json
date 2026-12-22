@@ -1,0 +1,204 @@
+{
+  "repository": "https://github.com/fontsource/font-files",
+  "revision": "29493df0bcd8724c4f566895fcd357dfb4b55044",
+  "files": [
+    {
+      "name": "cinzel-latin-ext-wght-normal.woff2",
+      "size": 14540,
+      "upstreamBlob": "3cfa50b430ef22ec529317ff0cfc63c633d45f44",
+      "source": "fonts/variable/cinzel/files/cinzel-latin-ext-wght-normal.woff2"
+    },
+    {
+      "name": "cinzel-latin-wght-normal.woff2",
+      "size": 25904,
+      "upstreamBlob": "a54fd00bf0e964d4d13688d8e8907cf04350e214",
+      "source": "fonts/variable/cinzel/files/cinzel-latin-wght-normal.woff2"
+    },
+    {
+      "name": "lato-latin-400-normal.woff2",
+      "size": 23580,
+      "upstreamBlob": "ff60934dd0ea9cdd93f961d2dfd1e158357f2a77",
+      "source": "fonts/google/lato/files/lato-latin-400-normal.woff2"
+    },
+    {
+      "name": "lato-latin-700-normal.woff2",
+      "size": 23040,
+      "upstreamBlob": "11de83feaf0fb872c91fce89534fd4e2d8bbda28",
+      "source": "fonts/google/lato/files/lato-latin-700-normal.woff2"
+    },
+    {
+      "name": "lato-latin-ext-400-normal.woff2",
+      "size": 5612,
+      "upstreamBlob": "6613fe0b03b8304032a5bedc608805e371c8d793",
+      "source": "fonts/google/lato/files/lato-latin-ext-400-normal.woff2"
+    },
+    {
+      "name": "lato-latin-ext-700-normal.woff2",
+      "size": 5552,
+      "upstreamBlob": "fec457358880695981e67abb737cb94fed2d03f3",
+      "source": "fonts/google/lato/files/lato-latin-ext-700-normal.woff2"
+    },
+    {
+      "name": "lora-cyrillic-ext-wght-normal.woff2",
+      "size": 23636,
+      "upstreamBlob": "8bf8096f3525c7778b69c1dc57cf1c23e75726a7",
+      "source": "fonts/variable/lora/files/lora-cyrillic-ext-wght-normal.woff2"
+    },
+    {
+      "name": "lora-cyrillic-wght-normal.woff2",
+      "size": 21232,
+      "upstreamBlob": "412eae30b953a7fc472151e7d297fd892f997eb4",
+      "source": "fonts/variable/lora/files/lora-cyrillic-wght-normal.woff2"
+    },
+    {
+      "name": "lora-latin-ext-wght-normal.woff2",
+      "size": 20088,
+      "upstreamBlob": "b8d5a4fb0e9a6396fbb8a7ffde09ec593128a074",
+      "source": "fonts/variable/lora/files/lora-latin-ext-wght-normal.woff2"
+    },
+    {
+      "name": "lora-latin-wght-normal.woff2",
+      "size": 37788,
+      "upstreamBlob": "918a477265cafbb788c473ab9b701a99a11dda6e",
+      "source": "fonts/variable/lora/files/lora-latin-wght-normal.woff2"
+    },
+    {
+      "name": "lora-math-wght-normal.woff2",
+      "size": 29240,
+      "upstreamBlob": "ccbf514d450a130ad0d3a3954b82cc53b5449663",
+      "source": "fonts/variable/lora/files/lora-math-wght-normal.woff2"
+    },
+    {
+      "name": "lora-symbols-wght-normal.woff2",
+      "size": 17248,
+      "upstreamBlob": "f7cba61e562e1fa05b38dce2c78fe42baa559548",
+      "source": "fonts/variable/lora/files/lora-symbols-wght-normal.woff2"
+    },
+    {
+      "name": "lora-vietnamese-wght-normal.woff2",
+      "size": 8992,
+      "upstreamBlob": "d1444656d2b204c35d9bf46f56b7b283ecd9ddad",
+      "source": "fonts/variable/lora/files/lora-vietnamese-wght-normal.woff2"
+    },
+    {
+      "name": "playfair-display-cyrillic-wght-italic.woff2",
+      "size": 23304,
+      "upstreamBlob": "ca7ec4b8181dddfc627604bcfed5b091d2a90746",
+      "source": "fonts/variable/playfair-display/files/playfair-display-cyrillic-wght-italic.woff2"
+    },
+    {
+      "name": "playfair-display-cyrillic-wght-normal.woff2",
+      "size": 21152,
+      "upstreamBlob": "a85e8f85a68373948462f34942857d8cd8b6a9c7",
+      "source": "fonts/variable/playfair-display/files/playfair-display-cyrillic-wght-normal.woff2"
+    },
+    {
+      "name": "playfair-display-latin-ext-wght-italic.woff2",
+      "size": 23380,
+      "upstreamBlob": "df1b08d1022ced7acfc7e64032e356d27229a280",
+      "source": "fonts/variable/playfair-display/files/playfair-display-latin-ext-wght-italic.woff2"
+    },
+    {
+      "name": "playfair-display-latin-ext-wght-normal.woff2",
+      "size": 21140,
+      "upstreamBlob": "53c412b58055838f687004446ccb429d73f88e37",
+      "source": "fonts/variable/playfair-display/files/playfair-display-latin-ext-wght-normal.woff2"
+    },
+    {
+      "name": "playfair-display-latin-wght-italic.woff2",
+      "size": 38804,
+      "upstreamBlob": "8ae1f1f7ed71f4b63c71218cb61c8fcb795099ff",
+      "source": "fonts/variable/playfair-display/files/playfair-display-latin-wght-italic.woff2"
+    },
+    {
+      "name": "playfair-display-latin-wght-normal.woff2",
+      "size": 38404,
+      "upstreamBlob": "5a3fbbdae8f66414a2754017de622f3c74c536b0",
+      "source": "fonts/variable/playfair-display/files/playfair-display-latin-wght-normal.woff2"
+    },
+    {
+      "name": "playfair-display-vietnamese-wght-italic.woff2",
+      "size": 9568,
+      "upstreamBlob": "88855fa692ad614c3f6244e6055a3c1ff524a698",
+      "source": "fonts/variable/playfair-display/files/playfair-display-vietnamese-wght-italic.woff2"
+    },
+    {
+      "name": "playfair-display-vietnamese-wght-normal.woff2",
+      "size": 9112,
+      "upstreamBlob": "4f0777a8d162f085f115233edc1dfb910945a77f",
+      "source": "fonts/variable/playfair-display/files/playfair-display-vietnamese-wght-normal.woff2"
+    },
+    {
+      "name": "source-serif-4-cyrillic-ext-standard-italic.woff2",
+      "size": 46648,
+      "upstreamBlob": "ca3089b19ff93161c9fe834d7ef1442cf5243b10",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-cyrillic-ext-standard-italic.woff2"
+    },
+    {
+      "name": "source-serif-4-cyrillic-ext-standard-normal.woff2",
+      "size": 45220,
+      "upstreamBlob": "ec96a6b22fbc17f2cf8d9b5dbf3480bd049d416e",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-cyrillic-ext-standard-normal.woff2"
+    },
+    {
+      "name": "source-serif-4-cyrillic-standard-italic.woff2",
+      "size": 90356,
+      "upstreamBlob": "fb7cfae95471e0925791085439b745c4a3a8514b",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-cyrillic-standard-italic.woff2"
+    },
+    {
+      "name": "source-serif-4-cyrillic-standard-normal.woff2",
+      "size": 93440,
+      "upstreamBlob": "a4419a2e10f266bc07e84b68ae64e7617cc7cdc7",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-cyrillic-standard-normal.woff2"
+    },
+    {
+      "name": "source-serif-4-greek-standard-italic.woff2",
+      "size": 51644,
+      "upstreamBlob": "20513126a0c1021ba194dd107ec29cde749f1a98",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-greek-standard-italic.woff2"
+    },
+    {
+      "name": "source-serif-4-greek-standard-normal.woff2",
+      "size": 49336,
+      "upstreamBlob": "ac4af840cfe07bbe3ed375f6446e7f8448b6553d",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-greek-standard-normal.woff2"
+    },
+    {
+      "name": "source-serif-4-latin-ext-standard-italic.woff2",
+      "size": 110324,
+      "upstreamBlob": "61c767d8b6387a02cea67fb8a0abc94afa3f0c36",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-latin-ext-standard-italic.woff2"
+    },
+    {
+      "name": "source-serif-4-latin-ext-standard-normal.woff2",
+      "size": 100872,
+      "upstreamBlob": "fada8d38a5226fcef6c4c34b4fced913ecd8feae",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-latin-ext-standard-normal.woff2"
+    },
+    {
+      "name": "source-serif-4-latin-standard-italic.woff2",
+      "size": 130188,
+      "upstreamBlob": "26f2a43e21c2d52b1a31cca80f3ff7d765334b0a",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-latin-standard-italic.woff2"
+    },
+    {
+      "name": "source-serif-4-latin-standard-normal.woff2",
+      "size": 122360,
+      "upstreamBlob": "b98e6b594dd7bd3e8e74245456d6c4a1c1308f79",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2"
+    },
+    {
+      "name": "source-serif-4-vietnamese-standard-italic.woff2",
+      "size": 32208,
+      "upstreamBlob": "fc240fd3487a72fc4050922f65ae0e80244deb37",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-vietnamese-standard-italic.woff2"
+    },
+    {
+      "name": "source-serif-4-vietnamese-standard-normal.woff2",
+      "size": 29500,
+      "upstreamBlob": "86b4fca36d5405942e68f6afedb935d3b2e9d004",
+      "source": "fonts/variable/source-serif-4/files/source-serif-4-vietnamese-standard-normal.woff2"
+    }
+  ]
+}
