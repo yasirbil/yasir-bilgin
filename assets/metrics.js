@@ -134,7 +134,7 @@
     if(!a || a.origin!==location.origin)return;
     const common={article_path:a.pathname};
     if(a.dataset?.concept)emit('concept_article_click',{...common,concept:a.dataset.concept});
-    else if(a.matches('.work'))emit('signature_work_click',common);
+    else if(a.matches('.work'))emit('signature_work_click',{...common,placement:a.closest('details')?'collection':'featured'});
     else if(a.matches('.inquiry'))emit('question_click',{...common,placement:a.closest('details')?'archive':'daily'});
     else if(a.closest('.reading-grid,.yb-reading,.yb-reading-links')){
       const card=a.closest('.reading-grid > div');

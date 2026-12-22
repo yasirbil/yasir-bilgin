@@ -75,6 +75,40 @@ console.log('Reading paths and related articles passed');
 
 // The same curated graph powers the homepage and every article's suggestions.
 const known=new Set(pages.map(p=>p.path));
+
+const signature=index.slice(index.indexOf('id="signature"'),index.indexOf('</section>',index.indexOf('id="signature"')));
+const signaturePaths=Array.from(signature.matchAll(/class="work" href="([^"]+)"/g),m=>m[1]);
+assert.equal(signaturePaths.length,24);
+assert.equal(new Set(signaturePaths).size,24);
+assert(signaturePaths.every(path=>known.has(path)));
+assert.equal(signature.slice(0,signature.indexOf('<details>')).match(/class="work"/g).length,3);
+assert(signature.includes('Explore 21 more signature works'));
+// Execute the actual inline rotation with fresh DOM stand-ins for each local date.
+const rotationStart=index.indexOf('function showPicks(');
+const rotationScript=index.slice(index.lastIndexOf('<script>',rotationStart)+8,index.indexOf('</script>',rotationStart));
+function signatureAt(offset){
+  const group=items=>({children:items,replaceChildren(...children){this.children=children}});
+  const rotation=(items,n)=>{const featured=group(items.slice(0,n)),rest=group(items.slice(n));return {children:[{},featured],querySelector:()=>rest}};
+  const signature=rotation(signaturePaths,3);
+  const sections={'signature-rotation':signature,questions:rotation(Array.from({length:100},(_,i)=>i),3),weekly:rotation(Array.from({length:20},(_,i)=>i),2)};
+  class FixedDate extends Date{constructor(){super(2026,11,14+offset,12)}}
+  vm.runInNewContext(rotationScript,{Date:FixedDate,document:{getElementById:id=>sections[id]}});
+  const active=signature.children[1].children;
+  const rest=signature.querySelector().children;
+  assert.equal(active.length,3);
+  assert.equal(rest.length,21);
+  assert.equal(new Set([...active,...rest]).size,24);
+  return active;
+}
+for(let week=-1;week<=8;week++){
+  const start=((week*3)%24+24)%24;
+  const expected=signaturePaths.slice(start,start+3);
+  assert.deepEqual(signatureAt(week*7),expected);
+  assert.deepEqual(signatureAt(week*7+6),expected);
+}
+assert.equal(new Set(Array.from({length:8},(_,i)=>signatureAt(i*7)).flat()).size,24);
+console.log('Signature Works: 24 valid works; eight weekly sets; no duplicates or midweek changes');
+
 assert.equal(tools.catalog.length,50);
 for (const [name,question,...links] of tools.catalog){
   assert.equal(new Set(links.map(link=>link[0])).size,4,name);

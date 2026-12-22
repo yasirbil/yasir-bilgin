@@ -43,6 +43,19 @@ def run():
             page.route('**/*',local)
             page.goto(BASE)
             page.locator('#recentStrip a').first.wait_for()
+            signature=page.locator('#signature-rotation')
+            featured=signature.locator(':scope > .shelf > a.work')
+            collection=signature.locator('details a.work')
+            assert featured.count()==3
+            assert collection.count()==21
+            selected=featured.evaluate_all('links=>links.map(a=>a.href)')
+            archive=collection.evaluate_all('links=>links.map(a=>a.href)')
+            assert len(set(selected+archive))==24
+            assert_links(selected+archive)
+            signature.locator('summary').click()
+            assert collection.first.is_visible()
+            signature.locator('summary').click()
+            assert not collection.first.is_visible()
             page.locator('.kg-picker select').wait_for()
             page.locator('.ynb-dropdown a').first.wait_for(state='attached')
             # Check fonts actually used for rendered glyphs, not just fonts.load(),
