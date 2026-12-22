@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['review/search-atlas-navigation']
-    paths: ['tests/performance.py', '.github/workflows/performance.yml']
+    paths: ['tests/performance.py', '.github/workflows/performance.yml', 'assets/fonts.css', 'assets/nav-fonts.css', 'assets/fonts/**', 'nav.js']
 permissions:
   contents: read
 jobs:

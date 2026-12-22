@@ -43,6 +43,25 @@ def run():
             page.locator('#recentStrip a').first.wait_for()
             page.locator('.kg-picker select').wait_for()
             page.locator('.ynb-dropdown a').first.wait_for(state='attached')
+            # Force actual font loading while third-party requests are blocked.
+            # Cover both basic Latin and Turkish Latin Extended glyphs.
+            loaded=page.evaluate("""async () => {
+              const samples=[
+                ['400 18px "Source Serif 4"','Test İğş'],
+                ['italic 400 18px "Source Serif 4"','Test İğş'],
+                ['700 18px "Playfair Display"','Test İğş'],
+                ['italic 400 18px "Playfair Display"','Test İğş'],
+                ['400 18px Lato','Test İğş'],
+                ['600 18px Lora','Test İğş'],
+                ['600 18px Cinzel','Test İğş']
+              ];
+              return Promise.all(samples.map(async ([font,text])=>{
+                const faces=await document.fonts.load(font,text);
+                return [font,faces.length,faces.every(f=>f.status==='loaded')];
+              }));
+            }""")
+            assert all(count>=2 and ok for _,count,ok in loaded),loaded
+            print(width,'local Latin/Turkish font faces loaded',loaded)
             nav=page.locator('.ynb-dropdown a[href],.ynb-drawer a[href],.ynb-list a[href],.ynb-brand,#recentStrip a[href]').evaluate_all('links=>links.map(a=>a.href)')
             assert len(nav)>=len(CATALOG),('Navigation inventory',len(nav))
             assert_links(nav)

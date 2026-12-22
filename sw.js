@@ -4,13 +4,14 @@
    visits and works offline for previously visited pages.
    ============================================================ */
 
-const CACHE = 'ynb-v112';
+const CACHE = 'ynb-v113';
 const SHELL = [
   '/',
   '/index.html',
   '/404.html',
   '/nav.js',
   '/assets/fonts.css',
+  '/assets/nav-fonts.css',
   '/assets/tokens.css',
   '/assets/section.css',
   '/assets/article.css',

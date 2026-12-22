@@ -34,6 +34,7 @@ jobs:
           node tests/site-regression.cjs
           node tests/metrics.cjs
           python3 tests/seo.py
+          python3 tests/fonts.py
 
       - name: Install Playwright for the runner's Chrome
         run: python3 -m pip install playwright==1.51.0

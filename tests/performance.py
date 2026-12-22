@@ -5,7 +5,7 @@ from pathlib import Path
 from functools import partial
 
 pages = ['index.html','faith/quran-and-hadith/kuran-ilimleri-atlasi.html','life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html', 'arts/aesthetics/home-design-philosophies.html', 'atlas/big-questions/nursi-big-questions.html', 'civilization/civilizations/atlas-of-melody-muslim-world.html', 'tech/ai-and-mlops/ai-field-guide.html']
-baseline='066e50e64da38e67cda7cde0576b68ad54c6546d'
+baseline='92440ca1acdd40deec167c93a79253c8201cf212'
 out=Path('performance-results')
 out.mkdir(exist_ok=True)
 
