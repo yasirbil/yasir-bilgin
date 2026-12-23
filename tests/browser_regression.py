@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+from navigation_targets import topics
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -176,7 +177,11 @@ with sync_playwright() as pw:
         picker.select_option('concept-'+topic)
         panel=page.locator('#concept-'+topic)
         assert panel.is_visible()
-        assert panel.locator('a').count()==4
+        name=next(row[0] for row in topics if row[0].lower()==topic)
+        expected={p for p,_ in next(row[2:] for row in topics if row[0]==name)}
+        approved=json.loads(Path('scripts/knowledge-editorial.json').read_text())['approved']
+        expected.update(p for p,item in approved.items() if name in item['concepts'])
+        assert set(panel.locator('a').evaluate_all('links=>links.map(a=>a.pathname)'))==expected
         for edge in panel.locator('button[data-start]').all():
             edge.click()
             assert page.locator('#km-graph .km-root a').get_attribute('href')==edge.get_attribute('data-start')

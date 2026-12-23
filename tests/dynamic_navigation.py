@@ -3,11 +3,13 @@ import gzip, json, time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
-from navigation_targets import ARTICLES, CATALOG, CONCEPTS, assert_links
+from navigation_targets import ARTICLES, CATALOG, CONCEPTS, topics, assert_links
 
 ROOT=Path.cwd().resolve()
 BASE='https://yasirbilgin.com/'
 OCI='/tech/devops/ocient.html'
+approved=json.loads((ROOT/'scripts/knowledge-editorial.json').read_text())['approved']
+expected_graph={'concept-'+name.lower(): sorted({p for p,_ in links} | {p for p,item in approved.items() if name in item['concepts']}) for name,_,*links in topics}
 # The full-text shards may intentionally omit protected/non-indexable articles.
 body_urls=set()
 for n in range(4):
@@ -125,7 +127,7 @@ def run():
             page.goto(BASE)
             page.locator('.kg-picker select').wait_for()
             # Exercise every rendered concept branch, not just the source data.
-            graph=page.evaluate("""() => {
+            graph=page.evaluate("""expected => {
               const select=document.querySelector('.kg-picker select');
               const rows=[], errors=[];
               for(const option of select.options){
@@ -143,12 +145,14 @@ def run():
                     errors.push([option.value,branch.dataset.start,'connections']);
                   rows.push({concept:option.value,root:root?.href,links,connections});
                 }
-                if(branches.length!==4)errors.push([option.value,branches.length]);
+                const want=expected[option.value];
+                const actual=branches.map(b=>b.dataset.start).sort();
+                if(!want || JSON.stringify(actual)!==JSON.stringify(want) || JSON.stringify(links.map(h=>new URL(h).pathname).sort())!==JSON.stringify(want))errors.push([option.value,actual,want]);
               }
               return {rows,errors};
-            }""")
+            }""",expected_graph)
             assert not graph['errors'],graph['errors']
-            assert len(graph['rows'])==200
+            assert len(graph['rows'])==sum(map(len,expected_graph.values()))
             assert {r['concept'] for r in graph['rows']}==CONCEPTS
             assert_links([r['root'] for r in graph['rows']]+[href for r in graph['rows'] for href in r['links']])
             assert all(p in ARTICLES for r in graph['rows'] for p in r['connections'])
