@@ -1940,6 +1940,22 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html",
+    "section": "Tech",
+    "subsec": "Devops",
+    "title": "The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams",
+    "desc": "A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.",
+    "date": "2026-12-22",
+    "tags": [
+      "incident response",
+      "SRE",
+      "DevOps",
+      "hypothesis testing",
+      "observability",
+      "systems thinking"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/tech/devops/ocient.html",
     "section": "Tech",
     "subsec": "Devops",

@@ -286,6 +286,25 @@
       "/civilization/world-cultures/jewish-intellectual-artistic-achievement.html",
       "/civilization/world-cultures/japan/japan-japanese-mind.html"
     ]
+  },
+  "/tech/devops/incident-hypothesis-tree.html": {
+    "concepts": {
+      "Evidence": "Test hypotheses against logs, metrics and traces",
+      "Feedback": "Use signals to confirm or rule out potential causes",
+      "Systems": "Trace an incident across interconnected failure domains",
+      "Uncertainty": "Prioritize testable explanations when the cause is unknown"
+    },
+    "note": "Pilot editorial review: the framework organizes incident investigations across failure domains, uses observability data as evidence, and supports decisions under uncertainty. When systems fail is the strongest reading path.",
+    "paths": [
+      "When systems fail"
+    ],
+    "question": "How can we systematically isolate the cause of a production incident?",
+    "related": [
+      "/tech/devops/responsibilities.html",
+      "/tech/observability/datadog.html",
+      "/tech/devops/devops-reference.html",
+      "/atlas/mental-models/universal-problem-taxonomy.html"
+    ]
   }
 };
 /* KNOWLEDGE:approved:END */

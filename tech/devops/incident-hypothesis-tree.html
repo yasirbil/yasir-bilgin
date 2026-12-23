@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams | Yasir Bilgin</title>
+<meta name="description" content="A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.">
+<meta name="keywords" content="incident response, SRE, DevOps, hypothesis testing, observability, systems thinking">
+<link rel="canonical" href="https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams">
+<meta property="og:description" content="A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.">
+<meta property="og:url" content="https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html">
+<meta property="og:image" content="https://yasirbilgin.com/assets/cards/2f1c415643b27af5.png">
+<meta property="og:image:alt" content="The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams">
+<meta name="twitter:description" content="A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.">
+<meta name="twitter:image" content="https://yasirbilgin.com/assets/cards/2f1c415643b27af5.png">
+<script src="/nav.js"></script>
+<link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "inLanguage": "en", "headline": "The Incident Hypothesis Tree: A Practical Framework for DevOps & SRE Teams", "description": "A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.", "author": {"@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com/"}, "publisher": {"@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com/"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html", "url": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yasirbilgin.com/"}, {"@type": "ListItem", "position": 2, "name": "Tech", "item": "https://yasirbilgin.com/tech/"}, {"@type": "ListItem", "position": 3, "name": "The Incident Hypothesis Tree: A Practical Framework for DevOps & SRE Teams", "item": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html"}]}</script>
+<style>
+:root{--accent:#253e68;--accent-rgb:37,62,104}
+@media(prefers-color-scheme:dark){:root{--accent:#b1c9f7;--accent-rgb:177,201,247;--mid:#bab6ab;--faint:#a5a197}}
+.hero{max-width:var(--content-w);margin:auto;padding:4rem 2rem 2.5rem}
+.eyebrow{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:.35rem .9rem;margin-bottom:1.5rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.hero h1{font:600 clamp(2rem,5.5vw,3.45rem)/1.15 'Playfair Display',Georgia,serif;overflow-wrap:break-word;margin-bottom:1.2rem}
+.hero h1 em{color:var(--accent)}
+.hero-sub{font-size:1.18rem;line-height:1.65;color:var(--mid);margin-bottom:1rem}
+.byline{font-size:.85rem;color:var(--faint)}
+.hero-rule{border:0;border-top:1px solid var(--rule);max-width:var(--content-w);margin:auto}
+.article-body ul,.article-body ol{padding-inline-start:1.4rem;margin:0 0 1.35rem;color:var(--mid)}
+.article-body li{padding:.18rem 0}
+.hypothesis-tree{padding:1.4rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin:2rem 0}
+.tree-root{padding:1rem;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-weight:600;text-align:center;margin-bottom:1.2rem}
+.article-body .tree-branches{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.65rem}
+.article-body .tree-branches li{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:5px;padding:.8rem;min-width:0}
+.tree-branches a{display:block;font-weight:600;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.tree-branches small{display:block;font-size:.8rem;line-height:1.45;color:var(--mid);margin-top:.4rem}
+.hypothesis-tree figcaption{font-size:.85rem;line-height:1.5;color:var(--faint)}
+@media(max-width:640px){.hero{padding:2.5rem 1.2rem 2rem}.article-body{padding:0 1.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="main-content">
+<section class="hero">
+  <div class="eyebrow">Tech · DevOps</div>
+  <h1>The Incident Hypothesis Tree: <em>A Practical Framework for DevOps &amp; SRE Teams</em></h1>
+  <p class="hero-sub">Start from a symptom, branch into broad categories, and drill down into testable hypotheses — so an investigation stays logical, focused, and fast.</p>
+  <p class="byline">Yasir Bilgin · Originally published on Medium on August 13, 2025</p>
+</section>
+<hr class="hero-rule">
+<article class="article-body">
+<p>When a critical service goes down, seconds matter. Yet in the chaos of incident response, teams often lose precious time chasing the wrong leads or overlooking obvious causes. This is where an <strong>Incident Hypothesis Tree</strong> can change the game.</p>
+<p>It’s a structured approach to problem-solving in high-pressure environments, designed to <strong>start from a symptom</strong>, branch into broad categories, and drill down into <strong>testable hypotheses</strong> — so your investigation stays logical, focused, and fast.</p>
+<h2 id="why">Why Use an Incident Hypothesis Tree?</h2>
+<p>In incident response, the biggest enemy is noise. Logs, metrics, alerts, and Slack threads can overwhelm you. A hypothesis tree helps by:</p>
+<ul>
+<li><strong>Keeping investigations methodical</strong> — You explore each branch systematically.</li>
+<li><strong>Improving collaboration</strong> — Everyone sees the same decision path.</li>
+<li><strong>Reducing time-to-resolution</strong> — You avoid random trial-and-error.</li>
+<li><strong>Supporting postmortems</strong> — You have a record of what was tested and eliminated.</li>
+</ul>
+<h2 id="structure">The Structure</h2>
+<p>We start from a <strong>root symptom</strong> — something like:</p>
+<blockquote>“Service is slow / unavailable / returning errors”</blockquote>
+<p>From there, we branch into five main categories.</p>
+<figure class="hypothesis-tree">
+  <div class="tree-root">Service slow · unavailable · returning errors</div>
+  <ul class="tree-branches">
+    <li><a href="#infrastructure">Infrastructure / Platform</a><small>Compute · Network · Storage</small></li>
+    <li><a href="#application">Application / Service</a><small>Health · Configuration · Release</small></li>
+    <li><a href="#dependencies">External Dependencies</a><small>Third-party APIs · Managed services</small></li>
+    <li><a href="#observability">Observability &amp; Tooling</a><small>Alerting · Monitoring data</small></li>
+    <li><a href="#security">Security / Access</a><small>Network access · Identity</small></li>
+  </ul>
+  <figcaption>Start with the root symptom. Follow a branch to its testable hypotheses.</figcaption>
+</figure>
+<h2 id="infrastructure">1. Infrastructure / Platform</h2>
+<p>These are the foundational layers your services run on.</p>
+<h3>1.1 Compute Issues</h3>
+<ul><li>Node failure (hardware fault, kernel panic)</li><li>Node out of resources (CPU throttling, memory exhaustion, OOM kills)</li><li>Wrong instance type or autoscaling misconfigured</li></ul>
+<h3>1.2 Networking Issues</h3>
+<ul><li>VPC/subnet routing misconfigured</li><li>High packet loss or latency between services</li><li>DNS resolution failure or latency spikes</li><li>Load balancer unhealthy targets or misrouting</li></ul>
+<h3>1.3 Storage Issues</h3>
+<ul><li>Disk space full (logs, temp files)</li><li>Disk IOPS saturation (EBS, local NVMe)</li><li>Slow persistent storage backend (S3, RDS, etc.)</li></ul>
+<h2 id="application">2. Application / Service Layer</h2>
+<p>Problems inside your code or configuration.</p>
+<h3>2.1 Service Health</h3>
+<ul><li>Application crash loops (bad deploy, missing config)</li><li>Memory leaks causing gradual slowdown</li><li>Thread pool exhaustion (HTTP workers, DB connections)</li></ul>
+<h3>2.2 Configuration Issues</h3>
+<ul><li>Wrong feature flag / toggle value</li><li>Misconfigured environment variables</li><li>Secret/credential misconfiguration</li></ul>
+<h3>2.3 Deployment / Release</h3>
+<ul><li>Recent deployment introduced bug</li><li>Blue-green / canary release not balanced correctly</li><li>Rollback incomplete or corrupted</li></ul>
+<h2 id="dependencies">3. External Dependencies</h2>
+<p>Failures outside your immediate control but still affecting uptime.</p>
+<h3>3.1 Third-Party APIs</h3>
+<ul><li>External API latency or downtime</li><li>Rate limiting or quota exhaustion</li></ul>
+<h3>3.2 Managed Services</h3>
+<ul><li>RDS/Aurora slowdown or failover</li><li>Message queue (SQS/Kafka/RabbitMQ) backlog</li><li>CDN misconfiguration or cache poisoning</li></ul>
+<h2 id="observability">4. Observability &amp; Tooling</h2>
+<p>The meta-layer that tells you what’s happening.</p>
+<h3>4.1 Alerting Gaps</h3>
+<ul><li>Missing alerts for degradation</li><li>Alert thresholds too high or low</li></ul>
+<h3>4.2 Monitoring Data</h3>
+<ul><li>Metrics not being collected (agent failure)</li><li>Logging pipeline backlog (Fluentd/Logstash blocked)</li></ul>
+<h2 id="security">5. Security / Access</h2>
+<p>Access and security-related disruptions.</p>
+<h3>5.1 Network Access</h3>
+<ul><li>Firewall/Security Group rule change blocking traffic</li><li>Expired TLS certificate</li></ul>
+<h3>5.2 Identity &amp; Auth</h3>
+<ul><li>Token/credential expiration</li><li>IAM policy change breaking permissions</li></ul>
+<h2 id="how">How to Use the Tree in an Incident</h2>
+<ol>
+<li><strong>Start at the symptom</strong> — clearly define the problem.</li>
+<li><strong>Work top-down</strong> — check broad categories before deep-diving.</li>
+<li><strong>Test fast</strong> — use logs, metrics, traces to confirm or eliminate.</li>
+<li><strong>Document decisions</strong> — mark branches as cleared or problematic.</li>
+<li><strong>Isolate the root cause</strong> — and move to mitigation.</li>
+</ol>
+<h2 id="visual">Bonus: Make It Visual</h2>
+<p>In a live incident “war room,” visuals are powerful. Put this hypothesis tree into a diagram so the whole team sees the investigation map in real-time. Highlight cleared branches in green and problem branches in red as you go.</p>
+<h2 id="final">Final Thoughts</h2>
+<p>Incidents will happen — it’s how you respond that defines reliability. A well-crafted Incident Hypothesis Tree gives DevOps and SRE teams <strong>a clear, repeatable playbook</strong> for thinking under pressure.</p>
+<p>If you’ve ever been in a 3 AM production outage and wished for a map, this is it. 🚀</p>
+</article>
+</main>
+<footer><span class="footer-logo">Yasir Bilgin</span><span>© 2026 Yasir Bilgin Editorial</span></footer>
+</body>
+</html>
