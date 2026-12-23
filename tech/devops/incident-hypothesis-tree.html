@@ -19,6 +19,10 @@
 <meta name="twitter:image" content="https://yasirbilgin.com/assets/cards/2f1c415643b27af5.png">
 <script src="/nav.js"></script>
 <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/article.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "inLanguage": "en", "headline": "The Incident Hypothesis Tree: A Practical Framework for DevOps & SRE Teams", "description": "A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.", "author": {"@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com/"}, "publisher": {"@type": "Person", "name": "Yasir Bilgin", "url": "https://yasirbilgin.com/"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html", "url": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html"}</script>
@@ -42,6 +46,49 @@
 .tree-branches a{display:block;font-weight:600;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 .tree-branches small{display:block;font-size:.8rem;line-height:1.45;color:var(--mid);margin-top:.4rem}
 .hypothesis-tree figcaption{font-size:.85rem;line-height:1.5;color:var(--faint)}
+.article-meta-bar{max-width:var(--content-w);margin:auto;padding:.8rem 2rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--faint)}
+.article-meta-bar .toc-btn{min-height:44px;padding:.4rem 1rem;font-size:.85rem}
+.toc-overlay{max-height:calc(100vh - 130px);overflow:auto;width:min(300px,calc(100vw - 2rem))}
+.toc-overlay h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.6rem}
+.toc-overlay a{display:block;padding:.25rem 0;font-size:.92rem}
+.toc-close{float:right;min-width:44px;min-height:44px;margin:-.6rem -.7rem 0 0;background:none;border:0;color:var(--mid);font:inherit;cursor:pointer}
+.article-body h2,.article-body h3{overflow-wrap:break-word}
+.article-body h2[id],.article-body h3[id]{scroll-margin-top:90px}
+.callout p:last-child{margin-bottom:0}
+.callout-label{font-size:.78rem}
+.table-wrap{overflow-x:auto;margin:0 0 1.6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.55}
+.table-wrap caption{text-align:left;padding:.75rem .9rem;font-size:.85rem;color:var(--faint);border-bottom:1px solid var(--rule)}
+.table-wrap th,.table-wrap td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--rule);color:var(--mid)}
+.table-wrap thead th{font-size:.8rem;letter-spacing:.04em;color:var(--ink)}
+.table-wrap tbody th{font-weight:600;color:var(--ink);width:32%}
+.table-wrap tr:last-child th,.table-wrap tr:last-child td{border-bottom:0}
+.article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:rgba(var(--accent-rgb),.09);color:var(--ink);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.timeline-list{list-style:none;padding:0!important;border-left:2px solid var(--accent)}
+.timeline-list li{padding:.35rem 0 .75rem 1.2rem!important}
+.timeline-list time{display:block;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 .45rem;font-size:.8rem;font-weight:600;color:var(--accent)}
+.board{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:1.2rem;margin:1.8rem 0}
+.board label{font-size:.85rem;color:var(--ink);font-weight:600}
+.board input,.board select{width:100%;min-height:44px;padding:.4rem .6rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--faint);border-radius:6px}
+#boardRows{margin-top:1rem}
+.board-row{display:grid;grid-template-columns:minmax(0,1.3fr) 9.5rem minmax(0,1.6fr);gap:.6rem;align-items:center;padding:.55rem 0 .55rem .8rem;border-left:4px solid var(--rule);border-bottom:1px solid var(--rule)}
+.board-row[data-state="Testing"]{border-left-color:#b8860b}
+.board-row[data-state="Cleared"]{border-left-color:#2e7d4f}
+.board-row[data-state="Suspect"]{border-left-color:#c0392b}
+.board-name{font-size:.95rem;color:var(--ink)}
+.board-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.board-actions button{min-height:44px;padding:.45rem 1.1rem;border-radius:6px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.board-status{font-size:.9rem;color:var(--mid);margin:.8rem 0 0!important}
+.board-out{width:100%;min-height:9rem;margin-top:.8rem;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--faint);border-radius:6px;padding:.7rem}
+.sources li{font-size:.95rem;overflow-wrap:anywhere}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.article-body a:focus-visible,.toc-overlay a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){.article-meta-bar{padding:.8rem 1.2rem 0}.board-row{grid-template-columns:1fr}
+.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stack table,.stack tbody,.stack tr,.stack th,.stack td,.stack caption{display:block;width:100%!important}
+.stack tr{border-bottom:1px solid var(--rule);padding:.6rem 0}.stack tr:last-child{border-bottom:0}
+.stack tbody th,.stack td{border:0;padding:.2rem .9rem}
+.stack td::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}}
 @media(max-width:640px){.hero{padding:2.5rem 1.2rem 2rem}.article-body{padding:0 1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
@@ -52,84 +99,340 @@
   <div class="eyebrow">Tech · DevOps</div>
   <h1>The Incident Hypothesis Tree: <em>A Practical Framework for DevOps &amp; SRE Teams</em></h1>
   <p class="hero-sub">Start from a symptom, branch into broad categories, and drill down into testable hypotheses — so an investigation stays logical, focused, and fast.</p>
-  <p class="byline">Yasir Bilgin · Originally published on Medium on August 13, 2025</p>
+  <p class="byline">Yasir Bilgin · Originally published on Medium on August 13, 2025 · Expanded December 22, 2026</p>
 </section>
 <hr class="hero-rule">
+<div class="article-meta-bar"><span class="read-time">18 min read</span><button type="button" class="toc-btn" id="tocBtn" aria-expanded="false" aria-controls="tocPanel">Contents</button></div>
+<div class="toc-overlay" id="tocPanel" role="region" aria-label="Contents"><button type="button" class="toc-close" id="tocClose" aria-label="Close contents">✕</button><h2>Contents</h2><ul style="list-style:none">
+<li><a href="#why">Why use a tree</a></li>
+<li><a href="#mitigate">Before the tree: stop the bleeding</a></li>
+<li><a href="#structure">The structure</a></li>
+<li><a href="#change">First question: what changed?</a></li>
+<li><a href="#infrastructure">1. Infrastructure / Platform</a></li>
+<li><a href="#application">2. Application / Service</a></li>
+<li><a href="#dependencies">3. External Dependencies</a></li>
+<li><a href="#observability">4. Observability &amp; Tooling</a></li>
+<li><a href="#security">5. Security / Access</a></li>
+<li><a href="#how">How to use it in an incident</a></li>
+<li><a href="#example">A worked example</a></li>
+<li><a href="#real">Two real outages, read as trees</a></li>
+<li><a href="#visual">Make it visual: a live board</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#after">After the incident</a></li>
+<li><a href="#final">Final thoughts</a></li>
+<li><a href="#sources">Sources</a></li></ul></div>
 <article class="article-body">
-<p>When a critical service goes down, seconds matter. Yet in the chaos of incident response, teams often lose precious time chasing the wrong leads or overlooking obvious causes. This is where an <strong>Incident Hypothesis Tree</strong> can change the game.</p>
-<p>It’s a structured approach to problem-solving in high-pressure environments, designed to <strong>start from a symptom</strong>, branch into broad categories, and drill down into <strong>testable hypotheses</strong> — so your investigation stays logical, focused, and fast.</p>
+<p>When a critical service goes down, seconds matter. Yet in the chaos of incident response, teams often lose precious time chasing the wrong leads or overlooking obvious causes. An <strong>Incident Hypothesis Tree</strong> is a way to keep that from happening.</p>
+<p>It’s a structured approach to problem-solving in high-pressure environments. You <strong>start from a symptom</strong>, branch into broad categories, and drill down into <strong>testable hypotheses</strong>, so the investigation stays logical, focused, and fast. The underlying method is an old one: Google’s SRE book describes troubleshooting as the hypothetico-deductive method, a loop of observing, proposing a cause, and testing it.<a href="#src1" aria-label="Source 1"><sup>1</sup></a> The tree writes that loop down where the whole team can see it.</p>
+<div class="callout"><p class="callout-label">In short</p><p>Reduce the impact first. State the symptom precisely. Ask what changed. Then test the likeliest and cheapest hypotheses across five branches, and record every result, including the ones that clear a branch.</p></div>
+
 <h2 id="why">Why Use an Incident Hypothesis Tree?</h2>
 <p>In incident response, the biggest enemy is noise. Logs, metrics, alerts, and Slack threads can overwhelm you. A hypothesis tree helps by:</p>
 <ul>
-<li><strong>Keeping investigations methodical</strong> — You explore each branch systematically.</li>
-<li><strong>Improving collaboration</strong> — Everyone sees the same decision path.</li>
-<li><strong>Reducing time-to-resolution</strong> — You avoid random trial-and-error.</li>
-<li><strong>Supporting postmortems</strong> — You have a record of what was tested and eliminated.</li>
+<li><strong>Keeping investigations methodical.</strong> Nobody has to hold the whole system in their head at 3 AM, and a branch that no one has looked at is visibly empty.</li>
+<li><strong>Improving collaboration.</strong> Everyone sees the same decision path. Two engineers can take two branches without repeating each other’s work, and someone who joins late can catch up by reading.</li>
+<li><strong>Reducing time-to-resolution.</strong> You avoid random trial-and-error, where one person restarts pods while another changes a timeout and nobody can tell which action did what.</li>
+<li><strong>Supporting postmortems.</strong> You have a record of what was tested and eliminated, with times attached.</li>
 </ul>
+
+<h2 id="mitigate">Before the Tree: Stop the Bleeding</h2>
+<p>The tree finds causes. Users need service. Google’s SRE guidance is blunt about the order: in a major outage, make the system work as well as it can before you go looking for the root cause.<a href="#src1" aria-label="Source 1"><sup>1</sup></a> You often don’t need to know <em>why</em> something broke to make it hurt less.</p>
+<div class="table-wrap stack"><table><caption>Common mitigations that do not require a root cause</caption><thead><tr><th scope="col">Mitigation</th><th scope="col">Reach for it when</th><th scope="col">Check first</th></tr></thead><tbody>
+<tr><th scope="row">Roll back the release</th><td data-l="Reach for it when">A deploy landed shortly before the symptom</td><td data-l="Check first">Database migrations may not be reversible</td></tr>
+<tr><th scope="row">Turn off a feature flag</th><td data-l="Reach for it when">The failing path sits behind a flag</td><td data-l="Check first">What the flag’s “off” path does today</td></tr>
+<tr><th scope="row">Shift traffic</th><td data-l="Reach for it when">One zone, region, or cluster is unhealthy</td><td data-l="Check first">Whether the healthy side can absorb the load</td></tr>
+<tr><th scope="row">Shed or rate-limit load</th><td data-l="Reach for it when">Demand exceeds capacity</td><td data-l="Check first">Which users or endpoints to protect</td></tr>
+<tr><th scope="row">Add capacity</th><td data-l="Reach for it when">The bottleneck is in the tier you are scaling</td><td data-l="Check first">A shared database behind it may get worse</td></tr>
+</tbody></table></div>
+<p>Save the evidence as you go. Capture logs, a thread dump, or a snapshot of one bad instance before you restart everything, or the restart will erase the clue you need tomorrow.</p>
+
 <h2 id="structure">The Structure</h2>
-<p>We start from a <strong>root symptom</strong> — something like:</p>
+<p>We start from a <strong>root symptom</strong>, something like:</p>
 <blockquote>“Service is slow / unavailable / returning errors”</blockquote>
+<p>That is the category of the problem. Before branching, sharpen it into a statement with four parts: what is failing, for whom, since when, and how badly.</p>
+<div class="table-wrap stack"><table><caption>The same symptom, before and after sharpening</caption><thead><tr><th scope="col">Vague</th><th scope="col">Precise</th><th scope="col">What the precision buys you</th></tr></thead><tbody>
+<tr><th scope="row">“The site is down”</th><td data-l="Precise">Checkout returns 503 for 12% of requests since 02:41 UTC; search and login are normal</td><td data-l="What the precision buys you">Shared layers such as DNS and the front load balancer are now unlikely</td></tr>
+<tr><th scope="row">“The API is slow”</th><td data-l="Precise">p99 latency on <code>/orders</code> rose from 400 ms to 9 s; the median is unchanged</td><td data-l="What the precision buys you">Most requests are fine, so look at what the slow ones have in common</td></tr>
+<tr><th scope="row">“Users can’t log in”</th><td data-l="Precise">Logins fail only for single sign-on users, in every region</td><td data-l="What the precision buys you">The identity branch moves to the front of the queue</td></tr>
+</tbody></table></div>
 <p>From there, we branch into five main categories.</p>
 <figure class="hypothesis-tree">
   <div class="tree-root">Service slow · unavailable · returning errors</div>
   <ul class="tree-branches">
-    <li><a href="#infrastructure">Infrastructure / Platform</a><small>Compute · Network · Storage</small></li>
+    <li><a href="#infrastructure">Infrastructure / Platform</a><small>Compute · Network · Storage · Capacity</small></li>
     <li><a href="#application">Application / Service</a><small>Health · Configuration · Release</small></li>
     <li><a href="#dependencies">External Dependencies</a><small>Third-party APIs · Managed services</small></li>
     <li><a href="#observability">Observability &amp; Tooling</a><small>Alerting · Monitoring data</small></li>
-    <li><a href="#security">Security / Access</a><small>Network access · Identity</small></li>
+    <li><a href="#security">Security / Access</a><small>Network access · Identity · Hostile traffic</small></li>
   </ul>
   <figcaption>Start with the root symptom. Follow a branch to its testable hypotheses.</figcaption>
 </figure>
+<p>The leaves matter most. “Maybe it’s the database” is a suspicion, because no single observation would settle it. “The database has run out of connections, so application logs should show connection timeouts starting at 02:41” is a hypothesis, because one look can prove it wrong. A useful template:</p>
+<blockquote>If <em>[cause]</em> is true, then we should see <em>[evidence]</em> in <em>[place]</em>, starting at <em>[time]</em>.</blockquote>
+<p>The categories are a map, and real failures cross their borders. An expired credential (branch 5) can look like a third-party outage (branch 3) that shows up as application errors (branch 2). When a leaf could sit in two places, put it in one and move on. For the wider habit of classifying a problem before solving it, see <a href="/atlas/mental-models/universal-problem-taxonomy.html">the universal problem taxonomy</a>.</p>
+
+<h2 id="change">The First Question: What Changed?</h2>
+<p>A tree with five branches doesn’t mean giving each branch equal time. Systems tend to keep working until something acts on them, so recent change is the best place to start. Google’s SRE book attributes roughly 70% of its outages to changes in a live system.<a href="#src2" aria-label="Source 2"><sup>2</sup></a> A later analysis of thousands of Google postmortems from 2010–2017 breaks the triggers down:<a href="#src3" aria-label="Source 3"><sup>3</sup></a></p>
+<div class="table-wrap stack"><table><caption>Top outage triggers in Google postmortems, 2010–2017</caption><thead><tr><th scope="col">Trigger</th><th scope="col">Share</th><th scope="col">Where it sits in this tree</th></tr></thead><tbody>
+<tr><th scope="row">Binary push</th><td data-l="Share">37%</td><td data-l="Where it sits in this tree">2.3 Deployment / release</td></tr>
+<tr><th scope="row">Configuration push</th><td data-l="Share">31%</td><td data-l="Where it sits in this tree">2.2 Configuration</td></tr>
+<tr><th scope="row">User behavior change</th><td data-l="Share">9%</td><td data-l="Where it sits in this tree">1.4 Capacity and demand</td></tr>
+<tr><th scope="row">Processing pipeline</th><td data-l="Share">6%</td><td data-l="Where it sits in this tree">2.1 Service health or 3.2 Managed services</td></tr>
+<tr><th scope="row">Service provider change</th><td data-l="Share">5%</td><td data-l="Where it sits in this tree">3. External dependencies</td></tr>
+<tr><th scope="row">Performance decay</th><td data-l="Share">5%</td><td data-l="Where it sits in this tree">2.1 Service health</td></tr>
+<tr><th scope="row">Capacity management</th><td data-l="Share">5%</td><td data-l="Where it sits in this tree">1.4 Capacity and demand</td></tr>
+<tr><th scope="row">Hardware</th><td data-l="Share">2%</td><td data-l="Where it sits in this tree">1.1 Compute or 1.3 Storage</td></tr>
+</tbody></table></div>
+<p>These are one company’s numbers from one period, and your mix will differ. If you run your own hardware, your hardware-related share may differ. The lesson still travels: before testing leaves, list everything that changed in the hours before the symptom.</p>
+<ul>
+<li>Deployments, including those of services you depend on</li>
+<li>Feature flags and configuration, including scheduled rollouts</li>
+<li>Infrastructure changes: Terraform applies, security groups, DNS, IAM policies</li>
+<li>Data and traffic: a migration, a batch job, a marketing email, a new large customer</li>
+<li>The calendar: certificates, tokens, licenses, and quotas that expire or reset on a date</li>
+</ul>
+<p>That last item catches the failures where “nobody changed anything” is true.</p>
+
 <h2 id="infrastructure">1. Infrastructure / Platform</h2>
-<p>These are the foundational layers your services run on.</p>
-<h3>1.1 Compute Issues</h3>
-<ul><li>Node failure (hardware fault, kernel panic)</li><li>Node out of resources (CPU throttling, memory exhaustion, OOM kills)</li><li>Wrong instance type or autoscaling misconfigured</li></ul>
-<h3>1.2 Networking Issues</h3>
-<ul><li>VPC/subnet routing misconfigured</li><li>High packet loss or latency between services</li><li>DNS resolution failure or latency spikes</li><li>Load balancer unhealthy targets or misrouting</li></ul>
-<h3>1.3 Storage Issues</h3>
-<ul><li>Disk space full (logs, temp files)</li><li>Disk IOPS saturation (EBS, local NVMe)</li><li>Slow persistent storage backend (S3, RDS, etc.)</li></ul>
+<p>These are the foundational layers your services run on. The commands below assume Linux, Kubernetes, and AWS; the questions apply anywhere.</p>
+<h3 id="compute">1.1 Compute Issues</h3>
+<div class="table-wrap stack"><table><caption>Compute hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Node failure (hardware fault, kernel panic)</th><td data-l="Quick test"><code>kubectl get nodes</code>; cloud instance status checks</td><td data-l="What supports it">Node is <code>NotReady</code>; the failing pods share one node</td></tr>
+<tr><th scope="row">Node or container out of resources (CPU throttling, memory exhaustion, OOM kills)</th><td data-l="Quick test"><code>kubectl describe pod</code>; CPU throttling metrics</td><td data-l="What supports it">Last state shows <code>OOMKilled</code>, exit code 137; or throttling rises with latency while average CPU looks modest</td></tr>
+<tr><th scope="row">Wrong instance type or autoscaling misconfigured</th><td data-l="Quick test"><code>kubectl get hpa</code>; look for <code>Pending</code> pods</td><td data-l="What supports it">Replicas pinned at the maximum, or new pods that cannot be scheduled</td></tr>
+</tbody></table></div>
+<h3 id="networking">1.2 Networking Issues</h3>
+<div class="table-wrap stack"><table><caption>Networking hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">VPC/subnet routing misconfigured</th><td data-l="Quick test">Compare a working and a failing subnet; review route table changes</td><td data-l="What supports it">Failure follows the subnet or zone, whatever the service</td></tr>
+<tr><th scope="row">High packet loss or latency between services</th><td data-l="Quick test"><code>mtr</code> between hosts; TCP retransmission metrics</td><td data-l="What supports it">Loss that continues to the final hop. Loss at a middle hop alone is often just rate-limited replies</td></tr>
+<tr><th scope="row">DNS resolution failure or latency spikes</th><td data-l="Quick test"><code>dig</code> the name from inside the failing pod or host</td><td data-l="What supports it">Lookup fails or is slow there, while connecting by IP address works</td></tr>
+<tr><th scope="row">Load balancer unhealthy targets or misrouting</th><td data-l="Quick test">Target health page; split 5xx errors into load balancer and target</td><td data-l="What supports it">Targets failing health checks, or errors that never reach the application logs</td></tr>
+</tbody></table></div>
+<h3 id="storage">1.3 Storage Issues</h3>
+<div class="table-wrap stack"><table><caption>Storage hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Disk space full (logs, temp files)</th><td data-l="Quick test"><code>df -h</code>, then <code>df -i</code></td><td data-l="What supports it">Usage at 100%. Inodes can run out while free space remains, which is why both commands matter</td></tr>
+<tr><th scope="row">Disk IOPS saturation (EBS, local NVMe)</th><td data-l="Quick test"><code>iostat -x 1</code>; EBS queue length and throughput</td><td data-l="What supports it">Wait times climb while operations per second sit flat at the volume’s limit</td></tr>
+<tr><th scope="row">Slow storage backend (S3, network file systems)</th><td data-l="Quick test">Client-side latency per operation</td><td data-l="What supports it">Storage calls slow down for several unrelated services at once</td></tr>
+</tbody></table></div>
+<h3 id="capacity">1.4 Capacity and Demand</h3>
+<p>Nothing is broken here; there is simply more work than the system can do. It is easy to miss because every component looks healthy.</p>
+<div class="table-wrap stack"><table><caption>Capacity hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">A traffic surge exceeds capacity</th><td data-l="Quick test">Request rate against the same hour last week</td><td data-l="What supports it">Demand rose first, and latency followed</td></tr>
+<tr><th scope="row">A retry storm amplifies a small failure</th><td data-l="Quick test">Compare incoming user requests with calls to the backend</td><td data-l="What supports it">Backend calls multiply while user traffic stays flat</td></tr>
+<tr><th scope="row">A batch job competes with live traffic</th><td data-l="Quick test">Scheduler and cron history</td><td data-l="What supports it">The symptom starts and stops with the job</td></tr>
+</tbody></table></div>
+
 <h2 id="application">2. Application / Service Layer</h2>
-<p>Problems inside your code or configuration.</p>
-<h3>2.1 Service Health</h3>
-<ul><li>Application crash loops (bad deploy, missing config)</li><li>Memory leaks causing gradual slowdown</li><li>Thread pool exhaustion (HTTP workers, DB connections)</li></ul>
-<h3>2.2 Configuration Issues</h3>
-<ul><li>Wrong feature flag / toggle value</li><li>Misconfigured environment variables</li><li>Secret/credential misconfiguration</li></ul>
-<h3>2.3 Deployment / Release</h3>
-<ul><li>Recent deployment introduced bug</li><li>Blue-green / canary release not balanced correctly</li><li>Rollback incomplete or corrupted</li></ul>
+<p>Problems inside your code or configuration. Given the figures above, this is usually the branch to test first.</p>
+<h3 id="health">2.1 Service Health</h3>
+<div class="table-wrap stack"><table><caption>Service health hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Application crash loops (bad deploy, missing config)</th><td data-l="Quick test"><code>kubectl logs --previous</code></td><td data-l="What supports it">Restart count climbs, and the previous container’s last lines name the error</td></tr>
+<tr><th scope="row">Memory leak causing gradual slowdown</th><td data-l="Quick test">Memory per instance over several days</td><td data-l="What supports it">A sawtooth: steady climb, restart, climb again. Older instances are the slowest</td></tr>
+<tr><th scope="row">Thread or connection pool exhaustion (HTTP workers, DB connections)</th><td data-l="Quick test">Pool gauges: active, idle, waiting; a thread dump</td><td data-l="What supports it">Requests queue for a free slot while CPU is low</td></tr>
+</tbody></table></div>
+<h3 id="configuration">2.2 Configuration Issues</h3>
+<div class="table-wrap stack"><table><caption>Configuration hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Wrong feature flag / toggle value</th><td data-l="Quick test">Flag audit log; compare users with the flag on and off</td><td data-l="What supports it">Errors concentrate in the group that has the flag</td></tr>
+<tr><th scope="row">Misconfigured environment variables</th><td data-l="Quick test">Diff the running configuration against the last good one</td><td data-l="What supports it">A value differs between a healthy and an unhealthy instance</td></tr>
+<tr><th scope="row">Secret/credential misconfiguration</th><td data-l="Quick test">When was the secret changed, and when did the process start?</td><td data-l="What supports it">Authentication errors after a rotation. Kubernetes does not refresh environment variables from a Secret until the pod restarts</td></tr>
+</tbody></table></div>
+<h3 id="release">2.3 Deployment / Release</h3>
+<div class="table-wrap stack"><table><caption>Release hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Recent deployment introduced a bug</th><td data-l="Quick test">Overlay deploy markers on the error graph; split errors by version</td><td data-l="What supports it">Only the new version fails, or the errors begin with the rollout</td></tr>
+<tr><th scope="row">Blue-green / canary release not balanced correctly</th><td data-l="Quick test">Actual traffic share per version</td><td data-l="What supports it">The canary receives far more, or far less, than intended</td></tr>
+<tr><th scope="row">Rollback incomplete or corrupted</th><td data-l="Quick test">List the image digest on every running instance</td><td data-l="What supports it">Two versions are still serving, or the code went back and the schema did not</td></tr>
+</tbody></table></div>
+
 <h2 id="dependencies">3. External Dependencies</h2>
-<p>Failures outside your immediate control but still affecting uptime.</p>
-<h3>3.1 Third-Party APIs</h3>
-<ul><li>External API latency or downtime</li><li>Rate limiting or quota exhaustion</li></ul>
-<h3>3.2 Managed Services</h3>
-<ul><li>RDS/Aurora slowdown or failover</li><li>Message queue (SQS/Kafka/RabbitMQ) backlog</li><li>CDN misconfiguration or cache poisoning</li></ul>
+<p>Failures outside your immediate control but still affecting uptime. Your own client-side metrics are better evidence than a provider’s status page, which may lag behind the event or miss a problem that affects only you.</p>
+<h3 id="third-party">3.1 Third-Party APIs</h3>
+<div class="table-wrap stack"><table><caption>Third-party hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">External API latency or downtime</th><td data-l="Quick test">Outbound latency and errors per provider; call the API from outside your network</td><td data-l="What supports it">One provider’s calls degrade while the others stay normal</td></tr>
+<tr><th scope="row">Rate limiting or quota exhaustion</th><td data-l="Quick test">Count HTTP 429 responses; check the quota page</td><td data-l="What supports it">429s appear at a steady ceiling, or start partway through a quota period</td></tr>
+</tbody></table></div>
+<h3 id="managed">3.2 Managed Services</h3>
+<div class="table-wrap stack"><table><caption>Managed service hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">RDS/Aurora slowdown or failover</th><td data-l="Quick test">Database event log; slow queries; connection count</td><td data-l="What supports it">A failover event at the time of the symptom, or a query that is new to the top of the list</td></tr>
+<tr><th scope="row">Message queue (SQS/Kafka/RabbitMQ) backlog</th><td data-l="Quick test">Consumer lag, or age of the oldest message</td><td data-l="What supports it">Lag grows. Then ask whether producers sped up or consumers slowed down</td></tr>
+<tr><th scope="row">CDN misconfiguration or bad cached content</th><td data-l="Quick test">Compare response headers through the CDN and direct from the origin</td><td data-l="What supports it">The origin is right and the edge is wrong; an <code>Age</code> header shows how long it has been cached</td></tr>
+</tbody></table></div>
+<p>If the wrong content in the cache was planted there deliberately, that is <em>cache poisoning</em>, an attack, and it belongs in branch 5 with your security team involved.</p>
+
 <h2 id="observability">4. Observability &amp; Tooling</h2>
-<p>The meta-layer that tells you what’s happening.</p>
-<h3>4.1 Alerting Gaps</h3>
-<ul><li>Missing alerts for degradation</li><li>Alert thresholds too high or low</li></ul>
-<h3>4.2 Monitoring Data</h3>
-<ul><li>Metrics not being collected (agent failure)</li><li>Logging pipeline backlog (Fluentd/Logstash blocked)</li></ul>
+<p>The meta-layer that tells you what’s happening. This branch works differently from the others: a monitoring gap rarely causes the outage, but it can mislead you about every other branch. So ask it early, as a check on your evidence: <strong>can we trust what we’re looking at?</strong></p>
+<h3 id="alerting">4.1 Alerting Gaps</h3>
+<div class="table-wrap stack"><table><caption>Alerting hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Missing alerts for degradation</th><td data-l="Quick test">Who noticed first, an alert or a customer?</td><td data-l="What supports it">The symptom is clear on a graph, and nothing fired</td></tr>
+<tr><th scope="row">Alert thresholds too high or low</th><td data-l="Quick test">Replay the last few weeks against the threshold</td><td data-l="What supports it">It fires daily and is ignored, or it would have stayed silent through this incident</td></tr>
+</tbody></table></div>
+<h3 id="monitoring">4.2 Monitoring Data</h3>
+<div class="table-wrap stack"><table><caption>Monitoring data hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Metrics not being collected (agent failure)</th><td data-l="Quick test">Check the timestamp of the last data point</td><td data-l="What supports it">A flat line or a gap. “No errors” and “no data” can look identical on a dashboard</td></tr>
+<tr><th scope="row">Logging pipeline backlog (Fluentd/Logstash blocked)</th><td data-l="Quick test">Compare a log line on the host with the newest one in search</td><td data-l="What supports it">Search runs minutes behind the host</td></tr>
+</tbody></table></div>
+<p>There is one exception to “rarely causes the outage.” If an application writes logs synchronously and the pipeline blocks, or unshipped logs fill the disk, the tooling itself takes the service down. For dashboards and monitors that prevent these gaps, see <a href="/tech/observability/datadog.html">How to Use Datadog</a>.</p>
+
 <h2 id="security">5. Security / Access</h2>
-<p>Access and security-related disruptions.</p>
-<h3>5.1 Network Access</h3>
-<ul><li>Firewall/Security Group rule change blocking traffic</li><li>Expired TLS certificate</li></ul>
-<h3>5.2 Identity &amp; Auth</h3>
-<ul><li>Token/credential expiration</li><li>IAM policy change breaking permissions</li></ul>
+<p>Access and security-related disruptions. Many are ordinary mistakes, such as a tightened rule or a forgotten expiry date.</p>
+<h3 id="network-access">5.1 Network Access</h3>
+<div class="table-wrap stack"><table><caption>Network access hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Firewall/Security Group rule change blocking traffic</th><td data-l="Quick test"><code>nc -vz host port</code> from the failing client; audit log of rule changes</td><td data-l="What supports it">The connection <em>times out</em>, because security groups drop packets silently. An immediate “connection refused” usually means the host was reached and nothing is listening</td></tr>
+<tr><th scope="row">Expired TLS certificate</th><td data-l="Quick test"><code>openssl s_client -connect host:443 -servername host | openssl x509 -noout -dates</code></td><td data-l="What supports it">A <code>notAfter</code> date in the past, and failures that began at that exact minute</td></tr>
+</tbody></table></div>
+<h3 id="identity">5.2 Identity &amp; Auth</h3>
+<div class="table-wrap stack"><table><caption>Identity hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Token/credential expiration</th><td data-l="Quick test">Decode the token’s expiry; check the clock on the host</td><td data-l="What supports it">401 errors that begin at a round interval after issue. A drifting clock can cause the same thing</td></tr>
+<tr><th scope="row">IAM policy change breaking permissions</th><td data-l="Quick test">CloudTrail: search <code>AccessDenied</code> and recent policy edits</td><td data-l="What supports it">403 or <code>AccessDenied</code> on one specific action. CloudTrail events can arrive several minutes late</td></tr>
+</tbody></table></div>
+<h3 id="hostile">5.3 Hostile Traffic</h3>
+<div class="table-wrap stack"><table><caption>Hostile traffic hypotheses</caption><thead><tr><th scope="col">Hypothesis</th><th scope="col">Quick test</th><th scope="col">What supports it</th></tr></thead><tbody>
+<tr><th scope="row">Denial-of-service attack</th><td data-l="Quick test">Request rate by source, path, and user agent</td><td data-l="What supports it">Volume rises sharply from unusual sources or against one expensive endpoint</td></tr>
+<tr><th scope="row">Credential stuffing or scraping</th><td data-l="Quick test">Login failure rate; requests per client</td><td data-l="What supports it">Failed logins climb across many accounts</td></tr>
+</tbody></table></div>
+<p>If you find signs of a real intrusion, stop treating it as a reliability incident. Call in security before you restart or rebuild anything, because the machines are now evidence.</p>
+
 <h2 id="how">How to Use the Tree in an Incident</h2>
 <ol>
-<li><strong>Start at the symptom</strong> — clearly define the problem.</li>
-<li><strong>Work top-down</strong> — check broad categories before deep-diving.</li>
-<li><strong>Test fast</strong> — use logs, metrics, traces to confirm or eliminate.</li>
-<li><strong>Document decisions</strong> — mark branches as cleared or problematic.</li>
-<li><strong>Isolate the root cause</strong> — and move to mitigation.</li>
+<li><strong>Mitigate</strong> whatever you can without knowing the cause.</li>
+<li><strong>Start at the symptom.</strong> Clearly define the problem: what, for whom, since when, how badly.</li>
+<li><strong>List what changed</strong> in the hours before it began.</li>
+<li><strong>Work top-down.</strong> Check broad categories before deep-diving. Prefer a test that clears a whole branch over one that clears a single leaf.</li>
+<li><strong>Rank, then test fast.</strong> Use logs, metrics, and traces to confirm or eliminate. Go first to hypotheses that are likely, cheap to check, and safe to check.</li>
+<li><strong>Change one thing at a time,</strong> and undo changes that didn’t help. Otherwise you are debugging your own experiments.</li>
+<li><strong>Document decisions.</strong> Mark each branch as cleared or suspect, with the evidence and the time.</li>
+<li><strong>Isolate the cause, fix it, and confirm recovery</strong> against the symptom you wrote in step 2, not against a dashboard that merely looks calmer.</li>
 </ol>
-<h2 id="visual">Bonus: Make It Visual</h2>
-<p>In a live incident “war room,” visuals are powerful. Put this hypothesis tree into a diagram so the whole team sees the investigation map in real-time. Highlight cleared branches in green and problem branches in red as you go.</p>
+<p>With several responders, separate the roles. One person coordinates and owns the tree, others each take a branch, and someone keeps stakeholders informed. <a href="/tech/devops/responsibilities.html">DevOps Roles &amp; Responsibilities</a> covers who usually does what.</p>
+
+<h2 id="example">A Worked Example</h2>
+<p><em>This incident is invented to show the method. The service and its numbers are illustrative.</em></p>
+<p><strong>Symptom:</strong> since 02:41, 12% of checkout requests return 503 and p99 latency has gone from 400 ms to 9 s. Search and login are normal.</p>
+<ol class="timeline-list">
+<li><time>02:47</time>The alert fires. There has been no deployment in six hours, so there is nothing to roll back. <span class="verdict">2.3 cleared</span></li>
+<li><time>02:50</time>As a mitigation, the on-call engineer doubles checkout from 6 pods to 12. Errors <em>rise</em> to 19%. She reverts it and writes the result down: adding clients makes it worse, so the bottleneck is probably something they share.</li>
+<li><time>02:52</time>Compute: CPU is at 30% and there are no restarts. <span class="verdict">1.1 cleared</span> Payment provider: latency is normal at 180 ms. <span class="verdict">3.1 cleared</span></li>
+<li><time>02:54</time>The connection pool shows 20 of 20 in use on every pod, with requests waiting. <span class="verdict">2.1 suspect</span> This is a mechanism, though not yet a cause. Why are connections being held?</li>
+<li><time>02:56</time>The team widens “what changed” beyond deployments. The flag audit log shows <code>loyalty-pricing</code> moved from 10% to 100% at 02:40 on a schedule. <span class="verdict">2.2 suspect</span></li>
+<li><time>02:57</time>Hypothesis: <em>if</em> the flag adds a slow query, <em>then</em> the database’s slow-query log should show a new one starting at 02:40. It does: a 2.8-second full table scan.</li>
+<li><time>02:58</time>Flag off. By 03:01 the pool has drained and errors are back to baseline, measured against the original symptom.</li>
+</ol>
+<p>Twenty minutes from first error to recovery. The failed mitigation at 02:50 did real work, because its result pointed at a shared resource. And “no deployment” cleared one leaf only. Had the team read it as “nothing changed,” they would have walked past the answer.</p>
+<p>The tree also leaves follow-ups: add an index for the query, alert on pool saturation, and publish flag changes to the same feed as deployments. Those last two are branch 4 findings.</p>
+
+<h2 id="real">Two Real Outages, Read as Trees</h2>
+<p>Neither company used this tree. Their published reports still show where the method helps.</p>
+<h3 id="cloudflare">Cloudflare, November 18, 2025: the convincing wrong branch</h3>
+<p>At 11:05 UTC a change to database permissions caused a query to return duplicate rows. That roughly doubled the size of a configuration file used by the Bot Management system and pushed it over a hard limit of 200 features. The software reading the file crashed, and errors spread across the network by 11:28 UTC, the first customer HTTP errors recorded in the incident timeline.<a href="#src4" aria-label="Source 4"><sup>4</sup></a></p>
+<p>Responders first suspected a very large DDoS attack, and the evidence seemed to fit. The file was regenerated every five minutes, sometimes good and sometimes bad, so the network kept recovering and failing in a way internal faults rarely do. Cloudflare’s status page, hosted elsewhere, also happened to go down at the same time. That was a coincidence. The bad file was replaced and core traffic was largely flowing by 14:30; everything was resolved at 17:06.</p>
+<p><strong>In tree terms:</strong> the team began in branch 5 (hostile traffic), and the cause was in branch 2 (configuration). When one hypothesis feels convincing, write down what a rival would predict differently and test that difference. “What changed at 11:05?” was the other thread to pull.</p>
+<h3 id="aws">AWS US-EAST-1, October 19–20, 2025: one cause, several trees</h3>
+<p>At 11:48 PM PDT, a race condition in DynamoDB’s DNS automation left the regional endpoint with an empty DNS record. Engineers identified the DNS state as the source within 50 minutes, and DNS was restored by 2:25 AM.<a href="#src5" aria-label="Source 5"><sup>5</sup></a></p>
+<p>The incident ran until 2:20 PM. While DynamoDB was unreachable, the system that manages EC2 hosts had fallen behind, and it then collapsed under its own backlog. New instances came up before their network state had propagated, so load balancer health checks on them flapped and healthy capacity was pulled from service. Part of the fix was to switch off automatic health-check failover for a while.</p>
+<p><strong>In tree terms:</strong> 1.2 (DNS) was the correct leaf and was found fairly quickly. Fixing it did not end the incident, because the first failure had created new ones. When the original cause is fixed and symptoms remain, start a <em>new</em> tree from the symptom you have now.</p>
+
+<h2 id="visual">Make It Visual: A Live Board</h2>
+<p>In a live incident “war room,” visuals are powerful. Put this hypothesis tree into a diagram so the whole team sees the investigation map in real time. Highlight cleared branches in green and suspect branches in red as you go, and always add the word as well as the color, since red and green are the pair most often confused by color-blind readers.</p>
+<p>Here is a small working version. Set a status, note the evidence, and copy the result into your incident channel or postmortem.</p>
+<div class="board" id="board">
+<label for="boardSymptom">Symptom</label>
+<input id="boardSymptom" type="text" placeholder="What, for whom, since when, how badly" autocomplete="off">
+<div id="boardRows">
+<div class="board-row" data-state="Open"><span class="board-name">1.1 Compute</span><select aria-label="Status of 1.1 Compute"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 1.1 Compute" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">1.2 Networking</span><select aria-label="Status of 1.2 Networking"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 1.2 Networking" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">1.3 Storage</span><select aria-label="Status of 1.3 Storage"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 1.3 Storage" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">1.4 Capacity and demand</span><select aria-label="Status of 1.4 Capacity and demand"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 1.4 Capacity and demand" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">2.1 Service health</span><select aria-label="Status of 2.1 Service health"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 2.1 Service health" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">2.2 Configuration</span><select aria-label="Status of 2.2 Configuration"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 2.2 Configuration" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">2.3 Deployment / release</span><select aria-label="Status of 2.3 Deployment / release"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 2.3 Deployment / release" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">3.1 Third-party APIs</span><select aria-label="Status of 3.1 Third-party APIs"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 3.1 Third-party APIs" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">3.2 Managed services</span><select aria-label="Status of 3.2 Managed services"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 3.2 Managed services" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">4.1 Alerting gaps</span><select aria-label="Status of 4.1 Alerting gaps"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 4.1 Alerting gaps" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">4.2 Monitoring data</span><select aria-label="Status of 4.2 Monitoring data"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 4.2 Monitoring data" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">5.1 Network access</span><select aria-label="Status of 5.1 Network access"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 5.1 Network access" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">5.2 Identity &amp; auth</span><select aria-label="Status of 5.2 Identity &amp; auth"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 5.2 Identity &amp; auth" placeholder="Evidence" autocomplete="off"></div>
+<div class="board-row" data-state="Open"><span class="board-name">5.3 Hostile traffic</span><select aria-label="Status of 5.3 Hostile traffic"><option>Open</option><option>Testing</option><option>Cleared</option><option>Suspect</option></select><input type="text" aria-label="Evidence for 5.3 Hostile traffic" placeholder="Evidence" autocomplete="off"></div>
+</div>
+<div class="board-actions"><button type="button" id="boardCopy">Copy as Markdown</button><button type="button" id="boardReset">Reset</button></div>
+<p class="board-status">Entries are not saved by this board and are lost when you close or reload the page. Do not enter credentials or sensitive production data.</p>
+<p class="board-status" id="boardStatus" role="status">14 open, 0 testing, 0 cleared, 0 suspect.</p>
+</div>
+<p>In practice a shared document or whiteboard does the same job. What matters is one copy, visible to everyone, with one person keeping it current.</p>
+
+<h2 id="mistakes">Common Mistakes</h2>
+<ul>
+<li><strong>Falling in love with the first theory.</strong> If the last three results needed explaining away, go back up a level.</li>
+<li><strong>Assuming it’s last month’s incident again.</strong> A familiar symptom can have a new cause. Test it like any other hypothesis.</li>
+<li><strong>Treating correlation as proof.</strong> Two graphs that move together may both be reacting to a third thing. Look for a mechanism, and for the effect going away when the cause is removed.</li>
+<li><strong>Clearing a branch on weak evidence.</strong> “The dashboard looks fine” clears nothing if the dashboard stopped updating.</li>
+<li><strong>Walking every branch in order.</strong> The tree guards against forgetting. It doesn’t replace judgment about where to look first.</li>
+<li><strong>Stopping at the first cause.</strong> Serious outages usually have several contributing factors: the bug, the missing limit, the alert that never fired.</li>
+</ul>
+
+<h2 id="after">After the Incident</h2>
+<p>The finished tree is most of a postmortem already: a timeline, the hypotheses considered, and the evidence for each. Keep the discussion blameless and ask what the <em>tree</em> should learn.</p>
+<ul>
+<li>Was the real cause on the tree? If not, add the leaf.</li>
+<li>Which test took longest? Turn it into a dashboard link or a script.</li>
+<li>Which leaf could have been an alert?</li>
+<li>Which leaves have never applied to your systems? Prune them. A generic tree is a starting point, and a good one ends up specific to your services.</li>
+</ul>
+<p>Practice on a quiet day, too. Take an old incident, hide the ending, and have the team work the tree from the symptom alone.</p>
+
 <h2 id="final">Final Thoughts</h2>
-<p>Incidents will happen — it’s how you respond that defines reliability. A well-crafted Incident Hypothesis Tree gives DevOps and SRE teams <strong>a clear, repeatable playbook</strong> for thinking under pressure.</p>
-<p>If you’ve ever been in a 3 AM production outage and wished for a map, this is it. 🚀</p>
+<p>Incidents will happen, and how you respond shapes how reliable you are. A well-crafted Incident Hypothesis Tree gives DevOps and SRE teams <strong>a clear, repeatable playbook</strong> for thinking under pressure.</p>
+<p>If you’ve ever been in a 3 AM production outage and wished for a map, this is it.</p>
+
+<h2 id="sources">Sources</h2>
+<ol class="sources">
+<li id="src1">Google, <em>Site Reliability Engineering</em>, <a href="https://sre.google/sre-book/effective-troubleshooting/">Chapter 12: Effective Troubleshooting</a>.</li>
+<li id="src2">Google, <em>Site Reliability Engineering</em>, <a href="https://sre.google/sre-book/introduction/">Chapter 1: Introduction</a> (change management).</li>
+<li id="src3">Google, <em>The Site Reliability Workbook</em>, <a href="https://sre.google/workbook/postmortem-analysis/">Appendix C: Results of Postmortem Analysis</a>.</li>
+<li id="src4">Cloudflare, <a href="https://blog.cloudflare.com/18-november-2025-outage/">Cloudflare outage on November 18, 2025</a>.</li>
+<li id="src5">Amazon Web Services, <a href="https://aws.amazon.com/message/101925/">Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region</a>.</li>
+</ol>
 </article>
 </main>
 <footer><span class="footer-logo">Yasir Bilgin</span><span>© 2026 Yasir Bilgin Editorial</span></footer>
+<script>
+(function(){
+  var btn=document.getElementById('tocBtn'),panel=document.getElementById('tocPanel');
+  function setToc(open,focus){panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));if(!open&&focus)btn.focus();}
+  btn.addEventListener('click',function(){setToc(!panel.classList.contains('open'),false);});
+  document.getElementById('tocClose').addEventListener('click',function(){setToc(false,true);});
+  panel.addEventListener('click',function(e){
+    var link=e.target.closest('a');
+    if(!link)return;
+    var target=document.getElementById(link.hash.slice(1));
+    setToc(false,false);
+    if(target){target.setAttribute('tabindex','-1');requestAnimationFrame(function(){target.focus({preventScroll:true});});}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))setToc(false,true);});
+
+  var rows=[].slice.call(document.querySelectorAll('.board-row')),status=document.getElementById('boardStatus'),symptom=document.getElementById('boardSymptom');
+  function parts(r){return{name:r.querySelector('.board-name').textContent,state:r.querySelector('select').value,note:r.querySelector('input').value.trim()};}
+  function refresh(){
+    var c={Open:0,Testing:0,Cleared:0,Suspect:0};
+    rows.forEach(function(r){var p=parts(r);r.dataset.state=p.state;c[p.state]++;});
+    status.textContent=c.Open+' open, '+c.Testing+' testing, '+c.Cleared+' cleared, '+c.Suspect+' suspect.';
+  }
+  rows.forEach(function(r){r.querySelector('select').addEventListener('change',refresh);});
+  function showText(text){
+    var out=document.getElementById('boardOut');
+    if(!out){out=document.createElement('textarea');out.id='boardOut';out.className='board-out';out.readOnly=true;out.setAttribute('aria-label','Board as Markdown');status.after(out);}
+    out.value=text;out.focus();out.select();status.textContent='Copying was blocked. The text is selected below for you to copy.';
+  }
+  document.getElementById('boardCopy').addEventListener('click',function(){
+    var lines=['**Symptom:** '+(symptom.value.trim()||'(not stated)'),''];
+    rows.forEach(function(r){var p=parts(r);lines.push('- **'+p.state+'** '+p.name+(p.note?': '+p.note:''));});
+    var text=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){status.textContent='Copied to the clipboard.';},function(){showText(text);});}
+    else showText(text);
+  });
+  document.getElementById('boardReset').addEventListener('click',function(){
+    symptom.value='';rows.forEach(function(r){r.querySelector('select').value='Open';r.querySelector('input').value='';});
+    var out=document.getElementById('boardOut');if(out)out.remove();refresh();
+  });
+})();
+</script>
 </body>
 </html>
