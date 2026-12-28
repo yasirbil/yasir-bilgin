@@ -92,6 +92,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @media(max-width:640px){.hero{padding:2.5rem 1.2rem 2rem}.article-body{padding:0 1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
+<script type="application/json" id="yb-discovery">
+{
+  "schema": 1,
+  "question": "How can we systematically isolate the cause of a production incident?",
+  "paths": [
+    "When systems fail"
+  ],
+  "concepts": {
+    "Evidence": "Test hypotheses against logs, metrics and traces",
+    "Systems": "Trace an incident across interconnected failure domains",
+    "Uncertainty": "Prioritize testable explanations when the cause is unknown",
+    "Feedback": "Use signals to confirm or rule out potential causes"
+  },
+  "related": [
+    "/tech/devops/responsibilities.html",
+    "/tech/observability/datadog.html",
+    "/tech/devops/devops-reference.html",
+    "/atlas/mental-models/universal-problem-taxonomy.html"
+  ],
+  "note": "Pilot editorial review: the framework organizes incident investigations across failure domains, uses observability data as evidence, and supports decisions under uncertainty. When systems fail is the strongest reading path."
+}
+</script>
 </head>
 <body>
 <main id="main-content">

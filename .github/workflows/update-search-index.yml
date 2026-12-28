@@ -7,7 +7,7 @@ name: Verify search-index.json
 
 on:
   push:
-    branches: [master, 'review/**']
+    branches: [master, 'review/**', '!review/knowledge-discovery-phase2']
     paths:
       - 'arts/**/*.html'
       - 'atlas/**/*.html'
@@ -26,6 +26,8 @@ on:
       - 'scripts/share_cards.py'
       - 'scripts/archive.py'
       - 'scripts/knowledge_integration.py'
+      - 'scripts/article_discovery.py'
+      - 'scripts/stage_site.py'
       - 'scripts/knowledge-editorial.json'
       - 'scripts/build-body-index.py'
       - 'assets/body-*.json.gz'

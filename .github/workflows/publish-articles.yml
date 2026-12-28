@@ -1,0 +1,108 @@
+name: Publish articles (HTML only)
+
+on:
+  push:
+    branches: ['review/knowledge-discovery-phase2']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-knowledge-discovery-phase2
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/review/knowledge-discovery-phase2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      ref: ${{ steps.commit.outputs.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/review/knowledge-discovery-phase2
+          fetch-depth: 0
+      - name: Install build dependencies
+        run: |
+          python3 -m pip install Pillow==12.0.0
+          fc-match DejaVuSerif
+          fc-match DejaVuSans
+      - name: Generate every derived artifact from HTML
+        run: python3 .github/scripts/update_index.py
+      - name: Validate generated site before committing
+        run: |
+          python3 scripts/knowledge_integration.py --check
+          python3 tests/test_article_discovery.py
+          python3 scripts/build-body-index.py --check
+          python3 .github/scripts/validate_site_standards.py
+          python3 tests/seo.py
+          node tests/rotation.cjs
+          node tests/site-regression.cjs
+          python3 scripts/stage_site.py --check
+      - name: Commit generated artifacts (never force push)
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html articles/index.html sitemap.xml sw.js assets/search-index.json assets/body-*.json.gz assets/cards scripts/knowledge-editorial.json assets/reader.js
+          git add -u -- arts atlas civilization faith hizmet learning life spirit tech
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate site discovery and publishing assets"
+            git push origin HEAD:refs/heads/review/knowledge-discovery-phase2
+          fi
+          echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Generated and checked $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+  standards:
+    needs: generate
+    uses: ./.github/workflows/validate-standards.yml
+    with:
+      ref: ${{ needs.generate.outputs.ref }}
+
+  accessibility:
+    needs: generate
+    uses: ./.github/workflows/accessibility.yml
+    with:
+      ref: ${{ needs.generate.outputs.ref }}
+
+  artifact:
+    needs: [generate, standards, accessibility]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.generate.outputs.ref }}
+      - name: Reject stale publication if another push arrived
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/review/knowledge-discovery-phase2 | cut -f1)"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Prepare public artifact and legacy redirects
+        run: python3 scripts/stage_site.py --output "$RUNNER_TEMP/yb-public"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ runner.temp }}/yb-public
+
+  deploy:
+    needs: artifact
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

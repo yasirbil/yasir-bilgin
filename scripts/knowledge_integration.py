@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic discovery proposals; only explicitly approved mappings are published."""
 import argparse
+from article_discovery import derive, normalize_question
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
@@ -61,12 +62,12 @@ def validate(pages,paths,concepts,questions,editorial):
     baseline=editorial['baseline']
     if len(set(baseline))!=len(baseline): raise ValueError('Duplicate baseline article')
     names={p['name'] for p in paths}; topics={row[0] for row in concepts}
-    existing_questions={q.casefold() for _,q in questions}
+    existing_questions={normalize_question(q) for _,q in questions}
     seen=set()
     for path,item in editorial['approved'].items():
         if path not in pages: raise ValueError('Missing approved article: '+path)
         if not isinstance(item['question'],str) or not item['question'].strip().endswith('?'): raise ValueError('Invalid question: '+path)
-        q=item['question'].strip().casefold()
+        q=normalize_question(item['question'])
         if q in existing_questions or q in seen: raise ValueError('Duplicate question: '+item['question'])
         seen.add(q)
         if len(item['paths'])!=len(set(item['paths'])) or not set(item['paths'])<=names: raise ValueError('Unknown/duplicate reading path: '+path)
@@ -137,7 +138,11 @@ def main():
     mode.add_argument('--build',action='store_true');mode.add_argument('--check',action='store_true');mode.add_argument('--suggest',metavar='ARTICLE_PATH')
     args=parser.parse_args()
     pages,paths,concepts,questions,editorial=load()
-    validate(pages,paths,concepts,questions,editorial)
+    derived=derive(ROOT,pages,editorial)
+    validate(pages,paths,concepts,questions,derived)
+    if args.check and derived!=editorial:
+        raise SystemExit('Regenerate scripts/knowledge-editorial.json from article metadata')
+    editorial=derived
     approved=editorial['approved']
     for article,item in sorted(approved.items()):
         questions.append((article,item['question']))
@@ -149,7 +154,7 @@ def main():
         key='/'+args.suggest.lstrip('/')
         if key not in pages:parser.error('Article not found in generated catalog')
         print(json.dumps(suggest(key,pages,paths,concepts,questions),ensure_ascii=False,indent=2));return
-    targets={ROOT/'index.html':render_home((ROOT/'index.html').read_text(),pages,approved),ROOT/'assets/reader.js':render_reader((ROOT/'assets/reader.js').read_text(),approved)}
+    targets={ROOT/'scripts/knowledge-editorial.json':json.dumps(editorial,ensure_ascii=False,indent=2)+'\n',ROOT/'index.html':render_home((ROOT/'index.html').read_text(),pages,approved),ROOT/'assets/reader.js':render_reader((ROOT/'assets/reader.js').read_text(),approved)}
     pending=sorted(pages.keys()-set(editorial['baseline'])-approved.keys())
     if args.check:
         stale=[str(p.relative_to(ROOT)) for p,value in targets.items() if p.read_text()!=value]
