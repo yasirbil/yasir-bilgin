@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     # Reading paths are generated and grow when approved articles are added.
     # Compare the reader's exact step and total against the homepage's ordered links.
     route = page.locator('.reading-grid > div').filter(
-        has=page.get_by_role('heading', name='Reading a civilization', exact=True))
+        has=page.get_by_role('heading', name='Reading a civilization', exact=True, include_hidden=True))
     civilization_links = route.locator('ol a').evaluate_all('links=>links.map(a=>a.pathname)')
     assert len(civilization_links) >= 5 and len(civilization_links) == len(set(civilization_links))
     assert pilot in civilization_links
