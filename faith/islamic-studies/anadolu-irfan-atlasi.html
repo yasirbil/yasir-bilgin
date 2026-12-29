@@ -126,8 +126,19 @@ dialog h3{font-size:1.35rem;margin:22px 0 6px}.rel{display:flex;flex-wrap:wrap;g
  .irfan-atlas a:focus-visible,.irfan-atlas button:focus-visible{outline:3px solid #ba8a31;outline-offset:3px}
  .irfan-atlas [id]{scroll-margin-top:90px}
  .irfan-atlas .irfan-lead{max-width:70ch}
- .irfan-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
- .irfan-modules a{display:block;min-height:44px}
+ .irfan-module-nav{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding-block:12px 16px}
+ .irfan-module-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ #irfan-module-title{font:600 .8rem/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+ .irfan-map-jump{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 .875rem/1.3 var(--ui);color:var(--green);text-decoration:none}
+ .irfan-module-nav .irfan-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+ .irfan-module-nav .irfan-modules li{margin:0;padding:0;list-style:none}
+ .irfan-module-nav .irfan-modules a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;padding:9px 12px;color:var(--green);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md,8px);text-decoration:none;font:600 .87rem/1.35 var(--ui);overflow-wrap:anywhere}
+ .irfan-module-nav .irfan-modules a span{flex:none;font-size:.9rem;opacity:.8}
+ .irfan-module-nav .irfan-modules a:hover{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+ .irfan-module-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ @media(max-width:850px){.irfan-module-nav .irfan-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:390px){.irfan-module-nav .irfan-modules a{padding-inline:9px;font-size:.8rem}}
+
  .irfan-footer{padding:24px;text-align:center}
  @media(max-width:560px){.irfan-atlas{max-width:100%}.irfan-atlas .grid,.irfan-atlas .compare,.irfan-atlas .layout{grid-template-columns:1fr}.irfan-atlas nav{flex-wrap:wrap}.irfan-atlas input,.irfan-atlas select{min-width:0}}
  @media(prefers-reduced-motion:reduce){.irfan-atlas *{animation:none!important;transition:none!important}}
@@ -140,9 +151,24 @@ dialog h3{font-size:1.35rem;margin:22px 0 6px}.rel{display:flex;flex-wrap:wrap;g
 <ul class="toc-list"><li><a href="#harita">Harita</a></li><li><a href="#koleksiyonlar">Koleksiyonlar</a></li><li><a href="#tarikatlar">Tarikatlar ve kolları</a></li><li><a href="#silsileler">Silsileler</a></li><li><a href="#kronoloji">Kronoloji</a></li><li><a href="#yontem">Yöntem ve güvenilirlik</a></li><li><a href="#inceleme-modulleri">İnceleme modülleri</a></li></ul>
 </div></div>
 
+<nav id="inceleme-modulleri" class="irfan-module-nav" aria-labelledby="irfan-module-title">
+  <div class="wrap">
+    <div class="irfan-module-head"><span id="irfan-module-title">İnceleme modülleri</span><a class="irfan-map-jump" href="#harita">Ana atlas <span aria-hidden="true">↓</span></a></div>
+    <ul class="irfan-modules">
+      <li><a href="anadolu-irfan-atlasi-insan-tasavvuru.html" aria-label="Tasavvufî İnsan Tasavvuru Atlası">İnsan tasavvuru<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-manevi-gelisim.html" aria-label="Mânevî Gelişim Modelleri">Gelişim modelleri<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-terbiye-sistemleri.html" aria-label="Mânevî Terbiye Sistemleri">Terbiye sistemleri<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-metot-rehberi.html" aria-label="Mânevî Terbiye Metotları">Terbiye metotları<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-tarikat-metot-matrisi.html" aria-label="Tarikat–Metot Matrisi">Tarikat–metot matrisi<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-meziyetler.html" aria-label="Mânevî Meziyetler Atlası">Mânevî meziyetler<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-engeller.html" aria-label="Mânevî Terbiyede Engeller ve Riskler">Engeller ve riskler<span aria-hidden="true">›</span></a></li>
+      <li><a href="anadolu-irfan-atlasi-butuncul-gelisim.html" aria-label="Bütüncül Mânevî Gelişim Haritası">Bütüncül gelişim<span aria-hidden="true">›</span></a></li>
+    </ul>
+  </div>
+</nav>
 <section class="hero" id="harita"><div class="wrap">
 <div class="eyebrow" lang="en">Faith · Islamic Studies</div>
-<div class="top"><h1>Anadolu İrfan Atlası</h1><p class="irfan-lead">Anadolu’nun tekke, tarikat ve tasavvuf mirasını harita, silsile, kronoloji ve akademik kaynaklarla araştırın; kayıtların kanıt düzeylerini karşılaştırın. <strong>Beta · v0.123</strong> · <a style="color:inherit" href="#inceleme-modulleri">İnceleme modülleri</a></p>
+<div class="top"><h1>Anadolu İrfan Atlası</h1><p class="irfan-lead">Anadolu’nun tekke, tarikat ve tasavvuf mirasını harita, silsile, kronoloji ve akademik kaynaklarla araştırın; kayıtların kanıt düzeylerini karşılaştırın. <strong>Beta · v0.123</strong></p>
 <p>Bu atlas, Anadolu’nun yalnızca taşta, toprakta ve mimaride bıraktığı izleri değil; insanın kalbinde, ahlâkında ve ruhunda bıraktığı izleri de keşfetme yolculuğudur.</p></div>
 <ul class="nums"><li><b>562</b> tekke ve zâviye</li><li><b>454</b> incelenen şahsiyet</li><li><b>62</b> tarikat ve kol</li><li><b>195</b> metin kaydı + 1 ihtilaflı not</li><li><b>200</b> tarihî hadise</li></ul>
 <div class="mapbox"><div>
@@ -192,8 +218,9 @@ dialog h3{font-size:1.35rem;margin:22px 0 6px}.rel{display:flex;flex-wrap:wrap;g
 <div><h3 style="margin-bottom:10px">Koleksiyonlarda kaynaklı kayıt payı</h3><div id="cov"></div></div></div>
 <p style="margin-top:28px">Harita yalnız illeri gösterir. İki tekkenin Wikipedia kaynaklı koordinatı vardır; hiçbiri resmî kaynaktan teyit edilmemiştir. Güncel ziyaret bilgileri ve görseller araştırma aşamasındadır. B derecesi tüm biyografinin veya tüm kayıt alanlarının doğrulandığı anlamına gelmez. Tarihî eğitim uygulamaları betimlemedir, bugün için uygulama tavsiyesi değildir.</p>
 <p>Harita çizimi: turkey-map-react, © 2020 Erdi Gökçe, MIT lisansı.</p>
+<p><a href="/faith/islamic-studies/science-of-the-heart.html">The Science of the Heart: A Guide to Sufism</a></p>
 </div></section>
-<section id="inceleme-modulleri" class="sec"><div class="wrap"><h2>İnceleme modülleri</h2><ul class="irfan-modules"><li><a href="anadolu-irfan-atlasi-insan-tasavvuru.html">Tasavvufî İnsan Tasavvuru Atlası</a></li><li><a href="anadolu-irfan-atlasi-butuncul-gelisim.html">Bütüncül Mânevî Gelişim Haritası</a></li><li><a href="anadolu-irfan-atlasi-engeller.html">Mânevî Terbiyede Engeller ve Riskler</a></li><li><a href="anadolu-irfan-atlasi-meziyetler.html">Mânevî Meziyetler Atlası</a></li><li><a href="anadolu-irfan-atlasi-metot-rehberi.html">Mânevî Terbiye Metotları</a></li><li><a href="anadolu-irfan-atlasi-manevi-gelisim.html">Mânevî Gelişim Modelleri</a></li><li><a href="anadolu-irfan-atlasi-tarikat-metot-matrisi.html">Tarikat–Metot Matrisi</a></li><li><a href="anadolu-irfan-atlasi-terbiye-sistemleri.html">Mânevî Terbiye Sistemleri</a></li></ul><p><a href="/faith/islamic-studies/science-of-the-heart.html">The Science of the Heart: A Guide to Sufism</a></p></div></section></article>
+</article>
 
 
 <dialog id="dlg" aria-labelledby="dH"><div id="dBody"></div></dialog>
