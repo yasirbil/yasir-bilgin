@@ -51,11 +51,34 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':width,'height':850})
         page.locator('#concepts').scroll_into_view_if_needed()
         assert page.locator('#concepts').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    # Reading paths are generated and grow when approved articles are added.
+    # Compare the reader's exact step and total against the homepage's ordered links.
+    route = page.locator('.reading-grid > div').filter(
+        has=page.get_by_role('heading', name='Reading a civilization', exact=True))
+    civilization_links = route.locator('ol a').evaluate_all('links=>links.map(a=>a.pathname)')
+    assert len(civilization_links) >= 5 and len(civilization_links) == len(set(civilization_links))
+    assert pilot in civilization_links
+    expected_step = civilization_links.index(pilot) + 1
     page.goto(base+pilot.lstrip('/'))
     page.locator('.yb-reading a[href="/#concept-change"]').wait_for()
-    assert 'Reading a civilization · 5 / 5' in page.locator('.yb-reading').inner_text()
+    assert f'Reading a civilization · {expected_step} / {len(civilization_links)}' in page.locator('.yb-reading').inner_text()
     assert page.locator('.yb-reading a[href="/#reading-paths"]').is_visible()
     assert page.locator('.yb-reading a[href="/#inquiries"]').is_visible()
+    # The research platform exposes all eight modules from its central page.
+    atlas = '/faith/islamic-studies/anadolu-irfan-atlasi.html'
+    page.set_viewport_size({'width':375,'height':850})
+    page.goto(base+atlas.lstrip('/'))
+    page.wait_for_function("window.ATLAS && window.ATLAS.meta && window.ATLAS.meta.version && Array.isArray(window.ATLAS.r)")
+    module_links = page.locator('#inceleme-modulleri .irfan-modules a').evaluate_all('links=>links.map(a=>a.pathname)')
+    assert len(module_links) == 8 and len(set(module_links)) == 8
+    assert all(p.startswith('/faith/islamic-studies/anadolu-irfan-atlasi-') for p in module_links)
+    assert page.locator('#main-content').count() == 1
+    for module in module_links:
+        page.goto(base+module.lstrip('/'))
+        page.wait_for_function("window.ATLAS && window.ATLAS.meta && window.ATLAS.meta.version && Array.isArray(window.ATLAS.r)")
+        assert page.locator('main#main-content').count() == 1
+        assert page.locator('main a[href="anadolu-irfan-atlasi.html"]').count() >= 1
+    print('Anadolu İrfan Atlası: all eight modules and return links passed')
     for path in ('','tech/observability/datadog.html'):
         page.goto(base+path)
         page.set_viewport_size({'width':390,'height':844})
