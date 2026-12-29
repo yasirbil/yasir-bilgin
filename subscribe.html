@@ -27,13 +27,18 @@ h1{font-size:clamp(2.3rem,6vw,4rem);letter-spacing:-.035em;margin:.9rem 0}
 h2{font-size:1.65rem}
 p{margin:.7rem 0;color:var(--muted)}
 a{color:var(--accent);text-underline-offset:4px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .intro{max-width:690px;margin-bottom:2rem;font-size:1.12rem}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .option{padding:clamp(1.15rem,3vw,2rem);border:1px solid var(--line);background:var(--card);border-radius:16px;display:flex;align-items:flex-start;flex-direction:column;gap:.55rem}
 .option p{margin:.2rem 0 .7rem}
 .action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55rem 1.15rem;border-radius:8px;background:var(--button);color:var(--button-ink);font-weight:600;text-decoration:none;margin-top:auto}
-.status{background:var(--soft);border:1px solid var(--line);padding:.75rem 1rem;border-radius:8px;width:100%;color:var(--ink)}
+.email-form{display:grid;gap:.5rem;width:100%;margin-top:auto}
+.email-form label{font-size:.9rem;font-weight:600}
+.email-form input{width:100%;min-height:46px;padding:.65rem .8rem;border:1px solid var(--muted);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
+.email-form button{width:100%;border:0;cursor:pointer;font:600 1rem/1.5 'Inter',system-ui,sans-serif}
+.option .provider-note{font-size:.82rem;line-height:1.55;margin:.4rem 0 0}
+.action:hover{filter:brightness(.90)}
 .feed-address{display:block;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:.86rem;overflow-wrap:anywhere;width:100%;color:var(--ink)}
 .note{margin-top:1.5rem;font-size:.88rem}
 @media(max-width:640px){.options{grid-template-columns:1fr}.action{width:100%}}
@@ -49,7 +54,12 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 <section class="option" aria-labelledby="email-title">
 <h2 id="email-title">Email updates</h2>
 <p>Receive new article notifications in your inbox, without having to check the site.</p>
-<div class="status">Email subscriptions are being set up. In the meantime, you can follow the RSS feed.</div>
+<form class="email-form" action="https://api.follow.it/subscription-form/j1.eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiazEifQ..jqdVmmXOxGAI-d9U.gjYxUh2HweB5udbkoMY7w3M-7ox69t4bBVLBtBWyh-YpzTNPY3ssHpVEmsCQkR-u--y9JUI8N6BEHB1z._RvSuYXeY5JtAFVFl_kE9Q/8" method="post">
+<label for="subscriber-email">Email address</label>
+<input type="email" name="email" id="subscriber-email" autocomplete="email" required placeholder="you@example.com" aria-describedby="email-privacy">
+<button class="action" type="submit">Subscribe by email →</button>
+</form>
+<p class="provider-note" id="email-privacy">Your address is sent directly to <a href="https://follow.it/yasir-bilgin-new-articles?leanpub">follow.it</a>, which manages subscription confirmation, delivery, and unsubscribe options. See its <a href="https://follow.it/info/privacy">privacy policy</a>. The free service may include branding or ads.</p>
 </section>
 <section class="option" aria-labelledby="rss-title">
 <h2 id="rss-title">RSS feed</h2>

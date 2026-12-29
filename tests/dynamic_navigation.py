@@ -53,6 +53,10 @@ def run():
                 page.emulate_media(color_scheme=scheme)
                 assert page.locator('main').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
                 assert page.locator('a[href="/feed.xml"]').is_visible()
+                assert page.locator('form.email-form').get_attribute('method')=='post'
+                assert page.locator('form.email-form').get_attribute('action').startswith('https://api.follow.it/subscription-form/')
+                assert page.get_by_label('Email address').get_attribute('required') is not None
+                assert page.get_by_role('button',name='Subscribe by email').is_visible()
             page.emulate_media(color_scheme='light')
             page.goto(BASE)
             page.locator('#recentStrip a').first.wait_for()
