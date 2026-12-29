@@ -42,7 +42,12 @@ removal of previously integrated articles block the build.
 
 ## Build and deployment
 
-Local preflight (optional):
+Normal authoring: pull the latest bot-generated commit, save the article HTML,
+stage only that file, commit and push. Do not run the generator locally or use
+`git add -A` unless you deliberately intend to commit all changed files.
+
+Local preflight (optional, needs Pillow and DejaVu Sans/Serif Bold; on macOS
+install the fonts with `brew install --cask font-dejavu`):
 
     python3 .github/scripts/update_index.py
     python3 scripts/knowledge_integration.py --check

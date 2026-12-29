@@ -2,7 +2,7 @@
 """
 Regenerate assets/search-index.json from all article HTML files.
 
-Run from the repo root before committing:
+Normally GitHub Actions runs this after an HTML-only push. Optional local preflight:
     python3 .github/scripts/update_index.py
 """
 
@@ -44,6 +44,11 @@ def extract_meta(html):
     return title, desc, date, modified, tags
 
 root = Path(__file__).resolve().parent.parent.parent  # repo root
+# Check dependencies before writing indexes; cloud publishing needs no local build.
+sys.path.insert(0, str(root/'scripts'))
+from share_cards import require_fonts
+require_fonts()
+
 entries = []
 revision_dates = {}
 

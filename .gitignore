@@ -8,3 +8,7 @@ _docs/
 # Jekyll build output (if ever used locally)
 _site/
 .jekyll-cache/
+
+# Python bytecode (local builds and tests)
+__pycache__/
+*.py[cod]
