@@ -327,6 +327,319 @@
   }
 };
 /* KNOWLEDGE:approved:END */
+/* KNOWLEDGE:questions:START */
+  const articleQuestions = {
+  "/arts/aesthetics/home-design-philosophies.html": [
+    "What does the layout of a home say about a good life?"
+  ],
+  "/arts/craft/the-five-arts.html": [
+    "What did it mean to be accomplished in the four arts?"
+  ],
+  "/arts/food/mechanics-of-cooking.html": [
+    "What changes when a cook understands heat?"
+  ],
+  "/arts/islamic-arts/calligraphy-generator.html": [
+    "How does the shape of a name change across Arabic scripts?"
+  ],
+  "/atlas/big-questions/map-of-the-disciplines.html": [
+    "Which discipline is best equipped to answer my question?"
+  ],
+  "/atlas/big-questions/metaphysics-structured-guide.html": [
+    "What does it mean to say that something exists?"
+  ],
+  "/atlas/big-questions/philosophy-big-questions.html": [
+    "What makes a question philosophical?"
+  ],
+  "/atlas/global-history/european-history-civilization.html": [
+    "Which turning points shaped modern Europe?"
+  ],
+  "/atlas/global-history/global-awakening-enlightenment-movements.html": [
+    "How can a civilization modernize without losing its identity?"
+  ],
+  "/atlas/global-history/historical-pattern-atlas.html": [
+    "Which parts of history really do repeat?"
+  ],
+  "/atlas/global-history/islamic-history-civilization.html": [
+    "How did Islamic civilization change as its centers moved?"
+  ],
+  "/atlas/global-history/modern-turkish-history-global-context.html": [
+    "How does Turkish history look alongside global events?"
+  ],
+  "/atlas/mental-models/architecture-of-experience.html": [
+    "What makes an ordinary experience memorable?"
+  ],
+  "/atlas/mental-models/from-problem-to-value.html": [
+    "How does a real problem become something worth building?"
+  ],
+  "/atlas/mental-models/global-communication-styles.html": [
+    "What gets lost even when every word is translated correctly?"
+  ],
+  "/atlas/mental-models/language-under-surveillance.html": [
+    "How does surveillance change the way people speak?"
+  ],
+  "/atlas/mental-models/reality-wisdom-loop.html": [
+    "How can a failed prediction improve my judgment?"
+  ],
+  "/atlas/mental-models/universal-problem-taxonomy.html": [
+    "How can I tell what kind of problem I am facing?"
+  ],
+  "/atlas/mental-models/why-humans-make-bad-decisions.html": [
+    "Why do smart people repeat the same bad decision?"
+  ],
+  "/atlas/reference-guides/atlas-of-potential-breakthroughs.html": [
+    "Which discoveries could open an entirely new field?"
+  ],
+  "/atlas/reference-guides/polity-atlas.html": [
+    "How differently can societies organize religious authority?"
+  ],
+  "/atlas/reference-guides/reading-spring.html": [
+    "Which signs of spring appear before the first flowers?"
+  ],
+  "/atlas/reference-guides/reference-works-field-guide.html": [
+    "When should I reach for a reference work instead of a textbook?"
+  ],
+  "/atlas/science-and-mathematics/consciousness-first-physics.html": [
+    "What would change if consciousness were fundamental?"
+  ],
+  "/atlas/science-and-mathematics/math-as-a-language.html": [
+    "What can an equation say that a sentence cannot?"
+  ],
+  "/atlas/science-and-mathematics/physics-map-scales-questions.html": [
+    "What changes when we look at nature on a different scale?"
+  ],
+  "/atlas/science-and-mathematics/thermodynamics.html": [
+    "Why does the direction of heat flow matter?"
+  ],
+  "/atlas/universal-principles/the-enduring-nature-of-tribalism.html": [
+    "Why do we excuse behavior in our own group that we condemn in others?"
+  ],
+  "/atlas/universal-principles/universal-principles.html": [
+    "Can one principle explain patterns in very different fields?"
+  ],
+  "/civilization/civilizations/atlas-of-melody-muslim-world.html": [
+    "What makes a melody sound familiar across borders?"
+  ],
+  "/civilization/civilizations/typologies-of-societies.html": [
+    "What patterns distinguish one kind of society from another?"
+  ],
+  "/civilization/geopolitics/cultural-and-religious-conflict-zones.html": [
+    "Why do some cultural boundaries become sites of conflict?"
+  ],
+  "/civilization/geopolitics/frontier-nations.html": [
+    "What happens where two spheres of influence meet?"
+  ],
+  "/civilization/geopolitics/how-global-power-shifts.html": [
+    "How can you tell when power is shifting between nations?"
+  ],
+  "/civilization/geopolitics/international-governance.html": [
+    "Who can act when a problem crosses national borders?"
+  ],
+  "/civilization/social-movements/lifecycle-of-movements.html": [
+    "What happens to a movement after its founding generation?"
+  ],
+  "/civilization/social-movements/refugee-integration-guide.html": [
+    "When does a new country begin to feel like home?"
+  ],
+  "/civilization/world-cultures/influential-cultures.html": [
+    "How far can a country’s influence reach beyond its borders?"
+  ],
+  "/civilization/world-cultures/japan/japan-cultural-guide.html": [
+    "Which everyday customs reveal Japan’s social expectations?"
+  ],
+  "/civilization/world-cultures/japan/japan-japanese-mind.html": [
+    "Which Japanese concepts are hardest to capture in English?"
+  ],
+  "/civilization/world-cultures/japan/japan-philosophy-of-making.html": [
+    "Why does an empty space matter in Japanese design?"
+  ],
+  "/civilization/world-cultures/japan/japan-spiritual-japan.html": [
+    "How do religious traditions coexist in everyday Japanese life?"
+  ],
+  "/faith/comparative-religion/ascension-narratives-abrahamic.html": [
+    "Why do so many traditions tell stories of ascent?"
+  ],
+  "/faith/comparative-religion/bridging-the-sects.html": [
+    "Where can a conversation across sectarian lines begin?"
+  ],
+  "/faith/comparative-religion/chaplaincy.html": [
+    "What can a chaplain offer when there is no easy answer?"
+  ],
+  "/faith/comparative-religion/holiness-across-traditions.html": [
+    "What makes a place sacred?"
+  ],
+  "/faith/comparative-religion/shared-themes-of-religions.html": [
+    "What questions do very different faiths have in common?"
+  ],
+  "/faith/comparative-religion/truth-and-power.html": [
+    "What happens when a theological ideal becomes a rule of government?"
+  ],
+  "/faith/islamic-intellectual-history/critiques-of-tradition.html": [
+    "Who decides which parts of a tradition are worth handing on?"
+  ],
+  "/faith/islamic-intellectual-history/mujtahid's-path.html": [
+    "What must a scholar learn before exercising independent judgment?"
+  ],
+  "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html": [
+    "What holds a civilization together as it grows?"
+  ],
+  "/faith/islamic-studies/islam-in-china.html": [
+    "How did Muslims in China express their faith in a new cultural language?"
+  ],
+  "/faith/islamic-studies/science-of-the-heart.html": [
+    "How do you study a change that happens inside the heart?"
+  ],
+  "/faith/islamic-studies/tafseer.html": [
+    "What should I listen for when interpreting a Qur’anic passage?"
+  ],
+  "/faith/islamic-studies/the-grammar-of-belief-kalam.html": [
+    "What kinds of claims can reason make about belief?"
+  ],
+  "/faith/islamic-studies/usul-fiqh.html": [
+    "How do jurists move from a source text to a legal judgment?"
+  ],
+  "/faith/islamic-studies/usul-hadith.html": [
+    "How do scholars evaluate a report about the Prophet?"
+  ],
+  "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html": [
+    "What kinds of questions do the Qur’anic sciences ask?"
+  ],
+  "/faith/quran-and-hadith/which-surah-for-which-condition.html": [
+    "Which sūrah might speak to what I am going through today?"
+  ],
+  "/hizmet/community/social-issues-and-hizmet.html": [
+    "Where might a service community contribute to problems in Western societies?"
+  ],
+  "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html": [
+    "How can a community discover needs its leaders have overlooked?"
+  ],
+  "/hizmet/hizmet-vision-and-resources/personal-development-wheel.html": [
+    "Which part of my personal development have I neglected?"
+  ],
+  "/learning/languages/arabic-balaghah.html": [
+    "How can a change in Arabic word order change the emphasis?"
+  ],
+  "/learning/languages/japanese-guide.html": [
+    "Where should a beginner start with Japanese writing?"
+  ],
+  "/learning/languages/survival-japanese.html": [
+    "What Japanese phrases will I actually need on arrival?"
+  ],
+  "/learning/languages/world-languages.html": [
+    "What can languages share without sharing a common ancestor?"
+  ],
+  "/life/family/family-of-origin-guide.html": [
+    "Which rules from childhood still govern my home?"
+  ],
+  "/life/family/family-therapy.html": [
+    "How can a recurring family argument become a pattern of its own?"
+  ],
+  "/life/family/family-workshops-trainer-guide.html": [
+    "How can a family workshop make room for quieter voices?"
+  ],
+  "/life/self-knowledge/internal-energy-management.html": [
+    "Which parts of my day quietly drain my energy?"
+  ],
+  "/life/wellbeing/devops-psychological-resilience.html": [
+    "How can an on-call engineer recover after a difficult incident?"
+  ],
+  "/life/wellbeing/how-body-repairs-itself.html": [
+    "What happens between an injury and a healed tissue?"
+  ],
+  "/life/wellbeing/to-tame-or-to-tend.html": [
+    "Which impulses need discipline and which need care?"
+  ],
+  "/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html": [
+    "What does sincerity look like in the privacy of a home?"
+  ],
+  "/spirit/ahlak-and-virtue/moral-distortion-framework.html": [
+    "How can a good intention become a moral blind spot?"
+  ],
+  "/spirit/ahlak-and-virtue/noble-character.html": [
+    "How can I learn to notice goodness in others?"
+  ],
+  "/spirit/ahlak-and-virtue/signs-of-spiritual-health.html": [
+    "How do different traditions recognize spiritual maturity?"
+  ],
+  "/spirit/moral-psychology/inner-observability-dashboard.html": [
+    "What would I notice if I tracked my inner life for a week?"
+  ],
+  "/spirit/moral-psychology/muhasebe.html": [
+    "What question should I ask myself before sleep?"
+  ],
+  "/spirit/moral-psychology/spiritual-digestion-divine-presence.html": [
+    "Why do some insights stay with us while others disappear?"
+  ],
+  "/spirit/moral-psychology/theology-of-vulnerability.html": [
+    "What can vulnerability teach us about dependence on God?"
+  ],
+  "/spirit/moral-psychology/veils-that-block-divine-guidance.html": [
+    "What makes guidance hard to recognize?"
+  ],
+  "/spirit/moral-psychology/why-do-you-matter.html": [
+    "Where does my worth come from when I am no longer useful?"
+  ],
+  "/spirit/moral-psychology/worship-ego-nearness.html": [
+    "When does worship become a performance?"
+  ],
+  "/spirit/ramadan-and-practice/fasting-the-mind.html": [
+    "What would it mean to fast from distraction?"
+  ],
+  "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html": [
+    "What does a month of fasting help us recalibrate?"
+  ],
+  "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html": [
+    "How does knowledge become wisdom?"
+  ],
+  "/spirit/spiritual-growth/heavenly-home.html": [
+    "Which daily habits make a home a place of spiritual rest?"
+  ],
+  "/spirit/spiritual-growth/meaning-patterns.html": [
+    "Why do different people find meaning in different things?"
+  ],
+  "/spirit/spiritual-growth/meaning-we-choose.html": [
+    "How much choice do we have in the meaning we give an event?"
+  ],
+  "/spirit/spiritual-growth/preparing-the-vessel.html": [
+    "What prepares a person to receive wisdom?"
+  ],
+  "/spirit/spiritual-growth/prophetic-cognitive-balance.html": [
+    "How did the Prophet balance different ways of thinking?"
+  ],
+  "/spirit/spiritual-growth/stages-of-spiritual-journey.html": [
+    "How can I recognize a transition in my spiritual life?"
+  ],
+  "/spirit/sufism/insan-kamil.html": [
+    "What does it mean to become fully human?"
+  ],
+  "/spirit/sufism/sufi-path-to-spirituality.html": [
+    "How does one stage of the Sufi path prepare us for another?"
+  ],
+  "/tech/ai-and-mlops/ai-field-guide.html": [
+    "What should I ask before choosing an AI model?"
+  ],
+  "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html": [
+    "When does an AI assistant need tools of its own?"
+  ],
+  "/tech/devops/ansible.html": [
+    "How can I describe a desired system state in Ansible?"
+  ],
+  "/tech/devops/datacenter.html": [
+    "What must fit together before a datacenter rack can go live?"
+  ],
+  "/tech/devops/incident-hypothesis-tree.html": [
+    "How can we systematically isolate the cause of a production incident?"
+  ],
+  "/tech/devops/ocient.html": [
+    "What makes a database suitable for analysis at enormous scale?"
+  ],
+  "/tech/devops/responsibilities.html": [
+    "Who owns a production problem when several teams are involved?"
+  ],
+  "/tech/observability/datadog.html": [
+    "Which signal should I examine first when a service slows down?"
+  ]
+};
+/* KNOWLEDGE:questions:END */
   const themeMembership = new Map();
   function addMembership(path,group){
     if(!themeMembership.has(path))themeMembership.set(path,[]);
@@ -1150,10 +1463,23 @@
     const step=path?.links.indexOf(current.path);
     const next=path && find(path.links[step+1]);
     const tr=document.documentElement.lang.startsWith('tr');
+    // Keep the static editorial block as a no-JavaScript fallback, but render its
+    // reviewed links in the shared discovery panel when the catalog is available.
+    const editorialBlocks=[...main.querySelectorAll('.yb-reading-links[data-editorial-links="true"]')];
+    const editorialGroups=editorialBlocks.map(source=>({
+      source,
+      title:source.querySelector('strong')?.textContent.trim()||source.getAttribute('aria-label'),
+      links:[...source.querySelectorAll('a[href]')].map(a=>({
+        p:find(new URL(a.href).pathname), label:a.textContent.trim(), href:a.getAttribute('href')
+      }))
+    })).filter(g=>g.links.length&&g.links.every(x=>x.p&&x.label));
     const editorial=new Set(Array.from(document.querySelectorAll('.yb-reading-links a[href]'),a=>new URL(a.href).pathname));
     const picks=connections(current,pages.filter(p=>!editorial.has(p.path)),next?.path);
     const integration=approvedIntegrations[current.path];
-    if(integration || path || picks.length || editorial.size){
+    const questionList=integration?[integration.question]:(articleQuestions[current.path]||[]);
+    const articleConcepts=[...new Set((themeMembership.get(current.path)||[]).filter(t=>t.concept).map(t=>t.name))];
+    const morePaths=paths.filter(p=>p!==path&&p.links.includes(current.path)).map(p=>p.name);
+    if(questionList.length || articleConcepts.length || path || picks.length || editorialGroups.length){
       const block=document.createElement('div');
       block.setAttribute('role','complementary');
       block.setAttribute('aria-label',tr?'Okuma önerileri':'Reading suggestions');
@@ -1211,13 +1537,14 @@
         all.className='yb-all-paths';
         actions.append(all);route.append(actions);block.append(route);
       }
-      if(integration){
+      if(questionList.length || articleConcepts.length || morePaths.length){
         const explore=el('div','yb-explore-group');
-        const inquiry=link({path:'/#inquiries',title:integration.question},'');
-        inquiry.className='yb-question-link';
-        inquiry.prepend(el('span','yb-discovery-label',t('Explore by question','Soruyla keşfet')));
-        explore.append(inquiry);
-        const morePaths=integration.paths.filter(name=>name!==path?.name);
+        for(const question of questionList){
+          const inquiry=link({path:'/#inquiries',title:question},'');
+          inquiry.className='yb-question-link';
+          inquiry.prepend(el('span','yb-discovery-label',t('Explore by question','Soruyla keşfet')));
+          explore.append(inquiry);
+        }
         if(morePaths.length){
           const extra=el('div','yb-chip-group');
           extra.append(el('h3','yb-discovery-label',t('Other reading paths','Diğer okuma rotaları')));
@@ -1228,11 +1555,11 @@
           }
           extra.append(chips);explore.append(extra);
         }
-        if(Object.keys(integration.concepts).length){
+        if(articleConcepts.length){
           const group=el('div','yb-chip-group');
           group.append(el('h3','yb-discovery-label',t('Explore concepts','Kavramları keşfet')));
           const chips=el('div','yb-chips');
-          for(const name of Object.keys(integration.concepts)){
+          for(const name of articleConcepts.sort((a,b)=>a.localeCompare(b))){
             const a=link({path:'/#concept-'+name.toLowerCase(),title:name},'');
             a.className='yb-chip';
             a.dataset.mapAction='from_article';a.dataset.mapConcept=name;
@@ -1242,32 +1569,32 @@
         }
         block.append(explore);
       }
+      const cardFor=(p,kind,concept,reason,label)=>{
+        const a=link(p,'');
+        a.className='yb-related-card';
+        a.dataset.relatedKind=kind;
+        if(concept)a.dataset.relatedConcept=concept;
+        a.replaceChildren(el('span','yb-related-section',p.section),
+          el('span','yb-related-title',label||a.textContent));
+        if(reason)a.append(el('small','yb-connection-reason',reason));
+        return a;
+      };
+      for(const group of editorialGroups){
+        const section=el('div','yb-related-group yb-editorial-group');
+        section.append(el('h3','yb-related-heading',group.title||t('Recommended reading','Önerilen okumalar')));
+        const cards=el('div','yb-related-grid');
+        for(const {p,label} of group.links)cards.append(cardFor(p,'editorial',null,null,label));
+        section.append(cards);block.append(section);
+      }
       if(picks.length){
         const relatedGroup=el('div','yb-related-group');
         relatedGroup.append(el('h3','yb-related-heading',t('Related articles','İlgili yazılar')));
         const cards=el('div','yb-related-grid');
         for(const hit of picks){
-          const a=link(hit.p,'');
-          a.className='yb-related-card';
-          a.dataset.relatedKind=hit.explicit?'editorial':hit.concept?'concept':hit.curated?'reading_theme':'metadata';
-          if(hit.concept)a.dataset.relatedConcept=hit.concept;
-          const section=el('span','yb-related-section',hit.p.section);
-          const title=el('span','yb-related-title',a.textContent);
-          a.replaceChildren(section,title);
-          if(hit.concept || !hit.explicit){
-            const reason=el('small','yb-connection-reason',hit.explicit?'Concept · '+hit.concept:hit.reason);
-            a.append(reason);
-          }
-          cards.append(a);
+          cards.append(cardFor(hit.p,hit.explicit?'editorial':hit.concept?'concept':hit.curated?'reading_theme':'metadata',
+            hit.concept,hit.explicit?(hit.concept?'Concept · '+hit.concept:null):hit.reason));
         }
         relatedGroup.append(cards);
-        const topic=(themeMembership.get(current.path)||[]).find(t=>t.concept);
-        if(topic && !integration){
-          const graphLink=el('a','yb-graph-link',t('Explore in the Knowledge Map','Bilgi haritasında keşfet'));
-          graphLink.href='/#concept-'+topic.name.toLowerCase();
-          graphLink.dataset.mapAction='from_article';graphLink.dataset.mapConcept=topic.name;
-          relatedGroup.append(graphLink);
-        }
         block.append(relatedGroup);
       }
       const style=document.createElement('style');
@@ -1317,6 +1644,8 @@
         #main-content .yb-reading .yb-chips{display:flex;flex-wrap:wrap;gap:.4rem}
         #main-content .yb-reading .yb-chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .85rem;border:1px solid var(--yb-d-border);border-radius:999px;background:var(--yb-d-card);font-size:.83rem;font-weight:600}
         #main-content .yb-reading .yb-chip:hover,#main-content .yb-reading .yb-question-link:hover,#main-content .yb-reading .yb-related-card:hover{background:var(--yb-d-hover)}
+        #main-content .yb-reading .yb-related-group + .yb-related-group{margin-top:1rem}
+        #main-content .yb-reading-links[data-yb-integrated="true"]{display:none!important}
         #main-content .yb-reading .yb-related-heading{font:650 1.05rem/1.4 system-ui,sans-serif;margin:0 0 .65rem}
         #main-content .yb-reading .yb-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.65rem}
         #main-content .yb-reading .yb-related-card{display:flex;flex-direction:column;gap:.4rem;padding:.85rem;min-height:100%;position:relative;background:var(--yb-d-card);border:1px solid var(--yb-d-border);border-radius:10px;color:var(--yb-d-ink)}
@@ -1341,6 +1670,7 @@
       const footer=main.querySelector('footer');
       if(footer && footer.parentElement===main) footer.before(block);
       else main.append(block);
+      for(const group of editorialGroups)group.source.dataset.ybIntegrated='true';
     }
     // Panel state is already addressed by the atlas URL.
     if(current.path.endsWith('/kuran-ilimleri-atlasi.html')) return;
@@ -1375,3 +1705,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
   else start();
 })();
+

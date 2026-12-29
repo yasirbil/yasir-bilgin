@@ -41,8 +41,9 @@ class Integration(unittest.TestCase):
         reader=(ki.ROOT/'assets/reader.js').read_text()
         approved=self.editorial['approved']
         self.assertEqual(home,ki.render_home(home,self.pages,approved))
-        self.assertEqual(reader,ki.render_reader(reader,approved))
+        self.assertEqual(reader,ki.render_reader(reader,approved,self.questions))
         self.assertIn(approved[self.pilot]['question'],home)
+        self.assertIn('What does the layout of a home say about a good life?',reader)
         self.assertEqual(len(ki.Questions(home).rows),len(self.questions)+len(approved))
         self.assertIn((self.pilot,approved[self.pilot]['question']),ki.Questions(home).rows)
         self.assertIn(f'Explore {len(ki.Questions(home).rows)-3} more questions',home)
@@ -52,3 +53,4 @@ class Integration(unittest.TestCase):
             self.assertIn('<li><span>'+lens+'</span>',archive)
 
 if __name__=='__main__':unittest.main()
+

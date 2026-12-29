@@ -42,7 +42,7 @@ class DiscoveryTest(unittest.TestCase):
             self.assertEqual(home.count('class="inquiry" href="'+self.path+'"'),1)
             route=home.split('<h3>Reading a civilization</h3>')[1].split('</ol>')[0]
             self.assertIn(self.path,route)
-            self.assertIn(self.path,ki.render_reader((ki.ROOT/'assets/reader.js').read_text(),combined['approved']))
+            self.assertIn(self.path,ki.render_reader((ki.ROOT/'assets/reader.js').read_text(),combined['approved'],self.questions))
             for field,bad in [('question','  '+self.questions[0][1].upper()+'  '),('concepts',{'Made up name':'Lens'}),('paths',['Made up route']),('related',[self.path]),('related',['/missing.html'])]:
                 modified=copy.deepcopy(combined)
                 modified['approved'][self.path][field]=bad
@@ -54,3 +54,4 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(ad.derive(ki.ROOT,self.pages,self.editorial),self.editorial)
 
 if __name__=='__main__':unittest.main()
+

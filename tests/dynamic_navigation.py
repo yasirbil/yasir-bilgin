@@ -193,6 +193,18 @@ def run():
                 assert panel.locator('.yb-chip').evaluate_all('chips=>chips.every(c=>c.getBoundingClientRect().height>=44)')
                 assert panel.locator('.yb-related-card').evaluate_all('cards=>cards.every(c=>c.innerText.trim())')
             page.emulate_media(color_scheme='light')
+            # Older editorial boxes and known question/concept assignments are unified.
+            page.goto(BASE+'arts/aesthetics/home-design-philosophies.html')
+            panel=page.locator('.yb-reading')
+            panel.wait_for()
+            assert 'What does the layout of a home say about a good life?' in panel.locator('.yb-question-link').inner_text()
+            assert set(panel.locator('.yb-chip[data-map-concept]').evaluate_all('links=>links.map(a=>a.dataset.mapConcept)'))=={'Beauty','Hospitality'}
+            static=page.locator('.yb-reading-links[data-editorial-links="true"]')
+            assert not static.is_visible()
+            assert static.get_attribute('data-yb-integrated')=='true'
+            assert set(static.locator('a').evaluate_all('links=>links.map(a=>a.href)'))==set(panel.locator('.yb-editorial-group a').evaluate_all('links=>links.map(a=>a.href)'))
+            assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            assert_links(panel.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
             # Real concept deep link after navigation and reload.
             page.goto(BASE+'#concept-guidance')
             page.locator('#concept-guidance').wait_for()
@@ -223,3 +235,4 @@ def run():
 
 if __name__=='__main__':
     run()
+

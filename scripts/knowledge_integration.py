@@ -129,8 +129,14 @@ def render_home(home,pages,approved):
     if count!=len(re.findall(r'<!-- KNOWLEDGE:route-\d+:START -->',cards)):raise ValueError('Invalid route generation slots')
     return home[:start]+cards+home[end:]
 
-def render_reader(reader,approved):
-    return replace_slot(reader,'approved','  const approvedIntegrations = '+json.dumps(approved,ensure_ascii=False,sort_keys=True,indent=2)+';',comment='js')
+def render_reader(reader,approved,questions):
+    reader=replace_slot(reader,'approved','  const approvedIntegrations = '+json.dumps(approved,ensure_ascii=False,sort_keys=True,indent=2)+';',comment='js')
+    # Surface the already-published legacy questions without inventing metadata.
+    by_article={}
+    for path,question in [*questions,*((p,i['question']) for p,i in sorted(approved.items()))]:
+        if question not in by_article.setdefault(path,[]):
+            by_article[path].append(question)
+    return replace_slot(reader,'questions','  const articleQuestions = '+json.dumps(by_article,ensure_ascii=False,sort_keys=True,indent=2)+';',comment='js')
 
 def main():
     parser=argparse.ArgumentParser()
@@ -154,7 +160,7 @@ def main():
         key='/'+args.suggest.lstrip('/')
         if key not in pages:parser.error('Article not found in generated catalog')
         print(json.dumps(suggest(key,pages,paths,concepts,questions),ensure_ascii=False,indent=2));return
-    targets={ROOT/'scripts/knowledge-editorial.json':json.dumps(editorial,ensure_ascii=False,indent=2)+'\n',ROOT/'index.html':render_home((ROOT/'index.html').read_text(),pages,approved),ROOT/'assets/reader.js':render_reader((ROOT/'assets/reader.js').read_text(),approved)}
+    targets={ROOT/'scripts/knowledge-editorial.json':json.dumps(editorial,ensure_ascii=False,indent=2)+'\n',ROOT/'index.html':render_home((ROOT/'index.html').read_text(),pages,approved),ROOT/'assets/reader.js':render_reader((ROOT/'assets/reader.js').read_text(),approved,questions)}
     pending=sorted(pages.keys()-set(editorial['baseline'])-approved.keys())
     if args.check:
         stale=[str(p.relative_to(ROOT)) for p,value in targets.items() if p.read_text()!=value]
@@ -167,3 +173,4 @@ def main():
     print(f'Knowledge integration: {len(approved)} approved; {len(pending)} new articles pending review')
 
 if __name__=='__main__':main()
+
