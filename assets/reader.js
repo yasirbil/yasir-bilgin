@@ -306,6 +306,136 @@
       "/atlas/global-history/global-awakening-enlightenment-movements.html"
     ]
   },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html": {
+    "concepts": {
+      "Connection": "Tematik gelişim boyutları arasındaki ilişkiler",
+      "Purpose": "Güzergâhların kulluk, ihsan ve ahlâk bağlamı"
+    },
+    "note": "Tematik güzergâhlar tarihî modellerden ayrı bir editöryal sentezdir.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Mânevî gelişimin farklı boyutları birbirini nasıl destekler?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/spiritual-growth/stages-of-spiritual-journey.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html": {
+    "concepts": {
+      "Discernment": "Ahlâk kavramları ile güncel ilişki risklerini ayırt etmek",
+      "Limits": "Klinik teşhis ve kişisel puanlamadan kaçınmak"
+    },
+    "note": "Risk profilleri tarihî kavramları editöryal örneklerden ayırır.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/moral-psychology/veils-that-block-divine-guidance.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html": {
+    "concepts": {
+      "Evidence": "Klasik metin ve ikincil kaynak ayrımı",
+      "Interpretation": "Klasik metinlerde kavramların farklı anlamları"
+    },
+    "note": "İnsan tasavvuru farklı düşünürlerin metinleri ve kanıt statüleriyle incelenir.",
+    "paths": [
+      "From knowledge to wisdom"
+    ],
+    "question": "Tasavvuf düşünürleri insanın iç dünyasını hangi kavramlarla anlamlandırdı?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/insan-kamil.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html": {
+    "concepts": {
+      "Limits": "Modelleri evrensel bir gelişim puanına indirgememek",
+      "Patterns": "Tarihî makam ve mertebe tasniflerinin karşılaştırılması"
+    },
+    "note": "Tarihî model tasnifleri birbirinin eşdeğeri olarak sunulmaz.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/sufi-path-to-spirituality.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html": {
+    "concepts": {
+      "Discipline": "Tarihî terbiye metotlarının bağlama özgü işlevleri"
+    },
+    "note": "Metot profilleri tarihî uygulama ile editöryal yorumu ayırır.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Tasavvuf gelenekleri mânevî terbiye için hangi metotları geliştirdi?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html": {
+    "concepts": {
+      "Character": "Meziyet ve hâl kavramları arasındaki ayrımlar"
+    },
+    "note": "Altı boyutlu tasnif, klasik kavramları karşılaştırmayı destekler.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Tasavvufî terbiye hangi meziyetleri geliştirmeyi amaçlar?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/insan-kamil.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html": {
+    "concepts": {
+      "Evidence": "Tarikat ve metot ilişkilerinin kanıt kapsamı"
+    },
+    "note": "Matris tarihî ilişki kanıtlarını gösterir, üstünlük veya sıklık ölçmez.",
+    "paths": [
+      "Faith on the move"
+    ],
+    "question": "Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html": {
+    "concepts": {
+      "Perspective": "Farklı profillere karşılaştırmalı bakış",
+      "Tradition": "Tarikatların tarihî irşad ve terbiye bağlamları"
+    },
+    "note": "24 tarihî profil, kaynak kapsamı belirtilerek karşılaştırılır.",
+    "paths": [
+      "Faith on the move"
+    ],
+    "question": "Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi.html": {
+    "concepts": {
+      "Evidence": "Tarihî iddialarda kaynak ve teyit düzeyleri",
+      "Tradition": "Tekke ve silsileler üzerinden tasavvuf mirasının aktarımı"
+    },
+    "note": "Tekke, tarikat ve şahsiyet kayıtları tarihî kaynaklarla birlikte haritalanır.",
+    "paths": [
+      "Reading a civilization",
+      "Faith on the move"
+    ],
+    "question": "Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/atlas/global-history/islamic-history-civilization.html"
+    ]
+  },
   "/tech/devops/incident-hypothesis-tree.html": {
     "concepts": {
       "Evidence": "Test hypotheses against logs, metrics and traces",
@@ -481,6 +611,33 @@
   ],
   "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html": [
     "What holds a civilization together as it grows?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html": [
+    "Mânevî gelişimin farklı boyutları birbirini nasıl destekler?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html": [
+    "Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html": [
+    "Tasavvuf düşünürleri insanın iç dünyasını hangi kavramlarla anlamlandırdı?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html": [
+    "Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html": [
+    "Tasavvuf gelenekleri mânevî terbiye için hangi metotları geliştirdi?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html": [
+    "Tasavvufî terbiye hangi meziyetleri geliştirmeyi amaçlar?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html": [
+    "Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html": [
+    "Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi.html": [
+    "Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?"
   ],
   "/faith/islamic-studies/islam-in-china.html": [
     "How did Muslims in China express their faith in a new cultural language?"
