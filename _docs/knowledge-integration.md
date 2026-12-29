@@ -71,3 +71,7 @@ before the next local article change.
 
 Publishing to master or changing the environment's deployment branch requires
 a separate explicit release decision.
+
+## Subscriptions
+
+The publishing workflow generates `/feed.xml` from `assets/search-index.json` on every push to the configured publication branch. Only verified publication dates are used; the canonical article URL is its stable RSS GUID. No author-side subscription step is required. A new entry is visible to RSS readers after the validated Pages deployment. Email delivery requires a one-time follow.it feed registration and ownership verification, followed by integration of its verified subscription form. Do not collect addresses directly on this static site or place account credentials in the repository. Test with an opted-in address before enabling the email invitation.

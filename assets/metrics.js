@@ -160,7 +160,7 @@
     if(['link','copy','epub'].includes(e.detail))emit('share',{method:e.detail,content_type:'article',item_id:location.pathname});
   });
   const main=document.getElementById('main-content');
-  if(!main || !location.pathname.endsWith('.html') || location.pathname.endsWith('/index.html'))return;
+  if(!main || location.pathname==='/subscribe.html' || !location.pathname.endsWith('.html') || location.pathname.endsWith('/index.html'))return;
   // Reading time is an estimate of visible, non-idle article time; no text, input or identity is collected.
   // Thresholds are emitted once per consent period and page, never for background tabs or long timer gaps.
   let elapsed=0,lastTick=Date.now(),lastActivity=lastTick;

@@ -127,9 +127,10 @@ for e in entries:
 for section in SECTION_NAMES:
     sitemap_lines.append(f'  <url><loc>https://yasirbilgin.com/{section}/</loc></url>')
 sitemap_lines.append('  <url><loc>https://yasirbilgin.com/articles/</loc></url>')
+sitemap_lines.append('  <url><loc>https://yasirbilgin.com/subscribe.html</loc></url>')
 sitemap_lines.append('</urlset>')
 (root / 'sitemap.xml').write_text('\n'.join(sitemap_lines) + '\n')
-print(f'sitemap.xml: {len(entries)+2+len(SECTION_NAMES)} URLs')
+print(f'sitemap.xml: {len(entries)+3+len(SECTION_NAMES)} URLs')
 
 # Keep social metadata ready for crawlers on every catalog rebuild.
 import subprocess
@@ -140,6 +141,9 @@ subprocess.run([sys.executable, str(root/'scripts/archive.py')], check=True)
 
 # Keep optional full-text search in sync with the same published catalog.
 subprocess.run([sys.executable, str(root/'scripts/build-body-index.py')], cwd=root, check=True)
+
+# Publish the RSS feed from the same catalog (never from modification timestamps).
+subprocess.run([sys.executable, str(root/'scripts/build-feed.py')], check=True)
 
 # Deterministic cache key: rebuilds of identical public content do not create commits.
 import sys

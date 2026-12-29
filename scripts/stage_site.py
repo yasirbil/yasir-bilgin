@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC_DIRS=('articles','arts','assets','atlas','civilization','docs','faith','favicon','hizmet','learning','life','spirit','tech')
-PUBLIC_ROOTS=('404.html','CNAME','apple-touch-icon-180x180.png','apple-touch-icon-precomposed.png','apple-touch-icon.png','favicon.ico','icon48.png','icon96.png','index.html','nav.js','robots.txt','sitemap.xml','sw.js')
+PUBLIC_ROOTS=('404.html','CNAME','apple-touch-icon-180x180.png','apple-touch-icon-precomposed.png','apple-touch-icon.png','favicon.ico','icon48.png','icon96.png','index.html','feed.xml','subscribe.html','nav.js','robots.txt','sitemap.xml','sw.js')
 def public_files(root):
     for name in PUBLIC_ROOTS:
         p=root/name

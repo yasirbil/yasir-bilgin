@@ -1597,6 +1597,14 @@
         relatedGroup.append(cards);
         block.append(relatedGroup);
       }
+      const subscribe=el('div','yb-subscribe-invite');
+      const invitation=el('div','yb-subscribe-copy');
+      invitation.append(el('strong','',t('Never miss a new article','Yeni yazıları kaçırmayın')),
+        el('span','',t('Follow new publications.','Yeni yayınları takip edin.')));
+      const subscribeLink=el('a','yb-subscribe-link',t('Subscribe','Abone ol'));
+      subscribeLink.href='/subscribe.html';subscribeLink.dataset.subscribePlacement='article';
+      subscribe.append(invitation,subscribeLink);
+      block.append(subscribe);
       const style=document.createElement('style');
       style.textContent=`
         #main-content .yb-reading {
@@ -1657,7 +1665,14 @@
         html[data-yb-color] #main-content .yb-reading a{color:var(--yb-d-accent)!important;text-decoration:none}
         html[data-yb-color] #main-content .yb-reading :is(.yb-question-link,.yb-related-card){color:var(--yb-d-ink)!important}
         html[data-yb-color] #main-content .yb-reading :is(.yb-all-paths,.yb-graph-link){text-decoration:underline}
+        #main-content .yb-reading .yb-subscribe-invite{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--yb-d-border)}
+        #main-content .yb-reading .yb-subscribe-copy{display:grid;gap:.1rem;color:var(--yb-d-ink)}
+        #main-content .yb-reading .yb-subscribe-copy span{font-size:.83rem;color:var(--yb-d-muted)}
+        #main-content .yb-reading .yb-subscribe-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .85rem;border:1px solid var(--yb-d-accent);border-radius:8px;background:var(--yb-d-card);font-weight:650;font-size:.83rem}
+        #main-content .yb-reading .yb-subscribe-link::after{content:' →';margin-left:.35rem}
+        #main-content .yb-reading .yb-subscribe-link:hover{background:var(--yb-d-hover)}
         @media(max-width:480px){
+          #main-content .yb-reading .yb-subscribe-link{width:100%}
           #main-content .yb-reading{width:calc(100% - 1.25rem);margin:2rem auto 1.5rem}
           #main-content .yb-reading .yb-related-grid{grid-template-columns:1fr}
           #main-content .yb-reading .yb-related-card{padding:.8rem 2.15rem .8rem .85rem}

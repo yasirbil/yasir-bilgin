@@ -45,6 +45,17 @@ def run():
             page.route('**/*',local)
             page.goto(BASE)
             page.locator('#recentStrip a').first.wait_for()
+            assert page.locator('link[rel=alternate][type="application/rss+xml"]').get_attribute('href')=='/feed.xml'
+            assert page.locator('.subscribe-invite a').get_attribute('href')=='/subscribe.html'
+            page.locator('.subscribe-invite a').click()
+            assert page.url==BASE+'subscribe.html'
+            for scheme in ('light','dark'):
+                page.emulate_media(color_scheme=scheme)
+                assert page.locator('main').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+                assert page.locator('a[href="/feed.xml"]').is_visible()
+            page.emulate_media(color_scheme='light')
+            page.goto(BASE)
+            page.locator('#recentStrip a').first.wait_for()
             signature=page.locator('#signature-rotation')
             featured=signature.locator(':scope > .shelf > a.work')
             collection=signature.locator('details a.work')
@@ -185,6 +196,7 @@ def run():
             assert set(panel.locator('.yb-chip[data-map-concept]').evaluate_all('links=>links.map(a=>a.dataset.mapConcept)'))=={'Interpretation','Power','Renewal','Tradition'}
             assert panel.locator('.yb-related-card[data-related-kind]').count()==3
             assert panel.locator('.yb-share-button').is_visible()
+            assert panel.locator('.yb-subscribe-link').get_attribute('href')=='/subscribe.html'
             assert_links(panel.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
             for scheme in ('light','dark'):
                 page.emulate_media(color_scheme=scheme)
