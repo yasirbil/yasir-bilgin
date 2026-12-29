@@ -175,6 +175,24 @@ def run():
             page.goto(BASE+'faith/islamic-intellectual-history/mujtahid%27s-path.html')
             page.locator('.yb-reading a').first.wait_for()
             assert_links(page.locator('.yb-reading a').evaluate_all('links=>links.map(a=>a.href)'))
+            # The shared end-of-article discovery panel is responsive and preserves its targets.
+            page.goto(BASE+'faith/islamic-intellectual-history/critiques-of-tradition.html')
+            panel=page.locator('.yb-reading')
+            panel.wait_for()
+            assert panel.locator('.yb-discovery-title').inner_text()=='Continue exploring'
+            assert panel.locator('.yb-route-progress span').count()>=1
+            assert panel.locator('.yb-question-link').get_attribute('href')=='/#inquiries'
+            assert set(panel.locator('.yb-chip[data-map-concept]').evaluate_all('links=>links.map(a=>a.dataset.mapConcept)'))=={'Interpretation','Power','Renewal','Tradition'}
+            assert panel.locator('.yb-related-card[data-related-kind]').count()==3
+            assert panel.locator('.yb-share-button').is_visible()
+            assert_links(panel.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
+            for scheme in ('light','dark'):
+                page.emulate_media(color_scheme=scheme)
+                assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+                assert panel.locator('.yb-related-card').evaluate_all('cards=>cards.every(c=>c.scrollWidth<=c.clientWidth+1)')
+                assert panel.locator('.yb-chip').evaluate_all('chips=>chips.every(c=>c.getBoundingClientRect().height>=44)')
+                assert panel.locator('.yb-related-card').evaluate_all('cards=>cards.every(c=>c.innerText.trim())')
+            page.emulate_media(color_scheme='light')
             # Real concept deep link after navigation and reload.
             page.goto(BASE+'#concept-guidance')
             page.locator('#concept-guidance').wait_for()
