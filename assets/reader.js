@@ -287,6 +287,25 @@
       "/civilization/world-cultures/japan/japan-japanese-mind.html"
     ]
   },
+  "/faith/islamic-intellectual-history/critiques-of-tradition.html": {
+    "concepts": {
+      "Interpretation": "Separating a text from the history of reading it",
+      "Power": "How orthodoxies and colonial scholarship shape memory",
+      "Renewal": "Following the direction of a tradition",
+      "Tradition": "How an inheritance is formed, narrowed and renewed"
+    },
+    "note": "The guide compares four Muslim rereadings of the sources with historical and anthropological accounts of how tradition forms, and links to the methods of tafsir and usul that they debate.",
+    "paths": [
+      "A closer reading of the Qur’an"
+    ],
+    "question": "Who decides which parts of a tradition are worth handing on?",
+    "related": [
+      "/faith/islamic-studies/tafseer.html",
+      "/faith/islamic-studies/usul-fiqh.html",
+      "/faith/comparative-religion/truth-and-power.html",
+      "/atlas/global-history/global-awakening-enlightenment-movements.html"
+    ]
+  },
   "/tech/devops/incident-hypothesis-tree.html": {
     "concepts": {
       "Evidence": "Test hypotheses against logs, metrics and traces",

@@ -173,6 +173,25 @@
       ],
       "note": "Pilot: the essay explicitly compares cultural renewal, education, constitutional limits and continuity across ten movements."
     },
+    "/faith/islamic-intellectual-history/critiques-of-tradition.html": {
+      "question": "Who decides which parts of a tradition are worth handing on?",
+      "paths": [
+        "A closer reading of the Qur’an"
+      ],
+      "concepts": {
+        "Tradition": "How an inheritance is formed, narrowed and renewed",
+        "Interpretation": "Separating a text from the history of reading it",
+        "Power": "How orthodoxies and colonial scholarship shape memory",
+        "Renewal": "Following the direction of a tradition"
+      },
+      "related": [
+        "/faith/islamic-studies/tafseer.html",
+        "/faith/islamic-studies/usul-fiqh.html",
+        "/faith/comparative-religion/truth-and-power.html",
+        "/atlas/global-history/global-awakening-enlightenment-movements.html"
+      ],
+      "note": "The guide compares four Muslim rereadings of the sources with historical and anthropological accounts of how tradition forms, and links to the methods of tafsir and usul that they debate."
+    },
     "/tech/devops/incident-hypothesis-tree.html": {
       "question": "How can we systematically isolate the cause of a production incident?",
       "paths": [
