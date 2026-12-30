@@ -64,21 +64,57 @@ with sync_playwright() as pw:
     assert f'Reading a civilization · {expected_step} / {len(civilization_links)}' in page.locator('.yb-reading').inner_text()
     assert page.locator('.yb-reading a[href="/#reading-paths"]').is_visible()
     assert page.locator('.yb-reading a[href="/#inquiries"]').is_visible()
-    # The research platform exposes all eight modules from its central page.
+    # All sixteen modules are reachable from four named groups, including
+    # the data-driven modules and the static evidence-based research guides.
     atlas = '/faith/islamic-studies/anadolu-irfan-atlasi.html'
+    prefix = '/faith/islamic-studies/anadolu-irfan-atlasi-'
+    dynamic_slugs = {
+        'insan-tasavvuru', 'manevi-gelisim', 'terbiye-sistemleri', 'metot-rehberi',
+        'tarikat-metot-matrisi', 'meziyetler', 'engeller', 'butuncul-gelisim'
+    }
+    static_slugs = {
+        'varlik-alem-yaratilis', 'bilgi-marifet-hakikat', 'allah-insan-iliskisi',
+        'ask-ve-muhabbet', 'kulluk-ahlak-insan-i-kamil', 'mursid-murid-rehberlik',
+        'tekke-tarikat-toplum', 'ekoller-karsilastirma'
+    }
     page.set_viewport_size({'width':375,'height':850})
     page.goto(base+atlas.lstrip('/'))
     page.wait_for_function("window.ATLAS && window.ATLAS.meta && window.ATLAS.meta.version && Array.isArray(window.ATLAS.r)")
     module_links = page.locator('#inceleme-modulleri .irfan-modules a').evaluate_all('links=>links.map(a=>a.pathname)')
-    assert len(module_links) == 8 and len(set(module_links)) == 8
-    assert all(p.startswith('/faith/islamic-studies/anadolu-irfan-atlasi-') for p in module_links)
+    assert len(module_links) == 16 and set(module_links) == {prefix+s+'.html' for s in dynamic_slugs|static_slugs}
+    assert page.locator('#inceleme-modulleri .irfan-module-group').count() == 4
+    assert page.locator('#inceleme-modulleri .irfan-module-group').evaluate_all(
+        'groups=>groups.every(g=>g.querySelectorAll(".irfan-modules a").length===4)')
+    assert page.locator('#inceleme-modulleri').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     assert page.locator('#main-content').count() == 1
     for module in module_links:
         page.goto(base+module.lstrip('/'))
-        page.wait_for_function("window.ATLAS && window.ATLAS.meta && window.ATLAS.meta.version && Array.isArray(window.ATLAS.r)")
         assert page.locator('main#main-content').count() == 1
+        assert page.locator('main h1').count() == 1
         assert page.locator('main a[href="anadolu-irfan-atlasi.html"]').count() >= 1
-    print('Anadolu İrfan Atlası: all eight modules and return links passed')
+        slug = module[len(prefix):-5]
+        if slug in dynamic_slugs:
+            page.wait_for_function("window.ATLAS && window.ATLAS.meta && window.ATLAS.meta.version && Array.isArray(window.ATLAS.r)")
+        else:
+            # Static guides intentionally carry their source-linked evidence in HTML.
+            assert page.locator('main a[href^="https://"]').count() > 0
+            if slug == 'ekoller-karsilastirma':
+                rows = page.locator('#matrix tbody tr')
+                assert rows.count() > 1
+                page.fill('#search','__no_atlas_result__')
+                assert page.locator('#matrix tbody tr:visible').count() == 0
+                page.fill('#search','')
+                assert page.locator('#matrix tbody tr:visible').count() == rows.count()
+                page.locator('#a').select_option(index=1)
+                assert page.locator('#compare-body tr').count() == 8
+            else:
+                entries = page.locator('main .entry')
+                assert entries.count() > 1
+                page.fill('#search','__no_atlas_result__')
+                assert page.locator('main .entry:visible').count() == 0
+                page.fill('#search','')
+                assert page.locator('main .entry:visible').count() == entries.count()
+    print('Anadolu İrfan Atlası: all sixteen modules, search and return links passed')
     for path in ('','tech/observability/datadog.html'):
         page.goto(base+path)
         page.set_viewport_size({'width':390,'height':844})
