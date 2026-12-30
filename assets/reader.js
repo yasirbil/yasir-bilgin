@@ -436,6 +436,25 @@
       "/atlas/global-history/islamic-history-civilization.html"
     ]
   },
+  "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": {
+    "concepts": {
+      "Evidence": "Every mention tied to a book, chapter and paragraph",
+      "Interpretation": "How one author reads a whole foreign canon",
+      "Judgment": "Appreciation and criticism of the same thinker side by side"
+    },
+    "note": "A passage-level index of the Western thinkers named in Gülen’s works, with identity and attribution checks.",
+    "paths": [
+      "Beyond our own group",
+      "From knowledge to wisdom"
+    ],
+    "question": "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?",
+    "related": [
+      "/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html",
+      "/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+      "/atlas/big-questions/philosophy-big-questions.html",
+      "/atlas/big-questions/metaphysics-structured-guide.html"
+    ]
+  },
   "/tech/devops/incident-hypothesis-tree.html": {
     "concepts": {
       "Evidence": "Test hypotheses against logs, metrics and traces",
@@ -668,6 +687,9 @@
   ],
   "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html": [
     "How can a community discover needs its leaders have overlooked?"
+  ],
+  "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": [
+    "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?"
   ],
   "/hizmet/hizmet-vision-and-resources/personal-development-wheel.html": [
     "Which part of my personal development have I neglected?"

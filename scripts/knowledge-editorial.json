@@ -322,6 +322,25 @@
       ],
       "note": "Tekke, tarikat ve şahsiyet kayıtları tarihî kaynaklarla birlikte haritalanır."
     },
+    "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": {
+      "question": "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?",
+      "paths": [
+        "Beyond our own group",
+        "From knowledge to wisdom"
+      ],
+      "concepts": {
+        "Interpretation": "How one author reads a whole foreign canon",
+        "Evidence": "Every mention tied to a book, chapter and paragraph",
+        "Judgment": "Appreciation and criticism of the same thinker side by side"
+      },
+      "related": [
+        "/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html",
+        "/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+        "/atlas/big-questions/philosophy-big-questions.html",
+        "/atlas/big-questions/metaphysics-structured-guide.html"
+      ],
+      "note": "A passage-level index of the Western thinkers named in Gülen’s works, with identity and attribution checks."
+    },
     "/tech/devops/incident-hypothesis-tree.html": {
       "question": "How can we systematically isolate the cause of a production incident?",
       "paths": [
