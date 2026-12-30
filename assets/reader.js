@@ -268,6 +268,25 @@
   const groupNames=['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'];
   /* KNOWLEDGE:approved:START */
   const approvedIntegrations = {
+  "/atlas/global-history/after-the-throne-falls.html": {
+    "concepts": {
+      "Change": "Removing a ruler or removing an office",
+      "Order": "Belief and institutions behind public peace",
+      "Power": "What force can fill and what it cannot",
+      "Trust": "People whose word outlives the state"
+    },
+    "note": "The article compares seven collapses to ask which surviving institutions and relationships shape what follows.",
+    "paths": [
+      "Reading a civilization"
+    ],
+    "question": "When an authority deserves to fall, what should be left standing?",
+    "related": [
+      "/faith/comparative-religion/truth-and-power.html",
+      "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+      "/atlas/global-history/modern-turkish-history-global-context.html",
+      "/civilization/geopolitics/how-global-power-shifts.html"
+    ]
+  },
   "/atlas/global-history/global-awakening-enlightenment-movements.html": {
     "concepts": {
       "Change": "Reform and continuity",
@@ -570,6 +589,9 @@
   ],
   "/atlas/big-questions/philosophy-big-questions.html": [
     "What makes a question philosophical?"
+  ],
+  "/atlas/global-history/after-the-throne-falls.html": [
+    "When an authority deserves to fall, what should be left standing?"
   ],
   "/atlas/global-history/european-history-civilization.html": [
     "Which turning points shaped modern Europe?"

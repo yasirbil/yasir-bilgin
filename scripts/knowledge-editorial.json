@@ -154,6 +154,25 @@
     "/tech/observability/datadog.html"
   ],
   "approved": {
+    "/atlas/global-history/after-the-throne-falls.html": {
+      "question": "When an authority deserves to fall, what should be left standing?",
+      "paths": [
+        "Reading a civilization"
+      ],
+      "concepts": {
+        "Power": "What force can fill and what it cannot",
+        "Trust": "People whose word outlives the state",
+        "Order": "Belief and institutions behind public peace",
+        "Change": "Removing a ruler or removing an office"
+      },
+      "related": [
+        "/faith/comparative-religion/truth-and-power.html",
+        "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+        "/atlas/global-history/modern-turkish-history-global-context.html",
+        "/civilization/geopolitics/how-global-power-shifts.html"
+      ],
+      "note": "The article compares seven collapses to ask which surviving institutions and relationships shape what follows."
+    },
     "/atlas/global-history/global-awakening-enlightenment-movements.html": {
       "question": "How can a civilization modernize without losing its identity?",
       "paths": [
