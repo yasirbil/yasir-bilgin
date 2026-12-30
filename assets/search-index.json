@@ -874,6 +874,45 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Allah-İnsan İlişkisi",
+    "desc": "Tasavvuf düşüncesinde mârifetullah, kurbiyet, kulluk, dua ve teslimiyet: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "mârifetullah",
+      "kulluk",
+      "kurbiyet"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Aşk ve Muhabbet",
+    "desc": "Tasavvuf düşüncesinde ilâhî aşk, muhabbet, şevk, merhamet ve itidal: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "ilâhî aşk",
+      "muhabbet",
+      "tasavvuf"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Bilgi, Mârifet ve Hakikat",
+    "desc": "Tasavvuf düşüncesinde bilgi, tecrübe, kesinlik ve hakikat: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "mârifet",
+      "hakikat",
+      "tasavvuf epistemolojisi"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html",
     "section": "Faith",
     "subsec": "Islamic Studies",
@@ -885,6 +924,19 @@
       "Anadolu İrfan Atlası",
       "mânevî terbiye",
       "Bütüncül Mânevî Gelişim Haritası"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Tasavvuf Ekollerinin Büyük Karşılaştırma Atlası",
+    "desc": "Tarihî tarikatları, düşünürleri ve erken dönem tasavvuf mekteplerini sekiz boyutta kaynaklarıyla karşılaştırın.",
+    "date": "2026-12-30",
+    "tags": [
+      "tasavvuf ekolleri",
+      "tarikatlar",
+      "karşılaştırma"
     ]
   },
   {
@@ -913,6 +965,19 @@
       "Anadolu İrfan Atlası",
       "mânevî terbiye",
       "Tasavvufî İnsan Tasavvuru Atlası"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Kulluk, Ahlâk ve İnsan-ı Kâmil",
+    "desc": "Kulluk, ahlâkî olgunluk, faziletler ve metafizik insan-ı kâmil anlayışlarının kaynaklı karşılaştırması.",
+    "date": "2026-12-30",
+    "tags": [
+      "kulluk",
+      "ahlâk",
+      "insan-ı kâmil"
     ]
   },
   {
@@ -958,6 +1023,19 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mürşid, Mürid ve Manevî Rehberlik",
+    "desc": "Manevî rehberlik türleri, mürşid ehliyeti, intisap ve otoritenin sınırlarına dair kaynaklı karşılaştırma.",
+    "date": "2026-12-30",
+    "tags": [
+      "mürşid",
+      "mürid",
+      "manevî rehberlik"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html",
     "section": "Faith",
     "subsec": "Islamic Studies",
@@ -972,6 +1050,19 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Tekke, Tarikat ve Toplum",
+    "desc": "Tekke ve tarikatların tarihî eğitim, sosyal dayanışma, vakıf, kültür, sanat ve toplumla ilişkilerine dair kaynaklı karşılaştırma.",
+    "date": "2026-12-30",
+    "tags": [
+      "tekke",
+      "tarikat",
+      "tasavvuf tarihi"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html",
     "section": "Faith",
     "subsec": "Islamic Studies",
@@ -983,6 +1074,19 @@
       "Anadolu İrfan Atlası",
       "mânevî terbiye",
       "Mânevî Terbiye Sistemleri"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Varlık, Âlem ve Yaratılış",
+    "desc": "Tasavvuf düşüncesinde yaratılış, varlık birliği, tecellî ve âlem: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "varlık",
+      "yaratılış",
+      "tasavvuf ontolojisi"
     ]
   },
   {

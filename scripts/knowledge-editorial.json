@@ -192,6 +192,33 @@
       ],
       "note": "The guide compares four Muslim rereadings of the sources with historical and anthropological accounts of how tradition forms, and links to the methods of tafsir and usul that they debate."
     },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html": {
+      "question": "Tasavvuf geleneğinde insanın Allah’ı tanıması ve O’na yakınlaşması nasıl açıklanır?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html": {
+      "question": "İlâhî aşk ve muhabbet tasavvufî terbiyede hangi rolleri üstlenir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html": {
+      "question": "Tasavvuf geleneğinde bilgi, mârifet ve hakikat arasındaki ilişki nasıl anlaşılır?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
     "/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html": {
       "question": "Mânevî gelişimin farklı boyutları birbirini nasıl destekler?",
       "paths": [
@@ -206,6 +233,15 @@
         "/spirit/spiritual-growth/stages-of-spiritual-journey.html"
       ],
       "note": "Tematik güzergâhlar tarihî modellerden ayrı bir editöryal sentezdir."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html": {
+      "question": "Tasavvuf ekolleri ortak ve farklı yaklaşımları bakımından nasıl karşılaştırılabilir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
     },
     "/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html": {
       "question": "Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?",
@@ -236,6 +272,15 @@
         "/spirit/sufism/insan-kamil.html"
       ],
       "note": "İnsan tasavvuru farklı düşünürlerin metinleri ve kanıt statüleriyle incelenir."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html": {
+      "question": "Tasavvufî kulluk ve ahlâk anlayışı insan-ı kâmil idealine nasıl bağlanır?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
     },
     "/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html": {
       "question": "Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?",
@@ -279,6 +324,15 @@
       ],
       "note": "Altı boyutlu tasnif, klasik kavramları karşılaştırmayı destekler."
     },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html": {
+      "question": "Tasavvuf geleneğinde mürşid ve mürid arasındaki rehberlik ilişkisinin ilkeleri nelerdir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
     "/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html": {
       "question": "Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?",
       "paths": [
@@ -291,6 +345,15 @@
         "/faith/islamic-studies/science-of-the-heart.html"
       ],
       "note": "Matris tarihî ilişki kanıtlarını gösterir, üstünlük veya sıklık ölçmez."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html": {
+      "question": "Tekkeler ve tarikatlar tarih boyunca toplumun hangi ihtiyaçlarına cevap vermiştir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
     },
     "/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html": {
       "question": "Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?",
@@ -305,6 +368,15 @@
         "/faith/islamic-studies/science-of-the-heart.html"
       ],
       "note": "24 tarihî profil, kaynak kapsamı belirtilerek karşılaştırılır."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html": {
+      "question": "Tasavvuf düşüncesi varlık, âlem ve yaratılışı hangi kavramlar üzerinden açıklar?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
     },
     "/faith/islamic-studies/anadolu-irfan-atlasi.html": {
       "question": "Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?",
