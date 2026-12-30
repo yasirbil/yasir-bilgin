@@ -439,6 +439,20 @@ body {
   color: var(--text);
   line-height: 1.4;
 }
+.recent-more { margin-top: 0.65rem; }
+.recent-more[hidden] { display: none; }
+.recent-more summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0.75rem 0;
+}
+.recent-more summary:hover { text-decoration: underline; }
+.recent-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.recent-more .recent-strip { margin-top: 0.35rem; }
 .recent-skel {
   background: var(--surface);
   border: 0.5px solid var(--border);
@@ -933,6 +947,10 @@ body {
     <div class="recent-skel"><div class="recent-skel-line s"></div><div class="recent-skel-line l"></div></div>
     <div class="recent-skel"><div class="recent-skel-line s"></div><div class="recent-skel-line l"></div></div>
   </div>
+  <details class="recent-more" id="recentMore" hidden>
+    <summary>View All Recent Articles</summary>
+    <div class="recent-strip" id="recentExtra"></div>
+  </details>
   <div class="subscribe-invite">
     <div><h3>Never miss a new article</h3><p>Get new articles by email or in your RSS reader.</p></div>
     <a href="/subscribe.html" data-subscribe-placement="homepage">Subscribe →</a>
@@ -1471,24 +1489,38 @@ loadSitemap();
 // To surface a new article here, set its JSON-LD "datePublished" to the publish date.
 (async function loadRecent() {
   const strip = document.getElementById('recentStrip');
+  const more = document.getElementById('recentMore');
+  const extra = document.getElementById('recentExtra');
   try {
     const all = await readIndex();
     if (!all) return;
     const recent = all
       .filter(e => e.date)
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 4);
+      .sort((a, b) => b.date.localeCompare(a.date));
     strip.innerHTML = '';
     if (!recent.length) {
       strip.innerHTML = '<span style="font-size:13px;color:var(--text-faint);">No articles yet.</span>';
       return;
     }
-    recent.forEach(item => {
+    function renderCard(item, container) {
       const a = document.createElement('a');
       a.className = 'recent-card';
       a.href = item.url;
-      a.innerHTML = `<div class="recent-section-tag">${item.section}</div><div class="recent-title">${item.title}</div>`;
-      strip.appendChild(a);
+      const section = document.createElement('div');
+      section.className = 'recent-section-tag';
+      section.textContent = item.section;
+      const title = document.createElement('div');
+      title.className = 'recent-title';
+      title.textContent = item.title;
+      a.append(section, title);
+      container.appendChild(a);
+    }
+    recent.slice(0, 4).forEach(item => renderCard(item, strip));
+    recent.slice(4).forEach(item => renderCard(item, extra));
+    more.hidden = recent.length <= 4;
+    more.addEventListener('toggle', () => {
+      more.querySelector('summary').textContent = more.open
+        ? 'Show Fewer Articles' : 'View All Recent Articles';
     });
   } catch(e) {
     document.getElementById('recentStrip').innerHTML = '';
