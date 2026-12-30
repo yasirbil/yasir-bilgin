@@ -144,6 +144,15 @@ dialog h3{font-size:1.35rem;margin:22px 0 6px}.rel{display:flex;flex-wrap:wrap;g
  @media(prefers-reduced-motion:reduce){.irfan-atlas *{animation:none!important;transition:none!important}}
  </style>
 <style>.atlas-evidence-links a{color:#fff2bb}.irfan-atlas :is(#yapi-teyidi,#konum-teyidi,#bolge-teyidi,#bolge-teyidi-137) table{border-collapse:collapse;min-width:760px;width:100%;font:15px/1.5 var(--ui)}.irfan-atlas :is(#yapi-teyidi,#konum-teyidi,#bolge-teyidi,#bolge-teyidi-137) :is(th,td){border:1px solid var(--line);padding:.65rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.irfan-atlas :is(#yapi-teyidi,#konum-teyidi,#bolge-teyidi,#bolge-teyidi-137) caption{text-align:left;font-weight:bold;margin:.7rem 0}.irfan-atlas :is(#yapi-teyidi,#konum-teyidi,#bolge-teyidi,#bolge-teyidi-137) h2{margin-bottom:1rem}</style>
+<style>
+ .irfan-module-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .irfan-module-group{min-width:0}
+ .irfan-module-group-title{font:600 .81rem/1.35 var(--ui);margin:8px 0;color:var(--ink)}
+ .irfan-module-nav .irfan-modules{grid-template-columns:minmax(0,1fr)}
+ .irfan-module-nav .irfan-modules a{min-height:48px;height:100%}
+ @media(max-width:1050px){.irfan-module-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}}
+ @media(max-width:560px){.irfan-module-groups{grid-template-columns:minmax(0,1fr);gap:8px}.irfan-module-nav .irfan-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.irfan-module-nav .irfan-modules a{padding:9px;font-size:.81rem}}
+</style>
 </head><body><main id="main-content" class="irfan-atlas">
 
 <div class="progress-bar" id="progressBar"></div>
@@ -154,17 +163,45 @@ dialog h3{font-size:1.35rem;margin:22px 0 6px}.rel{display:flex;flex-wrap:wrap;g
 
 <nav id="inceleme-modulleri" class="irfan-module-nav" aria-labelledby="irfan-module-title">
   <div class="wrap">
-    <div class="irfan-module-head"><span id="irfan-module-title">İnceleme modülleri</span><a class="irfan-map-jump" href="#harita">Ana atlas <span aria-hidden="true">↓</span></a></div>
-    <ul class="irfan-modules">
-      <li><a href="anadolu-irfan-atlasi-insan-tasavvuru.html" aria-label="Tasavvufî İnsan Tasavvuru Atlası">İnsan tasavvuru<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-manevi-gelisim.html" aria-label="Mânevî Gelişim Modelleri">Gelişim modelleri<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-terbiye-sistemleri.html" aria-label="Mânevî Terbiye Sistemleri">Terbiye sistemleri<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-metot-rehberi.html" aria-label="Mânevî Terbiye Metotları">Terbiye metotları<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-tarikat-metot-matrisi.html" aria-label="Tarikat–Metot Matrisi">Tarikat–metot matrisi<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-meziyetler.html" aria-label="Mânevî Meziyetler Atlası">Mânevî meziyetler<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-engeller.html" aria-label="Mânevî Terbiyede Engeller ve Riskler">Engeller ve riskler<span aria-hidden="true">›</span></a></li>
-      <li><a href="anadolu-irfan-atlasi-butuncul-gelisim.html" aria-label="Bütüncül Mânevî Gelişim Haritası">Bütüncül gelişim<span aria-hidden="true">›</span></a></li>
-    </ul>
+    <div class="irfan-module-head"><span id="irfan-module-title">İnceleme modülleri · 16</span><a class="irfan-map-jump" href="#harita">Ana atlas <span aria-hidden="true">↓</span></a></div>
+    <div class="irfan-module-groups">
+      <div class="irfan-module-group" role="group" aria-labelledby="irfan-group-1">
+        <p class="irfan-module-group-title" id="irfan-group-1">Varlık, bilgi ve insan</p>
+        <ul class="irfan-modules">
+          <li><a href="anadolu-irfan-atlasi-varlik-alem-yaratilis.html">Varlık, âlem ve yaratılış<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-bilgi-marifet-hakikat.html">Bilgi, mârifet ve hakikat<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-insan-tasavvuru.html">İnsan tasavvuru<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-allah-insan-iliskisi.html">Allah–insan ilişkisi<span aria-hidden="true">›</span></a></li>
+        </ul>
+      </div>
+      <div class="irfan-module-group" role="group" aria-labelledby="irfan-group-2">
+        <p class="irfan-module-group-title" id="irfan-group-2">Mânevî gelişim ve ahlâk</p>
+        <ul class="irfan-modules">
+          <li><a href="anadolu-irfan-atlasi-ask-ve-muhabbet.html">Aşk ve muhabbet<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html">Kulluk, ahlâk ve insan-ı kâmil<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-meziyetler.html">Mânevî meziyetler<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-engeller.html">Engeller ve riskler<span aria-hidden="true">›</span></a></li>
+        </ul>
+      </div>
+      <div class="irfan-module-group" role="group" aria-labelledby="irfan-group-3">
+        <p class="irfan-module-group-title" id="irfan-group-3">Terbiye ve rehberlik</p>
+        <ul class="irfan-modules">
+          <li><a href="anadolu-irfan-atlasi-manevi-gelisim.html">Gelişim modelleri<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-terbiye-sistemleri.html">Terbiye sistemleri<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-metot-rehberi.html">Terbiye metotları<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-mursid-murid-rehberlik.html">Mürşid ve mürid<span aria-hidden="true">›</span></a></li>
+        </ul>
+      </div>
+      <div class="irfan-module-group" role="group" aria-labelledby="irfan-group-4">
+        <p class="irfan-module-group-title" id="irfan-group-4">Tarikatlar, toplum ve sentez</p>
+        <ul class="irfan-modules">
+          <li><a href="anadolu-irfan-atlasi-tarikat-metot-matrisi.html">Tarikat–metot matrisi<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-tekke-tarikat-toplum.html">Tekke, tarikat ve toplum<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-ekoller-karsilastirma.html">Ekoller karşılaştırması<span aria-hidden="true">›</span></a></li>
+          <li><a href="anadolu-irfan-atlasi-butuncul-gelisim.html">Bütüncül gelişim<span aria-hidden="true">›</span></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </nav>
 <section class="hero" id="harita"><div class="wrap">
