@@ -224,6 +224,15 @@ function c(){const n=selectedLanguage(),e=a.find(e=>e.code===n)||a[0],t=i("div",
     button.addEventListener('click', open);
     dialog.querySelector('.ynb-search-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    // A type=search input consumes Escape before the native dialog cancel event.
+    // Capture it at the dialog so Escape consistently dismisses from any control.
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dialog.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        dialog.close();
+      }
+    }, true);
     dialog.addEventListener('close', () => { controller?.cancel(); button.focus(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});

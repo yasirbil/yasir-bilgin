@@ -56,6 +56,13 @@ with sync_playwright() as p:
     assert results(page,'#ynb-search-results')==expected_full
     page.locator('#ynb-search-input').press('Escape')
     assert not page.locator('#ynb-site-search').is_visible()
+    page.wait_for_function("document.activeElement===document.querySelector('.ynb-search-btn')")
+    page.locator('.ynb-search-btn').click()
+    page.locator('#ynb-search-results .search-result-item').first.wait_for()
+    page.locator('#ynb-search-input').press('ArrowDown')
+    page.locator('#ynb-search-results .search-result-item').first.press('Escape')
+    assert not page.locator('#ynb-site-search').is_visible()
+    page.wait_for_function("document.activeElement===document.querySelector('.ynb-search-btn')")
     page.set_viewport_size({'width':390,'height':844})
     page.evaluate("document.documentElement.lang='tr'")
     page.locator('.ynb-hamburger').click()
