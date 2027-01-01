@@ -62,7 +62,7 @@ function c(){const n=selectedLanguage(),e=a.find(e=>e.code===n)||a[0],t=i("div",
   if (!/^https?:$/.test(location.protocol)) return;
   if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) return;
   const reader = document.createElement('script');
-  reader.src = '/assets/reader.js?v=engagement10';
+  reader.src = '/assets/reader.js?v=engagement11';
   document.head.appendChild(reader);
 })();
 
@@ -161,6 +161,7 @@ function c(){const n=selectedLanguage(),e=a.find(e=>e.code===n)||a[0],t=i("div",
       .ynb-search-dialog .result-tags{display:flex;flex-wrap:wrap;gap:4px}
       .ynb-search-dialog .result-tag{font-size:11px;color:#285f4b;background:#e2ebe1;border-radius:999px;padding:1px 8px}
       .ynb-search-dialog mark{color:#28634e;background:transparent;font-weight:700}
+      html.yb-quick-subscribe .ynb-list .ynb-item:has(.ynb-trigger[href$="/subscribe.html"]){display:none}
       .ynb-nav.ynb-compact .ynb-divider,.ynb-nav.ynb-compact .ynb-list,.ynb-nav.ynb-compact .ynb-lang-wrap,.ynb-nav.ynb-compact .ynb-print-btn{display:none}
       .ynb-nav.ynb-compact .ynb-search-btn{margin-left:auto}
       .ynb-nav.ynb-compact .ynb-hamburger{display:flex;margin-left:6px}
@@ -181,13 +182,14 @@ function c(){const n=selectedLanguage(),e=a.find(e=>e.code===n)||a[0],t=i("div",
         return;
       }
       nav.classList.remove('ynb-compact');
-      const last = list?.querySelector('.ynb-item:last-child');
+      const last = Array.from(list?.querySelectorAll('.ynb-item') || []).filter(item => getComputedStyle(item).display !== 'none').at(-1);
       const needsCompact = last && last.getBoundingClientRect().right > button.getBoundingClientRect().left - 4;
       nav.classList.toggle('ynb-compact', !!needsCompact);
       document.documentElement.classList.toggle('ynb-compact-navigation', !!needsCompact);
     }
     if (list) new MutationObserver(fitNavigation).observe(list,{childList:true,subtree:true,characterData:true});
     window.addEventListener('resize',fitNavigation);
+    document.addEventListener('yb-quick-actions-ready',fitNavigation);
     document.fonts?.ready.then(fitNavigation);
     fitNavigation();
     const input = dialog.querySelector('#ynb-search-input');

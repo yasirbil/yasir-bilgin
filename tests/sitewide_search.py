@@ -24,6 +24,11 @@ with sync_playwright() as p:
     page.goto(BASE+'?q=Gülen')
     page.locator('#searchResults .search-result-item').first.wait_for()
     expected=results(page,'#searchResults')
+    page.locator('#yb-shelf #subscribeQuick').wait_for()
+    assert page.locator('#yb-shelf #subscribeQuick').get_attribute('href') == '/subscribe.html'
+    boxes=[page.locator('#yb-shelf '+selector).bounding_box() for selector in ('#quickFocus','#launch','#subscribeQuick')]
+    assert boxes[0]['y'] < boxes[1]['y'] < boxes[2]['y']
+    assert max(b['x'] for b in boxes)-min(b['x'] for b in boxes)<2
     assert len(expected)>=4
     page.goto(BASE+ARTICLE)
     page.locator('.ynb-search-btn').wait_for()

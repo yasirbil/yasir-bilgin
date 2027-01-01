@@ -1361,17 +1361,18 @@
         button{cursor:pointer;min-height:42px;padding:8px 12px;border:1px solid #a5bcb0;background:transparent;border-radius:10px}
         button:hover{border-color:currentColor}
         button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c48d37;outline-offset:2px}
-        #launch,button[aria-pressed=true]{background:#17483d;color:white;border-color:#386257}
-        #quickFocus{border-radius:24px;margin-right:4px;min-height:44px;background:#17483d;color:white}
-        #quickFocus svg,#launch svg{display:none}
+        button[aria-pressed=true]{background:#17483d;color:white;border-color:#386257}
+        .quick-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:max-content;margin-left:auto}
+        #quickFocus,#launch,#subscribeQuick{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 15px;border:1px solid #386257;border-radius:24px;background:#17483d;color:white;font:600 14px/1.3 system-ui;text-decoration:none;box-shadow:0 2px 9px #0002;white-space:nowrap;cursor:pointer}
+        #quickFocus:hover,#launch:hover,#subscribeQuick:hover{border-color:#a5bcb0;background:#245c4e}
+        #quickFocus svg,#launch svg,#subscribeQuick svg{display:none}
         @media(max-width:600px){
           :host{white-space:nowrap}
           dialog{white-space:normal}
-          button#quickFocus,button#launch{width:44px;height:44px;padding:10px;border-radius:50%;vertical-align:middle;box-shadow:0 2px 8px #0002}
-          #quickFocus span,#launch span{display:none}
-          #quickFocus svg,#launch svg{display:block;width:22px;height:22px}
+          #quickFocus,#launch,#subscribeQuick{width:44px;height:44px;padding:10px;border-radius:50%;box-shadow:0 2px 8px #0002}
+          #quickFocus span,#launch span,#subscribeQuick span{display:none}
+          #quickFocus svg,#launch svg,#subscribeQuick svg{display:block;width:22px;height:22px}
         }
-        #launch{box-shadow:0 3px 16px #0002;border-radius:24px;font-weight:600;padding:10px 17px}
         dialog{position:fixed;inset:auto clamp(10px,2vw,28px) calc(12px + env(safe-area-inset-bottom)) auto;margin:0;width:min(390px,calc(100vw - 20px));max-width:none;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #a5bcb0;border-radius:18px;background:#fffdf7;color:#173e35;padding:18px;box-shadow:0 10px 40px #0003}
         dialog::backdrop{background:#091c1938}
         dialog[data-color=night]{background:#15241f;color:#f4ecda;color-scheme:dark}
@@ -1402,8 +1403,11 @@
         #noteInfo{font-size:14px}
         @media print{:host{display:none!important}}
       </style>
-      <button id="quickFocus" type="button"></button>
-      <button id="launch" aria-haspopup="dialog"></button>
+      <div class="quick-actions" role="group" aria-label="${t('Reading shortcuts','Okuma kısayolları')}">
+        <button id="quickFocus" type="button"></button>
+        <button id="launch" aria-haspopup="dialog"></button>
+        <a id="subscribeQuick" href="/subscribe.html" aria-label="${t('Subscribe','Abone ol')}" title="${t('Subscribe to new articles','Yeni yazılara abone ol')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>${t('✉ Subscribe','✉ Abone ol')}</span></a>
+      </div>
       <dialog aria-labelledby="title">
         <div class="row"><h2 id="title">${t('My Library','Kütüphanem')}</h2><button id="close" aria-label="${t('Close','Kapat')}">✕</button></div>
         <div id="options">
@@ -1438,6 +1442,8 @@
         </div>
       </dialog>`;
     document.body.append(host);
+    root.classList.add("yb-quick-subscribe");
+    document.dispatchEvent(new Event("yb-quick-actions-ready"));
     const $=s=>ui.querySelector(s);
     const modal=$('dialog'), launch=$('#launch'), search=$('input');
     $('#options').hidden=!!home;
