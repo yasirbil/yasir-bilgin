@@ -527,6 +527,140 @@
       "/atlas/global-history/islamic-history-civilization.html"
     ]
   },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html": {
+    "concepts": {
+      "Evidence": "Hadisin kaynağı, isnadı ve doğrulama durumu",
+      "Interpretation": "Şerh ve fıkhın metinle ilişkisi",
+      "Tradition": "Klasik hadis ilimlerinin birlikte okunması"
+    },
+    "note": "Riyâzü’s-sâlihîn’in ilk altı bâbını ve ortak râvi kayıtlarını aynı araştırma arayüzünde birleştirir.",
+    "paths": [
+      "From knowledge to wisdom",
+      "Training the heart"
+    ],
+    "question": "Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?",
+    "related": [
+      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+      "/faith/islamic-studies/usul-hadith.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html": {
+    "concepts": {
+      "Character": "İhlâsın davranışa yansıması",
+      "Purpose": "Amellerin niyetle anlam kazanması"
+    },
+    "note": "İlk bâb, niyet ve ihlâsın hadislerden hareketle anlaşılmasını sağlar.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html": {
+    "concepts": {
+      "Recovery": "Hatanın ardından dönüş ve ıslah",
+      "Renewal": "Tevbe ile ahlâkî yenilenme"
+    },
+    "note": "İkinci bâb tevbenin farklı örneklerini hadis ilimleriyle ilişkilendirir.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html": {
+    "concepts": {
+      "Discipline": "Sabır ve iradî terbiye",
+      "Resilience": "Zorluk karşısında sebat"
+    },
+    "note": "Üçüncü bâb sabır temalı hadisleri kaynak ve şerh panelleri üzerinden açar.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Sabır hadislerinde imtihan ve metanet nasıl ele alınır?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html": {
+    "concepts": {
+      "Character": "Sıdkın ahlâkî ölçüsü",
+      "Trust": "Doğru söz ve güven"
+    },
+    "note": "Dördüncü bâb sıdk temasını farklı rivayetlerle inceler.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html": {
+    "concepts": {
+      "Attention": "İç dünyaya dikkat",
+      "Presence": "Murâkabe ve ihsan bilinci"
+    },
+    "note": "Beşinci bâb murâkabe ve ihsan kavramlarına hadis temelli yaklaşır.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html": {
+    "concepts": {
+      "Discernment": "Takvânın seçimlere rehberliği",
+      "Responsibility": "Yaşamdaki ahlâkî sorumluluk"
+    },
+    "note": "Altıncı bâb takvâya dair hadisleri kaynaklı okumaya açar.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Takvâ hadisleri günlük kararlarımıza nasıl yön verir?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html": {
+    "concepts": {
+      "Evidence": "Tabaka, cerh-ta‘dîl ve kaynak kaydı",
+      "Trust": "Râvi değerlendirmesinde güvenilirlik"
+    },
+    "note": "Ortak râvi kayıtları, rivayet zincirlerinin izlenmesini kolaylaştırır.",
+    "paths": [
+      "From knowledge to wisdom"
+    ],
+    "question": "Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/islamic-studies/usul-hadith.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html"
+    ]
+  },
   "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": {
     "concepts": {
       "Evidence": "Every mention tied to a book, chapter and paragraph",
@@ -793,6 +927,30 @@
   ],
   "/faith/islamic-studies/usul-hadith.html": [
     "How do scholars evaluate a report about the Prophet?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html": [
+    "Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html": [
+    "Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html": [
+    "Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html": [
+    "Sabır hadislerinde imtihan ve metanet nasıl ele alınır?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html": [
+    "Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html": [
+    "Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html": [
+    "Takvâ hadisleri günlük kararlarımıza nasıl yön verir?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html": [
+    "Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?"
   ],
   "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html": [
     "What kinds of questions do the Qur’anic sciences ask?"

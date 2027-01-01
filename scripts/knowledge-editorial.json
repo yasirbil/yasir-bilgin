@@ -413,6 +413,140 @@
       ],
       "note": "Tekke, tarikat ve şahsiyet kayıtları tarihî kaynaklarla birlikte haritalanır."
     },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html": {
+      "question": "Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?",
+      "paths": [
+        "From knowledge to wisdom",
+        "Training the heart"
+      ],
+      "concepts": {
+        "Evidence": "Hadisin kaynağı, isnadı ve doğrulama durumu",
+        "Tradition": "Klasik hadis ilimlerinin birlikte okunması",
+        "Interpretation": "Şerh ve fıkhın metinle ilişkisi"
+      },
+      "related": [
+        "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+        "/faith/islamic-studies/usul-hadith.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html"
+      ],
+      "note": "Riyâzü’s-sâlihîn’in ilk altı bâbını ve ortak râvi kayıtlarını aynı araştırma arayüzünde birleştirir."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html": {
+      "question": "Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Purpose": "Amellerin niyetle anlam kazanması",
+        "Character": "İhlâsın davranışa yansıması"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html"
+      ],
+      "note": "İlk bâb, niyet ve ihlâsın hadislerden hareketle anlaşılmasını sağlar."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html": {
+      "question": "Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Recovery": "Hatanın ardından dönüş ve ıslah",
+        "Renewal": "Tevbe ile ahlâkî yenilenme"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html"
+      ],
+      "note": "İkinci bâb tevbenin farklı örneklerini hadis ilimleriyle ilişkilendirir."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html": {
+      "question": "Sabır hadislerinde imtihan ve metanet nasıl ele alınır?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Resilience": "Zorluk karşısında sebat",
+        "Discipline": "Sabır ve iradî terbiye"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html"
+      ],
+      "note": "Üçüncü bâb sabır temalı hadisleri kaynak ve şerh panelleri üzerinden açar."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html": {
+      "question": "Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Trust": "Doğru söz ve güven",
+        "Character": "Sıdkın ahlâkî ölçüsü"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+      ],
+      "note": "Dördüncü bâb sıdk temasını farklı rivayetlerle inceler."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html": {
+      "question": "Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Presence": "Murâkabe ve ihsan bilinci",
+        "Attention": "İç dünyaya dikkat"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html"
+      ],
+      "note": "Beşinci bâb murâkabe ve ihsan kavramlarına hadis temelli yaklaşır."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html": {
+      "question": "Takvâ hadisleri günlük kararlarımıza nasıl yön verir?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Discernment": "Takvânın seçimlere rehberliği",
+        "Responsibility": "Yaşamdaki ahlâkî sorumluluk"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+      ],
+      "note": "Altıncı bâb takvâya dair hadisleri kaynaklı okumaya açar."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html": {
+      "question": "Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?",
+      "paths": [
+        "From knowledge to wisdom"
+      ],
+      "concepts": {
+        "Evidence": "Tabaka, cerh-ta‘dîl ve kaynak kaydı",
+        "Trust": "Râvi değerlendirmesinde güvenilirlik"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/islamic-studies/usul-hadith.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html"
+      ],
+      "note": "Ortak râvi kayıtları, rivayet zincirlerinin izlenmesini kolaylaştırır."
+    },
     "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": {
       "question": "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?",
       "paths": [
