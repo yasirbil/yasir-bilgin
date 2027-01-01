@@ -118,9 +118,25 @@ def run():
             assert len(nav)>=len(CATALOG),('Navigation inventory',len(nav))
             assert_links(nav)
             # Every article can be found by its exact title, including punctuation and diacritics.
-            title_misses=page.evaluate("""() => sitemapPages.filter(p =>
-                !rankPages(sitemapPages,foldSearch(cleanText(p.title))).some(x=>x.url===p.url)
-            ).map(p=>p.url)""")
+            # Search is now encapsulated in YBSearch, rather than global variables.
+            # Exercise the actual mounted UI for every exact title, not a private ranker.
+            page.fill('#searchInput','Ocient')
+            page.click('#searchBtn')
+            page.locator('#searchResults .search-result-item').first.wait_for()
+            title_misses=page.evaluate("""async () => {
+                const catalog=await YBSearch.readIndex();
+                if(!catalog?.length) throw Error('Missing search catalog');
+                const input=document.getElementById('searchInput');
+                const button=document.getElementById('searchBtn');
+                const results=document.getElementById('searchResults');
+                const misses=[];
+                for(const p of catalog){
+                    input.value=String(p.title||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+                    button.click();
+                    if(![...results.querySelectorAll('.search-result-item')].some(a=>a.href===new URL(p.url).href)) misses.push(p.url);
+                }
+                return misses;
+            }""")
             assert not title_misses,title_misses
             for q in ('Gülen','Kuran ilimleri atlası','a','Ocient'):
                 page.fill('#searchInput',q)
@@ -131,12 +147,33 @@ def run():
                 assert_links(hrefs)
                 if q=='a':assert len(hrefs)>12
                 if q=='Ocient':assert BASE.rstrip('/')+OCI in hrefs
+            # Verify the real full-text UI and every shard actually delivered to its loader.
+            body_responses={}
+            def capture_body(response):
+                path=urlsplit(response.url).path
+                if path in {f'/assets/body-{n}.json.gz' for n in range(4)}:
+                    body_responses[path]=response
+            page.on('response',capture_body)
             page.fill('#searchInput','compute adjacent storage')
             page.check('#fullText')
-            page.wait_for_function("typeof bodies!=='undefined' && !!bodies && document.querySelector('.search-result-item[href=\"https://yasirbilgin.com/tech/devops/ocient.html\"]')",timeout=30000)
+            page.wait_for_function("""() => {
+                const status=document.querySelector('#searchResults .search-status')?.textContent||'';
+                return status.includes('result') && !status.includes('Searching article text') &&
+                    !!document.querySelector('#searchResults .search-result-item[href="https://yasirbilgin.com/tech/devops/ocient.html"]');
+            }""",timeout=30000)
             hrefs=page.locator('.search-result-item').evaluate_all('links=>links.map(a=>a.href)')
             assert_links(hrefs)
-            assert page.evaluate("bodies.size")==len(body_urls)
+            assert len(body_responses)==4,body_responses.keys()
+            delivered_urls=set()
+            for response in body_responses.values():
+                assert response.ok
+                data=response.body()
+                if data[:2]==bytes((31,139)): data=gzip.decompress(data)
+                shard=json.loads(data)
+                assert not delivered_urls.intersection(shard)
+                delivered_urls.update(shard)
+            assert delivered_urls==body_urls
+            page.remove_listener('response',capture_body)
             page.locator('.search-result-item[href="'+BASE.rstrip('/')+OCI+'"]').click()
             assert urlsplit(page.url).path==OCI
             page.goto(BASE)
