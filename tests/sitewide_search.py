@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://yasirbilgin.com/'
 ARTICLE='spirit/ahlak-and-virtue/noble-character.html'
+TURKISH='faith/quran-and-hadith/kuran-ilimleri-atlasi.html'
 def local(route):
     name=urlsplit(route.request.url).path.lstrip('/') or 'index.html'
     path=ROOT/name
@@ -60,6 +61,27 @@ with sync_playwright() as p:
     page.locator('#ynb-search-input').fill('tasavvuf')
     page.locator('#ynb-search-results .search-result-item').first.wait_for()
     assert page.locator('#ynb-site-search').bounding_box()['width']<390
+    # The article's own language is the default; translating Turkish to English
+    # must use tr as the source and en as the target, not en/en.
+    page.set_viewport_size({'width':1440,'height':900})
+    page.route('https://translate.google.com/translate_a/element.js?*', lambda route: route.fulfill(
+        content_type='application/javascript',
+        body='window.google={translate:{TranslateElement:function(options){window.translationOptions=options}}};window.googleTranslateElementInit();'))
+    page.goto(BASE+TURKISH)
+    page.locator('.ynb-lang-btn').wait_for()
+    assert 'Türkçe' in page.locator('.ynb-lang-btn').inner_text()
+    assert page.locator('#google_translate_element').count()==0
+    page.locator('.ynb-lang-btn').click()
+    page.locator('.ynb-lang-option').filter(has_text='English').click()
+    page.wait_for_function("window.translationOptions?.pageLanguage==='tr'")
+    assert 'English' in page.locator('.ynb-lang-btn').inner_text()
+    assert page.evaluate("document.cookie.includes('googtrans=/tr/en')")
+    page.locator('.ynb-lang-btn').click()
+    page.locator('.ynb-lang-option').filter(has_text='Türkçe').click()
+    page.wait_for_function("document.querySelector('.ynb-lang-btn')?.textContent.includes('Türkçe')")
+    assert page.locator('#google_translate_element').count()==0
+    page.goto(BASE+ARTICLE)
+    assert 'English' in page.locator('.ynb-lang-btn').inner_text()
     print('Desktop and mobile search; same metadata and body result order; keyboard and focus; unchanged article URL. Result counts:',len(expected),len(expected_full))
     print('Page errors:',errors)
     assert not any('YBSearch' in e or 'searchGeneration' in e or 'fullToggle' in e for e in errors)
