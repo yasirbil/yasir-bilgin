@@ -1403,7 +1403,7 @@
         #noteInfo{font-size:14px}
         @media print{:host{display:none!important}}
       </style>
-      <div class="quick-actions" role="group" aria-label="${t('Reading shortcuts','Okuma kısayolları')}">
+      <div class="quick-actions" role="region" aria-label="${t('Reading shortcuts','Okuma kısayolları')}">
         <button id="quickFocus" type="button"></button>
         <button id="launch" aria-haspopup="dialog"></button>
         <a id="subscribeQuick" href="/subscribe.html" aria-label="${t('Subscribe','Abone ol')}" title="${t('Subscribe to new articles','Yeni yazılara abone ol')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>${t('✉ Subscribe','✉ Abone ol')}</span></a>
