@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     page = browser.new_page()
     def local(route):
         path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
-        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas, nursi):
+        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'assets/site-search.js', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas, nursi):
             route.fulfill(path=Path(path))
         else:
             route.abort()
@@ -224,3 +224,7 @@ import runpy
 runpy.run_path('tests/knowledge_graph.py')
 
 runpy.run_path('tests/error_page.py')
+
+# Shared engine and sitewide menu search must match the homepage.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("sitewide_search.py")))

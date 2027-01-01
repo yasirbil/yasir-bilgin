@@ -12,7 +12,10 @@ const ctx = {
   sitemapLoaded:true,
   sitemapPages:JSON.parse(fs.readFileSync('assets/search-index.json')).map(p=>({...p,breadcrumb:p.section,tags:p.tags||[]}))
 };
-vm.runInNewContext(index.slice(index.indexOf('function highlight('),index.indexOf('let debounceTimer')),ctx);
+const sharedSearch=fs.readFileSync('assets/site-search.js','utf8');
+vm.runInNewContext('let searchGeneration=0; const updateUrl=true;\n'+
+  sharedSearch.slice(sharedSearch.indexOf('function highlight('),sharedSearch.indexOf('function mount('))+
+  sharedSearch.slice(sharedSearch.indexOf('function runSearch('),sharedSearch.indexOf('let debounceTimer')),ctx);
 function search(q){
   ctx.runSearch(q);
   assert.equal(new URL(ctx.location.href).searchParams.get('q'),q || null);

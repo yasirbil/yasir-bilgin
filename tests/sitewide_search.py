@@ -1,0 +1,66 @@
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+BASE='https://yasirbilgin.com/'
+ARTICLE='spirit/ahlak-and-virtue/noble-character.html'
+def local(route):
+    name=urlsplit(route.request.url).path.lstrip('/') or 'index.html'
+    path=ROOT/name
+    if path.is_file():
+        route.fulfill(path=path)
+    else:
+        route.abort()
+def results(page, selector):
+    return page.locator(selector+' .search-result-item').evaluate_all('(items) => items.map(a => a.href)')
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='chrome')
+    page=browser.new_page(viewport={'width':1440,'height':900},service_workers='block')
+    page.route('**/*',local)
+    errors=[]
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.goto(BASE+'?q=Gülen')
+    page.locator('#searchResults .search-result-item').first.wait_for()
+    expected=results(page,'#searchResults')
+    assert len(expected)>=4
+    page.goto(BASE+ARTICLE)
+    page.locator('.ynb-search-btn').wait_for()
+    assert page.locator('.ynb-search-btn + .ynb-lang-wrap').count()==1
+    page.locator('.ynb-search-btn').click()
+    page.locator('#ynb-search-input').fill('Gülen')
+    page.locator('#ynb-search-results .search-result-item').first.wait_for()
+    assert results(page,'#ynb-search-results')==expected
+    assert page.url==BASE+ARTICLE
+    page.locator('#ynb-search-input').press('ArrowDown')
+    assert page.locator('#ynb-search-results .search-result-item').first.evaluate('(el)=>el===document.activeElement')
+    page.locator('.ynb-search-close').click()
+    assert page.locator('.ynb-search-btn').evaluate('(el)=>el===document.activeElement')
+    # Exact same full-text result set, including ranking.
+    query='cognitive'
+    page.goto(BASE+'?q='+query+'&full=1')
+    page.wait_for_function("document.querySelector('#searchResults .search-status')?.textContent.includes('result') && !document.querySelector('#searchResults .search-status')?.textContent.includes('Searching article text')")
+    expected_full=results(page,'#searchResults')
+    assert expected_full
+    page.goto(BASE+ARTICLE)
+    page.locator('.ynb-search-btn').click()
+    page.locator('#ynb-search-input').fill(query)
+    page.locator('#ynb-search-full').check()
+    page.wait_for_function("document.querySelector('#ynb-search-results .search-status')?.textContent.includes('result') && !document.querySelector('#ynb-search-results .search-status')?.textContent.includes('Searching article text')")
+    assert results(page,'#ynb-search-results')==expected_full
+    page.locator('#ynb-search-input').press('Escape')
+    assert not page.locator('#ynb-site-search').is_visible()
+    page.set_viewport_size({'width':390,'height':844})
+    page.evaluate("document.documentElement.lang='tr'")
+    page.locator('.ynb-hamburger').click()
+    assert page.locator('.ynb-drawer').get_attribute('lang')=='en'
+    assert page.locator('.ynb-drawer-trigger').first.evaluate("(el) => el.closest('[lang]').lang")=='en'
+    page.locator('.ynb-hamburger').click()
+    page.locator('.ynb-search-btn').click()
+    page.locator('#ynb-search-input').fill('tasavvuf')
+    page.locator('#ynb-search-results .search-result-item').first.wait_for()
+    assert page.locator('#ynb-site-search').bounding_box()['width']<390
+    print('Desktop and mobile search; same metadata and body result order; keyboard and focus; unchanged article URL. Result counts:',len(expected),len(expected_full))
+    print('Page errors:',errors)
+    assert not any('YBSearch' in e or 'searchGeneration' in e or 'fullToggle' in e for e in errors)
+    browser.close()
