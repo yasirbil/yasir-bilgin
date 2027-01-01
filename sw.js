@@ -4,7 +4,7 @@
    visits and works offline for previously visited pages.
    ============================================================ */
 
-const CACHE = 'ynb-build-4931c31b4ab81ba0';
+const CACHE = 'ynb-build-65e126b3fa2d7e69';
 const SHELL = [
   '/',
   '/index.html',
