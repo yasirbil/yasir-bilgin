@@ -16,6 +16,8 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome' if not os.getenv('CHROME') else None, executable_path=os.getenv('CHROME') or None)
     page=browser.new_page(service_workers='block')
     page.set_default_timeout(3500)
+    # Atlas data bundle is large; navigation must allow time to load it on shared CI runners.
+    page.set_default_navigation_timeout(15000)
     page.route('**/*',local)
     page.on('pageerror',lambda e:print('Error',e))
     page.goto(base+'#concept-feedback')
