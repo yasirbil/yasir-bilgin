@@ -59,6 +59,9 @@ jobs:
       - name: Exercise generated search, graph, and menu links
         run: python3 tests/dynamic_navigation.py
 
+      - name: Exercise project pages and book formats
+        run: python3 tests/projects.py
+
 
   audit:
     runs-on: ubuntu-latest

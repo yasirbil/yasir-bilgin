@@ -126,11 +126,23 @@ for e in entries:
     )
 for section in SECTION_NAMES:
     sitemap_lines.append(f'  <url><loc>https://yasirbilgin.com/{section}/</loc></url>')
+# Standalone creative projects are discoverable but are not articles or RSS posts.
+projects = []
+for page in sorted((root/'projects').rglob('*.html')):
+    relative = page.relative_to(root).as_posix()
+    path = relative[:-10] if relative.endswith('index.html') else relative
+    url = 'https://yasirbilgin.com/' + path
+    title, desc, _, _, tags = extract_meta(page.read_text(encoding='utf-8'))
+    if not title or not desc:
+        raise ValueError('Missing project metadata: ' + relative)
+    projects.append({'url': url, 'section': 'Projects', 'subsec': 'Books' if path.startswith('projects/books/') else '', 'title': title, 'desc': desc, 'tags': tags})
+    sitemap_lines.append(f'  <url><loc>{url}</loc></url>')
+(root/'assets/projects-index.json').write_text(json.dumps(projects,ensure_ascii=False,indent=2))
 sitemap_lines.append('  <url><loc>https://yasirbilgin.com/articles/</loc></url>')
 sitemap_lines.append('  <url><loc>https://yasirbilgin.com/subscribe.html</loc></url>')
 sitemap_lines.append('</urlset>')
 (root / 'sitemap.xml').write_text('\n'.join(sitemap_lines) + '\n')
-print(f'sitemap.xml: {len(entries)+3+len(SECTION_NAMES)} URLs')
+print(f'sitemap.xml: {len(entries)+len(projects)+3+len(SECTION_NAMES)} URLs')
 
 # Keep social metadata ready for crawlers on every catalog rebuild.
 import subprocess

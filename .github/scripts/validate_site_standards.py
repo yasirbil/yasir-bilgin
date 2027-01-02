@@ -152,6 +152,10 @@ for section in SECTIONS:
     if idx.exists():
         check_file(idx.relative_to(ROOT), idx.read_text(errors='ignore'), is_article=False)
 
+# Standalone projects have website metadata, not article publication dates.
+for f in sorted((ROOT/'projects').rglob('*.html')):
+    check_file(f.relative_to(ROOT), f.read_text(errors='ignore'), is_article=False)
+
 # Article pages
 for section in SECTIONS:
     for f in sorted((ROOT / section).rglob('*.html')):

@@ -132,7 +132,11 @@ async function loadSitemap() {
     // Load title index
     const idx = await readIndex();
     if (idx) {
-      sitemapPages = idx.map(a => ({
+      const projects = await fetch('/assets/projects-index.json')
+        .then(r => r.ok ? r.json() : [])
+        .then(data => Array.isArray(data) ? data : [])
+        .catch(() => []);
+      sitemapPages = idx.concat(projects).map(a => ({
         url:        a.url,
         title:      a.title,
         breadcrumb: [a.section, a.subsec].filter(Boolean).join(' › '),
