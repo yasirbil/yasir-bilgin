@@ -84,3 +84,20 @@ const priorDecline=visit(null,'',false,false,'no');
 assert.equal(priorDecline.scripts.length,0);assert.equal(priorDecline.events().length,0);
 assert.equal(priorDecline.panel.hidden,true);
 console.log('Updated consent required; previous decline preserved');
+
+const editorial=visit('yes');
+const editorialLink={origin:editorial.ctx.location.origin,pathname:'/faith/b.html',matches:()=>false,
+  closest:s=>s==='a[href]'?editorialLink:s.includes('.yb-reading-links')?{}:null,
+  dataset:{relatedKind:'editorial'}};
+editorial.listeners.click({target:editorialLink});
+assert.deepEqual(editorial.events(),['page_view','related_article_click']);
+assert(Array.from(editorial.ctx.dataLayer).some(a=>a[0]==='event'&&a[2]?.connection_kind==='editorial'));
+
+const signature=visit('yes');
+for(const archive of [false,true]){
+  const a={origin:signature.ctx.location.origin,pathname:'/faith/b.html',matches:s=>s==='.work',
+    closest:s=>s==='a[href]'?a:s==='details'&&archive?{}:null,dataset:{}};
+  signature.listeners.click({target:a});
+}
+const signaturePayloads=Array.from(signature.ctx.dataLayer).filter(a=>a[0]==='event'&&a[1]==='signature_work_click');
+assert.deepEqual(signaturePayloads.map(a=>a[2].placement),['featured','collection']);

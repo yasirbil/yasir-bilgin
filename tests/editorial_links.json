@@ -1,0 +1,461 @@
+{
+  "baseline_no_inbound": [
+    "arts/aesthetics/home-design-philosophies.html",
+    "arts/craft/the-five-arts.html",
+    "arts/food/mechanics-of-cooking.html",
+    "arts/islamic-arts/calligraphy-generator.html",
+    "atlas/big-questions/map-of-the-disciplines.html",
+    "atlas/big-questions/metaphysics-structured-guide.html",
+    "atlas/big-questions/nursi-big-questions.html",
+    "atlas/big-questions/philosophy-big-questions.html",
+    "atlas/global-history/european-history-civilization.html",
+    "atlas/global-history/global-history.html",
+    "atlas/global-history/historical-pattern-atlas.html",
+    "atlas/global-history/islamic-history-civilization.html",
+    "atlas/global-history/modern-turkish-history-global-context.html",
+    "atlas/mental-models/architecture-of-experience.html",
+    "atlas/mental-models/from-problem-to-value.html",
+    "atlas/mental-models/global-communication-styles.html",
+    "atlas/mental-models/language-under-surveillance.html",
+    "atlas/mental-models/reality-wisdom-loop.html",
+    "atlas/mental-models/why-humans-make-bad-decisions.html",
+    "atlas/reference-guides/500-facts.html",
+    "atlas/reference-guides/essential-books.html",
+    "atlas/reference-guides/polity-atlas.html",
+    "atlas/reference-guides/reading-spring.html",
+    "atlas/reference-guides/reference-works-field-guide.html",
+    "atlas/science-and-mathematics/consciousness-first-physics.html",
+    "atlas/science-and-mathematics/math-as-a-language.html",
+    "atlas/science-and-mathematics/physics-map-scales-questions.html",
+    "atlas/universal-principles/the-enduring-nature-of-tribalism.html",
+    "atlas/universal-principles/universal-principles.html",
+    "civilization/civilizations/atlas-of-melody-muslim-world.html",
+    "civilization/civilizations/typologies-of-societies.html",
+    "civilization/geopolitics/erdogan-guc-konsolidasyonu.html",
+    "civilization/geopolitics/frontier-nations.html",
+    "civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html",
+    "civilization/geopolitics/how-global-power-shifts.html",
+    "civilization/social-movements/lifecycle-of-movements.html",
+    "civilization/social-movements/refugee-integration-guide.html",
+    "civilization/world-cultures/influential-cultures.html",
+    "civilization/world-cultures/japan/japan-cultural-guide.html",
+    "civilization/world-cultures/japan/japan-factsheet.html",
+    "civilization/world-cultures/japan/japan-itinerary.html",
+    "civilization/world-cultures/japan/japan-japanese-mind.html",
+    "civilization/world-cultures/japan/japan-philosophy-of-making.html",
+    "civilization/world-cultures/japan/japan-spiritual-japan.html",
+    "civilization/world-cultures/jewish-intellectual-artistic-achievement.html",
+    "faith/comparative-religion/anthropocentrism.html",
+    "faith/comparative-religion/ascension-narratives-abrahamic.html",
+    "faith/comparative-religion/bridging-the-sects.html",
+    "faith/comparative-religion/holiness-across-traditions.html",
+    "faith/comparative-religion/religions-timeline.html",
+    "faith/comparative-religion/shared-themes-of-religions.html",
+    "faith/comparative-religion/truth-and-power.html",
+    "faith/islamic-intellectual-history/ibn-arabi.html",
+    "faith/islamic-intellectual-history/mujtahid's-path.html",
+    "faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+    "faith/islamic-studies/science-of-the-heart.html",
+    "faith/islamic-studies/the-grammar-of-belief-kalam.html",
+    "faith/quran-and-hadith/resources.html",
+    "faith/quran-and-hadith/which-surah-for-which-condition.html",
+    "hizmet/community/turkish-identity-guide.html",
+    "hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+    "learning/languages/arabic-balaghah.html",
+    "learning/languages/japanese-guide.html",
+    "learning/languages/survival-japanese.html",
+    "learning/languages/world-languages.html",
+    "life/family/family-of-origin-guide.html",
+    "life/family/family-therapy.html",
+    "life/family/family-workshops-trainer-guide.html",
+    "life/self-knowledge/internal-energy-management.html",
+    "life/wellbeing/devops-psychological-resilience.html",
+    "life/wellbeing/minor-health-botherings.html",
+    "spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html",
+    "spirit/ahlak-and-virtue/moral-distortion-framework.html",
+    "spirit/ahlak-and-virtue/noble-character.html",
+    "spirit/ahlak-and-virtue/signs-of-spiritual-health.html",
+    "spirit/moral-psychology/inner-observability-dashboard.html",
+    "spirit/moral-psychology/muhasebe.html",
+    "spirit/moral-psychology/spiritual-digestion-divine-presence.html",
+    "spirit/moral-psychology/theology-of-vulnerability.html",
+    "spirit/moral-psychology/veils-that-block-divine-guidance.html",
+    "spirit/moral-psychology/why-do-you-matter.html",
+    "spirit/moral-psychology/worship-ego-nearness.html",
+    "spirit/ramadan-and-practice/fasting-the-mind.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/enfj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/enfp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/entj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/entp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/esfj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/esfp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/estj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/estp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/infj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/infp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/intp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/isfj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/isfp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/istj-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-and-personality/istp-ramadan-guide.html",
+    "spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
+    "spirit/spiritual-growth/afaq-enfus-wisdom-formation.html",
+    "spirit/spiritual-growth/foci-of-transformation.html",
+    "spirit/spiritual-growth/from-survival-to-baqa.html",
+    "spirit/spiritual-growth/harmony-with-reality.html",
+    "spirit/spiritual-growth/meaning-patterns.html",
+    "spirit/spiritual-growth/meaning-we-choose.html",
+    "spirit/spiritual-growth/preparing-the-vessel.html",
+    "spirit/spiritual-growth/prophetic-cognitive-balance.html",
+    "spirit/spiritual-growth/sovereignty-of-absent.html",
+    "spirit/spiritual-growth/stages-of-spiritual-journey.html",
+    "spirit/spiritual-therapy/spiritual-guidance.html",
+    "spirit/sufism/insan-kamil.html",
+    "spirit/sufism/sufi-path-to-spirituality.html",
+    "tech/ai-and-mlops/ai-field-guide.html",
+    "tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
+    "tech/devops/ansible.html",
+    "tech/devops/datacenter.html",
+    "tech/devops/devops-reference.html",
+    "tech/devops/ocient.html",
+    "tech/devops/responsibilities.html",
+    "tech/observability/datadog.html"
+  ],
+  "sources": [
+    {
+      "source": "arts/aesthetics/home-design-philosophies.html",
+      "targets": [
+        "arts/craft/the-five-arts.html",
+        "atlas/mental-models/architecture-of-experience.html"
+      ]
+    },
+    {
+      "source": "arts/craft/the-five-arts.html",
+      "targets": [
+        "arts/aesthetics/home-design-philosophies.html",
+        "arts/food/mechanics-of-cooking.html",
+        "arts/islamic-arts/calligraphy-generator.html",
+        "civilization/world-cultures/japan/japan-philosophy-of-making.html"
+      ]
+    },
+    {
+      "source": "atlas/big-questions/map-of-the-disciplines.html",
+      "targets": [
+        "atlas/big-questions/metaphysics-structured-guide.html",
+        "atlas/big-questions/philosophy-big-questions.html",
+        "atlas/reference-guides/essential-books.html",
+        "atlas/reference-guides/reference-works-field-guide.html",
+        "atlas/reference-guides/500-facts.html"
+      ]
+    },
+    {
+      "source": "atlas/big-questions/philosophy-big-questions.html",
+      "targets": [
+        "atlas/big-questions/map-of-the-disciplines.html",
+        "atlas/big-questions/nursi-big-questions.html",
+        "atlas/science-and-mathematics/consciousness-first-physics.html",
+        "faith/comparative-religion/anthropocentrism.html"
+      ]
+    },
+    {
+      "source": "atlas/global-history/global-history.html",
+      "targets": [
+        "atlas/global-history/european-history-civilization.html",
+        "atlas/global-history/historical-pattern-atlas.html",
+        "atlas/global-history/islamic-history-civilization.html",
+        "atlas/global-history/modern-turkish-history-global-context.html",
+        "faith/comparative-religion/religions-timeline.html",
+        "civilization/world-cultures/influential-cultures.html",
+        "civilization/world-cultures/jewish-intellectual-artistic-achievement.html"
+      ]
+    },
+    {
+      "source": "atlas/global-history/historical-pattern-atlas.html",
+      "targets": [
+        "atlas/global-history/global-history.html",
+        "civilization/civilizations/typologies-of-societies.html",
+        "faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+        "civilization/geopolitics/how-global-power-shifts.html",
+        "civilization/geopolitics/frontier-nations.html"
+      ]
+    },
+    {
+      "source": "atlas/global-history/islamic-history-civilization.html",
+      "targets": [
+        "civilization/civilizations/atlas-of-melody-muslim-world.html",
+        "faith/islamic-intellectual-history/ibn-arabi.html",
+        "hizmet/community/turkish-identity-guide.html",
+        "faith/islamic-studies/islam-in-china.html"
+      ]
+    },
+    {
+      "source": "atlas/mental-models/global-communication-styles.html",
+      "targets": [
+        "atlas/mental-models/language-under-surveillance.html",
+        "learning/languages/world-languages.html",
+        "civilization/world-cultures/japan/japan-japanese-mind.html",
+        "atlas/universal-principles/the-enduring-nature-of-tribalism.html"
+      ]
+    },
+    {
+      "source": "atlas/mental-models/universal-problem-taxonomy.html",
+      "targets": [
+        "atlas/mental-models/from-problem-to-value.html",
+        "atlas/mental-models/why-humans-make-bad-decisions.html",
+        "atlas/universal-principles/universal-principles.html",
+        "atlas/mental-models/architecture-of-experience.html",
+        "atlas/mental-models/reality-wisdom-loop.html",
+        "spirit/spiritual-growth/afaq-enfus-wisdom-formation.html"
+      ]
+    },
+    {
+      "source": "atlas/reference-guides/reading-spring.html",
+      "targets": [
+        "atlas/science-and-mathematics/physics-map-scales-questions.html",
+        "atlas/science-and-mathematics/math-as-a-language.html"
+      ]
+    },
+    {
+      "source": "atlas/science-and-mathematics/physics-map-scales-questions.html",
+      "targets": [
+        "atlas/science-and-mathematics/math-as-a-language.html",
+        "atlas/science-and-mathematics/consciousness-first-physics.html",
+        "atlas/reference-guides/reading-spring.html"
+      ]
+    },
+    {
+      "source": "civilization/geopolitics/cultural-and-religious-conflict-zones.html",
+      "targets": [
+        "civilization/geopolitics/erdogan-guc-konsolidasyonu.html",
+        "civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html",
+        "civilization/social-movements/refugee-integration-guide.html",
+        "civilization/geopolitics/frontier-nations.html",
+        "atlas/universal-principles/the-enduring-nature-of-tribalism.html",
+        "faith/comparative-religion/bridging-the-sects.html",
+        "faith/comparative-religion/shared-themes-of-religions.html"
+      ]
+    },
+    {
+      "source": "civilization/geopolitics/international-governance.html",
+      "targets": [
+        "atlas/reference-guides/polity-atlas.html",
+        "faith/comparative-religion/truth-and-power.html",
+        "civilization/geopolitics/how-global-power-shifts.html"
+      ]
+    },
+    {
+      "source": "civilization/world-cultures/guide-to-the-turkic-world.html",
+      "targets": [
+        "hizmet/community/turkish-identity-guide.html",
+        "civilization/world-cultures/influential-cultures.html",
+        "atlas/global-history/modern-turkish-history-global-context.html"
+      ]
+    },
+    {
+      "source": "civilization/world-cultures/japan/japan-cultural-guide.html",
+      "targets": [
+        "civilization/world-cultures/japan/japan-factsheet.html",
+        "civilization/world-cultures/japan/japan-itinerary.html",
+        "civilization/world-cultures/japan/japan-japanese-mind.html",
+        "civilization/world-cultures/japan/japan-philosophy-of-making.html",
+        "civilization/world-cultures/japan/japan-spiritual-japan.html",
+        "learning/languages/japanese-guide.html",
+        "learning/languages/survival-japanese.html",
+        "atlas/mental-models/global-communication-styles.html"
+      ]
+    },
+    {
+      "source": "faith/comparative-religion/shared-themes-of-religions.html",
+      "targets": [
+        "faith/comparative-religion/anthropocentrism.html",
+        "faith/comparative-religion/ascension-narratives-abrahamic.html",
+        "faith/comparative-religion/holiness-across-traditions.html",
+        "faith/comparative-religion/religions-timeline.html",
+        "civilization/world-cultures/japan/japan-spiritual-japan.html",
+        "spirit/ahlak-and-virtue/signs-of-spiritual-health.html",
+        "faith/islamic-studies/science-of-the-heart.html"
+      ]
+    },
+    {
+      "source": "faith/islamic-studies/essential-books--islam.html",
+      "targets": [
+        "faith/islamic-intellectual-history/mujtahid's-path.html",
+        "faith/islamic-studies/the-grammar-of-belief-kalam.html",
+        "learning/languages/arabic-balaghah.html",
+        "faith/quran-and-hadith/resources.html"
+      ]
+    },
+    {
+      "source": "faith/islamic-studies/science-of-the-heart.html",
+      "targets": [
+        "faith/islamic-intellectual-history/ibn-arabi.html",
+        "spirit/sufism/insan-kamil.html",
+        "spirit/sufism/sufi-path-to-spirituality.html",
+        "spirit/spiritual-growth/stages-of-spiritual-journey.html",
+        "spirit/moral-psychology/veils-that-block-divine-guidance.html",
+        "hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html"
+      ]
+    },
+    {
+      "source": "faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+      "targets": [
+        "faith/quran-and-hadith/resources.html",
+        "faith/quran-and-hadith/which-surah-for-which-condition.html",
+        "learning/languages/arabic-balaghah.html"
+      ]
+    },
+    {
+      "source": "hizmet/community/social-issues-and-hizmet.html",
+      "targets": [
+        "civilization/social-movements/lifecycle-of-movements.html",
+        "civilization/social-movements/refugee-integration-guide.html",
+        "hizmet/community/turkish-identity-guide.html"
+      ]
+    },
+    {
+      "source": "hizmet/hizmet-vision-and-resources/gulen-study-circle.html",
+      "targets": [
+        "hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+        "spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html"
+      ]
+    },
+    {
+      "source": "learning/languages/japanese-guide.html",
+      "targets": [
+        "civilization/world-cultures/japan/japan-cultural-guide.html",
+        "learning/languages/world-languages.html",
+        "learning/languages/survival-japanese.html"
+      ]
+    },
+    {
+      "source": "life/family/family-of-origin-guide.html",
+      "targets": [
+        "life/family/family-therapy.html",
+        "life/family/family-workshops-trainer-guide.html",
+        "life/self-knowledge/internal-energy-management.html",
+        "spirit/moral-psychology/theology-of-vulnerability.html"
+      ]
+    },
+    {
+      "source": "life/family/family-workshops-trainer-guide.html",
+      "targets": [
+        "life/family/family-of-origin-guide.html",
+        "spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html"
+      ]
+    },
+    {
+      "source": "life/wellbeing/to-tame-or-to-tend.html",
+      "targets": [
+        "life/wellbeing/minor-health-botherings.html",
+        "life/wellbeing/devops-psychological-resilience.html",
+        "life/self-knowledge/internal-energy-management.html"
+      ]
+    },
+    {
+      "source": "spirit/ahlak-and-virtue/moral-distortion-framework.html",
+      "targets": [
+        "spirit/ahlak-and-virtue/noble-character.html",
+        "spirit/moral-psychology/muhasebe.html",
+        "spirit/moral-psychology/worship-ego-nearness.html",
+        "spirit/spiritual-growth/prophetic-cognitive-balance.html",
+        "spirit/moral-psychology/inner-observability-dashboard.html"
+      ]
+    },
+    {
+      "source": "spirit/moral-psychology/worship-ego-nearness.html",
+      "targets": [
+        "spirit/ahlak-and-virtue/moral-distortion-framework.html",
+        "spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html",
+        "spirit/moral-psychology/spiritual-digestion-divine-presence.html",
+        "spirit/moral-psychology/veils-that-block-divine-guidance.html",
+        "spirit/moral-psychology/why-do-you-matter.html",
+        "spirit/moral-psychology/theology-of-vulnerability.html",
+        "spirit/spiritual-growth/meaning-we-choose.html"
+      ]
+    },
+    {
+      "source": "spirit/ramadan-and-practice/fasting-the-mind.html",
+      "targets": [
+        "spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/infj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/infp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/intj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/intp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/isfj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/isfp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/istj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/istp-ramadan-guide.html"
+      ]
+    },
+    {
+      "source": "spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
+      "targets": [
+        "spirit/ramadan-and-practice/fasting-the-mind.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/enfj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/enfp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/entj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/entp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/esfj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/esfp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/estj-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/estp-ramadan-guide.html",
+        "spirit/ramadan-and-practice/ramadan-and-personality/intj-ramadan-guide.html"
+      ]
+    },
+    {
+      "source": "spirit/spiritual-growth/afaq-enfus-wisdom-formation.html",
+      "targets": [
+        "spirit/spiritual-growth/foci-of-transformation.html",
+        "spirit/spiritual-growth/harmony-with-reality.html",
+        "spirit/spiritual-growth/preparing-the-vessel.html",
+        "spirit/spiritual-growth/prophetic-cognitive-balance.html",
+        "atlas/mental-models/reality-wisdom-loop.html"
+      ]
+    },
+    {
+      "source": "spirit/spiritual-growth/meaning-we-choose.html",
+      "targets": [
+        "spirit/spiritual-growth/meaning-patterns.html",
+        "spirit/moral-psychology/why-do-you-matter.html",
+        "spirit/spiritual-growth/from-survival-to-baqa.html",
+        "spirit/spiritual-growth/sovereignty-of-absent.html"
+      ]
+    },
+    {
+      "source": "spirit/sufism/sufi-path-to-spirituality.html",
+      "targets": [
+        "spirit/spiritual-therapy/spiritual-guidance.html",
+        "spirit/spiritual-growth/stages-of-spiritual-journey.html",
+        "spirit/sufism/insan-kamil.html",
+        "spirit/spiritual-growth/from-survival-to-baqa.html",
+        "spirit/spiritual-growth/preparing-the-vessel.html"
+      ]
+    },
+    {
+      "source": "tech/ai-and-mlops/ai-field-guide.html",
+      "targets": [
+        "tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
+        "tech/devops/ocient.html",
+        "tech/devops/datacenter.html"
+      ]
+    },
+    {
+      "source": "tech/devops/devops-reference.html",
+      "targets": [
+        "tech/devops/ansible.html",
+        "tech/devops/datacenter.html",
+        "tech/devops/responsibilities.html",
+        "tech/observability/datadog.html",
+        "life/wellbeing/devops-psychological-resilience.html",
+        "tech/ai-and-mlops/ai-field-guide.html"
+      ]
+    },
+    {
+      "source": "tech/observability/datadog.html",
+      "targets": [
+        "tech/devops/devops-reference.html",
+        "spirit/moral-psychology/inner-observability-dashboard.html"
+      ]
+    }
+  ]
+}

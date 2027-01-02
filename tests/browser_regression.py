@@ -1,4 +1,6 @@
 from pathlib import Path
+import json
+from navigation_targets import topics
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -10,7 +12,7 @@ with sync_playwright() as pw:
     page = browser.new_page()
     def local(route):
         path = urlsplit(route.request.url).path.lstrip('/') or 'index.html'
-        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas, nursi):
+        if path.startswith('assets/parts/') or path in ('life/family/family-therapy.html','spirit/spiritual-therapy/spiritual-guidance.html','index.html', 'assets/search-index.json', 'assets/site-search.js', 'nav.js', 'assets/reader.js', 'spirit/ahlak-and-virtue/noble-character.html', 'spirit/spiritual-growth/prophetic-cognitive-balance.html', 'spirit/moral-psychology/worship-ego-nearness.html', atlas, nursi):
             route.fulfill(path=Path(path))
         else:
             route.abort()
@@ -68,6 +70,15 @@ with sync_playwright() as pw:
         page.fill('#search-input','therapy')
         page.wait_for_function("document.querySelectorAll('template[data-pack]').length===0")
         assert page.locator('article.part-section').count()==last
+        if guide == 'life/family/family-therapy.html':
+            expected=set(json.loads(Path('tests/guide_heading_review.json').read_text())[guide])
+            pending=page.locator('.section[data-source-review=pending]')
+            assert set(pending.evaluate_all('sections=>sections.map(s=>s.id)'))==expected
+            assert pending.count()==len(expected)
+            assert page.locator('.source-review-status').count()==len(expected)
+            assert not pending.locator('.sec-toggle').count()
+        else:
+            assert not page.locator('.source-review-status').count()
         assert not page.locator('.sec-heading[role=button]').count()
         assert page.locator('.sec-toggle').evaluate_all('buttons=>buttons.every(b=>!!document.getElementById(b.getAttribute(\"aria-controls\")))')
         page.fill('#search-input','')
@@ -166,10 +177,22 @@ with sync_playwright() as pw:
         picker.select_option('concept-'+topic)
         panel=page.locator('#concept-'+topic)
         assert panel.is_visible()
-        assert panel.locator('a').count()==4
+        name=next(row[0] for row in topics if row[0].lower()==topic)
+        expected={p for p,_ in next(row[2:] for row in topics if row[0]==name)}
+        approved=json.loads(Path('scripts/knowledge-editorial.json').read_text())['approved']
+        expected.update(p for p,item in approved.items() if name in item['concepts'])
+        assert set(panel.locator('a').evaluate_all('links=>links.map(a=>a.pathname)'))==expected
         for edge in panel.locator('button[data-start]').all():
             edge.click()
             assert page.locator('#km-graph .km-root a').get_attribute('href')==edge.get_attribute('data-start')
+    article='/atlas/global-history/global-awakening-enlightenment-movements.html'
+    assert page.locator(f'#questions a.inquiry[href="{article}"]').count()==1
+    assert page.locator(f'#weekly ol a[href="{article}"]').count()==1
+    for topic in ('change','identity','learning','power'):
+        picker.select_option('concept-'+topic)
+        assert page.locator(f'#concept-{topic} a[href="{article}"]').is_visible()
+        assert page.locator(f'.kg-node[data-start="{article}"]').is_visible()
+    picker.select_option('concept-feedback')
     page.reload()
     page.locator('#concept-feedback').wait_for()
     # Deferred navigation must reserve space even if its script is unavailable.
@@ -199,3 +222,9 @@ with sync_playwright() as pw:
 # Run the graph, responsive layout and fullscreen checks in a fresh browser.
 import runpy
 runpy.run_path('tests/knowledge_graph.py')
+
+runpy.run_path('tests/error_page.py')
+
+# Shared engine and sitewide menu search must match the homepage.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("sitewide_search.py")))

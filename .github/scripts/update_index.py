@@ -2,7 +2,7 @@
 """
 Regenerate assets/search-index.json from all article HTML files.
 
-Run from the repo root before committing:
+Normally GitHub Actions runs this after an HTML-only push. Optional local preflight:
     python3 .github/scripts/update_index.py
 """
 
@@ -44,6 +44,11 @@ def extract_meta(html):
     return title, desc, date, modified, tags
 
 root = Path(__file__).resolve().parent.parent.parent  # repo root
+# Check dependencies before writing indexes; cloud publishing needs no local build.
+sys.path.insert(0, str(root/'scripts'))
+from share_cards import require_fonts
+require_fonts()
+
 entries = []
 revision_dates = {}
 
@@ -122,22 +127,32 @@ for e in entries:
 for section in SECTION_NAMES:
     sitemap_lines.append(f'  <url><loc>https://yasirbilgin.com/{section}/</loc></url>')
 sitemap_lines.append('  <url><loc>https://yasirbilgin.com/articles/</loc></url>')
+sitemap_lines.append('  <url><loc>https://yasirbilgin.com/subscribe.html</loc></url>')
 sitemap_lines.append('</urlset>')
 (root / 'sitemap.xml').write_text('\n'.join(sitemap_lines) + '\n')
-print(f'sitemap.xml: {len(entries)+2+len(SECTION_NAMES)} URLs')
-
-# Bump service worker cache version so browsers discard the old cached search-index.json
-sw = root / 'sw.js'
-sw_text = sw.read_text()
-m = re.search(r"const CACHE = 'ynb-v(\d+)'", sw_text)
-if m:
-    old_v = int(m.group(1))
-    new_v = old_v + 1
-    sw.write_text(sw_text.replace(f"ynb-v{old_v}", f"ynb-v{new_v}"))
-    print(f'sw.js: cache bumped ynb-v{old_v} → ynb-v{new_v}')
+print(f'sitemap.xml: {len(entries)+3+len(SECTION_NAMES)} URLs')
 
 # Keep social metadata ready for crawlers on every catalog rebuild.
 import subprocess
 subprocess.run([sys.executable, str(root/'scripts/share_cards.py')], check=True)
 
+subprocess.run([sys.executable, str(root/'scripts/knowledge_integration.py'), '--build'], check=True)
 subprocess.run([sys.executable, str(root/'scripts/archive.py')], check=True)
+
+# Keep optional full-text search in sync with the same published catalog.
+subprocess.run([sys.executable, str(root/'scripts/build-body-index.py')], cwd=root, check=True)
+
+# Publish the RSS feed from the same catalog (never from modification timestamps).
+subprocess.run([sys.executable, str(root/'scripts/build-feed.py')], check=True)
+
+# Deterministic cache key: rebuilds of identical public content do not create commits.
+import sys
+sys.path.insert(0,str(root/'scripts'))
+from stage_site import fingerprint
+sw=root/'sw.js'
+source=sw.read_text()
+version='ynb-build-'+fingerprint(root)
+updated,count=re.subn(r"const CACHE = '[^']+'",f"const CACHE = '{version}'",source)
+if count!=1:raise ValueError('Missing service worker cache key')
+if updated!=source:sw.write_text(updated)
+print('Service worker:',version)

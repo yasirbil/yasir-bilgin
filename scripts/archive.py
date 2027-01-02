@@ -14,6 +14,7 @@ catalog = re.search(r'\bconst\s+topicCatalog\s*=\s*(\[.*?\]);', reader, re.S)
 if not catalog:
     raise ValueError('Missing reader topicCatalog')
 topics = json.loads(catalog[1])
+approved = json.loads((root/'scripts/knowledge-editorial.json').read_text())['approved']
 if len(topics)!=50 or len(titles)!=len(entries):
     raise ValueError('Check graph and catalog counts')
 sections = sorted(set(e['section'] for e in entries))
@@ -44,14 +45,18 @@ for s in sections:
         label = escape(unescape(e['subsec']))
         page.append(f'<li><span>{label}</span><a href="{escape(p)}">{titles[p]}</a></li>')
     page.append('</ul><a href="#top">Back to sections ↑</a></section>')
-page.append('<section id="concept-index"><h2>Concept Index</h2><p>Choose a concept to see one question and four readings from different fields.</p>')
+page.append('<section id="concept-index"><h2>Concept Index</h2><p>Choose a concept to see one question and readings from different fields.</p>')
 for name,question,*links in sorted(topics):
     if len(set(p for p,_ in links))!=4:
         raise ValueError(name)
     page.append(f'<details><summary>{escape(name)}</summary>{escape(question)}<ul>')
     for p,angle in links:
         page.append(f'<li><span>{escape(angle or p.split("/")[1].title())}</span><a href="{escape(p)}">{titles[p]}</a></li>')
-    page.append(f'</ul><a href="/#concept-{name.lower()}">Explore {escape(name)} in the graph →</a></details>')
+    for p,item in sorted(approved.items()):
+        if name in item['concepts'] and p not in {path for path,_ in links}:
+            page.append(f'<li><span>{escape(item["concepts"][name])}</span><a href="{escape(p)}">{titles[p]}</a></li>')
+    page.append('</ul>')
+    page.append(f'<a href="/#concept-{name.lower()}">Explore {escape(name)} in the graph →</a></details>')
 page.append('</section><p><a href="#top">Back to sections ↑</a></p></main><script src="/nav.js" defer></script></body></html>')
 (root/'articles').mkdir(exist_ok=True)
 (root/'articles/index.html').write_text('\n'.join(page)+'\n')

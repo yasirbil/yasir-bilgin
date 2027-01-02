@@ -4,8 +4,13 @@ name: Validate Site Standards
 # before anything reaches the live site.
 
 on:
+  workflow_call:
+    inputs:
+      ref:
+        required: true
+        type: string
   push:
-    branches: [master, 'review/**']
+    branches: [master, 'review/**', '!review/knowledge-discovery-phase2']
   pull_request:
     branches: [master]
 
@@ -17,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
         with:
+          ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
       - name: Check all pages and guide sections for lost content
         run: python3 tests/content_integrity.py
@@ -31,7 +36,13 @@ jobs:
 
       - name: Test search and atlas selection
         run: |
+          python3 scripts/knowledge_integration.py --check
+          python3 tests/test_knowledge_integration.py
+          python3 tests/test_article_discovery.py
+          python3 scripts/stage_site.py --check
+          node tests/rotation.cjs
           node tests/site-regression.cjs
+          node tests/body-search.cjs
           node tests/metrics.cjs
           python3 tests/seo.py
           python3 tests/fonts.py
@@ -42,6 +53,9 @@ jobs:
       - name: Exercise checkout in Chrome with external requests blocked
         run: python3 tests/browser_regression.py
 
+      - name: Exercise the incident hypothesis worksheet
+        run: python3 tests/incident_board.py
+
       - name: Exercise generated search, graph, and menu links
         run: python3 tests/dynamic_navigation.py
 
@@ -51,6 +65,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
       - run: python3 -m pip install playwright==1.51.0
       - run: python3 tests/site_audit.py
       - name: Combine static health and browser findings
@@ -74,6 +90,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - name: Test content health rules
         run: python3 -m unittest discover -s tests -p 'test_content_health.py'

@@ -1,0 +1,589 @@
+{
+  "schema": 1,
+  "baseline": [
+    "/arts/aesthetics/home-design-philosophies.html",
+    "/arts/craft/the-five-arts.html",
+    "/arts/food/mechanics-of-cooking.html",
+    "/arts/islamic-arts/calligraphy-generator.html",
+    "/arts/music/bendir-usuller.html",
+    "/arts/music/suno-structure-extractor.html",
+    "/atlas/big-questions/map-of-the-disciplines.html",
+    "/atlas/big-questions/metaphysics-structured-guide.html",
+    "/atlas/big-questions/nursi-big-questions.html",
+    "/atlas/big-questions/philosophy-big-questions.html",
+    "/atlas/global-history/european-history-civilization.html",
+    "/atlas/global-history/global-history.html",
+    "/atlas/global-history/historical-pattern-atlas.html",
+    "/atlas/global-history/islamic-history-civilization.html",
+    "/atlas/global-history/modern-turkish-history-global-context.html",
+    "/atlas/mental-models/architecture-of-experience.html",
+    "/atlas/mental-models/from-problem-to-value.html",
+    "/atlas/mental-models/global-communication-styles.html",
+    "/atlas/mental-models/language-under-surveillance.html",
+    "/atlas/mental-models/reality-wisdom-loop.html",
+    "/atlas/mental-models/universal-problem-taxonomy.html",
+    "/atlas/mental-models/why-humans-make-bad-decisions.html",
+    "/atlas/reference-guides/500-facts.html",
+    "/atlas/reference-guides/atlas-of-potential-breakthroughs.html",
+    "/atlas/reference-guides/essential-books.html",
+    "/atlas/reference-guides/polity-atlas.html",
+    "/atlas/reference-guides/reading-spring.html",
+    "/atlas/reference-guides/reference-works-field-guide.html",
+    "/atlas/science-and-mathematics/consciousness-first-physics.html",
+    "/atlas/science-and-mathematics/doganin-sudokusu.html",
+    "/atlas/science-and-mathematics/math-as-a-language.html",
+    "/atlas/science-and-mathematics/physics-map-scales-questions.html",
+    "/atlas/science-and-mathematics/thermodynamics.html",
+    "/atlas/universal-principles/the-enduring-nature-of-tribalism.html",
+    "/atlas/universal-principles/universal-principles.html",
+    "/civilization/civilizations/atlas-of-melody-muslim-world.html",
+    "/civilization/civilizations/typologies-of-societies.html",
+    "/civilization/geopolitics/cultural-and-religious-conflict-zones.html",
+    "/civilization/geopolitics/erdogan-guc-konsolidasyonu.html",
+    "/civilization/geopolitics/frontier-nations.html",
+    "/civilization/geopolitics/guc-konsolidasyonuna-karsi-demokratik-mucadele.html",
+    "/civilization/geopolitics/how-global-power-shifts.html",
+    "/civilization/geopolitics/international-governance.html",
+    "/civilization/social-movements/lifecycle-of-movements.html",
+    "/civilization/social-movements/refugee-integration-guide.html",
+    "/civilization/world-cultures/guide-to-the-turkic-world.html",
+    "/civilization/world-cultures/influential-cultures.html",
+    "/civilization/world-cultures/japan/japan-cultural-guide.html",
+    "/civilization/world-cultures/japan/japan-factsheet.html",
+    "/civilization/world-cultures/japan/japan-itinerary.html",
+    "/civilization/world-cultures/japan/japan-japanese-mind.html",
+    "/civilization/world-cultures/japan/japan-philosophy-of-making.html",
+    "/civilization/world-cultures/japan/japan-spiritual-japan.html",
+    "/civilization/world-cultures/jewish-intellectual-artistic-achievement.html",
+    "/faith/comparative-religion/anthropocentrism.html",
+    "/faith/comparative-religion/ascension-narratives-abrahamic.html",
+    "/faith/comparative-religion/bridging-the-sects.html",
+    "/faith/comparative-religion/chaplaincy.html",
+    "/faith/comparative-religion/holiness-across-traditions.html",
+    "/faith/comparative-religion/religions-timeline.html",
+    "/faith/comparative-religion/shared-themes-of-religions.html",
+    "/faith/comparative-religion/truth-and-power.html",
+    "/faith/islamic-intellectual-history/ibn-arabi.html",
+    "/faith/islamic-intellectual-history/mujtahid's-path.html",
+    "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+    "/faith/islamic-studies/essential-books--islam.html",
+    "/faith/islamic-studies/islam-in-china.html",
+    "/faith/islamic-studies/madrasa-books.html",
+    "/faith/islamic-studies/science-of-the-heart.html",
+    "/faith/islamic-studies/tafseer.html",
+    "/faith/islamic-studies/the-grammar-of-belief-kalam.html",
+    "/faith/islamic-studies/usul-fiqh.html",
+    "/faith/islamic-studies/usul-hadith.html",
+    "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+    "/faith/quran-and-hadith/resources.html",
+    "/faith/quran-and-hadith/sunnet-okumalar.html",
+    "/faith/quran-and-hadith/which-surah-for-which-condition.html",
+    "/hizmet/community/social-issues-and-hizmet.html",
+    "/hizmet/community/turkish-identity-guide.html",
+    "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html",
+    "/hizmet/hizmet-vision-and-resources/gulen-study-circle.html",
+    "/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+    "/hizmet/hizmet-vision-and-resources/nerede-duruyoruz-100-soruda-hizmet.html",
+    "/hizmet/hizmet-vision-and-resources/personal-development-wheel.html",
+    "/hizmet/hizmet-vision-and-resources/research-library.html",
+    "/hizmet/hizmet-vision-and-resources/resources-and-toolbox.html",
+    "/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html",
+    "/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html",
+    "/learning/languages/arabic-balaghah.html",
+    "/learning/languages/japanese-guide.html",
+    "/learning/languages/survival-japanese.html",
+    "/learning/languages/world-languages.html",
+    "/life/family/family-of-origin-guide.html",
+    "/life/family/family-therapy.html",
+    "/life/family/family-workshops-trainer-guide.html",
+    "/life/self-knowledge/internal-energy-management.html",
+    "/life/wellbeing/devops-psychological-resilience.html",
+    "/life/wellbeing/how-body-repairs-itself.html",
+    "/life/wellbeing/minor-health-botherings.html",
+    "/life/wellbeing/to-tame-or-to-tend.html",
+    "/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html",
+    "/spirit/ahlak-and-virtue/moral-distortion-framework.html",
+    "/spirit/ahlak-and-virtue/noble-character.html",
+    "/spirit/ahlak-and-virtue/signs-of-spiritual-health.html",
+    "/spirit/moral-psychology/inner-observability-dashboard.html",
+    "/spirit/moral-psychology/muhasebe.html",
+    "/spirit/moral-psychology/spiritual-digestion-divine-presence.html",
+    "/spirit/moral-psychology/theology-of-vulnerability.html",
+    "/spirit/moral-psychology/veils-that-block-divine-guidance.html",
+    "/spirit/moral-psychology/why-do-you-matter.html",
+    "/spirit/moral-psychology/worship-ego-nearness.html",
+    "/spirit/ramadan-and-practice/fasting-the-mind.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/enfj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/enfp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/entj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/entp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/esfj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/esfp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/estj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/estp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/infj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/infp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/intj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/intp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/isfj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/isfp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/istj-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-and-personality/istp-ramadan-guide.html",
+    "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
+    "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html",
+    "/spirit/spiritual-growth/foci-of-transformation.html",
+    "/spirit/spiritual-growth/from-survival-to-baqa.html",
+    "/spirit/spiritual-growth/harmony-with-reality.html",
+    "/spirit/spiritual-growth/heavenly-home.html",
+    "/spirit/spiritual-growth/meaning-patterns.html",
+    "/spirit/spiritual-growth/meaning-we-choose.html",
+    "/spirit/spiritual-growth/preparing-the-vessel.html",
+    "/spirit/spiritual-growth/prophetic-cognitive-balance.html",
+    "/spirit/spiritual-growth/sovereignty-of-absent.html",
+    "/spirit/spiritual-growth/stages-of-spiritual-journey.html",
+    "/spirit/spiritual-therapy/spiritual-guidance.html",
+    "/spirit/sufism/insan-kamil.html",
+    "/spirit/sufism/sufi-path-to-spirituality.html",
+    "/tech/ai-and-mlops/ai-field-guide.html",
+    "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
+    "/tech/devops/ansible.html",
+    "/tech/devops/datacenter.html",
+    "/tech/devops/devops-reference.html",
+    "/tech/devops/ocient.html",
+    "/tech/devops/responsibilities.html",
+    "/tech/observability/datadog.html"
+  ],
+  "approved": {
+    "/atlas/global-history/after-the-throne-falls.html": {
+      "question": "When an authority deserves to fall, what should be left standing?",
+      "paths": [
+        "Reading a civilization"
+      ],
+      "concepts": {
+        "Power": "What force can fill and what it cannot",
+        "Trust": "People whose word outlives the state",
+        "Order": "Belief and institutions behind public peace",
+        "Change": "Removing a ruler or removing an office"
+      },
+      "related": [
+        "/faith/comparative-religion/truth-and-power.html",
+        "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+        "/atlas/global-history/modern-turkish-history-global-context.html",
+        "/civilization/geopolitics/how-global-power-shifts.html"
+      ],
+      "note": "The article compares seven collapses to ask which surviving institutions and relationships shape what follows."
+    },
+    "/atlas/global-history/global-awakening-enlightenment-movements.html": {
+      "question": "How can a civilization modernize without losing its identity?",
+      "paths": [
+        "Reading a civilization"
+      ],
+      "concepts": {
+        "Change": "Reform and continuity",
+        "Identity": "Tradition and modernity",
+        "Learning": "Schools, translation and intellectual renewal",
+        "Power": "Constitutional reform and the limits of authority"
+      },
+      "related": [
+        "/atlas/global-history/modern-turkish-history-global-context.html",
+        "/atlas/global-history/islamic-history-civilization.html",
+        "/civilization/world-cultures/jewish-intellectual-artistic-achievement.html",
+        "/civilization/world-cultures/japan/japan-japanese-mind.html"
+      ],
+      "note": "Pilot: the essay explicitly compares cultural renewal, education, constitutional limits and continuity across ten movements."
+    },
+    "/faith/islamic-intellectual-history/critiques-of-tradition.html": {
+      "question": "Who decides which parts of a tradition are worth handing on?",
+      "paths": [
+        "A closer reading of the Qur’an"
+      ],
+      "concepts": {
+        "Tradition": "How an inheritance is formed, narrowed and renewed",
+        "Interpretation": "Separating a text from the history of reading it",
+        "Power": "How orthodoxies and colonial scholarship shape memory",
+        "Renewal": "Following the direction of a tradition"
+      },
+      "related": [
+        "/faith/islamic-studies/tafseer.html",
+        "/faith/islamic-studies/usul-fiqh.html",
+        "/faith/comparative-religion/truth-and-power.html",
+        "/atlas/global-history/global-awakening-enlightenment-movements.html"
+      ],
+      "note": "The guide compares four Muslim rereadings of the sources with historical and anthropological accounts of how tradition forms, and links to the methods of tafsir and usul that they debate."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html": {
+      "question": "Tasavvuf geleneğinde insanın Allah’ı tanıması ve O’na yakınlaşması nasıl açıklanır?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html": {
+      "question": "İlâhî aşk ve muhabbet tasavvufî terbiyede hangi rolleri üstlenir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html": {
+      "question": "Tasavvuf geleneğinde bilgi, mârifet ve hakikat arasındaki ilişki nasıl anlaşılır?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html": {
+      "question": "Mânevî gelişimin farklı boyutları birbirini nasıl destekler?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Connection": "Tematik gelişim boyutları arasındaki ilişkiler",
+        "Purpose": "Güzergâhların kulluk, ihsan ve ahlâk bağlamı"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html",
+        "/spirit/spiritual-growth/stages-of-spiritual-journey.html"
+      ],
+      "note": "Tematik güzergâhlar tarihî modellerden ayrı bir editöryal sentezdir."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html": {
+      "question": "Tasavvuf ekolleri ortak ve farklı yaklaşımları bakımından nasıl karşılaştırılabilir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html": {
+      "question": "Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Discernment": "Ahlâk kavramları ile güncel ilişki risklerini ayırt etmek",
+        "Limits": "Klinik teşhis ve kişisel puanlamadan kaçınmak"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html",
+        "/spirit/moral-psychology/veils-that-block-divine-guidance.html"
+      ],
+      "note": "Risk profilleri tarihî kavramları editöryal örneklerden ayırır."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html": {
+      "question": "Tasavvuf düşünürleri insanın iç dünyasını hangi kavramlarla anlamlandırdı?",
+      "paths": [
+        "From knowledge to wisdom"
+      ],
+      "concepts": {
+        "Interpretation": "Klasik metinlerde kavramların farklı anlamları",
+        "Evidence": "Klasik metin ve ikincil kaynak ayrımı"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html",
+        "/spirit/sufism/insan-kamil.html"
+      ],
+      "note": "İnsan tasavvuru farklı düşünürlerin metinleri ve kanıt statüleriyle incelenir."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html": {
+      "question": "Tasavvufî kulluk ve ahlâk anlayışı insan-ı kâmil idealine nasıl bağlanır?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html": {
+      "question": "Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Patterns": "Tarihî makam ve mertebe tasniflerinin karşılaştırılması",
+        "Limits": "Modelleri evrensel bir gelişim puanına indirgememek"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html",
+        "/spirit/sufism/sufi-path-to-spirituality.html"
+      ],
+      "note": "Tarihî model tasnifleri birbirinin eşdeğeri olarak sunulmaz."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html": {
+      "question": "Tasavvuf gelenekleri mânevî terbiye için hangi metotları geliştirdi?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Discipline": "Tarihî terbiye metotlarının bağlama özgü işlevleri"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html"
+      ],
+      "note": "Metot profilleri tarihî uygulama ile editöryal yorumu ayırır."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html": {
+      "question": "Tasavvufî terbiye hangi meziyetleri geliştirmeyi amaçlar?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Character": "Meziyet ve hâl kavramları arasındaki ayrımlar"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html",
+        "/spirit/sufism/insan-kamil.html"
+      ],
+      "note": "Altı boyutlu tasnif, klasik kavramları karşılaştırmayı destekler."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html": {
+      "question": "Tasavvuf geleneğinde mürşid ve mürid arasındaki rehberlik ilişkisinin ilkeleri nelerdir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html": {
+      "question": "Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?",
+      "paths": [
+        "Faith on the move"
+      ],
+      "concepts": {
+        "Evidence": "Tarikat ve metot ilişkilerinin kanıt kapsamı"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html"
+      ],
+      "note": "Matris tarihî ilişki kanıtlarını gösterir, üstünlük veya sıklık ölçmez."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html": {
+      "question": "Tekkeler ve tarikatlar tarih boyunca toplumun hangi ihtiyaçlarına cevap vermiştir?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html": {
+      "question": "Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?",
+      "paths": [
+        "Faith on the move"
+      ],
+      "concepts": {
+        "Tradition": "Tarikatların tarihî irşad ve terbiye bağlamları",
+        "Perspective": "Farklı profillere karşılaştırmalı bakış"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html"
+      ],
+      "note": "24 tarihî profil, kaynak kapsamı belirtilerek karşılaştırılır."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html": {
+      "question": "Tasavvuf düşüncesi varlık, âlem ve yaratılışı hangi kavramlar üzerinden açıklar?",
+      "paths": [],
+      "concepts": {},
+      "related": [
+        "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+      ],
+      "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü."
+    },
+    "/faith/islamic-studies/anadolu-irfan-atlasi.html": {
+      "question": "Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?",
+      "paths": [
+        "Reading a civilization",
+        "Faith on the move"
+      ],
+      "concepts": {
+        "Tradition": "Tekke ve silsileler üzerinden tasavvuf mirasının aktarımı",
+        "Evidence": "Tarihî iddialarda kaynak ve teyit düzeyleri"
+      },
+      "related": [
+        "/faith/islamic-studies/science-of-the-heart.html",
+        "/atlas/global-history/islamic-history-civilization.html"
+      ],
+      "note": "Tekke, tarikat ve şahsiyet kayıtları tarihî kaynaklarla birlikte haritalanır."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html": {
+      "question": "Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?",
+      "paths": [
+        "From knowledge to wisdom",
+        "Training the heart"
+      ],
+      "concepts": {
+        "Evidence": "Hadisin kaynağı, isnadı ve doğrulama durumu",
+        "Tradition": "Klasik hadis ilimlerinin birlikte okunması",
+        "Interpretation": "Şerh ve fıkhın metinle ilişkisi"
+      },
+      "related": [
+        "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+        "/faith/islamic-studies/usul-hadith.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html"
+      ],
+      "note": "Riyâzü’s-sâlihîn’in ilk altı bâbını ve ortak râvi kayıtlarını aynı araştırma arayüzünde birleştirir."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html": {
+      "question": "Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Purpose": "Amellerin niyetle anlam kazanması",
+        "Character": "İhlâsın davranışa yansıması"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html"
+      ],
+      "note": "İlk bâb, niyet ve ihlâsın hadislerden hareketle anlaşılmasını sağlar."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html": {
+      "question": "Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Recovery": "Hatanın ardından dönüş ve ıslah",
+        "Renewal": "Tevbe ile ahlâkî yenilenme"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html"
+      ],
+      "note": "İkinci bâb tevbenin farklı örneklerini hadis ilimleriyle ilişkilendirir."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html": {
+      "question": "Sabır hadislerinde imtihan ve metanet nasıl ele alınır?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Resilience": "Zorluk karşısında sebat",
+        "Discipline": "Sabır ve iradî terbiye"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html"
+      ],
+      "note": "Üçüncü bâb sabır temalı hadisleri kaynak ve şerh panelleri üzerinden açar."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html": {
+      "question": "Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Trust": "Doğru söz ve güven",
+        "Character": "Sıdkın ahlâkî ölçüsü"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+      ],
+      "note": "Dördüncü bâb sıdk temasını farklı rivayetlerle inceler."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html": {
+      "question": "Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?",
+      "paths": [
+        "Training the heart"
+      ],
+      "concepts": {
+        "Presence": "Murâkabe ve ihsan bilinci",
+        "Attention": "İç dünyaya dikkat"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html"
+      ],
+      "note": "Beşinci bâb murâkabe ve ihsan kavramlarına hadis temelli yaklaşır."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html": {
+      "question": "Takvâ hadisleri günlük kararlarımıza nasıl yön verir?",
+      "paths": [
+        "From intention to character"
+      ],
+      "concepts": {
+        "Discernment": "Takvânın seçimlere rehberliği",
+        "Responsibility": "Yaşamdaki ahlâkî sorumluluk"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+      ],
+      "note": "Altıncı bâb takvâya dair hadisleri kaynaklı okumaya açar."
+    },
+    "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html": {
+      "question": "Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?",
+      "paths": [
+        "From knowledge to wisdom"
+      ],
+      "concepts": {
+        "Evidence": "Tabaka, cerh-ta‘dîl ve kaynak kaydı",
+        "Trust": "Râvi değerlendirmesinde güvenilirlik"
+      },
+      "related": [
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+        "/faith/islamic-studies/usul-hadith.html",
+        "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html"
+      ],
+      "note": "Ortak râvi kayıtları, rivayet zincirlerinin izlenmesini kolaylaştırır."
+    },
+    "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": {
+      "question": "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?",
+      "paths": [
+        "Beyond our own group",
+        "From knowledge to wisdom"
+      ],
+      "concepts": {
+        "Interpretation": "How one author reads a whole foreign canon",
+        "Evidence": "Every mention tied to a book, chapter and paragraph",
+        "Judgment": "Appreciation and criticism of the same thinker side by side"
+      },
+      "related": [
+        "/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html",
+        "/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+        "/atlas/big-questions/philosophy-big-questions.html",
+        "/atlas/big-questions/metaphysics-structured-guide.html"
+      ],
+      "note": "A passage-level index of the Western thinkers named in Gülen’s works, with identity and attribution checks."
+    },
+    "/tech/devops/incident-hypothesis-tree.html": {
+      "question": "How can we systematically isolate the cause of a production incident?",
+      "paths": [
+        "When systems fail"
+      ],
+      "concepts": {
+        "Evidence": "Test hypotheses against logs, metrics and traces",
+        "Systems": "Trace an incident across interconnected failure domains",
+        "Uncertainty": "Prioritize testable explanations when the cause is unknown",
+        "Feedback": "Use signals to confirm or rule out potential causes"
+      },
+      "related": [
+        "/tech/devops/responsibilities.html",
+        "/tech/observability/datadog.html",
+        "/tech/devops/devops-reference.html",
+        "/atlas/mental-models/universal-problem-taxonomy.html"
+      ],
+      "note": "Pilot editorial review: the framework organizes incident investigations across failure domains, uses observability data as evidence, and supports decisions under uncertainty. When systems fail is the strongest reading path."
+    }
+  }
+}

@@ -9,8 +9,32 @@ colors = dict(Arts='#753f4a', Atlas='#173954', Civilization='#614331',
               Faith='#1f5147', Hizmet='#36504c', Learning='#483e6b',
               Life='#315446', Spirit='#284160', Tech='#253557')
 
+def load_font(name, size):
+    """Use the same DejaVu typefaces on Linux and macOS."""
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype(name, size)
+    except OSError:
+        for directory in (Path.home()/'Library/Fonts', Path('/Library/Fonts')):
+            candidate = directory/name
+            if candidate.is_file():
+                return ImageFont.truetype(str(candidate), size)
+        raise SystemExit(
+            f"Missing share-card font: {name}. For optional local builds on macOS, "
+            "run: brew install --cask font-dejavu. Otherwise just push the article "
+            "HTML; GitHub Actions generates all derived assets."
+        ) from None
+
+def require_fonts():
+    # Fail before altering generated files if local dependencies are absent.
+    try:
+        load_font('DejaVuSans.ttf', 24)
+        load_font('DejaVuSerif-Bold.ttf', 24)
+    except ImportError:
+        raise SystemExit("Missing Pillow. Install it for optional local builds, or push HTML only.") from None
+
 def render(item, path):
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
     title = html.unescape(item['title'])
     color = colors.get(item['section'], '#183f39')
     im = Image.new('RGB', (1200,630), '#faf6ed')
@@ -30,11 +54,11 @@ def render(item, path):
     pen.rectangle((0,0,827,629),fill='#faf6ed')
     pen.ellipse((1007,302,1033,328),fill=gold)
     pen.rectangle((65,63,73,92),fill='#ac7235')
-    sans = ImageFont.truetype('DejaVuSans.ttf',24)
+    sans = load_font('DejaVuSans.ttf',24)
     label = item['section'].upper()+'   /   '+item['subsec']
-    pen.text((93,62),label,font=ImageFont.truetype('DejaVuSans.ttf',min(24,int(24*680/max(1,sans.getlength(label))))),fill=color)
+    pen.text((93,62),label,font=load_font('DejaVuSans.ttf',min(24,int(24*680/max(1,sans.getlength(label))))),fill=color)
     for size in range(70,15,-2):
-        face = ImageFont.truetype('DejaVuSerif-Bold.ttf',size)
+        face = load_font('DejaVuSerif-Bold.ttf',size)
         lines = ['']
         for word in title.split():
             test = (lines[-1]+' '+word).strip()

@@ -3,11 +3,13 @@ import gzip, json, time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
-from navigation_targets import ARTICLES, CATALOG, CONCEPTS, assert_links
+from navigation_targets import ARTICLES, CATALOG, CONCEPTS, topics, assert_links
 
 ROOT=Path.cwd().resolve()
 BASE='https://yasirbilgin.com/'
 OCI='/tech/devops/ocient.html'
+approved=json.loads((ROOT/'scripts/knowledge-editorial.json').read_text())['approved']
+expected_graph={'concept-'+name.lower(): sorted({p for p,_ in links} | {p for p,item in approved.items() if name in item['concepts']}) for name,_,*links in topics}
 # The full-text shards may intentionally omit protected/non-indexable articles.
 body_urls=set()
 for n in range(4):
@@ -43,6 +45,34 @@ def run():
             page.route('**/*',local)
             page.goto(BASE)
             page.locator('#recentStrip a').first.wait_for()
+            assert page.locator('link[rel=alternate][type="application/rss+xml"]').get_attribute('href')=='/feed.xml'
+            assert page.locator('.subscribe-invite a').get_attribute('href')=='/subscribe.html'
+            page.locator('.subscribe-invite a').click()
+            assert page.url==BASE+'subscribe.html'
+            for scheme in ('light','dark'):
+                page.emulate_media(color_scheme=scheme)
+                assert page.locator('main').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+                assert page.locator('a[href="/feed.xml"]').is_visible()
+                assert page.locator('form.email-form').get_attribute('method')=='post'
+                assert page.locator('form.email-form').get_attribute('action').startswith('https://api.follow.it/subscription-form/')
+                assert page.get_by_label('Email address').get_attribute('required') is not None
+                assert page.get_by_role('button',name='Subscribe by email').is_visible()
+            page.emulate_media(color_scheme='light')
+            page.goto(BASE)
+            page.locator('#recentStrip a').first.wait_for()
+            signature=page.locator('#signature-rotation')
+            featured=signature.locator(':scope > .shelf > a.work')
+            collection=signature.locator('details a.work')
+            assert featured.count()==3
+            assert collection.count()==21
+            selected=featured.evaluate_all('links=>links.map(a=>a.href)')
+            archive=collection.evaluate_all('links=>links.map(a=>a.href)')
+            assert len(set(selected+archive))==24
+            assert_links(selected+archive)
+            signature.locator('summary').click()
+            assert collection.first.is_visible()
+            signature.locator('summary').click()
+            assert not collection.first.is_visible()
             page.locator('.kg-picker select').wait_for()
             page.locator('.ynb-dropdown a').first.wait_for(state='attached')
             # Check fonts actually used for rendered glyphs, not just fonts.load(),
@@ -88,9 +118,25 @@ def run():
             assert len(nav)>=len(CATALOG),('Navigation inventory',len(nav))
             assert_links(nav)
             # Every article can be found by its exact title, including punctuation and diacritics.
-            title_misses=page.evaluate("""() => sitemapPages.filter(p =>
-                !rankPages(sitemapPages,foldSearch(cleanText(p.title))).some(x=>x.url===p.url)
-            ).map(p=>p.url)""")
+            # Search is now encapsulated in YBSearch, rather than global variables.
+            # Exercise the actual mounted UI for every exact title, not a private ranker.
+            page.fill('#searchInput','Ocient')
+            page.click('#searchBtn')
+            page.locator('#searchResults .search-result-item').first.wait_for()
+            title_misses=page.evaluate("""async () => {
+                const catalog=await YBSearch.readIndex();
+                if(!catalog?.length) throw Error('Missing search catalog');
+                const input=document.getElementById('searchInput');
+                const button=document.getElementById('searchBtn');
+                const results=document.getElementById('searchResults');
+                const misses=[];
+                for(const p of catalog){
+                    input.value=String(p.title||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+                    button.click();
+                    if(![...results.querySelectorAll('.search-result-item')].some(a=>a.href===new URL(p.url).href)) misses.push(p.url);
+                }
+                return misses;
+            }""")
             assert not title_misses,title_misses
             for q in ('Gülen','Kuran ilimleri atlası','a','Ocient'):
                 page.fill('#searchInput',q)
@@ -101,18 +147,39 @@ def run():
                 assert_links(hrefs)
                 if q=='a':assert len(hrefs)>12
                 if q=='Ocient':assert BASE.rstrip('/')+OCI in hrefs
+            # Verify the real full-text UI and every shard actually delivered to its loader.
+            body_responses={}
+            def capture_body(response):
+                path=urlsplit(response.url).path
+                if path in {f'/assets/body-{n}.json.gz' for n in range(4)}:
+                    body_responses[path]=response
+            page.on('response',capture_body)
             page.fill('#searchInput','compute adjacent storage')
             page.check('#fullText')
-            page.wait_for_function("typeof bodies!=='undefined' && !!bodies && document.querySelector('.search-result-item[href=\"https://yasirbilgin.com/tech/devops/ocient.html\"]')",timeout=30000)
+            page.wait_for_function("""() => {
+                const status=document.querySelector('#searchResults .search-status')?.textContent||'';
+                return status.includes('result') && !status.includes('Searching article text') &&
+                    !!document.querySelector('#searchResults .search-result-item[href="https://yasirbilgin.com/tech/devops/ocient.html"]');
+            }""",timeout=30000)
             hrefs=page.locator('.search-result-item').evaluate_all('links=>links.map(a=>a.href)')
             assert_links(hrefs)
-            assert page.evaluate("bodies.size")==len(body_urls)
+            assert len(body_responses)==4,body_responses.keys()
+            delivered_urls=set()
+            for response in body_responses.values():
+                assert response.ok
+                data=response.body()
+                if data[:2]==bytes((31,139)): data=gzip.decompress(data)
+                shard=json.loads(data)
+                assert not delivered_urls.intersection(shard)
+                delivered_urls.update(shard)
+            assert delivered_urls==body_urls
+            page.remove_listener('response',capture_body)
             page.locator('.search-result-item[href="'+BASE.rstrip('/')+OCI+'"]').click()
             assert urlsplit(page.url).path==OCI
             page.goto(BASE)
             page.locator('.kg-picker select').wait_for()
             # Exercise every rendered concept branch, not just the source data.
-            graph=page.evaluate("""() => {
+            graph=page.evaluate("""expected => {
               const select=document.querySelector('.kg-picker select');
               const rows=[], errors=[];
               for(const option of select.options){
@@ -130,12 +197,14 @@ def run():
                     errors.push([option.value,branch.dataset.start,'connections']);
                   rows.push({concept:option.value,root:root?.href,links,connections});
                 }
-                if(branches.length!==4)errors.push([option.value,branches.length]);
+                const want=expected[option.value];
+                const actual=branches.map(b=>b.dataset.start).sort();
+                if(!want || JSON.stringify(actual)!==JSON.stringify(want) || JSON.stringify(links.map(h=>new URL(h).pathname).sort())!==JSON.stringify(want))errors.push([option.value,actual,want]);
               }
               return {rows,errors};
-            }""")
+            }""",expected_graph)
             assert not graph['errors'],graph['errors']
-            assert len(graph['rows'])==200
+            assert len(graph['rows'])==sum(map(len,expected_graph.values()))
             assert {r['concept'] for r in graph['rows']}==CONCEPTS
             assert_links([r['root'] for r in graph['rows']]+[href for r in graph['rows'] for href in r['links']])
             assert all(p in ARTICLES for r in graph['rows'] for p in r['connections'])
@@ -158,6 +227,37 @@ def run():
             page.goto(BASE+'faith/islamic-intellectual-history/mujtahid%27s-path.html')
             page.locator('.yb-reading a').first.wait_for()
             assert_links(page.locator('.yb-reading a').evaluate_all('links=>links.map(a=>a.href)'))
+            # The shared end-of-article discovery panel is responsive and preserves its targets.
+            page.goto(BASE+'faith/islamic-intellectual-history/critiques-of-tradition.html')
+            panel=page.locator('.yb-reading')
+            panel.wait_for()
+            assert panel.locator('.yb-discovery-title').inner_text()=='Continue exploring'
+            assert panel.locator('.yb-route-progress span').count()>=1
+            assert panel.locator('.yb-question-link').get_attribute('href')=='/#inquiries'
+            assert set(panel.locator('.yb-chip[data-map-concept]').evaluate_all('links=>links.map(a=>a.dataset.mapConcept)'))=={'Interpretation','Power','Renewal','Tradition'}
+            assert panel.locator('.yb-related-card[data-related-kind]').count()==3
+            assert panel.locator('.yb-share-button').is_visible()
+            assert panel.locator('.yb-subscribe-link').get_attribute('href')=='/subscribe.html'
+            assert_links(panel.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
+            for scheme in ('light','dark'):
+                page.emulate_media(color_scheme=scheme)
+                assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+                assert panel.locator('.yb-related-card').evaluate_all('cards=>cards.every(c=>c.scrollWidth<=c.clientWidth+1)')
+                assert panel.locator('.yb-chip').evaluate_all('chips=>chips.every(c=>c.getBoundingClientRect().height>=44)')
+                assert panel.locator('.yb-related-card').evaluate_all('cards=>cards.every(c=>c.innerText.trim())')
+            page.emulate_media(color_scheme='light')
+            # Older editorial boxes and known question/concept assignments are unified.
+            page.goto(BASE+'arts/aesthetics/home-design-philosophies.html')
+            panel=page.locator('.yb-reading')
+            panel.wait_for()
+            assert 'What does the layout of a home say about a good life?' in panel.locator('.yb-question-link').inner_text()
+            assert set(panel.locator('.yb-chip[data-map-concept]').evaluate_all('links=>links.map(a=>a.dataset.mapConcept)'))=={'Beauty','Hospitality'}
+            static=page.locator('.yb-reading-links[data-editorial-links="true"]')
+            assert not static.is_visible()
+            assert static.get_attribute('data-yb-integrated')=='true'
+            assert set(static.locator('a').evaluate_all('links=>links.map(a=>a.href)'))==set(panel.locator('.yb-editorial-group a').evaluate_all('links=>links.map(a=>a.href)'))
+            assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            assert_links(panel.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
             # Real concept deep link after navigation and reload.
             page.goto(BASE+'#concept-guidance')
             page.locator('#concept-guidance').wait_for()
@@ -188,3 +288,4 @@ def run():
 
 if __name__=='__main__':
     run()
+

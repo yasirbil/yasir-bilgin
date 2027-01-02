@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="follow.it-verification-code" content="KNEuFr99d5fYd46BwSd7"/>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Yasir Bilgin | Knowledge, Faith &amp; Civilization</title>
@@ -16,6 +17,7 @@
 <meta name="twitter:card"       content="summary_large_image" />
   <meta name="twitter:image"       content="https://yasirbilgin.com/assets/images/inquiry.jpg" />
 <link rel="canonical"           href="https://yasirbilgin.com/" />
+<link rel="alternate" type="application/rss+xml" title="Yasir Bilgin — New articles" href="/feed.xml">
 
 <script type="application/ld+json">
 {
@@ -104,7 +106,7 @@ body {
   align-items: center;
   text-align: center;
   padding: 3.5rem 1.5rem 2rem;
-  animation: fadeUp 0.5s ease both;
+  /* Keep real text fully visible from the first paint. */
 }
 
 .hero-eyebrow {
@@ -130,7 +132,7 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2.5rem;
-  animation: fadeUp 0.5s 0.05s ease both;
+  /* Keep real text fully visible from the first paint. */
 }
 
 .search-box-container {
@@ -295,7 +297,7 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2.5rem 4rem;
-  animation: fadeUp 0.5s 0.1s ease both;
+  /* Keep real text fully visible from the first paint. */
 }
 
 .section-header {
@@ -437,6 +439,20 @@ body {
   color: var(--text);
   line-height: 1.4;
 }
+.recent-more { margin-top: 0.65rem; }
+.recent-more[hidden] { display: none; }
+.recent-more summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0.75rem 0;
+}
+.recent-more summary:hover { text-decoration: underline; }
+.recent-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.recent-more .recent-strip { margin-top: 0.35rem; }
 .recent-skel {
   background: var(--surface);
   border: 0.5px solid var(--border);
@@ -449,6 +465,12 @@ body {
 .recent-skel-line.s { height: 9px; width: 40%; }
 .recent-skel-line.l { height: 12px; width: 85%; }
 
+.subscribe-invite{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;padding:1.05rem 1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:left}
+.subscribe-invite h3{margin:0 0 .15rem;font:600 1.15rem/1.3 'Playfair Display',Georgia,serif;color:var(--text)}
+.subscribe-invite p{margin:0;color:var(--text-muted);font-size:.88rem;line-height:1.5}
+.subscribe-invite a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-size:.88rem;font-weight:650;text-decoration:none}
+.subscribe-invite a:hover,.subscribe-invite a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:480px){.subscribe-invite a{width:100%}}
 /* REFERENCES */
 .ref-grid {
   display: flex;
@@ -553,9 +575,9 @@ body {
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .work,.inquiry{color:var(--text);text-decoration:none;display:flex}
 .work{flex-direction:column;gap:.9rem;padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--border);border-top:3px solid #ad8744;border-radius:6px;background:var(--accent-light)}
-.work:first-child{background:#173e35;color:#fffaf0}
+#signature-rotation > .shelf > .work:first-child{background:#173e35;color:#fffaf0}
 .work small{font-size:.8rem;font-weight:500;letter-spacing:.04em}
-.work:first-child small{color:#f4d79e}
+#signature-rotation > .shelf > .work:first-child small{color:#f4d79e}
 .work h3,.inquiry{font-family:'Playfair Display',Georgia,serif;line-height:1.3}
 .work h3{font-size:clamp(1.25rem,2.1vw,1.65rem)}
 .work p{font-size:.94rem;line-height:1.55}
@@ -610,6 +632,7 @@ body {
 .kg-node:nth-of-type(2){grid-area:1/3}
 .kg-node:nth-of-type(3){grid-area:3/1}
 .kg-node:nth-of-type(4){grid-area:3/3}
+.kg-network.kg-expanded{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));grid-template-rows:auto;gap:.75rem}.kg-network.kg-expanded strong{grid-area:auto;grid-column:1/-1}.kg-network.kg-expanded .kg-node{grid-area:auto}
 #concepts button:hover,#concepts button:focus-visible{outline:2px solid #b7904b;outline-offset:2px}
 @media(max-width:660px){
 .kg-network{grid-template-columns:1fr 1fr;padding:.6rem;gap:.65rem}
@@ -685,19 +708,109 @@ body {
 
 <section class="section-wrap selected" id="signature">
 <div class="section-header"><h2 class="section-label">Signature Works</h2><div class="section-line"></div></div>
+<div id="signature-rotation" class="rotation">
+<p class="cadence">Three selected works each Monday</p>
 <div class="shelf">
 <a class="work" href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">
-<small>01 &nbsp; / &nbsp; Qur’anic studies · Türkçe</small>
+<small>Qur’anic studies · Türkçe</small>
 <h3 lang="tr">Kur’an İlimleri Atlası</h3>
 <p>Explore 49 surahs through 40 fields of study, from recitation to reflection.</p><small>Explore ↗</small></a>
 <a class="work" href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">
-<small>02 &nbsp; / &nbsp; Technology · English</small>
+<small>Technology · English</small>
 <h3 lang="en">Atlas of Potential Breakthroughs</h3>
 <p>Which discoveries have put new ideas within reach? Explore 150 possibilities across 15 fields.</p><small>Explore ↗</small></a>
 <a class="work" href="/atlas/universal-principles/universal-principles.html">
-<small>03 &nbsp; / &nbsp; Learning · English</small>
+<small>Learning · English</small>
 <h3 lang="en">100 Universal Principles</h3>
 <p>Trace recurring ideas across disciplines through a collection drawn from over 1,620 book summaries.</p><small>Explore ↗</small></a></div>
+<details><summary>Explore 21 more signature works</summary>
+<div class="shelf">
+<a class="work" href="/atlas/big-questions/map-of-the-disciplines.html">
+<small>Interdisciplinary learning · English</small>
+<h3 lang="en">The Map of the Disciplines: Every Field's Deepest Question</h3>
+<p>Explore the fundamental questions connecting philosophy, science, and the disciplines between them.</p><small>Explore ↗</small></a>
+<a class="work" href="/spirit/ahlak-and-virtue/noble-character.html">
+<small>Character &amp; ethics · English</small>
+<h3 lang="en">Noble Character — A Field Guide</h3>
+<p>Train the eye to recognize moral beauty in everyday life, through observation and reflection.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/global-history/historical-pattern-atlas.html">
+<small>History &amp; systems · English</small>
+<h3 lang="en">Historical Pattern Atlas</h3>
+<p>Examine recurring patterns of pressure, crisis, and stabilization in history.</p><small>Explore ↗</small></a>
+<a class="work" href="/faith/islamic-studies/science-of-the-heart.html">
+<small>Spiritual formation · English</small>
+<h3 lang="en">The Science of the Heart: A Guide to Sufism (Tasawwuf)</h3>
+<p>Explore the history, concepts, methods, and tradition of Sufism.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/science-and-mathematics/physics-map-scales-questions.html">
+<small>Science · English</small>
+<h3 lang="en">The Physics Map: Six Scales, Six Questions</h3>
+<p>Explore matter from quarks to the cosmic web through six scales and six fundamental questions.</p><small>Explore ↗</small></a>
+<a class="work" href="/arts/aesthetics/home-design-philosophies.html">
+<small>Aesthetics &amp; culture · English</small>
+<h3 lang="en">Global Home Design Philosophies</h3>
+<p>Compare fifteen traditions of dwelling and the ways they express different ideas about a good life.</p><small>Explore ↗</small></a>
+<a class="work" href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">
+<small>Wisdom &amp; learning · English</small>
+<h3 lang="en">Āfāq–Enfüs Wisdom Formation Model</h3>
+<p>Connect knowledge, inner realization, commitment, and character in a practical model of wisdom.</p><small>Explore ↗</small></a>
+<a class="work" href="/tech/ai-and-mlops/ai-field-guide.html">
+<small>AI &amp; technology · English</small>
+<h3 lang="en">The AI Practitioner's Field Guide</h3>
+<p>A practical guide to prompting, retrieval, tools, agents, and responsible deployment.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/global-history/global-history.html">
+<small>World history · English</small>
+<h3 lang="en">Atlas of Ideas — Global Historical Chronology</h3>
+<p>Follow major events and civilizational turning points from antiquity to the present.</p><small>Explore ↗</small></a>
+<a class="work" href="/life/family/family-of-origin-guide.html">
+<small>Family &amp; psychology · English</small>
+<h3 lang="en">Family of Origin: The Hidden Operating System</h3>
+<p>Explore inherited family patterns through questions about beliefs, emotional culture, and relationships.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/mental-models/universal-problem-taxonomy.html">
+<small>Systems thinking · English</small>
+<h3 lang="en">Universal Problem Taxonomy</h3>
+<p>A reusable framework for understanding problems across technical, social, and personal systems.</p><small>Explore ↗</small></a>
+<a class="work" href="/civilization/world-cultures/japan/japan-cultural-guide.html">
+<small>World cultures · English</small>
+<h3 lang="en">Japan — A Cultural Guide</h3>
+<p>Explore Japanese arts, food, seasonal traditions, and design.</p><small>Explore ↗</small></a>
+<a class="work" href="/faith/comparative-religion/shared-themes-of-religions.html">
+<small>Comparative religion · English</small>
+<h3 lang="en">Faiths of the World — Shared Themes, Roles &amp; Rituals Across Religions</h3>
+<p>Discover common themes, roles, and rituals across religious traditions.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/mental-models/architecture-of-experience.html">
+<small>Mind &amp; experience · English</small>
+<h3 lang="en">The Architecture of Experience</h3>
+<p>Explore how perception, interpretation, and mental models shape lived experience.</p><small>Explore ↗</small></a>
+<a class="work" href="/tech/devops/devops-reference.html">
+<small>Engineering · English</small>
+<h3 lang="en">DevOps Reference</h3>
+<p>A practical reference for infrastructure, automation, observability, and platform engineering.</p><small>Explore ↗</small></a>
+<a class="work" href="/spirit/spiritual-growth/meaning-we-choose.html">
+<small>Meaning &amp; philosophy · English</small>
+<h3 lang="en">The Meaning We Choose</h3>
+<p>Explore how different philosophies of life shape everyday practices and motivations.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/mental-models/global-communication-styles.html">
+<small>Language &amp; society · English</small>
+<h3 lang="en">The Grammar of Global Communication</h3>
+<p>Compare communication models, cultural patterns, and the assumptions behind speech.</p><small>Explore ↗</small></a>
+<a class="work" href="/civilization/civilizations/atlas-of-melody-muslim-world.html">
+<small>Music &amp; civilization · English</small>
+<h3 lang="en">Atlas of Melody in the Muslim World</h3>
+<p>Trace the ways local cultures have shaped Islamic devotional sound across centuries and continents.</p><small>Explore ↗</small></a>
+<a class="work" href="/spirit/ahlak-and-virtue/moral-distortion-framework.html">
+<small>Moral psychology · English</small>
+<h3 lang="en">The Moral Distortion Framework</h3>
+<p>Explore how scarcity and abundance can distort moral judgment and character.</p><small>Explore ↗</small></a>
+<a class="work" href="/civilization/geopolitics/how-global-power-shifts.html">
+<small>Geopolitics · English</small>
+<h3 lang="en">How Global Power Shifts</h3>
+<p>Understand recurring patterns and forms of global power transitions through historical cases.</p><small>Explore ↗</small></a>
+<a class="work" href="/atlas/reference-guides/reading-spring.html">
+<small>Nature &amp; attention · English</small>
+<h3 lang="en">Reading Spring: A Field Guide to Seasonal Signs</h3>
+<p>Learn to read seasonal changes through plants, animals, climate, and ecological signals.</p><small>Explore ↗</small></a>
+</div></details>
+</div>
 </section>
 <section class="section-wrap selected" id="inquiries">
 <div class="section-header"><h2 class="section-label">Explore by Question</h2><div class="section-line"></div></div>
@@ -706,7 +819,7 @@ body {
 <div class="daily-list"><a class="inquiry" href="/spirit/moral-psychology/worship-ego-nearness.html">When does worship become a performance?<span aria-hidden="true">→</span></a>
 <a class="inquiry" href="/atlas/mental-models/why-humans-make-bad-decisions.html">Why do smart people repeat the same bad decision?<span aria-hidden="true">→</span></a>
 <a class="inquiry" href="/arts/aesthetics/home-design-philosophies.html">What does the layout of a home say about a good life?<span aria-hidden="true">→</span></a></div>
-<details><summary>Explore 97 more questions</summary>
+<details><summary>Explore 127 more questions</summary>
 <div class="daily-list"><a class="inquiry" href="/spirit/ahlak-and-virtue/noble-character.html">How can I learn to notice goodness in others?<span aria-hidden="true">→</span></a>
 <a class="inquiry" href="/civilization/geopolitics/how-global-power-shifts.html">How can you tell when power is shifting between nations?<span aria-hidden="true">→</span></a>
 <a class="inquiry" href="/atlas/science-and-mathematics/math-as-a-language.html">What can an equation say that a sentence cannot?<span aria-hidden="true">→</span></a>
@@ -803,7 +916,40 @@ body {
 <a class="inquiry" href="/faith/islamic-studies/usul-fiqh.html">How do jurists move from a source text to a legal judgment?<span aria-hidden="true">→</span></a>
 <a class="inquiry" href="/civilization/world-cultures/japan/japan-spiritual-japan.html">How do religious traditions coexist in everyday Japanese life?<span aria-hidden="true">→</span></a>
 <a class="inquiry" href="/atlas/big-questions/metaphysics-structured-guide.html">What does it mean to say that something exists?<span aria-hidden="true">→</span></a>
-<a class="inquiry" href="/spirit/spiritual-growth/meaning-patterns.html">Why do different people find meaning in different things?<span aria-hidden="true">→</span></a></div></details>
+<a class="inquiry" href="/spirit/spiritual-growth/meaning-patterns.html">Why do different people find meaning in different things?<span aria-hidden="true">→</span></a>
+<!-- KNOWLEDGE:questions:START -->
+<a class="inquiry" href="/atlas/global-history/after-the-throne-falls.html">When an authority deserves to fall, what should be left standing?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/atlas/global-history/global-awakening-enlightenment-movements.html">How can a civilization modernize without losing its identity?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-intellectual-history/critiques-of-tradition.html">Who decides which parts of a tradition are worth handing on?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html">Tasavvuf geleneğinde insanın Allah’ı tanıması ve O’na yakınlaşması nasıl açıklanır?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html">İlâhî aşk ve muhabbet tasavvufî terbiyede hangi rolleri üstlenir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html">Tasavvuf geleneğinde bilgi, mârifet ve hakikat arasındaki ilişki nasıl anlaşılır?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html">Mânevî gelişimin farklı boyutları birbirini nasıl destekler?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html">Tasavvuf ekolleri ortak ve farklı yaklaşımları bakımından nasıl karşılaştırılabilir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html">Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html">Tasavvuf düşünürleri insanın iç dünyasını hangi kavramlarla anlamlandırdı?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html">Tasavvufî kulluk ve ahlâk anlayışı insan-ı kâmil idealine nasıl bağlanır?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html">Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html">Tasavvuf gelenekleri mânevî terbiye için hangi metotları geliştirdi?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html">Tasavvufî terbiye hangi meziyetleri geliştirmeyi amaçlar?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html">Tasavvuf geleneğinde mürşid ve mürid arasındaki rehberlik ilişkisinin ilkeleri nelerdir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html">Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html">Tekkeler ve tarikatlar tarih boyunca toplumun hangi ihtiyaçlarına cevap vermiştir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html">Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html">Tasavvuf düşüncesi varlık, âlem ve yaratılışı hangi kavramlar üzerinden açıklar?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/islamic-studies/anadolu-irfan-atlasi.html">Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi.html">Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html">Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html">Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html">Sabır hadislerinde imtihan ve metanet nasıl ele alınır?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html">Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html">Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html">Takvâ hadisleri günlük kararlarımıza nasıl yön verir?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html">Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html">Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?<span aria-hidden="true">→</span></a>
+<a class="inquiry" href="/tech/devops/incident-hypothesis-tree.html">How can we systematically isolate the cause of a production incident?<span aria-hidden="true">→</span></a>
+<!-- KNOWLEDGE:questions:END -->
+</div></details>
 </div>
 </section>
 <!-- RECENTLY PUBLISHED -->
@@ -818,33 +964,138 @@ body {
     <div class="recent-skel"><div class="recent-skel-line s"></div><div class="recent-skel-line l"></div></div>
     <div class="recent-skel"><div class="recent-skel-line s"></div><div class="recent-skel-line l"></div></div>
   </div>
+  <details class="recent-more" id="recentMore" hidden>
+    <summary>View All Recent Articles</summary>
+    <div class="recent-strip" id="recentExtra"></div>
+  </details>
+  <div class="subscribe-invite">
+    <div><h3>Never miss a new article</h3><p>Get new articles by email or in your RSS reader.</p></div>
+    <a href="/subscribe.html" data-subscribe-placement="homepage">Subscribe →</a>
+  </div>
 </div>
 
 <section class="section-wrap selected" id="reading-paths">
 <div class="section-header"><h2 class="section-label">Reading Paths</h2><div class="section-line"></div></div>
 <div id="weekly" class="rotation">
 <p class="cadence">Two paths each Monday</p>
-<div class="reading-grid"><div><h3>From knowledge to wisdom</h3><p>Start with a principle, test it in a decision, then reflect on what changed.</p><ol><li><a href="/atlas/universal-principles/universal-principles.html">100 Universal Principles</a></li><li><a href="/atlas/mental-models/reality-wisdom-loop.html">The Reality–Wisdom Loop</a></li><li><a href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">Āfāq–Enfüs Wisdom Formation Model</a></li></ol></div>
-<div><h3>From intention to character</h3><p>Examine your motives, notice virtue in others, then review your day.</p><ol><li><a href="/spirit/moral-psychology/worship-ego-nearness.html">Worship, Ego, and Spiritual Nearness</a></li><li><a href="/spirit/ahlak-and-virtue/noble-character.html">Noble Character</a></li><li><a href="/spirit/moral-psychology/muhasebe.html">Daily Muhasebe / Günlük Muhasebe</a></li></ol></div></div>
+<div class="reading-grid"><div><h3>From knowledge to wisdom</h3><p>Start with a principle, test it in a decision, then reflect on what changed. Next, connect wisdom to spiritual alignment.</p><ol><li><a href="/atlas/universal-principles/universal-principles.html">100 Universal Principles</a></li><li><a href="/atlas/mental-models/reality-wisdom-loop.html">The Reality–Wisdom Loop</a></li><li><a href="/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html">Āfāq–Enfüs Wisdom Formation Model</a></li><li><a href="/spirit/spiritual-growth/harmony-with-reality.html">Harmony with Reality: Spiritual Alignment Across Traditions</a></li>
+<!-- KNOWLEDGE:route-0:START -->
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html">Tasavvufî İnsan Tasavvuru Atlası</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi.html">Hadis İlimleri Atlası</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html">Hadis İlimleri Atlası · Râvi Kayıtları</a></li>
+<li><a href="/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html">Gülen Külliyatında Batılı Düşünürler</a></li>
+<!-- KNOWLEDGE:route-0:END -->
+</ol></div>
+<div><h3>From intention to character</h3><p>Examine your motives, notice virtue in others, then review your day. Next, identify focal points for transformation.</p><ol><li><a href="/spirit/moral-psychology/worship-ego-nearness.html">Worship, Ego, and Spiritual Nearness</a></li><li><a href="/spirit/ahlak-and-virtue/noble-character.html">Noble Character</a></li><li><a href="/spirit/moral-psychology/muhasebe.html">Daily Muhasebe / Günlük Muhasebe</a></li><li><a href="/spirit/spiritual-growth/foci-of-transformation.html">Foci of Transformation</a></li>
+<!-- KNOWLEDGE:route-1:START -->
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html">Mânevî Terbiyede Engeller ve Riskler</a></li>
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html">Mânevî Meziyetler Atlası</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html">Hadis İlimleri Atlası · Bâb 1: İhlâs ve niyet</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html">Hadis İlimleri Atlası · Bâb 4: Sıdk</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html">Hadis İlimleri Atlası · Bâb 6: Takvâ</a></li>
+<!-- KNOWLEDGE:route-1:END -->
+</ol></div></div>
 <details><summary>Explore 18 more reading paths</summary>
-<div class="reading-grid"><div><h3>Reading a civilization</h3><p>Compare historical patterns with Ibn Khaldun’s account of social bonds, then trace a shift in global power.</p><ol><li><a href="/atlas/global-history/historical-pattern-atlas.html">Historical Pattern Atlas</a></li><li><a href="/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html">The Hidden Wires of Ibn Khaldun</a></li><li><a href="/civilization/geopolitics/how-global-power-shifts.html">How Global Power Shifts</a></li></ol></div>
-<div><h3>A closer reading of the Qur’an</h3><p>Begin with Arabic expression, explore the tools of tafsīr, then try them on a sūrah in the Turkish atlas.</p><ol><li><a href="/learning/languages/arabic-balaghah.html">Arabic Balāghah</a></li><li><a href="/faith/islamic-studies/tafseer.html">The Science of Listening</a></li><li><a href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">Kur’an İlimleri Atlası</a></li></ol></div>
-<div><h3>The home we inherit</h3><p>Name a family pattern, see how it persists in relationships, and choose a new practice for your home.</p><ol><li><a href="/life/family/family-of-origin-guide.html">Family of Origin</a></li><li><a href="/life/family/family-therapy.html">Family Therapy</a></li><li><a href="/spirit/spiritual-growth/heavenly-home.html">How to Turn Your Home Into a Corner from Heaven</a></li></ol></div>
-<div><h3>From curiosity to invention</h3><p>Classify a problem, identify who would benefit from a solution, then study a possible breakthrough.</p><ol><li><a href="/atlas/mental-models/universal-problem-taxonomy.html">Universal Problem Taxonomy</a></li><li><a href="/atlas/mental-models/from-problem-to-value.html">From Problem to Value</a></li><li><a href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">Atlas of Potential Breakthroughs</a></li></ol></div>
-<div><h3>Learning to listen across faiths</h3><p>Compare shared religious themes, ask what each tradition holds sacred, and bring that curiosity to a bedside conversation.</p><ol><li><a href="/faith/comparative-religion/shared-themes-of-religions.html">Faiths of the World</a></li><li><a href="/faith/comparative-religion/holiness-across-traditions.html">The Sacred</a></li><li><a href="/faith/comparative-religion/chaplaincy.html">The Chaplaincy Guide</a></li></ol></div>
-<div><h3>Seeing through Japanese eyes</h3><p>Start with everyday customs, learn the concepts behind them, then look for those ideas in design.</p><ol><li><a href="/civilization/world-cultures/japan/japan-cultural-guide.html">Japan</a></li><li><a href="/civilization/world-cultures/japan/japan-japanese-mind.html">The Japanese Mind</a></li><li><a href="/civilization/world-cultures/japan/japan-philosophy-of-making.html">The Japanese Design Mindset</a></li></ol></div>
-<div><h3>When systems fail</h3><p>Clarify who responds, learn how to read the signals, then consider the human cost of being on call.</p><ol><li><a href="/tech/devops/responsibilities.html">DevOps Roles & Responsibilities</a></li><li><a href="/tech/observability/datadog.html">How to Use Datadog</a></li><li><a href="/life/wellbeing/devops-psychological-resilience.html">DevOps and Psychological Resilience</a></li></ol></div>
-<div><h3>Training the heart</h3><p>Learn the vocabulary of Sufism, follow its stages, then examine the ideal of the complete human being.</p><ol><li><a href="/faith/islamic-studies/science-of-the-heart.html">The Science of the Heart</a></li><li><a href="/spirit/sufism/sufi-path-to-spirituality.html">Maqāmāt</a></li><li><a href="/spirit/sufism/insan-kamil.html">Insan-ı Kâmil</a></li></ol></div>
-<div><h3>Nature at different scales</h3><p>Look for seasonal clues, translate a pattern into mathematics, then change the scale of observation.</p><ol><li><a href="/atlas/reference-guides/reading-spring.html">Reading Spring</a></li><li><a href="/atlas/science-and-mathematics/math-as-a-language.html">Mathematics as a Language</a></li><li><a href="/atlas/science-and-mathematics/physics-map-scales-questions.html">The Physics Map</a></li></ol></div>
-<div><h3>Beyond our own group</h3><p>Recognize tribal loyalties, explore a contested boundary, then consider what can bridge a sectarian divide.</p><ol><li><a href="/atlas/universal-principles/the-enduring-nature-of-tribalism.html">The Enduring Nature of Tribalism</a></li><li><a href="/civilization/geopolitics/cultural-and-religious-conflict-zones.html">Cultural & Religious Conflict Zones</a></li><li><a href="/faith/comparative-religion/bridging-the-sects.html">Bridging the Sects</a></li></ol></div>
-<div><h3>How a legal judgment takes shape</h3><p>Examine the reliability of a report, study the rules of interpretation, then consider the training of a jurist.</p><ol><li><a href="/faith/islamic-studies/usul-hadith.html">The Custodians of the Word</a></li><li><a href="/faith/islamic-studies/usul-fiqh.html">The Architecture of the Law</a></li><li><a href="/faith/islamic-intellectual-history/mujtahid's-path.html">The Mujtahid's Path</a></li></ol></div>
-<div><h3>A community takes stock</h3><p>Trace how movements mature, assess a community’s needs, then explore ways to serve its neighbors.</p><ol><li><a href="/civilization/social-movements/lifecycle-of-movements.html">Lifecycle of Social & Religious Movements</a></li><li><a href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html">Community Assessment Wheel</a></li><li><a href="/hizmet/community/social-issues-and-hizmet.html">Hizmet × Western Social Issues</a></li></ol></div>
-<div><h3>Choosing a meaning</h3><p>Compare what draws people to different sources of meaning, examine your own choices, then ask what grounds your worth.</p><ol><li><a href="/spirit/spiritual-growth/meaning-patterns.html">Who Chooses What</a></li><li><a href="/spirit/spiritual-growth/meaning-we-choose.html">The Meaning We Choose</a></li><li><a href="/spirit/moral-psychology/why-do-you-matter.html">Why Do You Matter?</a></li></ol></div>
-<div><h3>Faith on the move</h3><p>Place Islam on a historical timeline, trace its changing centers, then study its encounter with China.</p><ol><li><a href="/faith/comparative-religion/religions-timeline.html">World Religions</a></li><li><a href="/atlas/global-history/islamic-history-civilization.html">Islamic History &amp; Civilization</a></li><li><a href="/faith/islamic-studies/islam-in-china.html">Islam in China</a></li></ol></div>
-<div><h3>Attention during Ramadan</h3><p>Start with the purpose of fasting, extend it to mental habits, then decide which insights to carry forward.</p><ol><li><a href="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html">Ramadan as a Universal Calibrator</a></li><li><a href="/spirit/ramadan-and-practice/fasting-the-mind.html">Ramadan for the Mind</a></li><li><a href="/spirit/moral-psychology/spiritual-digestion-divine-presence.html">Spiritual Digestion</a></li></ol></div>
-<div><h3>Language under pressure</h3><p>Explore linguistic diversity, follow a message across cultures, then see how surveillance alters its expression.</p><ol><li><a href="/learning/languages/world-languages.html">World Languages</a></li><li><a href="/atlas/mental-models/global-communication-styles.html">The Grammar of Global Communication</a></li><li><a href="/atlas/mental-models/language-under-surveillance.html">When Language Learns to Hide</a></li></ol></div>
-<div><h3>Building with AI</h3><p>Get oriented in current AI practice, choose between retrieval and action, then examine the data systems behind large-scale analysis.</p><ol><li><a href="/tech/ai-and-mlops/ai-field-guide.html">The AI Practitioner's Field Guide</a></li><li><a href="/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html">LLM vs RAG vs AI Agent vs Agentic AI</a></li><li><a href="/tech/devops/ocient.html">Ocient Hyperscale Data Warehouse</a></li></ol></div>
-<div><h3>Examining a difficult decision</h3><p>Identify a bias, test your moral reasoning, then study the balance of judgment in the Prophetic example.</p><ol><li><a href="/atlas/mental-models/why-humans-make-bad-decisions.html">Why Humans Make Bad Decisions</a></li><li><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html">The Moral Distortion Framework</a></li><li><a href="/spirit/spiritual-growth/prophetic-cognitive-balance.html">The Prophetic Mind</a></li></ol></div></div></details>
+<div class="reading-grid"><div><h3>Reading a civilization</h3><p>Compare historical patterns with Ibn Khaldun’s account of social bonds, then trace a shift in global power. Next, compare forms of society.</p><ol><li><a href="/atlas/global-history/historical-pattern-atlas.html">Historical Pattern Atlas</a></li><li><a href="/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html">The Hidden Wires of Ibn Khaldun</a></li><li><a href="/civilization/geopolitics/how-global-power-shifts.html">How Global Power Shifts</a></li><li><a href="/civilization/civilizations/typologies-of-societies.html">Typologies of Societies</a></li>
+<!-- KNOWLEDGE:route-2:START -->
+<li><a href="/atlas/global-history/after-the-throne-falls.html">After the Throne Falls: Six Paths From Collapse</a></li>
+<li><a href="/atlas/global-history/global-awakening-enlightenment-movements.html">The Global Awakening: Enlightenment Across Cultures</a></li>
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi.html">Anadolu İrfan Atlası</a></li>
+<!-- KNOWLEDGE:route-2:END -->
+</ol></div>
+<div><h3>A closer reading of the Qur’an</h3><p>Begin with Arabic expression, explore the tools of tafsīr, then try them on a sūrah in the Turkish atlas. Next, continue with study resources.</p><ol><li><a href="/learning/languages/arabic-balaghah.html">Arabic Balāghah</a></li><li><a href="/faith/islamic-studies/tafseer.html">The Science of Listening</a></li><li><a href="/faith/quran-and-hadith/kuran-ilimleri-atlasi.html">Kur’an İlimleri Atlası</a></li><li><a href="/faith/quran-and-hadith/resources.html">Pages — Study Qur'an</a></li>
+<!-- KNOWLEDGE:route-3:START -->
+<li><a href="/faith/islamic-intellectual-history/critiques-of-tradition.html">Critiques of Tradition: Ten Key Works</a></li>
+<!-- KNOWLEDGE:route-3:END -->
+</ol></div>
+<div><h3>The home we inherit</h3><p>Name a family pattern, see how it persists in relationships, and choose a new practice for your home. Next, explore workshop exercises.</p><ol><li><a href="/life/family/family-of-origin-guide.html">Family of Origin</a></li><li><a href="/life/family/family-therapy.html">Family Therapy</a></li><li><a href="/spirit/spiritual-growth/heavenly-home.html">How to Turn Your Home Into a Corner from Heaven</a></li><li><a href="/life/family/family-workshops-trainer-guide.html">Family Workshops — Trainer Guide</a></li>
+<!-- KNOWLEDGE:route-4:START -->
+
+<!-- KNOWLEDGE:route-4:END -->
+</ol></div>
+<div><h3>From curiosity to invention</h3><p>Classify a problem, identify who would benefit from a solution, then study a possible breakthrough. Next, consider how experience is designed.</p><ol><li><a href="/atlas/mental-models/universal-problem-taxonomy.html">Universal Problem Taxonomy</a></li><li><a href="/atlas/mental-models/from-problem-to-value.html">From Problem to Value</a></li><li><a href="/atlas/reference-guides/atlas-of-potential-breakthroughs.html">Atlas of Potential Breakthroughs</a></li><li><a href="/atlas/mental-models/architecture-of-experience.html">The Architecture of Experience</a></li>
+<!-- KNOWLEDGE:route-5:START -->
+
+<!-- KNOWLEDGE:route-5:END -->
+</ol></div>
+<div><h3>Learning to listen across faiths</h3><p>Compare shared religious themes, ask what each tradition holds sacred, and bring that curiosity to a bedside conversation. Next, reflect on signs of spiritual health.</p><ol><li><a href="/faith/comparative-religion/shared-themes-of-religions.html">Faiths of the World</a></li><li><a href="/faith/comparative-religion/holiness-across-traditions.html">The Sacred</a></li><li><a href="/faith/comparative-religion/chaplaincy.html">The Chaplaincy Guide</a></li><li><a href="/spirit/ahlak-and-virtue/signs-of-spiritual-health.html">Signs of Spiritual Health Across Traditions</a></li>
+<!-- KNOWLEDGE:route-6:START -->
+
+<!-- KNOWLEDGE:route-6:END -->
+</ol></div>
+<div><h3>Seeing through Japanese eyes</h3><p>Start with everyday customs, learn the concepts behind them, then look for those ideas in design. Next, explore religious traditions.</p><ol><li><a href="/civilization/world-cultures/japan/japan-cultural-guide.html">Japan</a></li><li><a href="/civilization/world-cultures/japan/japan-japanese-mind.html">The Japanese Mind</a></li><li><a href="/civilization/world-cultures/japan/japan-philosophy-of-making.html">The Japanese Design Mindset</a></li><li><a href="/civilization/world-cultures/japan/japan-spiritual-japan.html">Religion in Japan: Shinto, Buddhism and Confucianism</a></li>
+<!-- KNOWLEDGE:route-7:START -->
+
+<!-- KNOWLEDGE:route-7:END -->
+</ol></div>
+<div><h3>When systems fail</h3><p>Clarify who responds, learn how to read the signals, then consider the human cost of being on call. Next, consolidate the operational toolkit.</p><ol><li><a href="/tech/devops/responsibilities.html">DevOps Roles & Responsibilities</a></li><li><a href="/tech/observability/datadog.html">How to Use Datadog</a></li><li><a href="/life/wellbeing/devops-psychological-resilience.html">DevOps and Psychological Resilience</a></li><li><a href="/tech/devops/devops-reference.html">DevOps Reference</a></li>
+<!-- KNOWLEDGE:route-8:START -->
+<li><a href="/tech/devops/incident-hypothesis-tree.html">The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams</a></li>
+<!-- KNOWLEDGE:route-8:END -->
+</ol></div>
+<div><h3>Training the heart</h3><p>Learn the vocabulary of Sufism, follow its stages, then examine the ideal of the complete human being. Next, examine obstacles to spiritual guidance.</p><ol><li><a href="/faith/islamic-studies/science-of-the-heart.html">The Science of the Heart</a></li><li><a href="/spirit/sufism/sufi-path-to-spirituality.html">Maqāmāt</a></li><li><a href="/spirit/sufism/insan-kamil.html">Insan-ı Kâmil</a></li><li><a href="/spirit/moral-psychology/veils-that-block-divine-guidance.html">Veils That Block Divine Guidance</a></li>
+<!-- KNOWLEDGE:route-9:START -->
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html">Bütüncül Mânevî Gelişim Haritası</a></li>
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html">Mânevî Gelişim Modelleri</a></li>
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html">Mânevî Terbiye Metotları</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi.html">Hadis İlimleri Atlası</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html">Hadis İlimleri Atlası · Bâb 2: Tevbe</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html">Hadis İlimleri Atlası · Bâb 3: Sabır</a></li>
+<li><a href="/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html">Hadis İlimleri Atlası · Bâb 5: Murâkabe</a></li>
+<!-- KNOWLEDGE:route-9:END -->
+</ol></div>
+<div><h3>Nature at different scales</h3><p>Look for seasonal clues, translate a pattern into mathematics, then change the scale of observation. Next, examine energy and matter.</p><ol><li><a href="/atlas/reference-guides/reading-spring.html">Reading Spring</a></li><li><a href="/atlas/science-and-mathematics/math-as-a-language.html">Mathematics as a Language</a></li><li><a href="/atlas/science-and-mathematics/physics-map-scales-questions.html">The Physics Map</a></li><li><a href="/atlas/science-and-mathematics/thermodynamics.html">Thermodynamics Reference</a></li>
+<!-- KNOWLEDGE:route-10:START -->
+
+<!-- KNOWLEDGE:route-10:END -->
+</ol></div>
+<div><h3>Beyond our own group</h3><p>Recognize tribal loyalties, explore a contested boundary, then consider what can bridge a sectarian divide. Next, consider integration across communities.</p><ol><li><a href="/atlas/universal-principles/the-enduring-nature-of-tribalism.html">The Enduring Nature of Tribalism</a></li><li><a href="/civilization/geopolitics/cultural-and-religious-conflict-zones.html">Cultural & Religious Conflict Zones</a></li><li><a href="/faith/comparative-religion/bridging-the-sects.html">Bridging the Sects</a></li><li><a href="/civilization/social-movements/refugee-integration-guide.html">The Refugee Integration Guide</a></li>
+<!-- KNOWLEDGE:route-11:START -->
+<li><a href="/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html">Gülen Külliyatında Batılı Düşünürler</a></li>
+<!-- KNOWLEDGE:route-11:END -->
+</ol></div>
+<div><h3>How a legal judgment takes shape</h3><p>Examine the reliability of a report, study the rules of interpretation, then consider the training of a jurist. Next, explore the reference literature.</p><ol><li><a href="/faith/islamic-studies/usul-hadith.html">The Custodians of the Word</a></li><li><a href="/faith/islamic-studies/usul-fiqh.html">The Architecture of the Law</a></li><li><a href="/faith/islamic-intellectual-history/mujtahid's-path.html">The Mujtahid's Path</a></li><li><a href="/faith/islamic-studies/essential-books--islam.html">Essential Books of the Islamic Tradition</a></li>
+<!-- KNOWLEDGE:route-12:START -->
+
+<!-- KNOWLEDGE:route-12:END -->
+</ol></div>
+<div><h3>A community takes stock</h3><p>Trace how movements mature, assess a community’s needs, then explore ways to serve its neighbors. Next, consider strategic evaluation.</p><ol><li><a href="/civilization/social-movements/lifecycle-of-movements.html">Lifecycle of Social & Religious Movements</a></li><li><a href="/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html">Community Assessment Wheel</a></li><li><a href="/hizmet/community/social-issues-and-hizmet.html">Hizmet × Western Social Issues</a></li><li><a href="/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html">Hizmet Toplumu Stratejik Değerlendirme</a></li>
+<!-- KNOWLEDGE:route-13:START -->
+
+<!-- KNOWLEDGE:route-13:END -->
+</ol></div>
+<div><h3>Choosing a meaning</h3><p>Compare what draws people to different sources of meaning, examine your own choices, then ask what grounds your worth. Next, reflect on meaning amid vulnerability.</p><ol><li><a href="/spirit/spiritual-growth/meaning-patterns.html">Who Chooses What</a></li><li><a href="/spirit/spiritual-growth/meaning-we-choose.html">The Meaning We Choose</a></li><li><a href="/spirit/moral-psychology/why-do-you-matter.html">Why Do You Matter?</a></li><li><a href="/spirit/moral-psychology/theology-of-vulnerability.html">The Theology of Vulnerability</a></li>
+<!-- KNOWLEDGE:route-14:START -->
+
+<!-- KNOWLEDGE:route-14:END -->
+</ol></div>
+<div><h3>Faith on the move</h3><p>Place Islam on a historical timeline, trace its changing centers, then study its encounter with China. Next, explore cultural exchange through music.</p><ol><li><a href="/faith/comparative-religion/religions-timeline.html">World Religions</a></li><li><a href="/atlas/global-history/islamic-history-civilization.html">Islamic History &amp; Civilization</a></li><li><a href="/faith/islamic-studies/islam-in-china.html">Islam in China</a></li><li><a href="/civilization/civilizations/atlas-of-melody-muslim-world.html">Atlas of Melody in the Muslim World</a></li>
+<!-- KNOWLEDGE:route-15:START -->
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html">Tarikat–Metot Matrisi</a></li>
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html">Mânevî Terbiye Sistemleri</a></li>
+<li><a href="/faith/islamic-studies/anadolu-irfan-atlasi.html">Anadolu İrfan Atlası</a></li>
+<!-- KNOWLEDGE:route-15:END -->
+</ol></div>
+<div><h3>Attention during Ramadan</h3><p>Start with the purpose of fasting, extend it to mental habits, then decide which insights to carry forward. Next, prepare for spiritual growth.</p><ol><li><a href="/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html">Ramadan as a Universal Calibrator</a></li><li><a href="/spirit/ramadan-and-practice/fasting-the-mind.html">Ramadan for the Mind</a></li><li><a href="/spirit/moral-psychology/spiritual-digestion-divine-presence.html">Spiritual Digestion</a></li><li><a href="/spirit/spiritual-growth/preparing-the-vessel.html">Preparing the Vessel</a></li>
+<!-- KNOWLEDGE:route-16:START -->
+
+<!-- KNOWLEDGE:route-16:END -->
+</ol></div>
+<div><h3>Language under pressure</h3><p>Explore linguistic diversity, follow a message across cultures, then see how surveillance alters its expression. Next, place speech patterns within wider cultural influence.</p><ol><li><a href="/learning/languages/world-languages.html">World Languages</a></li><li><a href="/atlas/mental-models/global-communication-styles.html">The Grammar of Global Communication</a></li><li><a href="/atlas/mental-models/language-under-surveillance.html">When Language Learns to Hide</a></li><li><a href="/civilization/world-cultures/influential-cultures.html">World Influence Spheres — Master Guide</a></li>
+<!-- KNOWLEDGE:route-17:START -->
+
+<!-- KNOWLEDGE:route-17:END -->
+</ol></div>
+<div><h3>Building with AI</h3><p>Get oriented in current AI practice, choose between retrieval and action, then examine the data systems behind large-scale analysis. Next, explore physical infrastructure.</p><ol><li><a href="/tech/ai-and-mlops/ai-field-guide.html">The AI Practitioner's Field Guide</a></li><li><a href="/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html">LLM vs RAG vs AI Agent vs Agentic AI</a></li><li><a href="/tech/devops/ocient.html">Ocient Hyperscale Data Warehouse</a></li><li><a href="/tech/devops/datacenter.html">Data Center Cage Engineering: Colocation and Racks</a></li>
+<!-- KNOWLEDGE:route-18:START -->
+
+<!-- KNOWLEDGE:route-18:END -->
+</ol></div>
+<div><h3>Examining a difficult decision</h3><p>Identify a bias, test your moral reasoning, then study the balance of judgment in the Prophetic example. Next, consider the role of managing internal energy.</p><ol><li><a href="/atlas/mental-models/why-humans-make-bad-decisions.html">Why Humans Make Bad Decisions</a></li><li><a href="/spirit/ahlak-and-virtue/moral-distortion-framework.html">The Moral Distortion Framework</a></li><li><a href="/spirit/spiritual-growth/prophetic-cognitive-balance.html">The Prophetic Mind</a></li><li><a href="/life/self-knowledge/internal-energy-management.html">Internal Energy Management</a></li>
+<!-- KNOWLEDGE:route-19:START -->
+
+<!-- KNOWLEDGE:route-19:END -->
+</ol></div></div></details>
 </div>
 </section>
 <script>
@@ -854,13 +1105,16 @@ body {
     const featured = section.children[1];
     const rest = section.querySelector('details > div');
     const items = [...featured.children, ...rest.children];
-    const start = (period * count) % items.length;
+    const start = ((period * count) % items.length + items.length) % items.length;
     const picks = items.concat(items).slice(start, start + count);
     featured.replaceChildren(...picks);
     rest.replaceChildren(...items.filter(item => !picks.includes(item)));
   }
   const now = new Date();
   const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+  // Fixed Monday epoch; the collection stays stable throughout each local week.
+  const signatureWeek = Math.floor((day - Date.UTC(2026, 11, 14) / 86400000) / 7);
+  showPicks('signature-rotation', 3, signatureWeek);
   showPicks('questions', 3, day);
   showPicks('weekly', 2, Math.floor((day + 3) / 7));
 })();
@@ -979,307 +1233,60 @@ body {
     <a class="footer-brand" href="#top"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="7" ry="14" transform="rotate(-25 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(-30 20 20)"/><circle cx="37" cy="10" r="1.6" fill="currentColor"/></svg>Yasir Bilgin</a>
     <nav class="footer-links" aria-label="Explore the collection">
       <a href="#signature">Signature Works</a><a href="#inquiries">Explore by Question</a>
-      <a href="#reading-paths">Reading Paths</a><a href="#knowledge-map">Knowledge Map</a><a href="/articles/">All Articles</a><a href="#sections">All Sections</a>
+      <a href="#reading-paths">Reading Paths</a><a href="#knowledge-map">Knowledge Map</a><a href="/articles/">All Articles</a><a href="#sections">All Sections</a><a href="/subscribe.html" data-subscribe-placement="footer">Subscribe</a>
     </nav>
   </div>
   <div class="footer-base"><span>© 2026 Yasir Bilgin</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
 </footer>
 
+<script src="/assets/site-search.js"></script>
 <script>
-// ── Sitemap-powered live search ──────────────────────────────────────────────
-
-const searchInput   = document.getElementById('searchInput');
-const searchBtn     = document.getElementById('searchBtn');
-const searchResults = document.getElementById('searchResults');
-
-let sitemapPages = [];
-let sitemapLoaded = false;
-
-function pathToTitle(url) {
-  try {
-    const path = new URL(url).pathname;
-    const file = path.split('/').pop().replace('.html', '');
-    return file
-      .replace(/[-_]/g, ' ')
-      .replace(/\b\w/g, c => c.toUpperCase())
-      .trim() || path;
-  } catch {
-    return url;
-  }
-}
-
-function pathToBreadcrumb(url) {
-  try {
-    const parts = new URL(url).pathname.split('/').filter(Boolean);
-    parts.pop();
-    return parts.join(' › ') || 'home';
-  } catch {
-    return '';
-  }
-}
-
-let indexRequest;
-function readIndex() {
-  if (!indexRequest) indexRequest = fetch('/assets/search-index.json')
-    .then(res => { if (!res.ok) throw Error('Index unavailable'); return res.json(); })
-    .then(data => { if (!Array.isArray(data) || !data.length) throw Error('Invalid index'); return data; })
-    .catch(() => { indexRequest = null; return null; });
-  return indexRequest;
-}
-
-async function loadSitemap() {
-  if (sitemapLoaded) return;
-  searchResults.classList.add('visible');
-  searchResults.innerHTML = '<span class="search-status">Loading pages…</span>';
-  try {
-    // Load title index
-    const idx = await readIndex();
-    if (idx) {
-      sitemapPages = idx.map(a => ({
-        url:        a.url,
-        title:      a.title,
-        breadcrumb: [a.section, a.subsec].filter(Boolean).join(' › '),
-        desc:       a.desc || '',
-        tags:       a.tags || [],
-      }));
-    } else {
-      // Fallback: sitemap
-      const res  = await fetch('https://yasirbilgin.com/sitemap.xml');
-      if (!res.ok) throw Error('Sitemap unavailable');
-      const text = await res.text();
-      const parser = new DOMParser();
-      const xml    = parser.parseFromString(text, 'application/xml');
-      const locations = Array.from(xml.querySelectorAll('url > loc'));
-      if (xml.querySelector('parsererror') || !locations.length) throw Error('Invalid sitemap');
-      sitemapPages = locations.map(el => {
-        const url = el.textContent.trim();
-        return { url, tags: [], title: pathToTitle(url), breadcrumb: pathToBreadcrumb(url) };
-      });
-    }
-    sitemapLoaded = true;
-  } catch (e) {
-    searchResults.innerHTML = '<span class="search-status">Could not load pages. Check your connection and press Search to retry.</span>';
-    return;
-  }
-  runSearch(searchInput.value.trim());
-}
-
-function highlight(text, query) {
-  const terms = foldSearch(query).split(' ').filter(Boolean);
-  const words = new Set(terms);
-  for (const group of concepts) {
-    if (group.some(t => words.has(t))) group.forEach(t => words.add(t));
-  }
-  return cleanText(text).split(/([\p{L}\p{M}\p{N}’'ʾʿ]+)/gu).map((part,index) => {
-    const safe = escapeText(part);
-    return index%2 && words.has(foldSearch(part)) ? '<mark>'+safe+'</mark>' : safe;
-  }).join('');
-}
-
-function foldSearch(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-    .replace(/ı/g, 'i').replace(/['’‘`ʿʾ]/g, '').replace(/[-\s]+/g, ' ').trim();
-}
-
-function cleanText(value) {
-  return String(value || '').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
-}
-function escapeText(value) {
-  return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-const concepts = [
-  ['quran','kuran','koran'], ['hadis','hadith'], ['sufism','tasavvuf'],
-  ['prayer','namaz'], ['wisdom','hikmet'], ['civilization','medeniyet'],
-  ['spirituality','maneviyat'], ['psychology','psikoloji']
-];
-function rankPages(pages, term) {
-  const words = [...new Set(term.split(' '))];
-  const groups = words.map(word => [word, ...(concepts.find(g => g.includes(word)) || []).filter(w => w !== word)]);
-  return pages.map(page => {
-    const title = foldSearch(cleanText(page.title));
-    const tags = page.tags.map(t => foldSearch(cleanText(t)));
-    const summary = foldSearch(cleanText(page.desc));
-    let score = title === term ? 10000 : title.includes(term) ? 500 : 0;
-    for (const group of groups) {
-      let best = 0;
-      for (const word of group) {
-        const points = title.includes(word) ? 90 : tags.some(t => t.includes(word)) ? 55 :
-          word.length >= 3 && summary.includes(word) ? 20 : 0;
-        best = Math.max(best, word === group[0] ? points : points / 2);
-      }
-      if (!best) return null;
-      score += best;
-    }
-    return {page,score};
-  }).filter(Boolean).sort((a,b) => b.score-a.score).map(hit => hit.page);
-}
-
-let bodies, pendingBodies, searchGeneration = 0;
-function loadBodies() {
-  if (!pendingBodies) pendingBodies = Promise.all([0,1,2,3].map(async n => {
-    const response = await fetch('/assets/body-' + n + '.json.gz?v=2');
-    if (!response.ok) throw Error('Index unavailable');
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const stream = new Blob([bytes]).stream();
-    return new Response(bytes[0] === 31 && bytes[1] === 139 ?
-      stream.pipeThrough(new DecompressionStream('gzip')) : stream).json();
-  })).then(parts => {
-    bodies = new Map(Object.entries(Object.assign({}, ...parts)).map(([url, raw]) =>
-      [url, {raw, folded:foldSearch(raw)}]));
-  }).catch(error => { pendingBodies = null; throw error; });
-  return pendingBodies;
-}
-function bodyMatches(pages, term, existing) {
-  const seen = new Set(existing.map(p => p.url));
-  const words = term.split(' ').sort((a,b)=>b.length-a.length);
-  const exact = [], other = [];
-  for (const page of pages) {
-    const body = bodies.get(page.url);
-    if (!body || seen.has(page.url) || !words.every(w => body.folded.includes(w))) continue;
-    const phrase = body.folded.indexOf(term);
-    const pos = phrase >= 0 ? phrase : body.folded.indexOf(words[0]);
-    // Fold only the prefix up to the match to account for removed punctuation.
-    let offset = pos;
-    while (offset < body.raw.length) {
-      const gap = pos - foldSearch(body.raw.slice(0,offset)).length;
-      if (gap < 24) break;
-      offset += gap;
-    }
-    const start=Math.max(0,offset-65);
-    const desc=(start?'…':'') + body.raw.slice(start,start+240) + (start+240<body.raw.length?'…':'');
-    (phrase >= 0 ? exact : other).push({...page,desc});
-  }
-  return exact.concat(other);
-}
-function runSearch(q, failed=false) {
-  const generation = ++searchGeneration;
-  if(typeof document!=='undefined')document.dispatchEvent(new CustomEvent('yb-search',{detail:null}));
-  const full = typeof fullToggle !== 'undefined' && fullToggle.checked;
-  const term = foldSearch(q);
-  const url = new URL(location.href);
-  if (full) url.searchParams.set('full','1');
-  else url.searchParams.delete('full');
-  if (q) url.searchParams.set('q', q);
-  else url.searchParams.delete('q');
-  if (/^https?:$/.test(url.protocol) && url.href !== location.href) {
-    history.replaceState(history.state, '', url);
-  }
-  if (!term) {
-    ++searchGeneration; searchResults.classList.remove('visible');
-    searchResults.innerHTML = '';
-    return;
-  }
-
-  if (!sitemapLoaded) {
-    loadSitemap();
-    return;
-  }
-
-  const matches = rankPages(sitemapPages, term);
-  let notice = '';
-  if (full && term.length < 3) notice = ' Enter at least 3 characters to search article text.';
-  else if (full && failed) notice = ' Article text unavailable. Press Search to retry.';
-  else if (full && !bodies) {
-    notice = ' Searching article text…';
-    loadBodies().then(() => {
-      if (generation === searchGeneration) runSearch(q);
-    }, () => {
-      if (generation === searchGeneration) runSearch(q,true);
-    });
-  } else if (full) matches.push(...bodyMatches(sitemapPages,term,matches));
-  searchResults.scrollTop = 0;
-
-  searchResults.classList.add('visible');
-
-  if(typeof document!=='undefined' && (!full || term.length<3 || bodies || failed))
-    document.dispatchEvent(new CustomEvent('yb-search',{detail:{count:matches.length,full:!!(full && bodies && term.length>=3)}}));
-  if (!matches.length) {
-    searchResults.innerHTML = `<span class="search-status">${notice || "No results. Try fewer words or a related term."}</span>`;
-    return;
-  }
-
-  const countMsg = matches.length === 1 ? '1 result found.' : `${matches.length} results found.`;
-  searchResults.innerHTML =
-    `<span class="search-status">${countMsg}${notice}</span>` +
-    matches.map(p => {
-      const tagPills = p.tags.length
-        ? `<span class="result-tags">${p.tags.map(t => `<span class="result-tag">${highlight(t, q)}</span>`).join('')}</span>`
-        : '';
-      return `
-    <a class="search-result-item" href="${escapeText(p.url)}">
-      <span class="result-title">${highlight(p.title, q)}</span>
-      <span class="result-path">${highlight(p.breadcrumb, q)}</span>
-      ${p.desc ? `<span class="result-summary">${highlight(p.desc, q)}</span>` : ''}
-      ${tagPills}
-    </a>`;
-    }).join('');
-}
-
-let debounceTimer;
-const fullToggle = document.getElementById('fullText');
-fullToggle.checked = new URLSearchParams(location.search).get('full') === '1';
-fullToggle.addEventListener('change',()=>{ clearTimeout(debounceTimer); runSearch(searchInput.value.trim()); });
-searchInput.addEventListener('input', function() {
-  clearTimeout(debounceTimer);
-  ++searchGeneration;
-  const q = this.value.trim();
-  if (!q) return runSearch('');
-  debounceTimer = setTimeout(() => runSearch(q), 180);
+const readIndex = window.YBSearch?.readIndex || (() => fetch('/assets/search-index.json').then(r=>r.ok?r.json():null).catch(()=>null));
+window.YBSearch?.mount({
+  input: document.getElementById('searchInput'),
+  button: document.getElementById('searchBtn'),
+  results: document.getElementById('searchResults'),
+  fullText: document.getElementById('fullText'),
+  updateUrl: true
 });
-
-searchBtn.addEventListener('click', () => runSearch(searchInput.value.trim()));
-searchInput.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter')  runSearch(this.value.trim());
-  if (e.key === 'Escape') { clearTimeout(debounceTimer); ++searchGeneration; searchResults.classList.remove('visible'); searchResults.innerHTML = ''; }
-  if (e.key === 'ArrowDown') {
-    e.preventDefault();
-    const first = searchResults.querySelector('.search-result-item');
-    if (first) first.focus();
-  }
-});
-
-// Arrow-key navigation within results
-searchResults.addEventListener('keydown', function(e) {
-  const items = Array.from(this.querySelectorAll('.search-result-item'));
-  const idx   = items.indexOf(document.activeElement);
-  if (e.key === 'ArrowDown')  { e.preventDefault(); items[Math.min(idx + 1, items.length - 1)]?.focus(); }
-  if (e.key === 'ArrowUp')    { e.preventDefault(); idx > 0 ? items[idx - 1].focus() : searchInput.focus(); }
-  if (e.key === 'Escape')     { ++searchGeneration; searchResults.classList.remove('visible'); searchResults.innerHTML = ''; searchInput.focus(); }
-});
-
-document.addEventListener('click', function(e) {
-  if (!e.target.closest('.search-box-container')) {
-    clearTimeout(debounceTimer);
-    ++searchGeneration; searchResults.classList.remove('visible');
-  }
-});
-
-searchInput.value = new URLSearchParams(location.search).get('q') || '';
-loadSitemap();
 
 // ── Recently Published ───────────────────────────────────────────────────────
 // Derived automatically from /assets/search-index.json sorted by datePublished.
 // To surface a new article here, set its JSON-LD "datePublished" to the publish date.
 (async function loadRecent() {
   const strip = document.getElementById('recentStrip');
+  const more = document.getElementById('recentMore');
+  const extra = document.getElementById('recentExtra');
   try {
     const all = await readIndex();
     if (!all) return;
     const recent = all
       .filter(e => e.date)
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 4);
+      .sort((a, b) => b.date.localeCompare(a.date));
     strip.innerHTML = '';
     if (!recent.length) {
       strip.innerHTML = '<span style="font-size:13px;color:var(--text-faint);">No articles yet.</span>';
       return;
     }
-    recent.forEach(item => {
+    function renderCard(item, container) {
       const a = document.createElement('a');
       a.className = 'recent-card';
       a.href = item.url;
-      a.innerHTML = `<div class="recent-section-tag">${item.section}</div><div class="recent-title">${item.title}</div>`;
-      strip.appendChild(a);
+      const section = document.createElement('div');
+      section.className = 'recent-section-tag';
+      section.textContent = item.section;
+      const title = document.createElement('div');
+      title.className = 'recent-title';
+      title.textContent = item.title;
+      a.append(section, title);
+      container.appendChild(a);
+    }
+    recent.slice(0, 4).forEach(item => renderCard(item, strip));
+    recent.slice(4).forEach(item => renderCard(item, extra));
+    more.hidden = recent.length <= 4;
+    more.addEventListener('toggle', () => {
+      more.querySelector('summary').textContent = more.open
+        ? 'Show Fewer Articles' : 'View All Recent Articles';
     });
   } catch(e) {
     document.getElementById('recentStrip').innerHTML = '';

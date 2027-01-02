@@ -7,7 +7,7 @@ name: Verify search-index.json
 
 on:
   push:
-    branches: [master, 'review/**']
+    branches: [master, 'review/**', '!review/knowledge-discovery-phase2']
     paths:
       - 'arts/**/*.html'
       - 'atlas/**/*.html'
@@ -22,9 +22,20 @@ on:
       - '.github/scripts/update_index.py'
       - '.github/scripts/article_dates.py'
       - 'sitemap.xml'
+      - 'feed.xml'
+      - 'scripts/build-feed.py'
+      - 'tests/test_feed.py'
+      - 'subscribe.html'
       - '.github/workflows/update-search-index.yml'
       - 'scripts/share_cards.py'
       - 'scripts/archive.py'
+      - 'scripts/knowledge_integration.py'
+      - 'scripts/article_discovery.py'
+      - 'scripts/stage_site.py'
+      - 'scripts/knowledge-editorial.json'
+      - 'scripts/build-body-index.py'
+      - 'assets/body-*.json.gz'
+      - 'assets/parts/**'
 
 permissions:
   contents: read
@@ -43,6 +54,10 @@ jobs:
 
       - name: Regenerate and check for drift
         run: |
+          python3 scripts/knowledge_integration.py --check
+          python3 scripts/build-body-index.py --check
+          python3 tests/test_feed.py
+          python3 scripts/build-feed.py --check
           cp assets/search-index.json assets/search-index.committed.json
           cp sitemap.xml /tmp/sitemap.committed.xml
           python3 .github/scripts/update_index.py

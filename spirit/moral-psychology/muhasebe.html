@@ -276,7 +276,8 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.55rem;
       padding: 0.65rem 2.5rem;
       max-width: 760px;
       margin: 0 auto;
@@ -287,7 +288,7 @@
       font-family: 'DM Sans', sans-serif;
       margin-right: auto;
     }
-    .toc-btn, .print-btn {
+    .toc-btn, .print-btn, .resource-btn {
       font-size: 0.78rem;
       font-family: 'DM Sans', sans-serif;
       padding: 0.38rem 0.85rem;
@@ -295,6 +296,7 @@
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
       min-height: 34px;
+      flex-shrink: 0;
     }
     .toc-btn {
       background: var(--accent-bg);
@@ -313,6 +315,19 @@
     }
     .print-btn:hover { background: var(--accent-lt); border-color: var(--accent-lt); }
     .print-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .resource-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-bg);
+      border: 1px solid rgba(124,92,58,0.22);
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+    .resource-btn:hover { background: var(--gold-lt); text-decoration: none; }
+    .resource-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ── Article body ────────────────────────────────────── */
     .article-body {
@@ -620,7 +635,9 @@
     @media (max-width: 720px) {
       body { font-size: 16px; }
       .hero { padding: 3rem 1.4rem 2rem; }
-      .article-header { padding: 0.65rem 1.4rem; }
+      .article-header { padding: 0.65rem 1.4rem; justify-content: flex-start; }
+      .article-header .read-time { flex-basis: 100%; }
+      .article-header .toc-btn, .article-header .print-btn, .article-header .resource-btn { min-height: 40px; }
       .article-body { padding: 1.5rem 1.4rem 5rem; }
       .step-card { padding: 1.4rem 1.1rem 1.3rem; }
       .check-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
@@ -631,7 +648,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body { background: #fff; font-size: 11pt; }
-      .progress-bar, .toc-overlay, .lang-bar, .toc-btn, .print-btn,
+      .progress-bar, .toc-overlay, .lang-bar, .toc-btn, .print-btn, .resource-btn,
       .article-header { display: none !important; }
       .hero { padding: 1.2cm 0 0.8cm; page-break-after: avoid; }
       .hero h1 { font-size: 20pt; }
@@ -759,6 +776,14 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       <span data-en>Print / PDF</span><span data-tr>Yazdır / PDF</span>
     </button>
+    <a class="resource-btn" href="https://docs.google.com/presentation/d/1yDc2h-uesnr-vOX77GIH7Vb50lpeJ9eZ/edit?usp=drivesdk&amp;ouid=108345964076836880589&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>
+      <span data-en>Slides (PPTX)</span><span data-tr>Sunum (PPTX)</span>
+    </a>
+    <a class="resource-btn" href="https://drive.google.com/file/d/1NbDd27wUV3Y0AjUvsTJkwKV6IF6lIH2r/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>
+      <span data-en>Slides (PDF)</span><span data-tr>Sunum (PDF)</span>
+    </a>
   </header>
 
   <!-- ═══════════════════════════════════════════════════════

@@ -4,7 +4,7 @@
    visits and works offline for previously visited pages.
    ============================================================ */
 
-const CACHE = 'ynb-v117';
+const CACHE = 'ynb-build-65e126b3fa2d7e69';
 const SHELL = [
   '/',
   '/index.html',
@@ -16,6 +16,7 @@ const SHELL = [
   '/assets/section.css',
   '/assets/article.css',
   '/assets/search-index.json',
+  '/assets/site-search.js',
 ];
 
 // Install: pre-cache shell assets
@@ -42,7 +43,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin || e.request.method !== 'GET' || e.request.headers.has('range')) return;
 
   // Reader updates must reach returning visitors even with a cached nav.js.
-  if (url.pathname.startsWith('/favicon/') || /^\/(?:favicon\.ico|apple-touch-icon[^/]*\.png|icon(?:48|96)\.png)$/.test(url.pathname) || url.pathname.startsWith('/assets/body-') || ['/assets/levha/studio.js','/assets/levha/studio.css','/nav.js','/assets/metrics.js','/assets/reader.js','/assets/search-index.json','/sitemap.xml'].includes(url.pathname) && e.request.method === 'GET') {
+  if (url.pathname.startsWith('/favicon/') || /^\/(?:favicon\.ico|apple-touch-icon[^/]*\.png|icon(?:48|96)\.png)$/.test(url.pathname) || url.pathname.startsWith('/assets/body-') || ['/assets/levha/studio.js','/assets/levha/studio.css','/nav.js','/assets/metrics.js','/assets/reader.js','/assets/search-index.json','/assets/site-search.js','/sitemap.xml','/feed.xml'].includes(url.pathname) && e.request.method === 'GET') {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {

@@ -6,7 +6,8 @@
     "links": [
       "/atlas/universal-principles/universal-principles.html",
       "/atlas/mental-models/reality-wisdom-loop.html",
-      "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html"
+      "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html",
+      "/spirit/spiritual-growth/harmony-with-reality.html"
     ]
   },
   {
@@ -14,7 +15,8 @@
     "links": [
       "/spirit/moral-psychology/worship-ego-nearness.html",
       "/spirit/ahlak-and-virtue/noble-character.html",
-      "/spirit/moral-psychology/muhasebe.html"
+      "/spirit/moral-psychology/muhasebe.html",
+      "/spirit/spiritual-growth/foci-of-transformation.html"
     ]
   },
   {
@@ -22,7 +24,8 @@
     "links": [
       "/atlas/global-history/historical-pattern-atlas.html",
       "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
-      "/civilization/geopolitics/how-global-power-shifts.html"
+      "/civilization/geopolitics/how-global-power-shifts.html",
+      "/civilization/civilizations/typologies-of-societies.html"
     ]
   },
   {
@@ -30,7 +33,8 @@
     "links": [
       "/learning/languages/arabic-balaghah.html",
       "/faith/islamic-studies/tafseer.html",
-      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html"
+      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/resources.html"
     ]
   },
   {
@@ -38,7 +42,8 @@
     "links": [
       "/life/family/family-of-origin-guide.html",
       "/life/family/family-therapy.html",
-      "/spirit/spiritual-growth/heavenly-home.html"
+      "/spirit/spiritual-growth/heavenly-home.html",
+      "/life/family/family-workshops-trainer-guide.html"
     ]
   },
   {
@@ -46,7 +51,8 @@
     "links": [
       "/atlas/mental-models/universal-problem-taxonomy.html",
       "/atlas/mental-models/from-problem-to-value.html",
-      "/atlas/reference-guides/atlas-of-potential-breakthroughs.html"
+      "/atlas/reference-guides/atlas-of-potential-breakthroughs.html",
+      "/atlas/mental-models/architecture-of-experience.html"
     ]
   },
   {
@@ -54,7 +60,8 @@
     "links": [
       "/faith/comparative-religion/shared-themes-of-religions.html",
       "/faith/comparative-religion/holiness-across-traditions.html",
-      "/faith/comparative-religion/chaplaincy.html"
+      "/faith/comparative-religion/chaplaincy.html",
+      "/spirit/ahlak-and-virtue/signs-of-spiritual-health.html"
     ]
   },
   {
@@ -62,7 +69,8 @@
     "links": [
       "/civilization/world-cultures/japan/japan-cultural-guide.html",
       "/civilization/world-cultures/japan/japan-japanese-mind.html",
-      "/civilization/world-cultures/japan/japan-philosophy-of-making.html"
+      "/civilization/world-cultures/japan/japan-philosophy-of-making.html",
+      "/civilization/world-cultures/japan/japan-spiritual-japan.html"
     ]
   },
   {
@@ -70,7 +78,8 @@
     "links": [
       "/tech/devops/responsibilities.html",
       "/tech/observability/datadog.html",
-      "/life/wellbeing/devops-psychological-resilience.html"
+      "/life/wellbeing/devops-psychological-resilience.html",
+      "/tech/devops/devops-reference.html"
     ]
   },
   {
@@ -78,7 +87,8 @@
     "links": [
       "/faith/islamic-studies/science-of-the-heart.html",
       "/spirit/sufism/sufi-path-to-spirituality.html",
-      "/spirit/sufism/insan-kamil.html"
+      "/spirit/sufism/insan-kamil.html",
+      "/spirit/moral-psychology/veils-that-block-divine-guidance.html"
     ]
   },
   {
@@ -86,7 +96,8 @@
     "links": [
       "/atlas/reference-guides/reading-spring.html",
       "/atlas/science-and-mathematics/math-as-a-language.html",
-      "/atlas/science-and-mathematics/physics-map-scales-questions.html"
+      "/atlas/science-and-mathematics/physics-map-scales-questions.html",
+      "/atlas/science-and-mathematics/thermodynamics.html"
     ]
   },
   {
@@ -94,7 +105,8 @@
     "links": [
       "/atlas/universal-principles/the-enduring-nature-of-tribalism.html",
       "/civilization/geopolitics/cultural-and-religious-conflict-zones.html",
-      "/faith/comparative-religion/bridging-the-sects.html"
+      "/faith/comparative-religion/bridging-the-sects.html",
+      "/civilization/social-movements/refugee-integration-guide.html"
     ]
   },
   {
@@ -102,7 +114,8 @@
     "links": [
       "/faith/islamic-studies/usul-hadith.html",
       "/faith/islamic-studies/usul-fiqh.html",
-      "/faith/islamic-intellectual-history/mujtahid's-path.html"
+      "/faith/islamic-intellectual-history/mujtahid's-path.html",
+      "/faith/islamic-studies/essential-books--islam.html"
     ]
   },
   {
@@ -110,7 +123,8 @@
     "links": [
       "/civilization/social-movements/lifecycle-of-movements.html",
       "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html",
-      "/hizmet/community/social-issues-and-hizmet.html"
+      "/hizmet/community/social-issues-and-hizmet.html",
+      "/hizmet/institutions/hizmet-toplumu-stratejik-degerlendirme.html"
     ]
   },
   {
@@ -118,7 +132,8 @@
     "links": [
       "/spirit/spiritual-growth/meaning-patterns.html",
       "/spirit/spiritual-growth/meaning-we-choose.html",
-      "/spirit/moral-psychology/why-do-you-matter.html"
+      "/spirit/moral-psychology/why-do-you-matter.html",
+      "/spirit/moral-psychology/theology-of-vulnerability.html"
     ]
   },
   {
@@ -126,7 +141,8 @@
     "links": [
       "/faith/comparative-religion/religions-timeline.html",
       "/atlas/global-history/islamic-history-civilization.html",
-      "/faith/islamic-studies/islam-in-china.html"
+      "/faith/islamic-studies/islam-in-china.html",
+      "/civilization/civilizations/atlas-of-melody-muslim-world.html"
     ]
   },
   {
@@ -134,7 +150,8 @@
     "links": [
       "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html",
       "/spirit/ramadan-and-practice/fasting-the-mind.html",
-      "/spirit/moral-psychology/spiritual-digestion-divine-presence.html"
+      "/spirit/moral-psychology/spiritual-digestion-divine-presence.html",
+      "/spirit/spiritual-growth/preparing-the-vessel.html"
     ]
   },
   {
@@ -142,7 +159,8 @@
     "links": [
       "/learning/languages/world-languages.html",
       "/atlas/mental-models/global-communication-styles.html",
-      "/atlas/mental-models/language-under-surveillance.html"
+      "/atlas/mental-models/language-under-surveillance.html",
+      "/civilization/world-cultures/influential-cultures.html"
     ]
   },
   {
@@ -150,7 +168,8 @@
     "links": [
       "/tech/ai-and-mlops/ai-field-guide.html",
       "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html",
-      "/tech/devops/ocient.html"
+      "/tech/devops/ocient.html",
+      "/tech/devops/datacenter.html"
     ]
   },
   {
@@ -158,7 +177,8 @@
     "links": [
       "/atlas/mental-models/why-humans-make-bad-decisions.html",
       "/spirit/ahlak-and-virtue/moral-distortion-framework.html",
-      "/spirit/spiritual-growth/prophetic-cognitive-balance.html"
+      "/spirit/spiritual-growth/prophetic-cognitive-balance.html",
+      "/life/self-knowledge/internal-energy-management.html"
     ]
   }
 ];
@@ -246,15 +266,862 @@
     ['kubernetes','devops','sre','observability']
   ];
   const groupNames=['wisdom','character','prayer','Qur’an','history','spirituality','infrastructure'];
+  /* KNOWLEDGE:approved:START */
+  const approvedIntegrations = {
+  "/atlas/global-history/after-the-throne-falls.html": {
+    "concepts": {
+      "Change": "Removing a ruler or removing an office",
+      "Order": "Belief and institutions behind public peace",
+      "Power": "What force can fill and what it cannot",
+      "Trust": "People whose word outlives the state"
+    },
+    "note": "The article compares seven collapses to ask which surviving institutions and relationships shape what follows.",
+    "paths": [
+      "Reading a civilization"
+    ],
+    "question": "When an authority deserves to fall, what should be left standing?",
+    "related": [
+      "/faith/comparative-religion/truth-and-power.html",
+      "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html",
+      "/atlas/global-history/modern-turkish-history-global-context.html",
+      "/civilization/geopolitics/how-global-power-shifts.html"
+    ]
+  },
+  "/atlas/global-history/global-awakening-enlightenment-movements.html": {
+    "concepts": {
+      "Change": "Reform and continuity",
+      "Identity": "Tradition and modernity",
+      "Learning": "Schools, translation and intellectual renewal",
+      "Power": "Constitutional reform and the limits of authority"
+    },
+    "note": "Pilot: the essay explicitly compares cultural renewal, education, constitutional limits and continuity across ten movements.",
+    "paths": [
+      "Reading a civilization"
+    ],
+    "question": "How can a civilization modernize without losing its identity?",
+    "related": [
+      "/atlas/global-history/modern-turkish-history-global-context.html",
+      "/atlas/global-history/islamic-history-civilization.html",
+      "/civilization/world-cultures/jewish-intellectual-artistic-achievement.html",
+      "/civilization/world-cultures/japan/japan-japanese-mind.html"
+    ]
+  },
+  "/faith/islamic-intellectual-history/critiques-of-tradition.html": {
+    "concepts": {
+      "Interpretation": "Separating a text from the history of reading it",
+      "Power": "How orthodoxies and colonial scholarship shape memory",
+      "Renewal": "Following the direction of a tradition",
+      "Tradition": "How an inheritance is formed, narrowed and renewed"
+    },
+    "note": "The guide compares four Muslim rereadings of the sources with historical and anthropological accounts of how tradition forms, and links to the methods of tafsir and usul that they debate.",
+    "paths": [
+      "A closer reading of the Qur’an"
+    ],
+    "question": "Who decides which parts of a tradition are worth handing on?",
+    "related": [
+      "/faith/islamic-studies/tafseer.html",
+      "/faith/islamic-studies/usul-fiqh.html",
+      "/faith/comparative-religion/truth-and-power.html",
+      "/atlas/global-history/global-awakening-enlightenment-movements.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tasavvuf geleneğinde insanın Allah’ı tanıması ve O’na yakınlaşması nasıl açıklanır?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "İlâhî aşk ve muhabbet tasavvufî terbiyede hangi rolleri üstlenir?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tasavvuf geleneğinde bilgi, mârifet ve hakikat arasındaki ilişki nasıl anlaşılır?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html": {
+    "concepts": {
+      "Connection": "Tematik gelişim boyutları arasındaki ilişkiler",
+      "Purpose": "Güzergâhların kulluk, ihsan ve ahlâk bağlamı"
+    },
+    "note": "Tematik güzergâhlar tarihî modellerden ayrı bir editöryal sentezdir.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Mânevî gelişimin farklı boyutları birbirini nasıl destekler?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/spiritual-growth/stages-of-spiritual-journey.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tasavvuf ekolleri ortak ve farklı yaklaşımları bakımından nasıl karşılaştırılabilir?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html": {
+    "concepts": {
+      "Discernment": "Ahlâk kavramları ile güncel ilişki risklerini ayırt etmek",
+      "Limits": "Klinik teşhis ve kişisel puanlamadan kaçınmak"
+    },
+    "note": "Risk profilleri tarihî kavramları editöryal örneklerden ayırır.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/moral-psychology/veils-that-block-divine-guidance.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html": {
+    "concepts": {
+      "Evidence": "Klasik metin ve ikincil kaynak ayrımı",
+      "Interpretation": "Klasik metinlerde kavramların farklı anlamları"
+    },
+    "note": "İnsan tasavvuru farklı düşünürlerin metinleri ve kanıt statüleriyle incelenir.",
+    "paths": [
+      "From knowledge to wisdom"
+    ],
+    "question": "Tasavvuf düşünürleri insanın iç dünyasını hangi kavramlarla anlamlandırdı?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/insan-kamil.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tasavvufî kulluk ve ahlâk anlayışı insan-ı kâmil idealine nasıl bağlanır?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html": {
+    "concepts": {
+      "Limits": "Modelleri evrensel bir gelişim puanına indirgememek",
+      "Patterns": "Tarihî makam ve mertebe tasniflerinin karşılaştırılması"
+    },
+    "note": "Tarihî model tasnifleri birbirinin eşdeğeri olarak sunulmaz.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/sufi-path-to-spirituality.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html": {
+    "concepts": {
+      "Discipline": "Tarihî terbiye metotlarının bağlama özgü işlevleri"
+    },
+    "note": "Metot profilleri tarihî uygulama ile editöryal yorumu ayırır.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Tasavvuf gelenekleri mânevî terbiye için hangi metotları geliştirdi?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html": {
+    "concepts": {
+      "Character": "Meziyet ve hâl kavramları arasındaki ayrımlar"
+    },
+    "note": "Altı boyutlu tasnif, klasik kavramları karşılaştırmayı destekler.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Tasavvufî terbiye hangi meziyetleri geliştirmeyi amaçlar?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/spirit/sufism/insan-kamil.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tasavvuf geleneğinde mürşid ve mürid arasındaki rehberlik ilişkisinin ilkeleri nelerdir?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html": {
+    "concepts": {
+      "Evidence": "Tarikat ve metot ilişkilerinin kanıt kapsamı"
+    },
+    "note": "Matris tarihî ilişki kanıtlarını gösterir, üstünlük veya sıklık ölçmez.",
+    "paths": [
+      "Faith on the move"
+    ],
+    "question": "Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tekkeler ve tarikatlar tarih boyunca toplumun hangi ihtiyaçlarına cevap vermiştir?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html": {
+    "concepts": {
+      "Perspective": "Farklı profillere karşılaştırmalı bakış",
+      "Tradition": "Tarikatların tarihî irşad ve terbiye bağlamları"
+    },
+    "note": "24 tarihî profil, kaynak kapsamı belirtilerek karşılaştırılır.",
+    "paths": [
+      "Faith on the move"
+    ],
+    "question": "Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html": {
+    "concepts": {},
+    "note": "Anadolu İrfan Atlası’nın kaynaklı kavram ve tarih inceleme modülü.",
+    "paths": [],
+    "question": "Tasavvuf düşüncesi varlık, âlem ve yaratılışı hangi kavramlar üzerinden açıklar?",
+    "related": [
+      "/faith/islamic-studies/anadolu-irfan-atlasi.html"
+    ]
+  },
+  "/faith/islamic-studies/anadolu-irfan-atlasi.html": {
+    "concepts": {
+      "Evidence": "Tarihî iddialarda kaynak ve teyit düzeyleri",
+      "Tradition": "Tekke ve silsileler üzerinden tasavvuf mirasının aktarımı"
+    },
+    "note": "Tekke, tarikat ve şahsiyet kayıtları tarihî kaynaklarla birlikte haritalanır.",
+    "paths": [
+      "Reading a civilization",
+      "Faith on the move"
+    ],
+    "question": "Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?",
+    "related": [
+      "/faith/islamic-studies/science-of-the-heart.html",
+      "/atlas/global-history/islamic-history-civilization.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html": {
+    "concepts": {
+      "Evidence": "Hadisin kaynağı, isnadı ve doğrulama durumu",
+      "Interpretation": "Şerh ve fıkhın metinle ilişkisi",
+      "Tradition": "Klasik hadis ilimlerinin birlikte okunması"
+    },
+    "note": "Riyâzü’s-sâlihîn’in ilk altı bâbını ve ortak râvi kayıtlarını aynı araştırma arayüzünde birleştirir.",
+    "paths": [
+      "From knowledge to wisdom",
+      "Training the heart"
+    ],
+    "question": "Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?",
+    "related": [
+      "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
+      "/faith/islamic-studies/usul-hadith.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html": {
+    "concepts": {
+      "Character": "İhlâsın davranışa yansıması",
+      "Purpose": "Amellerin niyetle anlam kazanması"
+    },
+    "note": "İlk bâb, niyet ve ihlâsın hadislerden hareketle anlaşılmasını sağlar.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html": {
+    "concepts": {
+      "Recovery": "Hatanın ardından dönüş ve ıslah",
+      "Renewal": "Tevbe ile ahlâkî yenilenme"
+    },
+    "note": "İkinci bâb tevbenin farklı örneklerini hadis ilimleriyle ilişkilendirir.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html": {
+    "concepts": {
+      "Discipline": "Sabır ve iradî terbiye",
+      "Resilience": "Zorluk karşısında sebat"
+    },
+    "note": "Üçüncü bâb sabır temalı hadisleri kaynak ve şerh panelleri üzerinden açar.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Sabır hadislerinde imtihan ve metanet nasıl ele alınır?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html": {
+    "concepts": {
+      "Character": "Sıdkın ahlâkî ölçüsü",
+      "Trust": "Doğru söz ve güven"
+    },
+    "note": "Dördüncü bâb sıdk temasını farklı rivayetlerle inceler.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html": {
+    "concepts": {
+      "Attention": "İç dünyaya dikkat",
+      "Presence": "Murâkabe ve ihsan bilinci"
+    },
+    "note": "Beşinci bâb murâkabe ve ihsan kavramlarına hadis temelli yaklaşır.",
+    "paths": [
+      "Training the heart"
+    ],
+    "question": "Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html": {
+    "concepts": {
+      "Discernment": "Takvânın seçimlere rehberliği",
+      "Responsibility": "Yaşamdaki ahlâkî sorumluluk"
+    },
+    "note": "Altıncı bâb takvâya dair hadisleri kaynaklı okumaya açar.",
+    "paths": [
+      "From intention to character"
+    ],
+    "question": "Takvâ hadisleri günlük kararlarımıza nasıl yön verir?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html"
+    ]
+  },
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html": {
+    "concepts": {
+      "Evidence": "Tabaka, cerh-ta‘dîl ve kaynak kaydı",
+      "Trust": "Râvi değerlendirmesinde güvenilirlik"
+    },
+    "note": "Ortak râvi kayıtları, rivayet zincirlerinin izlenmesini kolaylaştırır.",
+    "paths": [
+      "From knowledge to wisdom"
+    ],
+    "question": "Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?",
+    "related": [
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+      "/faith/islamic-studies/usul-hadith.html",
+      "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html"
+    ]
+  },
+  "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": {
+    "concepts": {
+      "Evidence": "Every mention tied to a book, chapter and paragraph",
+      "Interpretation": "How one author reads a whole foreign canon",
+      "Judgment": "Appreciation and criticism of the same thinker side by side"
+    },
+    "note": "A passage-level index of the Western thinkers named in Gülen’s works, with identity and attribution checks.",
+    "paths": [
+      "Beyond our own group",
+      "From knowledge to wisdom"
+    ],
+    "question": "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?",
+    "related": [
+      "/hizmet/vision/gulen-gelecek-medeniyet-tasavvuru.html",
+      "/hizmet/hizmet-vision-and-resources/kalbin-zumrut-tepeleri-arama.html",
+      "/atlas/big-questions/philosophy-big-questions.html",
+      "/atlas/big-questions/metaphysics-structured-guide.html"
+    ]
+  },
+  "/tech/devops/incident-hypothesis-tree.html": {
+    "concepts": {
+      "Evidence": "Test hypotheses against logs, metrics and traces",
+      "Feedback": "Use signals to confirm or rule out potential causes",
+      "Systems": "Trace an incident across interconnected failure domains",
+      "Uncertainty": "Prioritize testable explanations when the cause is unknown"
+    },
+    "note": "Pilot editorial review: the framework organizes incident investigations across failure domains, uses observability data as evidence, and supports decisions under uncertainty. When systems fail is the strongest reading path.",
+    "paths": [
+      "When systems fail"
+    ],
+    "question": "How can we systematically isolate the cause of a production incident?",
+    "related": [
+      "/tech/devops/responsibilities.html",
+      "/tech/observability/datadog.html",
+      "/tech/devops/devops-reference.html",
+      "/atlas/mental-models/universal-problem-taxonomy.html"
+    ]
+  }
+};
+/* KNOWLEDGE:approved:END */
+/* KNOWLEDGE:questions:START */
+  const articleQuestions = {
+  "/arts/aesthetics/home-design-philosophies.html": [
+    "What does the layout of a home say about a good life?"
+  ],
+  "/arts/craft/the-five-arts.html": [
+    "What did it mean to be accomplished in the four arts?"
+  ],
+  "/arts/food/mechanics-of-cooking.html": [
+    "What changes when a cook understands heat?"
+  ],
+  "/arts/islamic-arts/calligraphy-generator.html": [
+    "How does the shape of a name change across Arabic scripts?"
+  ],
+  "/atlas/big-questions/map-of-the-disciplines.html": [
+    "Which discipline is best equipped to answer my question?"
+  ],
+  "/atlas/big-questions/metaphysics-structured-guide.html": [
+    "What does it mean to say that something exists?"
+  ],
+  "/atlas/big-questions/philosophy-big-questions.html": [
+    "What makes a question philosophical?"
+  ],
+  "/atlas/global-history/after-the-throne-falls.html": [
+    "When an authority deserves to fall, what should be left standing?"
+  ],
+  "/atlas/global-history/european-history-civilization.html": [
+    "Which turning points shaped modern Europe?"
+  ],
+  "/atlas/global-history/global-awakening-enlightenment-movements.html": [
+    "How can a civilization modernize without losing its identity?"
+  ],
+  "/atlas/global-history/historical-pattern-atlas.html": [
+    "Which parts of history really do repeat?"
+  ],
+  "/atlas/global-history/islamic-history-civilization.html": [
+    "How did Islamic civilization change as its centers moved?"
+  ],
+  "/atlas/global-history/modern-turkish-history-global-context.html": [
+    "How does Turkish history look alongside global events?"
+  ],
+  "/atlas/mental-models/architecture-of-experience.html": [
+    "What makes an ordinary experience memorable?"
+  ],
+  "/atlas/mental-models/from-problem-to-value.html": [
+    "How does a real problem become something worth building?"
+  ],
+  "/atlas/mental-models/global-communication-styles.html": [
+    "What gets lost even when every word is translated correctly?"
+  ],
+  "/atlas/mental-models/language-under-surveillance.html": [
+    "How does surveillance change the way people speak?"
+  ],
+  "/atlas/mental-models/reality-wisdom-loop.html": [
+    "How can a failed prediction improve my judgment?"
+  ],
+  "/atlas/mental-models/universal-problem-taxonomy.html": [
+    "How can I tell what kind of problem I am facing?"
+  ],
+  "/atlas/mental-models/why-humans-make-bad-decisions.html": [
+    "Why do smart people repeat the same bad decision?"
+  ],
+  "/atlas/reference-guides/atlas-of-potential-breakthroughs.html": [
+    "Which discoveries could open an entirely new field?"
+  ],
+  "/atlas/reference-guides/polity-atlas.html": [
+    "How differently can societies organize religious authority?"
+  ],
+  "/atlas/reference-guides/reading-spring.html": [
+    "Which signs of spring appear before the first flowers?"
+  ],
+  "/atlas/reference-guides/reference-works-field-guide.html": [
+    "When should I reach for a reference work instead of a textbook?"
+  ],
+  "/atlas/science-and-mathematics/consciousness-first-physics.html": [
+    "What would change if consciousness were fundamental?"
+  ],
+  "/atlas/science-and-mathematics/math-as-a-language.html": [
+    "What can an equation say that a sentence cannot?"
+  ],
+  "/atlas/science-and-mathematics/physics-map-scales-questions.html": [
+    "What changes when we look at nature on a different scale?"
+  ],
+  "/atlas/science-and-mathematics/thermodynamics.html": [
+    "Why does the direction of heat flow matter?"
+  ],
+  "/atlas/universal-principles/the-enduring-nature-of-tribalism.html": [
+    "Why do we excuse behavior in our own group that we condemn in others?"
+  ],
+  "/atlas/universal-principles/universal-principles.html": [
+    "Can one principle explain patterns in very different fields?"
+  ],
+  "/civilization/civilizations/atlas-of-melody-muslim-world.html": [
+    "What makes a melody sound familiar across borders?"
+  ],
+  "/civilization/civilizations/typologies-of-societies.html": [
+    "What patterns distinguish one kind of society from another?"
+  ],
+  "/civilization/geopolitics/cultural-and-religious-conflict-zones.html": [
+    "Why do some cultural boundaries become sites of conflict?"
+  ],
+  "/civilization/geopolitics/frontier-nations.html": [
+    "What happens where two spheres of influence meet?"
+  ],
+  "/civilization/geopolitics/how-global-power-shifts.html": [
+    "How can you tell when power is shifting between nations?"
+  ],
+  "/civilization/geopolitics/international-governance.html": [
+    "Who can act when a problem crosses national borders?"
+  ],
+  "/civilization/social-movements/lifecycle-of-movements.html": [
+    "What happens to a movement after its founding generation?"
+  ],
+  "/civilization/social-movements/refugee-integration-guide.html": [
+    "When does a new country begin to feel like home?"
+  ],
+  "/civilization/world-cultures/influential-cultures.html": [
+    "How far can a country’s influence reach beyond its borders?"
+  ],
+  "/civilization/world-cultures/japan/japan-cultural-guide.html": [
+    "Which everyday customs reveal Japan’s social expectations?"
+  ],
+  "/civilization/world-cultures/japan/japan-japanese-mind.html": [
+    "Which Japanese concepts are hardest to capture in English?"
+  ],
+  "/civilization/world-cultures/japan/japan-philosophy-of-making.html": [
+    "Why does an empty space matter in Japanese design?"
+  ],
+  "/civilization/world-cultures/japan/japan-spiritual-japan.html": [
+    "How do religious traditions coexist in everyday Japanese life?"
+  ],
+  "/faith/comparative-religion/ascension-narratives-abrahamic.html": [
+    "Why do so many traditions tell stories of ascent?"
+  ],
+  "/faith/comparative-religion/bridging-the-sects.html": [
+    "Where can a conversation across sectarian lines begin?"
+  ],
+  "/faith/comparative-religion/chaplaincy.html": [
+    "What can a chaplain offer when there is no easy answer?"
+  ],
+  "/faith/comparative-religion/holiness-across-traditions.html": [
+    "What makes a place sacred?"
+  ],
+  "/faith/comparative-religion/shared-themes-of-religions.html": [
+    "What questions do very different faiths have in common?"
+  ],
+  "/faith/comparative-religion/truth-and-power.html": [
+    "What happens when a theological ideal becomes a rule of government?"
+  ],
+  "/faith/islamic-intellectual-history/critiques-of-tradition.html": [
+    "Who decides which parts of a tradition are worth handing on?"
+  ],
+  "/faith/islamic-intellectual-history/mujtahid's-path.html": [
+    "What must a scholar learn before exercising independent judgment?"
+  ],
+  "/faith/islamic-intellectual-history/the-hidden-wires-of-ibn-khaldun.html": [
+    "What holds a civilization together as it grows?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html": [
+    "Tasavvuf geleneğinde insanın Allah’ı tanıması ve O’na yakınlaşması nasıl açıklanır?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html": [
+    "İlâhî aşk ve muhabbet tasavvufî terbiyede hangi rolleri üstlenir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html": [
+    "Tasavvuf geleneğinde bilgi, mârifet ve hakikat arasındaki ilişki nasıl anlaşılır?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html": [
+    "Mânevî gelişimin farklı boyutları birbirini nasıl destekler?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html": [
+    "Tasavvuf ekolleri ortak ve farklı yaklaşımları bakımından nasıl karşılaştırılabilir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html": [
+    "Mânevî terbiyede klasik ahlâk kavramları ile çağdaş riskleri nasıl ayırt edebiliriz?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html": [
+    "Tasavvuf düşünürleri insanın iç dünyasını hangi kavramlarla anlamlandırdı?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html": [
+    "Tasavvufî kulluk ve ahlâk anlayışı insan-ı kâmil idealine nasıl bağlanır?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html": [
+    "Tasavvuf tarihinde mânevî gelişimin mertebeleri nasıl farklı biçimlerde tasnif edildi?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html": [
+    "Tasavvuf gelenekleri mânevî terbiye için hangi metotları geliştirdi?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html": [
+    "Tasavvufî terbiye hangi meziyetleri geliştirmeyi amaçlar?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html": [
+    "Tasavvuf geleneğinde mürşid ve mürid arasındaki rehberlik ilişkisinin ilkeleri nelerdir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html": [
+    "Tarikatlar ve terbiye metotları arasındaki ilişkiler hangi kaynaklarla belgelenebilir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html": [
+    "Tekkeler ve tarikatlar tarih boyunca toplumun hangi ihtiyaçlarına cevap vermiştir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html": [
+    "Tarihî tarikatların mânevî terbiye sistemleri ne bakımdan benzerlik ve farklılık gösterir?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html": [
+    "Tasavvuf düşüncesi varlık, âlem ve yaratılışı hangi kavramlar üzerinden açıklar?"
+  ],
+  "/faith/islamic-studies/anadolu-irfan-atlasi.html": [
+    "Anadolu’da tasavvuf kurumları, şahsiyetler ve irşad gelenekleri nasıl bir tarihî ağ oluşturdu?"
+  ],
+  "/faith/islamic-studies/islam-in-china.html": [
+    "How did Muslims in China express their faith in a new cultural language?"
+  ],
+  "/faith/islamic-studies/science-of-the-heart.html": [
+    "How do you study a change that happens inside the heart?"
+  ],
+  "/faith/islamic-studies/tafseer.html": [
+    "What should I listen for when interpreting a Qur’anic passage?"
+  ],
+  "/faith/islamic-studies/the-grammar-of-belief-kalam.html": [
+    "What kinds of claims can reason make about belief?"
+  ],
+  "/faith/islamic-studies/usul-fiqh.html": [
+    "How do jurists move from a source text to a legal judgment?"
+  ],
+  "/faith/islamic-studies/usul-hadith.html": [
+    "How do scholars evaluate a report about the Prophet?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi.html": [
+    "Riyâzü’s-sâlihîn hadislerini kırk ilim açısından nasıl okuyabiliriz?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html": [
+    "Hadisler niyet ile ihlâs arasındaki ilişkiyi nasıl açıklar?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html": [
+    "Tevbe hadisleri insanın değişimi ve hatadan dönüşü hakkında ne öğretir?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html": [
+    "Sabır hadislerinde imtihan ve metanet nasıl ele alınır?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html": [
+    "Sıdk hadisleri doğruluk ile güven arasındaki bağı nasıl kurar?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html": [
+    "Murâkabe hadisleri Allah’ın huzurunda yaşama bilincini nasıl geliştirir?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html": [
+    "Takvâ hadisleri günlük kararlarımıza nasıl yön verir?"
+  ],
+  "/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html": [
+    "Hadis râvilerinin güvenilirliğini değerlendirirken hangi bilgiler kullanılır?"
+  ],
+  "/faith/quran-and-hadith/kuran-ilimleri-atlasi.html": [
+    "What kinds of questions do the Qur’anic sciences ask?"
+  ],
+  "/faith/quran-and-hadith/which-surah-for-which-condition.html": [
+    "Which sūrah might speak to what I am going through today?"
+  ],
+  "/hizmet/community/social-issues-and-hizmet.html": [
+    "Where might a service community contribute to problems in Western societies?"
+  ],
+  "/hizmet/hizmet-vision-and-resources/community-assessment-wheel.html": [
+    "How can a community discover needs its leaders have overlooked?"
+  ],
+  "/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html": [
+    "Gülen, Batılı bir düşünürü ne zaman şahit, ne zaman muarız olarak anıyor?"
+  ],
+  "/hizmet/hizmet-vision-and-resources/personal-development-wheel.html": [
+    "Which part of my personal development have I neglected?"
+  ],
+  "/learning/languages/arabic-balaghah.html": [
+    "How can a change in Arabic word order change the emphasis?"
+  ],
+  "/learning/languages/japanese-guide.html": [
+    "Where should a beginner start with Japanese writing?"
+  ],
+  "/learning/languages/survival-japanese.html": [
+    "What Japanese phrases will I actually need on arrival?"
+  ],
+  "/learning/languages/world-languages.html": [
+    "What can languages share without sharing a common ancestor?"
+  ],
+  "/life/family/family-of-origin-guide.html": [
+    "Which rules from childhood still govern my home?"
+  ],
+  "/life/family/family-therapy.html": [
+    "How can a recurring family argument become a pattern of its own?"
+  ],
+  "/life/family/family-workshops-trainer-guide.html": [
+    "How can a family workshop make room for quieter voices?"
+  ],
+  "/life/self-knowledge/internal-energy-management.html": [
+    "Which parts of my day quietly drain my energy?"
+  ],
+  "/life/wellbeing/devops-psychological-resilience.html": [
+    "How can an on-call engineer recover after a difficult incident?"
+  ],
+  "/life/wellbeing/how-body-repairs-itself.html": [
+    "What happens between an injury and a healed tissue?"
+  ],
+  "/life/wellbeing/to-tame-or-to-tend.html": [
+    "Which impulses need discipline and which need care?"
+  ],
+  "/spirit/ahlak-and-virtue/hane-i-saadette-ihlas.html": [
+    "What does sincerity look like in the privacy of a home?"
+  ],
+  "/spirit/ahlak-and-virtue/moral-distortion-framework.html": [
+    "How can a good intention become a moral blind spot?"
+  ],
+  "/spirit/ahlak-and-virtue/noble-character.html": [
+    "How can I learn to notice goodness in others?"
+  ],
+  "/spirit/ahlak-and-virtue/signs-of-spiritual-health.html": [
+    "How do different traditions recognize spiritual maturity?"
+  ],
+  "/spirit/moral-psychology/inner-observability-dashboard.html": [
+    "What would I notice if I tracked my inner life for a week?"
+  ],
+  "/spirit/moral-psychology/muhasebe.html": [
+    "What question should I ask myself before sleep?"
+  ],
+  "/spirit/moral-psychology/spiritual-digestion-divine-presence.html": [
+    "Why do some insights stay with us while others disappear?"
+  ],
+  "/spirit/moral-psychology/theology-of-vulnerability.html": [
+    "What can vulnerability teach us about dependence on God?"
+  ],
+  "/spirit/moral-psychology/veils-that-block-divine-guidance.html": [
+    "What makes guidance hard to recognize?"
+  ],
+  "/spirit/moral-psychology/why-do-you-matter.html": [
+    "Where does my worth come from when I am no longer useful?"
+  ],
+  "/spirit/moral-psychology/worship-ego-nearness.html": [
+    "When does worship become a performance?"
+  ],
+  "/spirit/ramadan-and-practice/fasting-the-mind.html": [
+    "What would it mean to fast from distraction?"
+  ],
+  "/spirit/ramadan-and-practice/ramadan-as-universal-calibrator.html": [
+    "What does a month of fasting help us recalibrate?"
+  ],
+  "/spirit/spiritual-growth/afaq-enfus-wisdom-formation.html": [
+    "How does knowledge become wisdom?"
+  ],
+  "/spirit/spiritual-growth/heavenly-home.html": [
+    "Which daily habits make a home a place of spiritual rest?"
+  ],
+  "/spirit/spiritual-growth/meaning-patterns.html": [
+    "Why do different people find meaning in different things?"
+  ],
+  "/spirit/spiritual-growth/meaning-we-choose.html": [
+    "How much choice do we have in the meaning we give an event?"
+  ],
+  "/spirit/spiritual-growth/preparing-the-vessel.html": [
+    "What prepares a person to receive wisdom?"
+  ],
+  "/spirit/spiritual-growth/prophetic-cognitive-balance.html": [
+    "How did the Prophet balance different ways of thinking?"
+  ],
+  "/spirit/spiritual-growth/stages-of-spiritual-journey.html": [
+    "How can I recognize a transition in my spiritual life?"
+  ],
+  "/spirit/sufism/insan-kamil.html": [
+    "What does it mean to become fully human?"
+  ],
+  "/spirit/sufism/sufi-path-to-spirituality.html": [
+    "How does one stage of the Sufi path prepare us for another?"
+  ],
+  "/tech/ai-and-mlops/ai-field-guide.html": [
+    "What should I ask before choosing an AI model?"
+  ],
+  "/tech/ai-and-mlops/llm-rag-agent-and-agentic-ai.html": [
+    "When does an AI assistant need tools of its own?"
+  ],
+  "/tech/devops/ansible.html": [
+    "How can I describe a desired system state in Ansible?"
+  ],
+  "/tech/devops/datacenter.html": [
+    "What must fit together before a datacenter rack can go live?"
+  ],
+  "/tech/devops/incident-hypothesis-tree.html": [
+    "How can we systematically isolate the cause of a production incident?"
+  ],
+  "/tech/devops/ocient.html": [
+    "What makes a database suitable for analysis at enormous scale?"
+  ],
+  "/tech/devops/responsibilities.html": [
+    "Who owns a production problem when several teams are involved?"
+  ],
+  "/tech/observability/datadog.html": [
+    "Which signal should I examine first when a service slows down?"
+  ]
+};
+/* KNOWLEDGE:questions:END */
   const themeMembership = new Map();
   function addMembership(path,group){
     if(!themeMembership.has(path))themeMembership.set(path,[]);
-    themeMembership.get(path).push(group);
+    if(!themeMembership.get(path).some(g=>g.name===group.name&&g.concept===group.concept))themeMembership.get(path).push(group);
   }
   for(const [name,question,...links] of topicCatalog)
     for(const [path,lens] of links)addMembership(path,{name,lens,concept:true});
   for(const [name,...links] of readingThemes)
     for(const path of links)addMembership(path,{name,concept:false});
+  // Grow existing routes and concepts without replacing their curated core readings.
+  for(const [article,item] of Object.entries(approvedIntegrations)){
+    for(const route of paths)if(item.paths.includes(route.name)&&!route.links.includes(article))route.links.push(article);
+    for(const topic of topicCatalog)if(item.concepts[topic[0]]&&!topic.slice(2).some(([p])=>p===article))topic.push([article,item.concepts[topic[0]]]);
+  }
+  const editorialPeers = new Map();
+  function addPeer(a,b){
+    if(!editorialPeers.has(a))editorialPeers.set(a,new Set());
+    editorialPeers.get(a).add(b);
+  }
+  for(const [path,item] of Object.entries(approvedIntegrations)){
+    for(const [name,lens] of Object.entries(item.concepts))addMembership(path,{name,lens,concept:true});
+    for(const name of item.paths){
+      addMembership(path,{name,concept:false});
+      for(const peer of paths.find(p=>p.name===name)?.links||[])addMembership(peer,{name,concept:false});
+    }
+    for(const peer of item.related){addPeer(path,peer);addPeer(peer,path)}
+  }
   const fold=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   function connections(current,pages,skip){
     const sourceTopics=themeMembership.get(current.path)||[];
@@ -272,10 +1139,11 @@
       const exact=(p.tags||[]).filter(t=>tags.has(fold(t)));
       const same=p.section===current.section;
       const sameCollection=same && p.subsec && p.subsec===current.subsec;
-      const score=curated.length*13+themed.length*12+exact.length*7+groups.length*3+(sameCollection?3:0);
+      const explicit=editorialPeers.get(current.path)?.has(p.path);
+      const score=(explicit?24:0)+curated.length*13+themed.length*12+exact.length*7+groups.length*3+(sameCollection?3:0);
       const bridge=curated[0], reading=themed[0];
-      const reason=bridge?'Concept · '+bridge.name+' · '+bridge.lens:reading?'Reading theme · '+reading.name:exact.length?'Shared tag · '+exact[0]:groups.length?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
-      return {p,score,reason,concept:bridge?.name,curated:shared.length>0,direct:!!(themed.length||exact.length||sameCollection),same};
+      const reason=explicit?'Editorial connection':bridge?'Concept · '+bridge.name+' · '+bridge.lens:reading?'Reading theme · '+reading.name:exact.length?'Shared tag · '+exact[0]:groups.length?'Theme · '+groups.join(', '):'Collection · '+p.subsec;
+      return {p,score,reason,explicit,concept:bridge?.name,curated:shared.length>0,direct:!!(explicit||themed.length||exact.length||sameCollection),same};
     }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.p.path.localeCompare(b.p.path));
     // Preserve a close subject match, then offer a genuinely supported cross-disciplinary bridge.
     const chosen=[];
@@ -299,7 +1167,7 @@
     const host=document.getElementById('concepts');
     if(!host)return;
     const list=host.querySelector('.concept-list');
-    const topics=topicCatalog.slice(5);
+    const topics=topicCatalog;
     const el=(tag,text,cls)=>{
       const n=document.createElement(tag);
       if(text)n.textContent=text;
@@ -307,10 +1175,9 @@
       return n;
     };
     const byPath=new Map(pages.map(p=>[p.path,p]));
-    const items=[...list.children].map(b=>{
-      const panel=document.getElementById(b.getAttribute('aria-controls'));
-      return {name:b.textContent,panel,paths:[...panel.querySelectorAll('a')].map(a=>a.pathname)};
-    });
+    // Rebuild all panels from the canonical catalog, including approved new lenses.
+    for(const b of list.children)document.getElementById(b.getAttribute('aria-controls'))?.remove();
+    const items=[];
     for(const [name,question,...links] of topics){
       if(!links.every(([path])=>byPath.has(path)))continue;
       items.push({name,question,links,paths:links.map(([path])=>path)});
@@ -336,7 +1203,7 @@
     const related=el('div',null,'kg-related');
     const heading=el('h3','Knowledge Graph');
     heading.tabIndex=-1;
-    const intro=el('p',items.length+' concepts · '+items.length*4+' article links. Select a branch to explore an article or follow a shared idea.');
+    const intro=el('p',items.length+' concepts · '+items.reduce((n,item)=>n+item.paths.length,0)+' article links. Select a branch to explore an article or follow a shared idea.');
     host.prepend(heading,intro,picker,visual,related);
     list.remove();
     let active;
@@ -363,7 +1230,8 @@
         host.append(panel);
         item.panel=panel;
       }
-      visual.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 21 Q50 21 50 50 T82 79 M82 21 Q50 21 50 50 T18 79" fill="none" stroke="#ba9654" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+      visual.classList.toggle('kg-expanded',item.paths.length!==4);
+      visual.innerHTML=item.paths.length!==4?'':'<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 21 Q50 21 50 50 T82 79 M82 21 Q50 21 50 50 T18 79" fill="none" stroke="#ba9654" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
       const hub=el('strong',item.name);
       visual.append(hub);
       related.replaceChildren();
@@ -388,6 +1256,7 @@
         }
       });
       related.prepend(el('small','Connected concepts'));
+
     }
     function go(item){
       show(item);
@@ -492,17 +1361,18 @@
         button{cursor:pointer;min-height:42px;padding:8px 12px;border:1px solid #a5bcb0;background:transparent;border-radius:10px}
         button:hover{border-color:currentColor}
         button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c48d37;outline-offset:2px}
-        #launch,button[aria-pressed=true]{background:#17483d;color:white;border-color:#386257}
-        #quickFocus{border-radius:24px;margin-right:4px;min-height:44px;background:#17483d;color:white}
-        #quickFocus svg,#launch svg{display:none}
+        button[aria-pressed=true]{background:#17483d;color:white;border-color:#386257}
+        .quick-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:max-content;margin-left:auto}
+        #quickFocus,#launch,#subscribeQuick{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 15px;border:1px solid #386257;border-radius:24px;background:#17483d;color:white;font:600 14px/1.3 system-ui;text-decoration:none;box-shadow:0 2px 9px #0002;white-space:nowrap;cursor:pointer}
+        #quickFocus:hover,#launch:hover,#subscribeQuick:hover{border-color:#a5bcb0;background:#245c4e}
+        #quickFocus svg,#launch svg,#subscribeQuick svg{display:none}
         @media(max-width:600px){
           :host{white-space:nowrap}
           dialog{white-space:normal}
-          button#quickFocus,button#launch{width:44px;height:44px;padding:10px;border-radius:50%;vertical-align:middle;box-shadow:0 2px 8px #0002}
-          #quickFocus span,#launch span{display:none}
-          #quickFocus svg,#launch svg{display:block;width:22px;height:22px}
+          #quickFocus,#launch,#subscribeQuick{width:44px;height:44px;padding:10px;border-radius:50%;box-shadow:0 2px 8px #0002}
+          #quickFocus span,#launch span,#subscribeQuick span{display:none}
+          #quickFocus svg,#launch svg,#subscribeQuick svg{display:block;width:22px;height:22px}
         }
-        #launch{box-shadow:0 3px 16px #0002;border-radius:24px;font-weight:600;padding:10px 17px}
         dialog{position:fixed;inset:auto clamp(10px,2vw,28px) calc(12px + env(safe-area-inset-bottom)) auto;margin:0;width:min(390px,calc(100vw - 20px));max-width:none;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #a5bcb0;border-radius:18px;background:#fffdf7;color:#173e35;padding:18px;box-shadow:0 10px 40px #0003}
         dialog::backdrop{background:#091c1938}
         dialog[data-color=night]{background:#15241f;color:#f4ecda;color-scheme:dark}
@@ -533,8 +1403,11 @@
         #noteInfo{font-size:14px}
         @media print{:host{display:none!important}}
       </style>
-      <button id="quickFocus" type="button"></button>
-      <button id="launch" aria-haspopup="dialog"></button>
+      <div class="quick-actions" role="region" aria-label="${t('Reading shortcuts','Okuma kısayolları')}">
+        <button id="quickFocus" type="button"></button>
+        <button id="launch" aria-haspopup="dialog"></button>
+        <a id="subscribeQuick" href="/subscribe.html" aria-label="${t('Subscribe','Abone ol')}" title="${t('Subscribe to new articles','Yeni yazılara abone ol')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>${t('✉ Subscribe','✉ Abone ol')}</span></a>
+      </div>
       <dialog aria-labelledby="title">
         <div class="row"><h2 id="title">${t('My Library','Kütüphanem')}</h2><button id="close" aria-label="${t('Close','Kapat')}">✕</button></div>
         <div id="options">
@@ -569,6 +1442,8 @@
         </div>
       </dialog>`;
     document.body.append(host);
+    root.classList.add("yb-quick-subscribe");
+    document.dispatchEvent(new Event("yb-quick-actions-ready"));
     const $=s=>ui.querySelector(s);
     const modal=$('dialog'), launch=$('#launch'), search=$('input');
     $('#options').hidden=!!home;
@@ -1049,69 +1924,229 @@
     const step=path?.links.indexOf(current.path);
     const next=path && find(path.links[step+1]);
     const tr=document.documentElement.lang.startsWith('tr');
-    const picks=connections(current,pages,next?.path);
-    if(path || picks.length){
+    // Keep the static editorial block as a no-JavaScript fallback, but render its
+    // reviewed links in the shared discovery panel when the catalog is available.
+    const editorialBlocks=[...main.querySelectorAll('.yb-reading-links[data-editorial-links="true"]')];
+    const editorialGroups=editorialBlocks.map(source=>({
+      source,
+      title:source.querySelector('strong')?.textContent.trim()||source.getAttribute('aria-label'),
+      links:[...source.querySelectorAll('a[href]')].map(a=>({
+        p:find(new URL(a.href).pathname), label:a.textContent.trim(), href:a.getAttribute('href')
+      }))
+    })).filter(g=>g.links.length&&g.links.every(x=>x.p&&x.label));
+    const editorial=new Set(Array.from(document.querySelectorAll('.yb-reading-links a[href]'),a=>new URL(a.href).pathname));
+    const picks=connections(current,pages.filter(p=>!editorial.has(p.path)),next?.path);
+    const integration=approvedIntegrations[current.path];
+    const questionList=integration?[integration.question]:(articleQuestions[current.path]||[]);
+    const articleConcepts=[...new Set((themeMembership.get(current.path)||[]).filter(t=>t.concept).map(t=>t.name))];
+    const morePaths=paths.filter(p=>p!==path&&p.links.includes(current.path)).map(p=>p.name);
+    if(questionList.length || articleConcepts.length || path || picks.length || editorialGroups.length){
       const block=document.createElement('div');
       block.setAttribute('role','complementary');
       block.setAttribute('aria-label',tr?'Okuma önerileri':'Reading suggestions');
       block.className='yb-reading';
-      const heading=document.createElement('h2');
-      heading.textContent=tr?'İlgili yazılar':'Related articles';
-      if(path){
-        const title=document.createElement('strong');
-        title.textContent=path.name+' · '+(step+1)+' / '+path.links.length;
-        block.append(title);
-        if(next) {
-          const onward=link(next,'Next → ');
-          onward.dataset.route=path.name;
-          onward.dataset.step=String(step+2);
-          block.append(onward);
-        }
-        else block.append(link({path:'/#reading-paths',title:'All reading paths'},'↩ '));
-      }
-      if(picks.length){
-        block.append(heading);
-        for(const hit of picks){
-          const a=link(hit.p,'');
-          a.dataset.relatedKind=hit.concept?'concept':hit.curated?'reading_theme':'metadata';
-          if(hit.concept)a.dataset.relatedConcept=hit.concept;
-          const reason=document.createElement('small');
-          reason.className='yb-connection-reason';
-          reason.textContent=hit.reason;
-          a.append(reason);
-          block.append(a);
-        }
-        const topic=(themeMembership.get(current.path)||[]).find(t=>t.concept);
-        if(topic){
-          const graphLink=document.createElement('a');
-          graphLink.href='/#concept-'+topic.name.toLowerCase();
-          graphLink.dataset.mapAction='from_article';graphLink.dataset.mapConcept=topic.name;
-          graphLink.textContent=tr?'Bilgi haritasında keşfet →':'Explore in the Knowledge Map →';
-          block.append(graphLink);
-        }
-      }
-      const share=document.createElement('button');
+      const t=(en,tu)=>tr?tu:en;
+      const el=(tag,cls,text)=>{
+        const node=document.createElement(tag);
+        if(cls)node.className=cls;
+        if(text!==undefined)node.textContent=text;
+        return node;
+      };
+      const header=el('div','yb-discovery-header');
+      const heading=el('h2','yb-discovery-title',t('Continue exploring','Keşfetmeye devam et'));
+      header.append(heading);
+      const share=el('button','yb-share-button');
       share.type='button';
-      share.style.cssText='font:inherit;background:transparent;color:inherit;padding:.45em .9em;border:1px solid currentColor;border-radius:8px;cursor:pointer';
       const native=typeof navigator.share==='function';
-      share.textContent=native?(tr?'Yazıyı paylaş':'Share article'):(tr?'Bağlantıyı kopyala':'Copy article link');
-      const status=document.createElement('span');
+      share.append(el('span','yb-share-symbol',native?'↗':'⧉'));
+      share.firstChild.setAttribute('aria-hidden','true');
+      share.append(el('span','',native?t('Share article','Yazıyı paylaş'):t('Copy article link','Bağlantıyı kopyala')));
+      header.append(share);
+      block.append(header);
+      const status=el('span','yb-share-status');
       status.setAttribute('role','status');
+      block.append(status);
       share.onclick=async()=>{
         const url=location.origin+location.pathname;
         try{
           if(native)await navigator.share({title:current.title,url});
-          else {await navigator.clipboard.writeText(url);status.textContent=tr?' Kopyalandı':' Copied'}
+          else {await navigator.clipboard.writeText(url);status.textContent=t('Link copied','Bağlantı kopyalandı')}
           document.dispatchEvent(new CustomEvent('yb-share',{detail:native?'link':'copy'}));
-        }catch(err){if(err.name!=='AbortError')status.textContent=' '+url}
+        }catch(err){if(err.name!=='AbortError')status.textContent=url}
       };
-      block.append(share,status);
+      if(path){
+        const route=el('div','yb-route-card');
+        const top=el('div','yb-route-top');
+        top.append(el('span','yb-discovery-label',t('Reading path','Okuma rotası')));
+        const title=el('div','yb-route-title',path.name+' · '+(step+1)+' / '+path.links.length);
+        top.append(title);route.append(top);
+        const track=el('div','yb-route-progress');
+        track.setAttribute('aria-hidden','true');
+        for(let i=0;i<path.links.length;i++)track.append(el('span',i<=step?'yb-route-filled':''));
+        route.append(track);
+        const actions=el('div','yb-route-actions');
+        if(next) {
+          const onward=link(next,'');
+          onward.className='yb-next-link';
+          onward.dataset.route=path.name;
+          onward.dataset.step=String(step+2);
+          const nextLabel=el('span','yb-discovery-label',t('Next in this path','Rotadaki sonraki yazı'));
+          onward.prepend(nextLabel);
+          actions.append(onward);
+        }
+        const all=link({path:'/#reading-paths',title:t('All reading paths','Tüm okuma rotaları')},'');
+        all.className='yb-all-paths';
+        actions.append(all);route.append(actions);block.append(route);
+      }
+      if(questionList.length || articleConcepts.length || morePaths.length){
+        const explore=el('div','yb-explore-group');
+        for(const question of questionList){
+          const inquiry=link({path:'/#inquiries',title:question},'');
+          inquiry.className='yb-question-link';
+          inquiry.prepend(el('span','yb-discovery-label',t('Explore by question','Soruyla keşfet')));
+          explore.append(inquiry);
+        }
+        if(morePaths.length){
+          const extra=el('div','yb-chip-group');
+          extra.append(el('h3','yb-discovery-label',t('Other reading paths','Diğer okuma rotaları')));
+          const chips=el('div','yb-chips');
+          for(const name of morePaths){
+            const a=link({path:'/#reading-paths',title:name},'');
+            a.className='yb-chip';chips.append(a);
+          }
+          extra.append(chips);explore.append(extra);
+        }
+        if(articleConcepts.length){
+          const group=el('div','yb-chip-group');
+          group.append(el('h3','yb-discovery-label',t('Explore concepts','Kavramları keşfet')));
+          const chips=el('div','yb-chips');
+          for(const name of articleConcepts.sort((a,b)=>a.localeCompare(b))){
+            const a=link({path:'/#concept-'+name.toLowerCase(),title:name},'');
+            a.className='yb-chip';
+            a.dataset.mapAction='from_article';a.dataset.mapConcept=name;
+            chips.append(a);
+          }
+          group.append(chips);explore.append(group);
+        }
+        block.append(explore);
+      }
+      const cardFor=(p,kind,concept,reason,label)=>{
+        const a=link(p,'');
+        a.className='yb-related-card';
+        a.dataset.relatedKind=kind;
+        if(concept)a.dataset.relatedConcept=concept;
+        a.replaceChildren(el('span','yb-related-section',p.section),
+          el('span','yb-related-title',label||a.textContent));
+        if(reason)a.append(el('small','yb-connection-reason',reason));
+        return a;
+      };
+      for(const group of editorialGroups){
+        const section=el('div','yb-related-group yb-editorial-group');
+        section.append(el('h3','yb-related-heading',group.title||t('Recommended reading','Önerilen okumalar')));
+        const cards=el('div','yb-related-grid');
+        for(const {p,label} of group.links)cards.append(cardFor(p,'editorial',null,null,label));
+        section.append(cards);block.append(section);
+      }
+      if(picks.length){
+        const relatedGroup=el('div','yb-related-group');
+        relatedGroup.append(el('h3','yb-related-heading',t('Related articles','İlgili yazılar')));
+        const cards=el('div','yb-related-grid');
+        for(const hit of picks){
+          cards.append(cardFor(hit.p,hit.explicit?'editorial':hit.concept?'concept':hit.curated?'reading_theme':'metadata',
+            hit.concept,hit.explicit?(hit.concept?'Concept · '+hit.concept:null):hit.reason));
+        }
+        relatedGroup.append(cards);
+        block.append(relatedGroup);
+      }
+      const subscribe=el('div','yb-subscribe-invite');
+      const invitation=el('div','yb-subscribe-copy');
+      invitation.append(el('strong','',t('Never miss a new article','Yeni yazıları kaçırmayın')),
+        el('span','',t('Follow new publications.','Yeni yayınları takip edin.')));
+      const subscribeLink=el('a','yb-subscribe-link',t('Subscribe','Abone ol'));
+      subscribeLink.href='/subscribe.html';subscribeLink.dataset.subscribePlacement='article';
+      subscribe.append(invitation,subscribeLink);
+      block.append(subscribe);
       const style=document.createElement('style');
-      style.textContent='.yb-reading{display:block;position:static;width:calc(100% - 2rem);max-width:48rem;margin:2rem auto;padding:1.3rem;border:1px solid #88998e;border-radius:10px;text-align:left;font:16px/1.5 system-ui;clear:both}.yb-reading h2{color:inherit;font:600 1.15rem/1.4 Georgia,serif;margin:.6rem 0}.yb-reading a{display:block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;overflow-wrap:anywhere}.yb-reading .yb-connection-reason{display:block;font:400 .78rem/1.45 system-ui;opacity:.86;text-decoration:none;margin-top:.2rem}@media print{.yb-reading{display:none}}';
+      style.textContent=`
+        #main-content .yb-reading {
+          --yb-d-bg:#f6f3eb;--yb-d-card:#fffdf8;--yb-d-ink:#28291f;
+          --yb-d-muted:#5c645b;--yb-d-border:#cfd7cc;--yb-d-accent:#245e4d;
+          --yb-d-tint:#e6eee5;--yb-d-hover:#dbe9dd;
+          display:block;position:static;box-sizing:border-box;
+          width:min(calc(100% - 2rem),48rem);max-width:100%;margin:3rem auto 2rem;
+          padding:clamp(1rem,3.5vw,1.75rem);border:1px solid var(--yb-d-border);
+          border-radius:16px;background:var(--yb-d-bg);color:var(--yb-d-ink);
+          text-align:left;font:400 15px/1.5 system-ui,sans-serif;clear:both;
+          overflow-wrap:anywhere;
+        }
+        @media(prefers-color-scheme:dark){
+          #main-content .yb-reading{--yb-d-bg:#1a211e;--yb-d-card:#222c27;--yb-d-ink:#f0efe7;--yb-d-muted:#b9c7bc;--yb-d-border:#46564c;--yb-d-accent:#b2ddc7;--yb-d-tint:#293b31;--yb-d-hover:#344b3d}
+        }
+        html[data-yb-color="night"] #main-content .yb-reading{--yb-d-bg:#15201e;--yb-d-card:#202e27;--yb-d-ink:#eeeade;--yb-d-muted:#b9c7bc;--yb-d-border:#50615a;--yb-d-accent:#a4dbc8;--yb-d-tint:#263a31;--yb-d-hover:#33493d}
+        html[data-yb-color="sepia"] #main-content .yb-reading{--yb-d-bg:#f5e8ca;--yb-d-card:#fbf0d8;--yb-d-ink:#473422;--yb-d-muted:#675139;--yb-d-border:#bba780;--yb-d-accent:#6a4118;--yb-d-tint:#ebdbb3;--yb-d-hover:#e4d0a0}
+        #main-content .yb-reading *{box-sizing:border-box;min-width:0}
+        #main-content .yb-reading :is(h2,h3){color:var(--yb-d-ink);margin:0;letter-spacing:normal;text-transform:none;text-align:left;background:transparent;border:0;padding:0}
+        #main-content .yb-reading :is(h2,h3)::before,#main-content .yb-reading :is(h2,h3)::after{content:none}
+        #main-content .yb-reading .yb-discovery-title{font:600 clamp(1.35rem,3vw,1.7rem)/1.2 'Playfair Display',Georgia,serif}
+        #main-content .yb-reading .yb-discovery-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:0 0 1.1rem}
+        #main-content .yb-reading .yb-share-button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;max-width:100%;min-height:44px;padding:.5rem .75rem;background:transparent;color:var(--yb-d-accent);border:1px solid var(--yb-d-border);border-radius:9px;font:600 .8rem/1.3 system-ui,sans-serif;cursor:pointer;white-space:normal}
+        #main-content .yb-reading .yb-share-symbol{font-size:1.1rem;line-height:1}
+        #main-content .yb-reading .yb-share-status{display:block;font-size:.8rem;color:var(--yb-d-muted);overflow-wrap:anywhere}
+        #main-content .yb-reading .yb-share-status:empty{margin:0;height:0}
+        #main-content .yb-reading a{color:var(--yb-d-accent);text-decoration:none;overflow-wrap:anywhere;transition:background-color .16s,border-color .16s;box-shadow:none}
+        #main-content .yb-reading a::before{content:none}
+        #main-content .yb-reading :is(a,button):focus-visible{outline:2px solid var(--yb-d-accent);outline-offset:3px}
+        #main-content .yb-reading :is(a,button):hover{border-color:var(--yb-d-accent)}
+        #main-content .yb-reading .yb-route-card{background:var(--yb-d-tint);border:1px solid var(--yb-d-border);border-radius:11px;padding:1rem;margin-bottom:1rem}
+        #main-content .yb-reading .yb-discovery-label{display:block;font:650 .72rem/1.4 system-ui,sans-serif;letter-spacing:.075em;text-transform:uppercase;color:var(--yb-d-muted);margin:0 0 .3rem}
+        #main-content .yb-reading .yb-route-title{font-weight:650;color:var(--yb-d-ink)}
+        #main-content .yb-reading .yb-route-progress{display:flex;gap:4px;margin:.75rem 0 .5rem}
+        #main-content .yb-reading .yb-route-progress span{flex:1;height:5px;border-radius:8px;background:var(--yb-d-border)}
+        #main-content .yb-reading .yb-route-progress .yb-route-filled{background:var(--yb-d-accent)}
+        #main-content .yb-reading .yb-route-actions{display:flex;align-items:center;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap}
+        #main-content .yb-reading .yb-next-link{flex:1 1 220px;display:block;padding:.55rem 0;font-size:.95rem;font-weight:650;min-height:44px}
+        #main-content .yb-reading .yb-all-paths,#main-content .yb-reading .yb-graph-link{display:inline-flex;align-items:center;min-height:44px;font-size:.83rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+        #main-content .yb-reading .yb-all-paths::after,#main-content .yb-reading .yb-graph-link::after,#main-content .yb-reading .yb-next-link::after{content:' →';margin-left:.2rem}
+        #main-content .yb-reading .yb-explore-group{display:grid;gap:1rem;margin-bottom:1.25rem}
+        #main-content .yb-reading .yb-question-link{display:block;padding:.9rem 2.5rem .9rem 1rem;position:relative;border:1px solid var(--yb-d-border);border-left:3px solid var(--yb-d-accent);border-radius:9px;background:var(--yb-d-card);font:600 1.04rem/1.45 'Source Serif 4',Georgia,serif;color:var(--yb-d-ink)}
+        #main-content .yb-reading .yb-question-link::after{content:'→';position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--yb-d-accent);font:600 1.1rem/1 system-ui}
+        #main-content .yb-reading .yb-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+        #main-content .yb-reading .yb-chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .85rem;border:1px solid var(--yb-d-border);border-radius:999px;background:var(--yb-d-card);font-size:.83rem;font-weight:600}
+        #main-content .yb-reading .yb-chip:hover,#main-content .yb-reading .yb-question-link:hover,#main-content .yb-reading .yb-related-card:hover{background:var(--yb-d-hover)}
+        #main-content .yb-reading .yb-related-group + .yb-related-group{margin-top:1rem}
+        #main-content .yb-reading-links[data-yb-integrated="true"]{display:none!important}
+        #main-content .yb-reading .yb-related-heading{font:650 1.05rem/1.4 system-ui,sans-serif;margin:0 0 .65rem}
+        #main-content .yb-reading .yb-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.65rem}
+        #main-content .yb-reading .yb-related-card{display:flex;flex-direction:column;gap:.4rem;padding:.85rem;min-height:100%;position:relative;background:var(--yb-d-card);border:1px solid var(--yb-d-border);border-radius:10px;color:var(--yb-d-ink)}
+        #main-content .yb-reading .yb-related-section{color:var(--yb-d-accent);font-size:.72rem;font-weight:650;letter-spacing:.04em}
+        #main-content .yb-reading .yb-related-title{font:600 .98rem/1.4 'Source Serif 4',Georgia,serif}
+        #main-content .yb-reading .yb-connection-reason{display:block;margin-top:auto;font:400 .75rem/1.4 system-ui,sans-serif;color:var(--yb-d-muted)}
+        #main-content .yb-reading .yb-related-card::after{content:'↗';align-self:flex-end;color:var(--yb-d-accent);font:600 .95rem/1 system-ui}
+        #main-content .yb-reading .yb-graph-link{margin-top:.45rem}
+        html[data-yb-color] #main-content .yb-reading a{color:var(--yb-d-accent)!important;text-decoration:none}
+        html[data-yb-color] #main-content .yb-reading :is(.yb-question-link,.yb-related-card){color:var(--yb-d-ink)!important}
+        html[data-yb-color] #main-content .yb-reading :is(.yb-all-paths,.yb-graph-link){text-decoration:underline}
+        #main-content .yb-reading .yb-subscribe-invite{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--yb-d-border)}
+        #main-content .yb-reading .yb-subscribe-copy{display:grid;gap:.1rem;color:var(--yb-d-ink)}
+        #main-content .yb-reading .yb-subscribe-copy span{font-size:.83rem;color:var(--yb-d-muted)}
+        #main-content .yb-reading .yb-subscribe-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .85rem;border:1px solid var(--yb-d-accent);border-radius:8px;background:var(--yb-d-card);font-weight:650;font-size:.83rem}
+        #main-content .yb-reading .yb-subscribe-link::after{content:' →';margin-left:.35rem}
+        #main-content .yb-reading .yb-subscribe-link:hover{background:var(--yb-d-hover)}
+        @media(max-width:480px){
+          #main-content .yb-reading .yb-subscribe-link{width:100%}
+          #main-content .yb-reading{width:calc(100% - 1.25rem);margin:2rem auto 1.5rem}
+          #main-content .yb-reading .yb-related-grid{grid-template-columns:1fr}
+          #main-content .yb-reading .yb-related-card{padding:.8rem 2.15rem .8rem .85rem}
+          #main-content .yb-reading .yb-related-card::after{position:absolute;right:.85rem;top:1rem}
+        }
+        @media(prefers-reduced-motion:reduce){#main-content .yb-reading a{transition:none}}
+        @media print{#main-content .yb-reading{display:none!important}}
+      `;
       document.head.append(style);
       const footer=main.querySelector('footer');
       if(footer && footer.parentElement===main) footer.before(block);
       else main.append(block);
+      for(const group of editorialGroups)group.source.dataset.ybIntegrated='true';
     }
     // Panel state is already addressed by the atlas URL.
     if(current.path.endsWith('/kuran-ilimleri-atlasi.html')) return;
@@ -1146,3 +2181,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
   else start();
 })();
+

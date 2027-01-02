@@ -130,6 +130,19 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/atlas/global-history/after-the-throne-falls.html",
+    "section": "Atlas",
+    "subsec": "Global History",
+    "title": "After the Throne Falls: Six Paths From Collapse",
+    "desc": "When authority collapses, what comes next? Six directions societies have taken, from Roman Gaul and Mongol Baghdad to China, Iraq, Somaliland and Istanbul.",
+    "date": "2026-12-30",
+    "tags": [
+      "authority",
+      "political legitimacy",
+      "state collapse"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/atlas/global-history/european-history-civilization.html",
     "section": "Atlas",
     "subsec": "Global History",
@@ -140,6 +153,22 @@
       "European history",
       "civilization",
       "world history"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/atlas/global-history/global-awakening-enlightenment-movements.html",
+    "section": "Atlas",
+    "subsec": "Global History",
+    "title": "The Global Awakening: Enlightenment Across Cultures",
+    "desc": "Ten reform movements from Berlin to Addis Ababa, 1770s to 1910s: what each inherited and changed, how they influenced one another, and what they left undone.",
+    "date": "2026-12-22",
+    "tags": [
+      "global enlightenment",
+      "history",
+      "reform movements",
+      "Nahda",
+      "modernization",
+      "Meiji Restoration"
     ]
   },
   {
@@ -806,6 +835,19 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/faith/islamic-intellectual-history/critiques-of-tradition.html",
+    "section": "Faith",
+    "subsec": "Islamic Intellectual History",
+    "title": "Critiques of Tradition: Ten Key Works",
+    "desc": "A guide to ten books that question how tradition is made, read and defended, from Asad, Said and Rahman to Wadud and Taylor, with examples and objections.",
+    "date": "2026-12-28",
+    "tags": [
+      "tradition",
+      "Islamic thought",
+      "reading guide"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/faith/islamic-intellectual-history/ibn-arabi.html",
     "section": "Faith",
     "subsec": "Islamic Intellectual History",
@@ -842,6 +884,236 @@
       "Ibn Khaldun",
       "social theory",
       "Islamic history"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-allah-insan-iliskisi.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Allah-İnsan İlişkisi",
+    "desc": "Tasavvuf düşüncesinde mârifetullah, kurbiyet, kulluk, dua ve teslimiyet: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "mârifetullah",
+      "kulluk",
+      "kurbiyet"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-ask-ve-muhabbet.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Aşk ve Muhabbet",
+    "desc": "Tasavvuf düşüncesinde ilâhî aşk, muhabbet, şevk, merhamet ve itidal: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "ilâhî aşk",
+      "muhabbet",
+      "tasavvuf"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-bilgi-marifet-hakikat.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Bilgi, Mârifet ve Hakikat",
+    "desc": "Tasavvuf düşüncesinde bilgi, tecrübe, kesinlik ve hakikat: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "mârifet",
+      "hakikat",
+      "tasavvuf epistemolojisi"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-butuncul-gelisim.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Bütüncül Mânevî Gelişim Haritası",
+    "desc": "Mânevî gelişimi altı boyutta ele alan on iki tematik araştırma güzergâhını, tarihî metotlar ve meziyetler arasındaki bağlantılar üzerinden inceleyin.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Bütüncül Mânevî Gelişim Haritası"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-ekoller-karsilastirma.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Tasavvuf Ekollerinin Büyük Karşılaştırma Atlası",
+    "desc": "Tarihî tarikatları, düşünürleri ve erken dönem tasavvuf mekteplerini sekiz boyutta kaynaklarıyla karşılaştırın.",
+    "date": "2026-12-30",
+    "tags": [
+      "tasavvuf ekolleri",
+      "tarikatlar",
+      "karşılaştırma"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-engeller.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mânevî Terbiyede Engeller ve Riskler",
+    "desc": "Mânevî terbiyeyi zorlaştıran klasik ahlâk kavramları ve çağdaş ilişki risklerini altı boyutta, kaynak notları ve ihtiyatlı örneklerle karşılaştırın.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Mânevî Terbiyede Engeller ve Riskler"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-insan-tasavvuru.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Tasavvufî İnsan Tasavvuru Atlası",
+    "desc": "Tasavvufta nefis, kalp, ruh ve diğer insan kavramlarını sekiz düşünür üzerinden karşılaştırın; klasik metin, tercüme ve TDV kanıt düzeylerini ayırt edin.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Tasavvufî İnsan Tasavvuru Atlası"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-kulluk-ahlak-insan-i-kamil.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Kulluk, Ahlâk ve İnsan-ı Kâmil",
+    "desc": "Kulluk, ahlâkî olgunluk, faziletler ve metafizik insan-ı kâmil anlayışlarının kaynaklı karşılaştırması.",
+    "date": "2026-12-30",
+    "tags": [
+      "kulluk",
+      "ahlâk",
+      "insan-ı kâmil"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-manevi-gelisim.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mânevî Gelişim Modelleri",
+    "desc": "Tasavvuf tarihinde farklı makam, mertebe, latife ve kurumsal eğitim modellerini inceleyin; evrensel bir sıralama olmadığını gözeterek karşılaştırın.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Mânevî Gelişim Modelleri"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-metot-rehberi.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mânevî Terbiye Metotları",
+    "desc": "Tasavvuf tarihinde belgelenen zikir, irşad ve diğer terbiye metotlarını amaçları, tarihî bağlamları ve kaynak kapsamları açısından karşılaştırın.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Mânevî Terbiye Metotları"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-meziyetler.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mânevî Meziyetler Atlası",
+    "desc": "Kalp, akıl, irade, ahlâk, toplum ve Allah ile ilişki boyutlarına göre düzenlenen mânevî meziyetleri, hâlleri ve ilkeleri kaynaklarıyla karşılaştırın.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Mânevî Meziyetler Atlası"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-mursid-murid-rehberlik.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mürşid, Mürid ve Manevî Rehberlik",
+    "desc": "Manevî rehberlik türleri, mürşid ehliyeti, intisap ve otoritenin sınırlarına dair kaynaklı karşılaştırma.",
+    "date": "2026-12-30",
+    "tags": [
+      "mürşid",
+      "mürid",
+      "manevî rehberlik"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-tarikat-metot-matrisi.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Tarikat–Metot Matrisi",
+    "desc": "Tarikatlarla mânevî terbiye metotları arasındaki tarihî bağlantıları kanıt düzeylerine göre inceleyin; belirsiz hücrelerin anlamını kaynaklarıyla görün.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Tarikat–Metot Matrisi"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-tekke-tarikat-toplum.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Tekke, Tarikat ve Toplum",
+    "desc": "Tekke ve tarikatların tarihî eğitim, sosyal dayanışma, vakıf, kültür, sanat ve toplumla ilişkilerine dair kaynaklı karşılaştırma.",
+    "date": "2026-12-30",
+    "tags": [
+      "tekke",
+      "tarikat",
+      "tasavvuf tarihi"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-terbiye-sistemleri.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Mânevî Terbiye Sistemleri",
+    "desc": "Yirmi dört tarihî tarikat veya kolun terbiye anlayışlarını, insan idealini, metotlarını ve kaynaklara dayalı profillerini yan yana karşılaştırın.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Mânevî Terbiye Sistemleri"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi-varlik-alem-yaratilis.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Varlık, Âlem ve Yaratılış",
+    "desc": "Tasavvuf düşüncesinde yaratılış, varlık birliği, tecellî ve âlem: kaynaklı kavram profilleri, düşünür görüşleri ve karşılaştırmalar.",
+    "date": "2026-12-30",
+    "tags": [
+      "varlık",
+      "yaratılış",
+      "tasavvuf ontolojisi"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/islamic-studies/anadolu-irfan-atlasi.html",
+    "section": "Faith",
+    "subsec": "Islamic Studies",
+    "title": "Anadolu İrfan Atlası",
+    "desc": "Anadolu’nun tekke, tarikat ve tasavvuf mirasını harita, silsile, kronoloji ve akademik kaynaklarla araştırın; kayıtların kanıt düzeylerini karşılaştırın.",
+    "date": "2026-12-29",
+    "tags": [
+      "tasavvuf tarihi",
+      "Anadolu İrfan Atlası",
+      "mânevî terbiye",
+      "Anadolu İrfan Atlası"
     ]
   },
   {
@@ -949,6 +1221,110 @@
     ]
   },
   {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-001.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Bâb 1: İhlâs ve niyet",
+    "desc": "Riyâzü’s-sâlihîn 1. bâb (İhlâs ve niyet): her hadis için 40 hadis ilminde kaynaklı paneller; tahrîc, isnad, ricâl, tenkit, garîb, şerh, fıkıh ve terbiye.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "niyet hadisi"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-002.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Bâb 2: Tevbe",
+    "desc": "Riyâzü’s-sâlihîn 2. bâb (Tevbe): Ka‘b b. Mâlik kıssası dahil 12 hadis için 40 hadis ilminde kaynaklı paneller; tahrîc, isnad, ricâl, şerh ve fıkıh bilgisi.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "tevbe"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-003.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Bâb 3: Sabır",
+    "desc": "Riyâzü’s-sâlihîn 3. bâb (Sabır): Ashâbü’l-Uhdûd kıssası dahil 29 hadis için 40 hadis ilminde kaynaklı paneller: tahrîc, isnad, ricâl, şerh ve fıkıh bilgisi.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "sabır"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-004.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Bâb 4: Sıdk",
+    "desc": "Riyâzü’s-sâlihîn 4. bâb (Sıdk): Hirakl kıssası ve Yûşa‘ hadisi dahil 6 hadis için 40 hadis ilminde kaynaklı paneller: tahrîc, isnad, ricâl, şerh, fıkıh.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "sıdk"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-005.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Bâb 5: Murâkabe",
+    "desc": "Riyâzü’s-sâlihîn 5. bâb (Murâkabe): Cibrîl hadisi ve üç İsrailoğlu kıssası dahil 9 hadis için 40 hadis ilminde kaynaklı paneller: tahrîc, ricâl, şerh, fıkıh.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "murâkabe"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/bab-006.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Bâb 6: Takvâ",
+    "desc": "Riyâzü’s-sâlihîn 6. bâb (Takvâ): Yûsuf hadisi, dünya fitnesi, hüdâ-tukâ duası ve Veda hutbesi dahil 5 hadis için 40 hadis ilminde kaynaklı paneller ve şerh.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "takvâ"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi/ravi.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası · Râvi Kayıtları",
+    "desc": "Hadis İlimleri Atlası’nın ortak râvi kayıtları: tabaka, vefat, cerh-ta‘dîl hükmü ve kaynaklarıyla; her kayıt geçtiği Riyâzü’s-sâlihîn hadislerine bağlı.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis râvileri",
+      "cerh ve ta‘dîl",
+      "Takrîbü’t-Tehzîb"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/faith/quran-and-hadith/hadis-ilimleri-atlasi.html",
+    "section": "Faith",
+    "subsec": "Quran & Hadith",
+    "title": "Hadis İlimleri Atlası",
+    "desc": "Riyâzü’s-sâlihîn’in ilk 6 bâbında 73 hadis için 40 hadis ilminde kaynaklı paneller; tahrîc, isnad, ricâl, şerh, fıkıh ve terbiye. 372 bâblık atlas gelişiyor.",
+    "date": "2027-01-01",
+    "tags": [
+      "hadis ilimleri",
+      "Riyâzü’s-sâlihîn",
+      "hadis usulü"
+    ]
+  },
+  {
     "url": "https://yasirbilgin.com/faith/quran-and-hadith/kuran-ilimleri-atlasi.html",
     "section": "Faith",
     "subsec": "Quran & Hadith",
@@ -1037,6 +1413,19 @@
       "community assessment",
       "Hizmet",
       "self-assessment"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/hizmet/hizmet-vision-and-resources/gulen-kulliyatinda-batili-dusunurler.html",
+    "section": "Hizmet",
+    "subsec": "Hizmet Vision & Resources",
+    "title": "Gülen Külliyatında Batılı Düşünürler",
+    "desc": "Fethullah Gülen’in eserlerinde adı geçen 185 Batılı filozof, bilim insanı, edebiyatçı ve tarihçi: 512 künyeli pasaj, konu ve tavır filtreleri, kontrol notları.",
+    "date": "2026-12-29",
+    "tags": [
+      "Fethullah Gülen",
+      "Batı felsefesi",
+      "düşünürler atlası"
     ]
   },
   {
@@ -1921,6 +2310,22 @@
       "DevOps",
       "reference",
       "engineering"
+    ]
+  },
+  {
+    "url": "https://yasirbilgin.com/tech/devops/incident-hypothesis-tree.html",
+    "section": "Tech",
+    "subsec": "Devops",
+    "title": "The Incident Hypothesis Tree: A Practical Framework for DevOps &amp; SRE Teams",
+    "desc": "A practical incident response framework for SRE and DevOps teams: start with the symptom, map five failure domains, and test hypotheses systematically.",
+    "date": "2026-12-22",
+    "tags": [
+      "incident response",
+      "SRE",
+      "DevOps",
+      "hypothesis testing",
+      "observability",
+      "systems thinking"
     ]
   },
   {
