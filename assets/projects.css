@@ -1,8 +1,8 @@
 /* A shared project vocabulary, separate from article and section templates. */
 .projects-page{margin:0;background:#f8f5ed;color:#243c32;font:400 17px/1.65 'Source Serif 4',Georgia,serif}
-.projects-page *,.project-showcase *{box-sizing:border-box}
-.projects-page a,.project-showcase a{color:inherit}
-.projects-page :focus-visible,.project-showcase :focus-visible{outline:3px solid #a47338;outline-offset:5px}
+.projects-shell *,.project-showcase *{box-sizing:border-box}
+.projects-shell a,.project-showcase a{color:inherit}
+.projects-shell :focus-visible,.project-showcase :focus-visible{outline:3px solid #a47338;outline-offset:5px}
 .projects-shell{max-width:1080px;padding:clamp(18px,5vw,65px) clamp(16px,4vw,40px);margin:auto}
 .project-breadcrumb{font:600 .78rem/1.5 Lato,system-ui,sans-serif;color:#645b50;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
 .project-breadcrumb a{text-decoration:underline;text-underline-offset:3px}

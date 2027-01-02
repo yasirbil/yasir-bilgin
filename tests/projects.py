@@ -62,6 +62,25 @@ with sync_playwright() as pw:
         p.goto(ORIGIN+'/projects/nur-art-studio/')
         assert p.get_by_role('link',name='Enter the Studio').get_attribute('href')=='https://nur-art-studio.yasirbilgin.chatgpt.site'
         assert p.locator('.project-feature').count()==4
+        # The shared navbar stays ivory in both color schemes. Project text colors
+        # must not leak into the brand or the shared desktop/mobile navigation.
+        for project_page in ('/projects/','/projects/books/','/projects/books/peygamberimiz.html','/projects/nur-art-studio/'):
+            p.goto(ORIGIN+project_page)
+            brand=p.locator('.ynb-brand')
+            brand.wait_for()
+            for theme in ('light','dark'):
+                p.emulate_media(color_scheme=theme)
+                contrast=brand.evaluate("""e=>{
+                  function luminance(color) {
+                    const rgb=color.match(/[0-9.]+/g).slice(0,3).map(Number)
+                    const linear=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4})
+                    return .2126*linear[0]+.7152*linear[1]+.0722*linear[2]
+                  }
+                  const fg=luminance(getComputedStyle(e).color),bg=luminance(getComputedStyle(e.closest('.ynb-nav')).backgroundColor)
+                  return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)
+                }""")
+                assert contrast>=4.5,(project_page,width,theme,contrast)
+        p.goto(ORIGIN+'/projects/nur-art-studio/')
         assert p.locator('img').first.evaluate('i=>i.complete&&i.naturalWidth>0')
         p.goto(ORIGIN+'/')
         p.fill('#searchInput','Peygamberimiz');p.click('#searchBtn')
