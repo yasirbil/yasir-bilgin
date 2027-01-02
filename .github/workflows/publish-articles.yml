@@ -2,7 +2,7 @@ name: Publish articles (HTML only)
 
 on:
   push:
-    branches: ['review/knowledge-discovery-phase2']
+    branches: ['development']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/review/knowledge-discovery-phase2'
+    if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/heads/review/knowledge-discovery-phase2
+          ref: refs/heads/development
           fetch-depth: 0
       - name: Install build dependencies
         run: |
@@ -56,7 +56,7 @@ jobs:
           git diff --cached --check
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate site discovery and publishing assets"
-            git push origin HEAD:refs/heads/review/knowledge-discovery-phase2
+            git push origin HEAD:refs/heads/development
           fi
           echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "Generated and checked $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
@@ -86,7 +86,7 @@ jobs:
       - name: Reject stale publication if another push arrived
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/review/knowledge-discovery-phase2 | cut -f1)"
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/development | cut -f1)"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Prepare public artifact and legacy redirects
